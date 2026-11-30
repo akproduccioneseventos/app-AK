@@ -280,6 +280,7 @@ export async function POST(request: Request) {
           };
           await mutateGenericJsonArray<any>('asistente/recordatorios.json', (recs) => [...recs, nuevo]);
           try {
+            // no-mira-el-resultado: el recordatorio ya se guardó; el aviso es sólo un extra.
             await createNotification({
               titulo: 'Nuevo recordatorio por voz',
               mensaje: textoRec,
