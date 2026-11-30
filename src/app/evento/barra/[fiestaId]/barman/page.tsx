@@ -45,6 +45,7 @@ import type { Trago } from '@/types/fiesta';
 import { usePantallaPrendida } from '@/hooks/use-pantalla-prendida';
 import { AvisoDeDatos } from '@/components/legal/AvisoDeDatos';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { AuthGuard } from '@/components/auth-guard';
 
 const STATUS_LABELS: Record<BarDrinkOrderStatus, string> = {
   nuevo: 'Nuevo',
@@ -75,6 +76,14 @@ function minutesAgo(iso: string) {
 }
 
 export default function BarmanScreenPage() {
+  return (
+    <AuthGuard>
+      <BarmanScreenContent />
+    </AuthGuard>
+  );
+}
+
+function BarmanScreenContent() {
   usePantallaPrendida();
   const params = useParams();
   const fiestaId = params.fiestaId as string;

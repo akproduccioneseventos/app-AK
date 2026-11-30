@@ -20,6 +20,7 @@ import { canUseNextImage } from '@/lib/next-image-url';
 const passthroughImageLoader = ({ src }: ImageLoaderProps) => src;
 
 function SalonMedia({ src, alt, sizes, className }: { src: string; alt: string; sizes: string; className: string }) {
+  if (!src?.trim()) return null;
   if (canUseNextImage(src)) {
     return <Image src={src} alt={alt} fill sizes={sizes} className={className} />;
   }

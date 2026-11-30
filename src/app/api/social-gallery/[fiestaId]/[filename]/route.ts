@@ -3,6 +3,10 @@ import { isFileNotFoundError } from '@/lib/error-utils';
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { verifyPortalSession } from '@/lib/security/portal-session';
+import { requireEventPermission, PERMISOS } from '@/lib/auth/event-access';
+import { verifySession } from '@/lib/auth/session-token';
+import { dbAdmin } from '@/lib/firebase/server';
 
 export async function GET(
   request: NextRequest,
@@ -20,6 +24,56 @@ export async function GET(
   const safeFilename = path.basename(filename);
   if (safeFiestaId !== fiestaId || safeFilename !== filename) {
     return new NextResponse('Invalid path segments', { status: 400 });
+  }
+
+  const session = await verifySession();
+  const hasSession = session.success && !!session.user;
+
+  let hasAccess = false;
+  if (await verifyPortalSession(fiestaId)) {
+    hasAccess = true;
+  } else if (hasSession) {
+    try {
+      await requireEventPermission(fiestaId, [PERMISOS.ORGANIZACION, PERMISOS.NOCHE, PERMISOS.ADMINISTRACION]);
+      hasAccess = true;
+    } catch {
+      hasAccess = false;
+    }
+  }
+
+  if (!hasAccess) {
+    // Check if there is an approved public photo in this gallery matching this filename
+    try {
+      if (!dbAdmin) {
+        return NextResponse.json({ error: 'Base no disponible' }, { status: 503 });
+      }
+      const snapshot = await dbAdmin
+        .collection('social_gallery')
+        .where('fiestaId', '==', safeFiestaId)
+        .where('imageUrl', '>=', '')
+        .get();
+
+      const found = snapshot.docs.some((doc: any) => {
+        const data = doc.data();
+        const imgUrl = String(data.imageUrl || '');
+        const status = data.moderationStatus || 'approved';
+        if (status === 'hidden') return false;
+        return imgUrl.includes(safeFilename);
+      });
+
+      if (found) {
+        hasAccess = true;
+      }
+    } catch (err) {
+      console.error('[SocialGallery API] Error validating public photo access:', err);
+    }
+  }
+
+  if (!hasAccess) {
+    if (!hasSession) {
+      return new NextResponse('Unauthorized', { status: 401 });
+    }
+    return new NextResponse('Forbidden', { status: 403 });
   }
 
   const socialGalleryDirectory = path.resolve(process.cwd(), 'src', 'data', 'social-gallery');

@@ -225,7 +225,14 @@
         "src/app/api/v1",
         "src/components/panels/empresa--resenas-google.tsx",
         "src/app/enlaces/page.tsx",
-        "src/app/api/enlaces/clic/route.ts"
+        "src/app/api/enlaces/clic/route.ts",
+        "src/app/fotocabina-salto",
+        "src/app/plataforma-360-salto",
+        "src/app/dj-e-iluminacion-salto",
+        "src/app/barra-de-tragos-salto",
+        "src/app/catering-salto",
+        "src/app/decoracion-salto",
+        "src/app/salon-de-fiestas-salto"
       ],
       "estado": "con-hallazgos",
       "ultimaRevision": {

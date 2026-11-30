@@ -1,11 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { BUDGET_VIEW_REGEX, PUBLIC_EXACT_PATHS, isPublicPathPrefix } from '@/lib/auth/public-paths';
+import { BUDGET_VIEW_REGEX, PUBLIC_EXACT_PATHS, isPublicPathPrefix, esRutaPrivadaDelEquipo } from '@/lib/auth/public-paths';
 import { SESSION_COOKIE_NAME } from '@/lib/auth/session-constants';
 import { esPedidoDeRobot } from '@/lib/auth/rutas-de-robots';
 
 function isPublicPath(request: NextRequest): boolean {
   const { pathname, searchParams } = request.nextUrl;
+
+  // Excepción especial para /evento/moderacion: solo si searchParams tiene modToken no vacío
+  if (pathname.startsWith('/evento/moderacion')) {
+    const modToken = searchParams.get('modToken');
+    if (Boolean(modToken && modToken.trim())) {
+      return true;
+    }
+    return false;
+  }
+
   if (PUBLIC_EXACT_PATHS.has(pathname)) return true;
   if (isPublicPathPrefix(pathname)) return true;
 
@@ -51,16 +61,16 @@ export async function middleware(request: NextRequest) {
   }
 
   const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME);
-  // App Hosting middleware cannot access runtime-only secrets. The AuthGuard
-  // and every protected server action validate the signed cookie at runtime.
-  if (!sessionCookie?.value) {
+
+  // Solo redirigir a /login cuando esRutaPrivadaDelEquipo(pathname) sea true y falte sessionCookie?.value.
+  if (esRutaPrivadaDelEquipo(pathname) && !sessionCookie?.value) {
     const loginUrl = new URL('/login', request.url);
-    // Con el pathname pelado se perdia lo que venia en la direccion (?fiestaId=...),
-    // asi que al volver del ingreso la pantalla quedaba sin fiesta y colgada cargando.
     loginUrl.searchParams.set('redirect', `${pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(loginUrl);
   }
 
+  // Para cualquier otra URL desconocida (ej. /no-existe-xyz), dejar pasar NextResponse.next()
+  // para que Next devuelva 404 real con not-found.tsx.
   const response = NextResponse.next();
   response.headers.set('x-request-id', requestId);
   return response;

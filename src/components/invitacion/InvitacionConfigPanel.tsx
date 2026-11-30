@@ -990,7 +990,7 @@ export function InvitacionConfigPanel({
               size="sm"
               className="w-full text-xs"
               onClick={() => {
-                const updated = [...(config.hospedajes || []), { nombre: '', direccion: '', teléfono: '', linkBooking: '' }];
+                const updated = [...(config.hospedajes || []), { nombre: '', direccion: '', telefono: '', linkBooking: '' }];
                 update('hospedajes', updated);
               }}
             >

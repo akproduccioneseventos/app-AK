@@ -43,44 +43,52 @@ async function enviarMulticastFcm(
   }
 
   const messaging = admin.messaging();
-  const messagePayload: admin.messaging.MulticastMessage = {
-    tokens: uniqueTokens,
-    notification: {
-      title: payload.title,
-      body: payload.body,
-    },
-    webpush: {
+  let totalSuccess = 0;
+  let totalFailure = 0;
+  const tokensToDelete: string[] = [];
+
+  for (let i = 0; i < uniqueTokens.length; i += 500) {
+    const chunkTokens = uniqueTokens.slice(i, i + 500);
+    const messagePayload: admin.messaging.MulticastMessage = {
+      tokens: chunkTokens,
       notification: {
         title: payload.title,
         body: payload.body,
-        icon: payload.icon || '/icon-192.png',
-        badge: '/icon-192.png',
       },
-      fcmOptions: {
-        link: payload.url || 'https://akproducciones.uy/mi-dia',
+      webpush: {
+        notification: {
+          title: payload.title,
+          body: payload.body,
+          icon: payload.icon || '/icons/icon-192x192.png',
+          badge: '/icons/icon-192x192.png',
+        },
+        fcmOptions: {
+          link: payload.url || 'https://akproducciones.uy/mi-dia',
+        },
       },
-    },
-    data: {
-      ...(payload.data || {}),
-      url: payload.url || 'https://akproducciones.uy/mi-dia',
-      timestamp: String(Date.now()),
-    },
-  };
+      data: {
+        ...(payload.data || {}),
+        url: payload.url || 'https://akproducciones.uy/mi-dia',
+        timestamp: String(Date.now()),
+      },
+    };
 
-  const response = await messaging.sendEachForMulticast(messagePayload);
+    const response = await messaging.sendEachForMulticast(messagePayload);
+    totalSuccess += response.successCount;
+    totalFailure += response.failureCount;
 
-  const tokensToDelete: string[] = [];
-  response.responses.forEach((resp, idx) => {
-    if (!resp.success && resp.error) {
-      const errCode = resp.error.code;
-      if (
-        errCode === 'messaging/invalid-registration-token' ||
-        errCode === 'messaging/registration-token-not-registered'
-      ) {
-        tokensToDelete.push(uniqueTokens[idx]);
+    response.responses.forEach((resp, idx) => {
+      if (!resp.success && resp.error) {
+        const errCode = resp.error.code;
+        if (
+          errCode === 'messaging/invalid-registration-token' ||
+          errCode === 'messaging/registration-token-not-registered'
+        ) {
+          tokensToDelete.push(chunkTokens[idx]);
+        }
       }
-    }
-  });
+    });
+  }
 
   if (tokensToDelete.length > 0) {
     const batch = dbAdmin.batch();
@@ -93,9 +101,9 @@ async function enviarMulticastFcm(
   }
 
   return {
-    success: response.successCount > 0 || response.failureCount === 0,
-    sentCount: response.successCount,
-    failureCount: response.failureCount,
+    success: totalSuccess > 0 || totalFailure === 0,
+    sentCount: totalSuccess,
+    failureCount: totalFailure,
   };
 }
 
@@ -172,62 +180,7 @@ export async function sendPushNotificationToAll(
       return { success: true, sentCount: 0, failureCount: 0 };
     }
 
-    const messaging = admin.messaging();
-    const messagePayload: admin.messaging.MulticastMessage = {
-      tokens,
-      notification: {
-        title: payload.title,
-        body: payload.body,
-      },
-      webpush: {
-        notification: {
-          title: payload.title,
-          body: payload.body,
-          icon: payload.icon || '/icon-192.png',
-          badge: '/icon-192.png',
-        },
-        fcmOptions: {
-          link: payload.url || 'https://akproducciones.uy/mi-dia',
-        },
-      },
-      data: {
-        ...(payload.data || {}),
-        url: payload.url || 'https://akproducciones.uy/mi-dia',
-        timestamp: String(Date.now()),
-      },
-    };
-
-    const response = await messaging.sendEachForMulticast(messagePayload);
-
-    // Clean up stale or unregistered tokens
-    const tokensToDelete: string[] = [];
-    response.responses.forEach((resp, idx) => {
-      if (!resp.success && resp.error) {
-        const errCode = resp.error.code;
-        if (
-          errCode === 'messaging/invalid-registration-token' ||
-          errCode === 'messaging/registration-token-not-registered'
-        ) {
-          tokensToDelete.push(tokens[idx]);
-        }
-      }
-    });
-
-    if (tokensToDelete.length > 0) {
-      const batch = dbAdmin.batch();
-      tokensToDelete.forEach((t) => {
-        batch.delete(dbAdmin!.collection('fcm_tokens').doc(t));
-      });
-      await batch.commit().catch((err) => {
-        console.warn('[FCM] Error limpiando tokens vencidos:', err);
-      });
-    }
-
-    return {
-      success: response.successCount > 0 || response.failureCount === 0,
-      sentCount: response.successCount,
-      failureCount: response.failureCount,
-    };
+    return await enviarMulticastFcm(tokens, payload);
   } catch (error: any) {
     console.warn('[FCM] Error enviando notificaciones push:', error?.message);
     return { success: false, sentCount: 0, failureCount: 0, error: error?.message };

@@ -1,5 +1,6 @@
 import 'server-only';
 import { ai, ejecutarPromptConFallback, geminiModel } from '@/ai/genkit';
+import { REGLAS_INMUTABLES_IA } from '@/ai/cerebro';
 import { z } from 'genkit';
 import { hayPresupuestoParaIA, registrarConsumoIA } from '@/lib/ai/consumo-servidor';
 
@@ -25,6 +26,9 @@ const extractReceiptPrompt = ai.definePrompt({
   output: { schema: ExtractReceiptOutputSchema },
   prompt: `Sos un asistente contable de AK Producciones (Salto, Uruguay).
 Tu tarea es extraer con precisión los datos de un ticket, factura o recibo adjunto en la imagen.
+
+REGLAS INMUTABLES DEL NEGOCIO:
+${REGLAS_INMUTABLES_IA.map((r) => `- ${r}`).join('\n')}
 
 1. PROVEEDOR (vendor): Identifica el comercio, razón social o nombre de fantasía emisor del ticket.
 2. FECHA (date): Fecha de emisión en formato YYYY-MM-DD. Si solo ves día y mes, asume el año corriente.

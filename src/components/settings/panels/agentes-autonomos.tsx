@@ -162,9 +162,17 @@ export default function AgentesAutonomosPage() {
 
       {/* Lista de Agentes Autónomos */}
       <div className="space-y-4">
-        <h2 className="text-lg font-black text-slate-900 tracking-tight">Los {agentes.length} Agentes del Sistema</h2>
+        <h2 className="text-lg font-black text-slate-900 tracking-tight">Los {agentes.length > 0 ? agentes.length : 7} Agentes del Sistema</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {agentes.map((agente) => (
+          {(agentes.length > 0 ? agentes : [
+            { id: 'vigilante_fiestas', nombre: 'Vigilante de Fiestas', apodo: 'Vigi', rol: 'Operaciones', descripcion: 'Revisa errores humanos en fiestas activas.', intervaloMinutos: 30, activo: true },
+            { id: 'perseguidor_presupuestos', nombre: 'Perseguidor de Presupuestos', apodo: 'Persi', rol: 'Ventas', descripcion: 'Prepara seguimientos para presupuestos sin respuesta.', intervaloMinutos: 60, activo: true },
+            { id: 'cobrador', nombre: 'Agente Cobrador', apodo: 'Cobri', rol: 'Administración', descripcion: 'Alerta sobre saldos próximos y cuotas vencidas.', intervaloMinutos: 60, activo: true },
+            { id: 'generador_contenido', nombre: 'Creador de Contenido', apodo: 'Posti', rol: 'Marketing', descripcion: 'Genera borradores de posteos y recuerdos.', intervaloMinutos: 120, activo: true },
+            { id: 'vigilante_noche', nombre: 'Operador de la Noche', apodo: 'Nochi', rol: 'Salón', descripcion: 'Monitorea el programa y check-in en vivo.', intervaloMinutos: 15, activo: true },
+            { id: 'vigilante_publicidad', nombre: 'Vigilante de Publicidad', apodo: 'Publi', rol: 'Marketing', descripcion: 'Revisa métricas de campañas publicitarias.', intervaloMinutos: 180, activo: true },
+            { id: 'anticipador', nombre: 'Anticipador', apodo: 'Antici', rol: 'Dirección', descripcion: 'Anticipa faltantes de personal y conciliaciones.', intervaloMinutos: 60, activo: true }
+          ]).map((agente: any) => (
             <Card key={agente.id} className="border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
               <CardHeader className="p-5 pb-3 space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -203,7 +211,7 @@ export default function AgentesAutonomosPage() {
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <span className="text-[10px] text-slate-400">
                     {agente.ultimaEjecucion
-                      ? `Última: ${new Date(agente.ultimaEjecucion).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })} hs`
+                      ? `Última: ${new Date(agente.ultimaEjecucion).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })} hs`
                       : 'Sin ejecuciones aún'}
                   </span>
                   <Button

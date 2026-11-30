@@ -306,6 +306,20 @@ export default function Plataforma360Page() {
     void loadRecentVideos();
     return () => {
       active = false;
+      stopCamera();
+      if (autoResetTimerRef.current) {
+        clearTimeout(autoResetTimerRef.current);
+        autoResetTimerRef.current = null;
+      }
+      if (captureTimerRef.current) {
+        clearInterval(captureTimerRef.current);
+        captureTimerRef.current = null;
+      }
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
     };
   }, [accessToken, fiestaId, loadRecentVideos]);
 

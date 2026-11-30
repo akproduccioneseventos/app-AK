@@ -297,6 +297,12 @@ export default function MuroEnVivoPage() {
         } else {
           setActiveLiveStream(null);
         }
+        const tokenQuery = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('access') : null;
+        const currentQrBase = fiestaId ? `/invitacion/${fiestaId}` : '';
+        if (currentQrBase) {
+          const separator = currentQrBase.includes('?') ? '&' : '?';
+          setQrUrl(tokenQuery && !currentQrBase.includes('access=') ? `${currentQrBase}${separator}access=${tokenQuery}` : currentQrBase);
+        }
       } else {
         setEventNotFound(true);
         setActiveLiveStream(null);
@@ -1742,6 +1748,7 @@ function ScreenMediaSlide({
           preload="auto"
           onPlay={() => setMediaLoaded(true)}
           onLoadedData={() => setMediaLoaded(true)}
+          onError={() => setMediaLoaded(true)}
           className="relative z-10 max-h-[92vh] max-w-[96vw] object-contain rounded-2xl shadow-2xl"
         />
       ) : (
@@ -1750,6 +1757,7 @@ function ScreenMediaSlide({
           src={item.mediaUrl}
           alt={item.title}
           onLoad={() => setMediaLoaded(true)}
+          onError={() => setMediaLoaded(true)}
           className="relative z-10 max-h-[92vh] max-w-[96vw] object-contain rounded-2xl shadow-2xl"
         />
       )}
@@ -2072,6 +2080,7 @@ function SlideshowLayout({
                 preload="auto"
                 onPlay={() => setMediaLoaded(true)}
                 onLoadedData={() => setMediaLoaded(true)}
+                onError={() => setMediaLoaded(true)}
                 onEnded={advance}
               />
             ) : (
@@ -2086,6 +2095,7 @@ function SlideshowLayout({
                   alt={post.authorName || 'Foto de la fiesta'}
                   className="min-h-[240px] min-w-[240px] max-h-[85vh] max-w-[94vw] object-contain rounded-2xl"
                   onLoad={() => setMediaLoaded(true)}
+                  onError={() => setMediaLoaded(true)}
                 />
                 {hasPhotoFrame && (
                   <div

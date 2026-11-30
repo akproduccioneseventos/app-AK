@@ -66,8 +66,8 @@ function OutboxInner() {
       setMessages(data);
       setGoogleConnected(googleStatus.connected);
       setPhotoConsents(consentAudit);
-    } catch {
-      toast({ title: 'Error', description: 'No se pudieron cargar los mensajes.', variant: 'destructive' });
+    } catch (err: any) {
+      toast({ title: 'Error al cargar mensajes', description: err?.message || 'No se pudieron cargar los mensajes de la bandeja.', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }

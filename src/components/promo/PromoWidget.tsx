@@ -119,7 +119,7 @@ export function PromoWidget({ promo }: PromoWidgetProps) {
     return (
       <div
         className={cn(
-          'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[420px] z-50',
+          'fixed bottom-20 sm:bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[420px] z-40',
           'rounded-2xl shadow-2xl overflow-hidden',
           'transition-all duration-500',
           visible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'

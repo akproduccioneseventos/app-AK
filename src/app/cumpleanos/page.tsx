@@ -47,10 +47,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/cumpleanos' },
 };
 
+export const revalidate = 3600;
+
 export default function CumpleanosLanding() {
   return (
     <>
-      <LocalBusinessJsonLd url="https://akproducciones.uy/cumpleanos" />
       <ServiceJsonLd
         name="Cumpleaños y Fiestas en Salto"
         serviceType="Cumpleaños y fiestas"

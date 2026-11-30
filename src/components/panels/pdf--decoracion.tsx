@@ -188,7 +188,7 @@ function DecorationPdfPageContent() {
           </section>
         ) : (
             <div className="space-y-4 print:space-y-2">
-              {!(decoracion?.tema || decoracion?.paletaColores?.primary || decoracion?.moodboardImageUrl || Object.keys(itemsDecoracionAgrupados).length > 0 || (decoracion?.zonasContratadas || []).some(z => z.activada) || decoracion?.decoracionTorta?.descripcion || decoracion?.pdfNotasAdicionales) ? (
+              {!(decoracion?.tema || decoracion?.paletaColores?.primary || decoracion?.moodboardImageUrl || Object.keys(itemsDecoracionAgrupados).length > 0 || (decoracion?.zonasContratadas || []).some(z => z.activada) || decoracion?.decoracionTorta?.descripcion || decoracion?.pdfNotasAdicionales || (decoracion?.salonElements || []).length > 0 || (decoracion?.vistaDecorativa?.elementos || []).length > 0 || (decoracion?.fotosGeneradasAi || []).length > 0 || (decoracion?.moodboardItems || []).length > 0) ? (
                 <div className="py-12 px-6 text-center border-2 border-dashed border-slate-200 rounded-2xl my-4 bg-slate-50/50">
                   <Palette className="w-10 h-10 text-primary/50 mx-auto mb-3" />
                   <h3 className="text-base font-bold text-slate-800">Sin detalles de decoración cargados</h3>

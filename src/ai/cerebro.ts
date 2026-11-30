@@ -723,54 +723,108 @@ export async function pedirVoz({
   const apiKey = rawKey && rawKey !== 'dummy' ? rawKey.trim() : '';
   if (!apiKey || apiKey.length < 10) throw new Error('No hay clave de Gemini para la voz.');
 
+  let reserva: Awaited<ReturnType<typeof reservarConsumoIA>> | null = null;
+  const hayReservaFn = typeof reservarConsumoIA === 'function';
+
   if (verificarTope !== false) {
-    const tienePresupuesto = await hayPresupuestoParaIA();
+    const tienePresupuesto =
+      typeof hayPresupuestoParaIA === 'function' ? await hayPresupuestoParaIA() : true;
     if (!tienePresupuesto) {
       throw new Error(MENSAJE_TOPE_IA);
+    }
+
+    if (hayReservaFn) {
+      reserva = await reservarConsumoIA(quien).catch(() => null);
+      if (!reserva) {
+        throw new Error(MENSAJE_TOPE_IA);
+      }
     }
   }
 
   const vozFinal = VOCES_IA_DISPONIBLES.some((v) => v.id === voz) ? (voz as string) : VOZ_POR_OMISION;
   const fetchImpl = fetchFn || globalThis.fetch;
-  if (!fetchImpl) throw new Error('No se puede llamar a Gemini: falta fetch.');
+  if (!fetchImpl) {
+    if (typeof reserva?.liberar === 'function') {
+      await reserva.liberar().catch(() => undefined);
+    }
+    throw new Error('No se puede llamar a Gemini: falta fetch.');
+  }
 
   const candidatos = modelos?.length ? [...modelos] : [...MODELOS_GEMINI.voz];
   let ultimoError = 'Gemini no devolvió audio.';
+  let lastError: unknown;
+  let huboIntentoIncierto = false;
 
   for (const modelo of candidatos) {
-    const response = await fetchImpl(construirUrlModeloV1Beta(modelo), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: `Decilo en español rioplatense, con tono cálido y natural: ${textoLimpio}` }] }],
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: vozFinal } } },
-        },
-      }),
-    });
+    try {
+      const response = await fetchImpl(construirUrlModeloV1Beta(modelo), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Decilo en español rioplatense, con tono cálido y natural: ${textoLimpio}` }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: vozFinal } } },
+          },
+        }),
+      });
 
-    if (!response.ok) {
-      const datos = typeof response.json === 'function' ? await response.json().catch(() => ({} as Record<string, unknown>)) : {};
-      const mensajeError = (datos as { error?: { message?: string } })?.error?.message || response.statusText || '';
-      if (esErrorModeloRetirado({ status: response.status, message: mensajeError })) {
-        await anotarFalloSeguro('gemini-modelo-retirado', `${modelo}: ${mensajeError || 'Modelo no disponible'}`);
-        ultimoError = `El modelo de voz ${modelo} no existe.`;
+      if (!response.ok) {
+        const datos = typeof response.json === 'function' ? await response.json().catch(() => ({} as Record<string, unknown>)) : {};
+        const mensajeError = (datos as { error?: { message?: string } })?.error?.message || response.statusText || '';
+        const err = Object.assign(new Error(`Gemini no dio la voz (${response.status}): ${mensajeError}`), { status: response.status });
+        lastError = err;
+        if (!debeLiberarReserva(err)) {
+          huboIntentoIncierto = true;
+        }
+
+        if (esErrorModeloRetirado({ status: response.status, message: mensajeError })) {
+          await anotarFalloSeguro('gemini-modelo-retirado', `${modelo}: ${mensajeError || 'Modelo no disponible'}`);
+          ultimoError = `El modelo de voz ${modelo} no existe.`;
+          continue;
+        }
+        await anotarFalloSeguro(quien, `${modelo}: HTTP ${response.status} ${mensajeError}`);
+        throw err;
+      }
+
+      const datos = (await response.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string } }> } }>;
+      };
+      const audio = datos?.candidates?.[0]?.content?.parts?.find((p) => p?.inlineData?.data)?.inlineData?.data;
+      if (!audio) {
+        huboIntentoIncierto = true;
+        lastError = new Error('La respuesta de Gemini no trae audio.');
         continue;
       }
-      await anotarFalloSeguro(quien, `${modelo}: HTTP ${response.status} ${mensajeError}`);
-      throw new Error(`Gemini no dio la voz (${response.status}): ${mensajeError}`);
+
+      if (!hayReservaFn && typeof registrarConsumoIA === 'function') {
+        await registrarConsumoIA(quien).catch(() => {});
+      }
+      return pcmAWav(Buffer.from(audio, 'base64'));
+    } catch (err) {
+      lastError = err;
+      if (!debeLiberarReserva(err)) {
+        huboIntentoIncierto = true;
+      }
+      const msg = extraerMensajeError(err);
+      ultimoError = msg;
+      if (esErrorModeloRetirado(err)) {
+        await anotarFalloSeguro('gemini-modelo-retirado', `${modelo}: ${msg}`);
+        continue;
+      }
+      if (isRecoverableGeminiModelError(err)) {
+        await anotarFalloSeguro(quien, `${modelo}: ${msg}`);
+        continue;
+      }
+      await anotarFalloSeguro(quien, `${modelo}: ${msg}`);
+      break;
     }
+  }
 
-    const datos = (await response.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string } }> } }>;
-    };
-    const audio = datos?.candidates?.[0]?.content?.parts?.find((p) => p?.inlineData?.data)?.inlineData?.data;
-    if (!audio) throw new Error('La respuesta de Gemini no trae audio.');
-
-    // no pasa nada si falla: el audio ya se generó y anotar el consumo no debe tumbar la respuesta.
-    await registrarConsumoIA(quien).catch(() => {});
-    return pcmAWav(Buffer.from(audio, 'base64'));
+  if (!huboIntentoIncierto && debeLiberarReserva(lastError)) {
+    if (typeof reserva?.liberar === 'function') {
+      await reserva.liberar().catch(() => undefined);
+    }
   }
 
   await anotarFalloSeguro(quien, ultimoError);

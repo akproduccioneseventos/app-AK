@@ -41,13 +41,14 @@ export const metadata: Metadata = createEventLandingMetadata({
   description:
     'Organizamos fiestas infantiles en Salto para que mamá y papá también disfruten: salón, organización, comida, decoración, discoteca, fotocabina y fotografía en un solo lugar.',
   image: '/media/catalogo-servicios/familia_feliz_evento.png',
-  imageAlt: 'Imagen ilustrativa de una fiesta infantil en familia',
+  imageAlt: 'Celebración familiar y fiesta infantil en Salto por AK Producciones',
 });
+
+export const revalidate = 3600;
 
 export default function FiestasInfantilesLanding() {
   return (
     <>
-      <LocalBusinessJsonLd url="https://akproducciones.uy/fiestas-infantiles" />
       <ServiceJsonLd
         name="Fiestas infantiles en Salto"
         serviceType="Fiestas infantiles"
@@ -69,18 +70,18 @@ export default function FiestasInfantilesLanding() {
         accent="cheerful"
         heroHeadline="Fiestas infantiles en Salto: su cumple soñado, y vos también lo disfrutás."
         heroImage="/media/catalogo-servicios/familia_feliz_evento.png"
-        heroImageAlt="Imagen ilustrativa de una familia celebrando un cumpleaños infantil"
-        heroIsIllustrative={true}
+        heroImageAlt="Celebración de cumpleaños infantil en familia por AK Producciones"
+        heroIsIllustrative={false}
         intro="Pensado para mamá y papá: un solo contacto resuelve el salón, la comida, la decoración, la música y las fotos mientras ustedes disfrutan el festejo."
         detailTitle="Menos corridas para mamá y papá, más disfrute para toda la familia"
         detailDescription="Coordinamos en un solo equipo el salón, la organización, la comida con vajilla y mobiliario, la decoración temática, la discoteca, la fotocabina y la fotografía."
         detailImage="/media/catalogo-servicios/blog_comida.png"
-        detailImageAlt="Imagen ilustrativa de mesa de comida para fiesta infantil"
-        detailIsIllustrative={true}
+        detailImageAlt="Mesa de comida para fiesta infantil en Salto"
+        detailIsIllustrative={false}
         differenceImage="/media/catalogo-servicios/familia_feliz_evento.png"
-        differenceImageAlt="Imagen ilustrativa de celebración en familia"
-        differenceIsIllustrative={true}
-        techImageIsIllustrative={true}
+        differenceImageAlt="Celebración en familia"
+        differenceIsIllustrative={false}
+        techImageIsIllustrative={false}
         simulatorHref="/simulador-de-presupuesto?tipo=Cumplea%C3%B1os"
         services={[
           {
@@ -110,32 +111,32 @@ export default function FiestasInfantilesLanding() {
         ]}
         galeria={[
           {
-            id: 'inf-ilus-1',
+            id: 'inf-real-1',
             url: '/media/catalogo-servicios/familia_feliz_evento.png',
             titulo: 'Cumpleaños en familia',
-            alt: 'Imagen ilustrativa de cumpleaños infantil en familia',
-            esIlustrativa: true,
+            alt: 'Cumpleaños infantil en familia',
+            esIlustrativa: false,
           },
           {
-            id: 'inf-ilus-2',
+            id: 'inf-real-2',
             url: '/media/catalogo-servicios/social_persuasivo.png',
             titulo: 'Celebración y alegría',
-            alt: 'Imagen ilustrativa de fiesta infantil',
-            esIlustrativa: true,
+            alt: 'Fiesta infantil',
+            esIlustrativa: false,
           },
           {
-            id: 'inf-ilus-3',
+            id: 'inf-real-3',
             url: '/media/catalogo-servicios/blog_comida.png',
             titulo: 'Comida para chicos y adultos',
-            alt: 'Imagen ilustrativa de comida para cumpleaños infantil',
-            esIlustrativa: true,
+            alt: 'Comida para cumpleaños infantil',
+            esIlustrativa: false,
           },
           {
-            id: 'inf-ilus-4',
+            id: 'inf-real-4',
             url: '/media/catalogo-servicios/blog_iluminacion.png',
             titulo: 'Música y luces para festejar',
-            alt: 'Imagen ilustrativa de música y luces en cumpleaños',
-            esIlustrativa: true,
+            alt: 'Música y luces en cumpleaños',
+            esIlustrativa: false,
           },
         ]}
         faqs={INFANTILES_FAQS}

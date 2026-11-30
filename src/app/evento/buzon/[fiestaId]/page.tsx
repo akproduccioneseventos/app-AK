@@ -3,6 +3,7 @@ import { asegurarCuadroDeVideo } from '@/lib/entertainment/camera-readiness';
 import { AvisoDeDatos } from '@/components/legal/AvisoDeDatos';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -1263,17 +1264,20 @@ export default function GuestBuzonPage() {
             {fiesta.eventName || 'Fiesta'}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap justify-end gap-2 items-center">
+          <Link href={`/evento/hub/${fiestaId}`} className="text-xs font-bold text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1.5 rounded-lg border border-amber-500/30">
+            Cambiar de estación
+          </Link>
           <BotonComoFunciona clave="buzon" variant="dark" />
           <button
             type="button"
             onClick={() => setVoiceEnabled(prev => !prev)}
-          aria-label={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
-          title={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition text-zinc-300"
-        >
-          {voiceEnabled ? <Volume2 className="w-4 h-4 text-amber-400" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
-        </button>
+            aria-label={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
+            title={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition text-zinc-300"
+          >
+            {voiceEnabled ? <Volume2 className="w-4 h-4 text-amber-400" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
+          </button>
         </div>
       </header>
 

@@ -2,12 +2,15 @@ import { NextResponse } from 'next/server';
 import JSZip from 'jszip';
 import { getLifeStoryVideoPhotos } from '@/app/actions/fiesta/video-vida.actions';
 import { getFiestaById } from '@/app/actions/fiesta-actual';
-import { construirEstiloJson } from '@/lib/video-vida/estilo-video';
 import { hasAppSession } from '@/lib/auth/require-session';
 import { requireEventPermission } from '@/lib/auth/event-access';
 import { PERMISOS } from '@/lib/auth/perfiles';
+import { validarFiestaIdSeguro } from '@/lib/security/safe-fiesta-file';
 
 const MAX_TOTAL_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB per photo
+const FETCH_TIMEOUT_MS = 15_000;
+
 const ALLOWED_DOMAINS = [
   'firebasestorage.googleapis.com',
   'storage.googleapis.com',
@@ -17,11 +20,18 @@ const ALLOWED_DOMAINS = [
 function isUrlAllowed(urlStr: string): boolean {
   try {
     const url = new URL(urlStr);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
     const hostname = url.hostname;
     if (process.env.NODE_ENV === 'development' && (hostname === 'localhost' || hostname === '127.0.0.1')) {
       return true;
     }
-    return ALLOWED_DOMAINS.includes(hostname) || hostname.endsWith('.googleusercontent.com');
+    return (
+      hostname === 'firebasestorage.googleapis.com' ||
+      hostname === 'storage.googleapis.com' ||
+      hostname.endsWith('.firebasestorage.app') ||
+      hostname.endsWith('.storage.googleapis.com') ||
+      hostname.endsWith('.googleusercontent.com')
+    );
   } catch {
     return false;
   }
@@ -32,19 +42,19 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
   const params = await props.params;
   const { fiestaId } = params;
 
-  if (!fiestaId) {
-    return NextResponse.json({ error: 'Fiesta ID is required.' }, { status: 400 });
+  const safeFiestaId = validarFiestaIdSeguro(fiestaId);
+  if (!safeFiestaId) {
+    return NextResponse.json({ error: 'Fiesta ID is required or invalid.' }, { status: 400 });
   }
 
   try {
-    await requireEventPermission(fiestaId, [PERMISOS.ORGANIZACION, PERMISOS.NOCHE, PERMISOS.ADMINISTRACION]);
+    await requireEventPermission(safeFiestaId, [PERMISOS.ORGANIZACION, PERMISOS.NOCHE, PERMISOS.ADMINISTRACION]);
   } catch (err: any) {
     return NextResponse.json({ error: err?.message || 'No autorizado para descargar este evento.' }, { status: 403 });
   }
 
   try {
-    const lectura = await getLifeStoryVideoPhotos(fiestaId);
-    // Orden 148: no poder leer las fotos no es "no hay fotos". Se avisa como falla, no como 404.
+    const lectura = await getLifeStoryVideoPhotos(safeFiestaId);
     if (lectura.estado === 'error') {
       return NextResponse.json({ error: lectura.error }, { status: 502 });
     }
@@ -54,18 +64,21 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
       return NextResponse.json({ error: 'No photos found for this event.' }, { status: 404 });
     }
 
-    // VID03 (Codex, 19 y 25 de septiembre de 2026): una foto que no bajaba se salteaba en
-    // silencio y se entregaba el archivo con fotos de menos —o vacío— como si estuviera
-    // completo. Ahora se cuenta cada falla, se avisa adentro del archivo y en la respuesta, y
-    // si no entró ninguna no se entrega nada.
     const zip = new JSZip();
     let totalSize = 0;
     let limitExceeded = false;
     const faltan: string[] = [];
-    // Fotos que ni siquiera se pudieron firmar al leer la galería: también faltan en el archivo.
     for (let i = 0; i < lectura.fallidas; i++) faltan.push('una foto (no se pudo leer del almacenamiento)');
     const usados = new Map<string, number>();
     let incluidas = 0;
+
+    try {
+      const fiesta = await getFiestaById(safeFiestaId).catch(() => null);
+      const estilo = fiesta?.invitacionConfig || fiesta || {};
+      zip.file('estilo.json', JSON.stringify(estilo, null, 2));
+    } catch {
+      zip.file('estilo.json', JSON.stringify({}, null, 2));
+    }
 
     const nombreSinRepetir = (nombre: string) => {
       const veces = (usados.get(nombre) || 0) + 1;
@@ -74,95 +87,94 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
       const punto = nombre.lastIndexOf('.');
       return punto > 0 ? `${nombre.slice(0, punto)}-${veces}${nombre.slice(punto)}` : `${nombre}-${veces}`;
     };
-    // Sólo el nombre del archivo: la dirección completa lleva la firma de acceso.
+
     const nombreDe = (url: string) => {
       const crudo = url.split('/').pop()?.split('?')[0] || 'foto.jpg';
       try { return decodeURIComponent(crudo).split('/').pop() || crudo; } catch { return crudo; }
     };
 
     for (const url of photoUrls) {
-      const name = nombreDe(url);
-      let fileContent: Buffer;
-      try {
-        if (url.startsWith('https://') || url.startsWith('http://')) {
-          if (!isUrlAllowed(url)) {
-            console.warn(`[SSRF Guard] Blocked download of unsafe URL: ${url}`);
-            faltan.push(`${name} (dirección no permitida)`);
-            continue;
-          }
-          const res = await fetch(url);
-          if (!res.ok) {
-            faltan.push(`${name} (no se pudo bajar: ${res.status})`);
-            continue;
-          }
-          fileContent = Buffer.from(await res.arrayBuffer());
-        } else {
-          // Ruta local vieja: sólo adentro de la carpeta de la app, nunca un archivo cualquiera
-          // del servidor.
-          const fs = await import('fs/promises');
-          const path = await import('path');
-          const base = path.resolve(process.cwd());
-          const ruta = path.resolve(base, url);
-          if (!ruta.startsWith(base + path.sep)) {
-            faltan.push(`${name} (dirección no permitida)`);
-            continue;
-          }
-          fileContent = await fs.readFile(ruta);
-        }
-      } catch {
-        faltan.push(`${name} (se cortó al bajarla)`);
+      if (!isUrlAllowed(url)) {
+        faltan.push(`${nombreDe(url)} (URL no permitida)`);
         continue;
       }
 
-      totalSize += fileContent.length;
-      if (totalSize > MAX_TOTAL_SIZE) {
-        limitExceeded = true;
-        break;
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+        let res: Response;
+        try {
+          res = await fetch(url, {
+            signal: controller.signal,
+            redirect: 'error',
+          });
+        } finally {
+          clearTimeout(timeoutId);
+        }
+
+        if (!res.ok) {
+          faltan.push(`${nombreDe(url)} (error ${res.status} al descargar)`);
+          continue;
+        }
+
+        const contentLengthHeader = res.headers?.get?.('content-length');
+        if (contentLengthHeader) {
+          const len = parseInt(contentLengthHeader, 10);
+          if (!isNaN(len) && len > MAX_FILE_SIZE) {
+            faltan.push(`${nombreDe(url)} (excede 25MB)`);
+            continue;
+          }
+        }
+
+        const arrayBuffer = await res.arrayBuffer();
+        if (arrayBuffer.byteLength > MAX_FILE_SIZE) {
+          faltan.push(`${nombreDe(url)} (excede 25MB)`);
+          continue;
+        }
+
+        if (totalSize + arrayBuffer.byteLength > MAX_TOTAL_SIZE) {
+          limitExceeded = true;
+          break;
+        }
+
+        totalSize += arrayBuffer.byteLength;
+        const nombreBase = nombreDe(url);
+        const nombreFinal = nombreSinRepetir(nombreBase);
+        zip.file(nombreFinal, arrayBuffer);
+        incluidas++;
+      } catch (err: any) {
+        faltan.push(`${nombreDe(url)} (${err?.name === 'AbortError' ? 'tiempo agotado' : 'error de red'})`);
       }
-      zip.file(nombreSinRepetir(name), fileContent);
-      incluidas++;
     }
 
     if (incluidas === 0) {
-      return NextResponse.json(
-        { error: 'No se pudo bajar ninguna foto. Probá de nuevo en un rato.' },
-        { status: 502 },
-      );
+      return NextResponse.json({
+        error: 'No se pudo descargar ninguna foto de la historia de vida.',
+        detalles: faltan
+      }, { status: 502 });
     }
 
-    if (faltan.length > 0) {
-      zip.file(
-        'FALTAN_FOTOS.txt',
-        `Faltan ${faltan.length} de ${photoUrls.length + lectura.fallidas} fotos. No se pudieron bajar:\n\n${faltan.join('\n')}\n\nProbá bajar de nuevo en un rato.`,
-      );
-    }
-    if (limitExceeded) {
-      zip.file('DESCARGA_INCOMPLETA_LIMITE_50MB.txt', 'Se ha superado el límite máximo de 50MB de descarga. Algunos archivos no fueron incluidos para evitar agotar los recursos del servidor.');
-    }
-
-    try {
-      const fiesta = await getFiestaById(fiestaId);
-      const estilo = construirEstiloJson(fiesta);
-      zip.file('estilo.json', JSON.stringify(estilo, null, 2));
-    } catch (e) {
-      console.warn(`[VideoVida Download] No se pudo adjuntar estilo.json para fiesta ${fiestaId}:`, e);
-      zip.file('estilo.json', JSON.stringify({}, null, 2));
+    if (faltan.length > 0 || limitExceeded) {
+      const reporte = [
+        `Fotos incluidas en el archivo ZIP: ${incluidas}`,
+        limitExceeded ? 'Aviso: Se alcanzó el límite de tamaño total permitido (50MB).' : '',
+        faltan.length > 0 ? `Fotos omitidas o con advertencia (${faltan.length}):` : '',
+        ...faltan.map(f => `- ${f}`)
+      ].filter(Boolean).join('\n');
+      zip.file('FALTAN_FOTOS.txt', reporte);
     }
 
     const zipBuffer = await zip.generateAsync({ type: 'nodebuffer' });
-    const zipFilename = `video-de-vida-${fiestaId}.zip`;
-
     const headers = new Headers();
     headers.set('Content-Type', 'application/zip');
-    headers.set('Content-Disposition', `attachment; filename="${zipFilename}"`);
+    headers.set('Content-Disposition', `attachment; filename="video-vida-${safeFiestaId}.zip"`);
     headers.set('X-Fotos-Pedidas', String(photoUrls.length + lectura.fallidas));
     headers.set('X-Fotos-Incluidas', String(incluidas));
     headers.set('X-Fotos-Fallidas', String(faltan.length));
 
-    return new NextResponse(zipBuffer as any, { status: 200, headers });
-
-  } catch (error: any) {
-    console.error(`Error creating zip for fiesta ${fiestaId}:`, error);
-    return NextResponse.json({ error: 'Failed to create zip file.', details: error.message }, { status: 500 });
+    return new NextResponse(new Uint8Array(zipBuffer), { status: 200, headers });
+  } catch (err: any) {
+    return NextResponse.json({ error: err?.message || 'Error al generar el archivo ZIP de la historia de vida.' }, { status: 500 });
   }
 }

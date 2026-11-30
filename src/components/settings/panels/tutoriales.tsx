@@ -29,7 +29,7 @@ export default function TutorialesSettingsPanel() {
   const cargar = useCallback(async () => {
     try {
       setLoading(true);
-      const data = await getTutorialesSettings();
+      const data = (await getTutorialesSettings().catch(() => ({}))) as TutorialesSettings;
       const inicialUrls: Record<string, string> = {};
       for (const tema of TEMAS_TUTORIAL) {
         const entry = data?.[tema.clave];

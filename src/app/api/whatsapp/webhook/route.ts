@@ -196,6 +196,7 @@ export async function POST(request: NextRequest) {
       phone = (body.From as string).replace('whatsapp:', '');
       messageText = body.Body ?? '';
       clientName = body.ProfileName;
+      messageId = body.MessageSid || body.SmsMessageSid || undefined;
     }
 
     // Fallback: generic format { phone, message, name }

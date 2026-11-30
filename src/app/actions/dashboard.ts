@@ -230,7 +230,7 @@ export async function getDashboardKpiData() {
           id: `meet_${lead.id}`,
           type: 'meeting',
           title: `Reunión ${esHoy ? 'HOY' : 'MAÑANA'}: ${lead.name}`,
-          description: `Cita agendada para las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Montevideo' })}hs`,
+          description: `Cita agendada para las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Montevideo' })}hs`,
           severity: esHoy ? 'high' : 'medium',
           href: `/contabilidad/crm/agenda?date=${meetingDia}`,
         });

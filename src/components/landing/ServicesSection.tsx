@@ -137,6 +137,7 @@ export function isAdditionalLandingService(service: Pick<ServiceItem, "title">):
 }
 
 function ServiceImage({ service }: { service: ServiceItem }) {
+  if (!service.imageUrl?.trim()) return null;
   if (canUseNextImage(service.imageUrl)) {
     return (
       <Image

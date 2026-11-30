@@ -17,6 +17,8 @@ import {
 } from '@/app/actions/multiagent';
 import { hayPresupuestoParaIA, registrarConsumoIA } from '@/lib/ai/consumo-servidor';
 import { clavePresupuestoChat } from '@/lib/multiagent/intento-presupuesto';
+import { validarAccesoAlAgente } from '@/lib/multiagent/validar-acceso-agente';
+import { verifySession } from '@/lib/auth/session-token';
 
 /**
  * Elige el presupuesto que pidió el asistente. Con número, sólo por número (y si el nombre no coincide, frena); con
@@ -332,14 +334,22 @@ export async function ejecutarEncargado(input: AkMultiAgentInput): Promise<Encar
   const esPedidoAccion = /(arm[aá]|cre[aá]|gener[aá]|prepar[aá]|agend[aá]|busc[aá]|hac[eé]|pon[eé]|guard[aá]|anot[aá])/i.test(input.message);
 
   if (!esPedidoAccion) {
-    const especialistas = seleccionarEspecialistas(input.message, input.pathname, input.fiestaId);
+    const especialistasRaw = seleccionarEspecialistas(input.message, input.pathname, input.fiestaId);
+    const sessionAuth = await verifySession().catch(() => ({ success: false as const, user: undefined }));
+    const userObj = sessionAuth.success ? sessionAuth.user : undefined;
+    const especialistas = especialistasRaw.filter(esp => {
+      if (esp === 'central') return true;
+      if (!userObj) return false;
+      const val = validarAccesoAlAgente(userObj, esp);
+      return val.ok;
+    });
+
     const progreso: EspecialistaProgreso[] = [];
     const hallazgos: string[] = [];
     let algunoEnRespaldo = false;
 
     if (especialistas.length === 1 && especialistas[0] !== 'central') {
       const singleResult = await runMultiAgent({ ...input, agentType: especialistas[0] });
-      await registrarConsumoIA('encargado-general').catch(() => null);
       return {
         ...singleResult,
         especialistasConsultados: [{ id: especialistas[0], nombre: singleResult.agentName, estado: singleResult.success ? 'listo' : 'error', resumen: singleResult.response?.slice(0, 100) }],
@@ -366,7 +376,7 @@ export async function ejecutarEncargado(input: AkMultiAgentInput): Promise<Encar
       }
     }
 
-    await registrarConsumoIA('encargado-general', especialistas.length).catch(() => null);
+    // (Consumo ya registrado por pedirTexto)
 
     const promptSintesis = `Sos el Encargado General de AK Producciones Eventos.
 El dueño te preguntó: "${input.message}".

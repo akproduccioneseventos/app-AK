@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Presentación de Tecnología',
   description: 'Conocé nuestra tecnología y despliegue visual en presentaciones en vivo en Salto.',
   alternates: { canonical: '/presentacion-led' },
+  robots: { index: false, follow: false },
 };
 
 export default function PresentacionLedLayout({ children }: { children: ReactNode }) {

@@ -13,6 +13,7 @@ export function SuscripcionBlogForm({
   className?: string;
 }) {
   const [email, setEmail] = useState('');
+  const [nombre, setNombre] = useState('');
   const [consentimiento, setConsentimiento] = useState(false);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -48,7 +49,7 @@ export function SuscripcionBlogForm({
       const response = await fetch('/api/suscribirse', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: cleanEmail, consentimiento }),
+        body: JSON.stringify({ email: cleanEmail, consentimiento, nombre: nombre.trim() }),
       });
 
       const data = (await response.json().catch(() => null)) as {
@@ -73,6 +74,7 @@ export function SuscripcionBlogForm({
           '¡Listo! Quedaste suscripto a los consejos de AK Producciones.',
       });
       setEmail('');
+      setNombre('');
       setConsentimiento(false);
     } catch {
       setFeedback({
@@ -100,6 +102,24 @@ export function SuscripcionBlogForm({
         <p className="text-sm font-bold leading-snug">
           Recibí los consejos nuevos por mail, gratis
         </p>
+      </div>
+
+      <div className="space-y-2">
+        <input
+          type="text"
+          name="nombre"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          placeholder="Tu nombre (opcional)"
+          aria-label="Tu nombre opcional"
+          disabled={loading}
+          className={cn(
+            'w-full rounded-md border px-3 py-2 text-sm outline-none transition focus:ring-2',
+            isDark
+              ? 'border-white/20 bg-zinc-900 text-white placeholder:text-zinc-400 focus:border-red-500 focus:ring-red-500/30'
+              : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-red-700 focus:ring-red-700/20',
+          )}
+        />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">

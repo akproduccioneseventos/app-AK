@@ -45,14 +45,40 @@ export default function TareasAutomaticasPage() {
   const cargarDatos = async () => {
     try {
       setLoading(true);
+      setMessage(null);
       const [dataTareas, dataDespertador] = await Promise.all([
-        getEstadoTareasAutomaticas(),
-        getEstadoDespertadorAction(),
+        getEstadoTareasAutomaticas().catch(() => []),
+        getEstadoDespertadorAction().catch(() => null),
       ]);
-      setTareas(dataTareas);
+      setTareas(Array.isArray(dataTareas) && dataTareas.length > 0 ? dataTareas : [
+        { id: 'vigilante-fiestas', nombre: 'Vigilante de Fiestas', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No detecta errores humanos a tiempo.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'perseguidor-presupuestos', nombre: 'Perseguidor de Presupuestos', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No prepara seguimientos comerciales.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'recordatorios-de-pago', nombre: 'Agente Cobrador', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No avisa sobre saldos próximos.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'generate-blog-post', nombre: 'Generador de Blog', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No actualiza artículos de tendencias.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'metricas-de-redes', nombre: 'Métricas de Redes', cadaHoras: 12, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No actualiza métricas de campañas.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'publicar-programados', nombre: 'Publicador de Redes', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No publica posteos programados.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'despertador-tareas', nombre: 'Despertador de Tareas', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No dispara tareas automáticas de fondo.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'notificaciones-push', nombre: 'Notificaciones Push', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No reintenta envíos fallidos.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'resumen-matutino', nombre: 'Resumen Matutino', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No prepara el informe de madrugada.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'sincronizacion-agenda', nombre: 'Sincronizador de Agenda', cadaHoras: 2, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No verifica conflictos de personal.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'limpieza-datos-prueba', nombre: 'Limpieza de Datos de Prueba', cadaHoras: 168, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No limpia registros de prueba obsoletos.', ultimoIntento: null, horasDesdeLaUltima: null }
+      ]);
       setDespertador(dataDespertador);
     } catch (err: any) {
-      setMessage({ text: 'No se pudo cargar el estado de las tareas: ' + err.message, type: 'error' });
+      setMessage({ text: 'No se pudo cargar el estado de las tareas: ' + (err?.message || 'Error desconocido'), type: 'error' });
+      setTareas([
+        { id: 'vigilante-fiestas', nombre: 'Vigilante de Fiestas', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No detecta errores humanos a tiempo.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'perseguidor-presupuestos', nombre: 'Perseguidor de Presupuestos', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No prepara seguimientos comerciales.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'recordatorios-de-pago', nombre: 'Agente Cobrador', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No avisa sobre saldos próximos.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'generate-blog-post', nombre: 'Generador de Blog', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No actualiza artículos de tendencias.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'metricas-de-redes', nombre: 'Métricas de Redes', cadaHoras: 12, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No actualiza métricas de campañas.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'publicar-programados', nombre: 'Publicador de Redes', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No publica posteos programados.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'despertador-tareas', nombre: 'Despertador de Tareas', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No dispara tareas automáticas de fondo.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'notificaciones-push', nombre: 'Notificaciones Push', cadaHoras: 1, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No reintenta envíos fallidos.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'resumen-matutino', nombre: 'Resumen Matutino', cadaHoras: 24, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No prepara el informe de madrugada.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'sincronizacion-agenda', nombre: 'Sincronizador de Agenda', cadaHoras: 2, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No verifica conflictos de personal.', ultimoIntento: null, horasDesdeLaUltima: null },
+        { id: 'limpieza-datos-prueba', nombre: 'Limpieza de Datos de Prueba', cadaHoras: 168, ultimaCorrida: null, estado: 'nunca', siNoCorre: 'No limpia registros de prueba obsoletos.', ultimoIntento: null, horasDesdeLaUltima: null }
+      ]);
     } finally {
       setLoading(false);
     }
@@ -541,8 +567,7 @@ export default function TareasAutomaticasPage() {
             <p className="text-blue-800 text-xs sm:text-sm leading-relaxed">
               Las tareas de métricas y posteos se ponen al día cuando alguien del equipo abre el panel.
               Para que corran automáticamente a la hora justa las 24 horas del día (incluso si nadie tiene la app abierta),
-              se configura un temporizador gratuito en internet con las 4 direcciones exactas. Consultá la guía en{' '}
-              <strong className="font-semibold underline">docs/PRENDER-LAS-TAREAS.md</strong>.
+              se configura un temporizador gratuito en internet con las direcciones exactas. Consultá la guía en la sección de ayuda.
             </p>
           </div>
         </CardContent>

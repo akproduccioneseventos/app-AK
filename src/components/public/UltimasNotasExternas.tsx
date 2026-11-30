@@ -1,29 +1,14 @@
 import { ArrowUpRight, ExternalLink, Newspaper } from 'lucide-react';
 import type { NotaExternaBlog } from '@/lib/blog/ultimas-notas';
+import { BLOG_EXTERNO_BLOGGER, BLOG_EXTERNO_WORDPRESS } from '@/lib/blog/ultimas-notas';
 
 interface UltimasNotasExternasProps {
-  notas: NotaExternaBlog[];
+  notas?: NotaExternaBlog[];
   variant?: 'light' | 'dark';
 }
 
-function formatearFechaNota(fecha: string): string {
-  if (!fecha) return '';
-  const d = new Date(fecha);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('es-UY', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-export function UltimasNotasExternas({ notas, variant = 'light' }: UltimasNotasExternasProps) {
-  if (!notas || notas.length === 0) {
-    return null;
-  }
-
+export function UltimasNotasExternas({ variant = 'light' }: UltimasNotasExternasProps) {
   const esDark = variant === 'dark';
-  const notasVisibles = notas.slice(0, 3);
 
   return (
     <section
@@ -45,89 +30,91 @@ export function UltimasNotasExternas({ notas, variant = 'light' }: UltimasNotasE
                 esDark ? 'text-white' : 'text-slate-950'
               }`}
             >
-              Últimas notas en nuestros blogs
+              Nuestros blogs oficiales
             </h2>
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {notasVisibles.map((nota) => {
-            const fechaFormateada = formatearFechaNota(nota.fecha);
-            return (
-              <a
-                key={nota.id}
-                href={nota.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                  esDark
-                    ? 'group flex flex-col overflow-hidden rounded-lg border border-white/15 bg-slate-900 transition hover:-translate-y-1 hover:border-red-500/50 hover:shadow-xl'
-                    : 'group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl'
-                }
+        <div className="grid gap-6 md:grid-cols-2">
+          <a
+            href={BLOG_EXTERNO_BLOGGER}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={
+              esDark
+                ? 'group flex flex-col justify-between space-y-4 rounded-lg border border-white/15 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-red-500/50 hover:shadow-xl'
+                : 'group flex flex-col justify-between space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl'
+            }
+          >
+            <div className="space-y-3">
+              <span className="inline-block rounded bg-orange-500/15 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-orange-600">
+                Blogger
+              </span>
+              <h3
+                className={`text-xl font-black leading-snug transition-colors group-hover:text-red-600 ${
+                  esDark ? 'text-white' : 'text-slate-950'
+                }`}
               >
-                {nota.imagen && (
-                  <div
-                    className={`aspect-[16/10] w-full overflow-hidden ${
-                      esDark ? 'bg-slate-800' : 'bg-slate-100'
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={nota.imagen}
-                      alt={nota.titulo}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
+                AK Producciones en Blogger
+              </h3>
+              <p className={`text-sm ${esDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                Artículos, novedades y galerías actualizadas sobre nuestros eventos y organización en Salto.
+              </p>
+            </div>
+            <div
+              className={`flex items-center justify-between border-t pt-4 text-xs font-black uppercase tracking-wider ${
+                esDark
+                  ? 'border-white/10 text-red-400'
+                  : 'border-slate-100 text-red-700'
+              }`}
+            >
+              <span>Visitar blog en Blogger</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </a>
 
-                <div className="flex flex-1 flex-col justify-between space-y-4 p-5">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-wider">
-                      <span
-                        className={
-                          nota.fuente === 'Blogger'
-                            ? 'rounded bg-orange-500/15 px-2 py-0.5 text-orange-600'
-                            : 'rounded bg-sky-500/15 px-2 py-0.5 text-sky-600'
-                        }
-                      >
-                        {nota.fuente}
-                      </span>
-                      {fechaFormateada && (
-                        <span className={esDark ? 'text-slate-400' : 'text-slate-500'}>
-                          {fechaFormateada}
-                        </span>
-                      )}
-                    </div>
-                    <h3
-                      className={`text-lg font-black leading-snug transition-colors group-hover:text-red-600 ${
-                        esDark ? 'text-white' : 'text-slate-950'
-                      }`}
-                    >
-                      {nota.titulo}
-                    </h3>
-                  </div>
-
-                  <div
-                    className={`flex items-center justify-between border-t pt-3 text-xs font-black uppercase tracking-wider ${
-                      esDark
-                        ? 'border-white/10 text-red-400'
-                        : 'border-slate-100 text-red-700'
-                    }`}
-                  >
-                    <span>Leer nota completa</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-              </a>
-            );
-          })}
+          <a
+            href={BLOG_EXTERNO_WORDPRESS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={
+              esDark
+                ? 'group flex flex-col justify-between space-y-4 rounded-lg border border-white/15 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-red-500/50 hover:shadow-xl'
+                : 'group flex flex-col justify-between space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl'
+            }
+          >
+            <div className="space-y-3">
+              <span className="inline-block rounded bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-sky-600">
+                WordPress
+              </span>
+              <h3
+                className={`text-xl font-black leading-snug transition-colors group-hover:text-red-600 ${
+                  esDark ? 'text-white' : 'text-slate-950'
+                }`}
+              >
+                AK Producciones en WordPress
+              </h3>
+              <p className={`text-sm ${esDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                Nuestras publicaciones destacadas, guías para bodas y quinceañeras y notas recientes.
+              </p>
+            </div>
+            <div
+              className={`flex items-center justify-between border-t pt-4 text-xs font-black uppercase tracking-wider ${
+                esDark
+                  ? 'border-white/10 text-red-400'
+                  : 'border-slate-100 text-red-700'
+              }`}
+            >
+              <span>Visitar blog en WordPress</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </a>
         </div>
 
         <p className={`text-sm font-medium ${esDark ? 'text-slate-300' : 'text-slate-600'}`}>
           Seguinos también en nuestro blog de{' '}
           <a
-            href="https://akproduccionessalto.blogspot.com/"
+            href={BLOG_EXTERNO_BLOGGER}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-1 font-bold underline underline-offset-4 ${
@@ -139,7 +126,7 @@ export function UltimasNotasExternas({ notas, variant = 'light' }: UltimasNotasE
           </a>{' '}
           y en el de{' '}
           <a
-            href="https://akproduccionessalto.wordpress.com/"
+            href={BLOG_EXTERNO_WORDPRESS}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-1 font-bold underline underline-offset-4 ${

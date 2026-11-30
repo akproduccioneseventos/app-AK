@@ -110,7 +110,7 @@ export function HeroSection({
   const reveal = reduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 22 },
+        initial: { opacity: 1, y: 0 },
         animate: { opacity: 1, y: 0 },
         transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
       };
@@ -252,6 +252,53 @@ export function HeroSection({
             ))}
           </motion.div>
 
+          <motion.div
+            {...reveal}
+            transition={reduceMotion ? undefined : { duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+          >
+            <motion.div
+              whileHover={reduceMotion ? undefined : { scale: 1.03, y: -2 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              className="flex w-full sm:inline-flex sm:w-auto"
+            >
+              <Link
+                href={simulatorHref}
+                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-rose-600 px-6 sm:px-7 py-3.5 text-sm font-black text-white shadow-[0_0_25px_rgba(220,38,38,0.45)] transition-all hover:shadow-[0_0_35px_rgba(220,38,38,0.65)] hover:brightness-110"
+              >
+                <span className="truncate">{simulatorLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              whileHover={reduceMotion ? undefined : { scale: 1.03, y: -2 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              className="flex w-full sm:inline-flex sm:w-auto"
+            >
+              {useWhatsappSecondaryCta ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-600 px-6 sm:px-7 py-3.5 text-sm font-black text-white shadow-lg transition-all hover:bg-emerald-500"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                  <span className="truncate">{ctaLabel}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowEntrevistaModal(true)}
+                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 sm:px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md shadow-lg transition-all hover:bg-white/20 hover:border-white/40"
+                >
+                  <CalendarCheck className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                  <span className="truncate">Coordinar una entrevista gratuita</span>
+                </button>
+              )}
+            </motion.div>
+          </motion.div>
+
           {/* BARRA VERIFICADOR DE FECHA (Plan Argon) */}
           <motion.div
             {...reveal}
@@ -321,61 +368,10 @@ export function HeroSection({
               <span>Calculá en 1 minuto en pesos uruguayos · Sin compromiso ni llamados invasivos</span>
             </p>
           </motion.div>
-
-          <motion.div
-            {...reveal}
-            transition={reduceMotion ? undefined : { duration: 0.6, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center"
-          >
-            <motion.div
-              whileHover={reduceMotion ? undefined : { scale: 1.03, y: -2 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-              className="flex w-full sm:inline-flex sm:w-auto"
-            >
-              <Link
-                href={simulatorHref}
-                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-rose-600 px-6 sm:px-7 py-3.5 text-sm font-black text-white shadow-[0_0_25px_rgba(220,38,38,0.45)] transition-all hover:shadow-[0_0_35px_rgba(220,38,38,0.65)] hover:brightness-110"
-              >
-                <span className="truncate">{simulatorLabel}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              whileHover={reduceMotion ? undefined : { scale: 1.03, y: -2 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-              className="flex w-full sm:inline-flex sm:w-auto"
-            >
-              {useWhatsappSecondaryCta ? (
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-600 px-6 sm:px-7 py-3.5 text-sm font-black text-white shadow-lg transition-all hover:bg-emerald-500"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                  <span className="truncate">{ctaLabel}</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowEntrevistaModal(true)}
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 sm:px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md shadow-lg transition-all hover:bg-white/20 hover:border-white/40"
-                >
-                  <CalendarCheck className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                  <span className="truncate">Coordinar una entrevista gratuita</span>
-                </button>
-              )}
-            </motion.div>
-          </motion.div>
         </div>
       </div>
 
-      {isIllustrativeImage && (
-        <span className="pointer-events-none absolute bottom-4 right-4 z-10 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[11px] font-semibold text-stone-200 backdrop-blur-sm">
-          Imagen ilustrativa
-        </span>
-      )}
+
 
       <EntrevistaGratuitaModal
         isOpen={showEntrevistaModal}

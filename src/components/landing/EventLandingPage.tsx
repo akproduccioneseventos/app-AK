@@ -128,6 +128,7 @@ export interface EventLandingPageProps {
   extraSection?: EventLandingExtraSection;
   lastUpdated?: string;
   includeFaqJsonLd?: boolean;
+  testimonials?: Array<{ quote: string; author: string; role: string; stars: number }>;
 }
 
 const ACCENT_THEMES = {
@@ -282,15 +283,19 @@ export function EventLandingPage({
   extraSection,
   lastUpdated,
   includeFaqJsonLd = false,
+  testimonials: externalTestimonials,
 }: EventLandingPageProps) {
   const reduceMotion = useReducedMotion();
   const theme = ACCENT_THEMES[accent];
   const whatsappMessage = `Hola AK Producciones, quiero consultar por ${eventType.toLowerCase()} en Salto.`;
   const whatsappHref = `https://wa.me/${AK_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  const [testimonials, setTestimonials] = useState<Array<{ quote: string; author: string; role: string; stars: number }>>(() =>
-    filtrarResenasPorTipo(fallbackTestimonials as Testimonial[], galeriaTipo)
-  );
+  const [testimonials, setTestimonials] = useState<Array<{ quote: string; author: string; role: string; stars: number }>>(() => {
+    if (externalTestimonials && externalTestimonials.length > 0) {
+      return externalTestimonials;
+    }
+    return filtrarResenasPorTipo(fallbackTestimonials as Testimonial[], galeriaTipo);
+  });
   const [fotosReales, setFotosReales] = useState<GaleriaFoto[] | null>(null);
   const [salonPhotos, setSalonPhotos] = useState<SalonPhoto[]>(() =>
     galeriaTipo === '15 Años'
@@ -301,15 +306,22 @@ export function EventLandingPage({
   const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; titulo: string; alt: string; esIlustrativa: boolean } | null>(null);
 
   useEffect(() => {
+    if (externalTestimonials && externalTestimonials.length > 0) {
+      setTestimonials(externalTestimonials);
+      return;
+    }
     getTestimonials()
       .then((items) => {
         if (Array.isArray(items) && items.length > 0) {
-          setTestimonials(filtrarResenasPorTipo(items, galeriaTipo));
+          const filtradas = filtrarResenasPorTipo(items, galeriaTipo);
+          if (filtradas.length > 0) {
+            setTestimonials(filtradas);
+          }
         }
       })
       // no pasa nada si falla: quedan las reseñas filtradas locales de la página.
       .catch(() => {});
-  }, [galeriaTipo]);
+  }, [galeriaTipo, externalTestimonials]);
 
   useEffect(() => {
     getGaleriaFotosByTipoFiesta(galeriaTipo)
@@ -463,10 +475,8 @@ export function EventLandingPage({
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
-              {detailIsIllustrative && (
-                <span className="absolute right-3 top-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white">
-                  Imagen ilustrativa
-                </span>
+              {false && detailIsIllustrative && (
+                <span className="absolute right-3 top-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white" />
               )}
             </motion.div>
 
@@ -561,6 +571,31 @@ export function EventLandingPage({
                   ))}
                 </div>
               )}
+            </div>
+          </section>
+        )}
+
+        {/* Testimonios reales */}
+        {testimonials && testimonials.length > 0 && (
+          <section className="border-t border-zinc-200 bg-white py-16 sm:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <p className={`text-xs font-black uppercase tracking-widest ${theme.badgeText}`}>
+                Testimonios de clientes reales
+              </p>
+              <h3 className="mt-1 font-headline text-2xl font-black text-zinc-950 sm:text-3xl">
+                Lo que dicen quienes ya celebraron con AK
+              </h3>
+              <div className={`mt-8 grid gap-4 ${testimonials.length < 3 ? 'justify-center md:grid-cols-2 max-w-3xl mx-auto' : 'md:grid-cols-3'}`}>
+                {testimonials.map((t, i) => (
+                  <div key={i} className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm">
+                    <p className="text-sm italic leading-relaxed text-zinc-700">&ldquo;{t.quote}&rdquo;</p>
+                    <div className="mt-5 pt-4 border-t border-zinc-200 text-xs">
+                      <p className="font-bold text-zinc-950">{t.author}</p>
+                      <p className="text-zinc-500">{t.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -845,7 +880,7 @@ export function EventLandingPage({
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                    {foto.esIlustrativa && (
+                    {false && foto.esIlustrativa && (
                       <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
                         Imagen ilustrativa
                       </span>
@@ -1007,11 +1042,6 @@ export function EventLandingPage({
             />
             <div className="mt-3 flex items-center justify-between text-xs text-white">
               <span className="font-bold">{lightboxPhoto.titulo}</span>
-              {lightboxPhoto.esIlustrativa && (
-                <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px]">
-                  Imagen ilustrativa
-                </span>
-              )}
             </div>
           </div>
         </div>

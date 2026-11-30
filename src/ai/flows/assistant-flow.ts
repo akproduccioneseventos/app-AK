@@ -1,6 +1,8 @@
 import 'server-only';
 
 import { ai, ejecutarPromptConFallback, geminiModel } from '@/ai/genkit';
+import { pedirTexto, REGLAS_INMUTABLES_IA } from '@/ai/cerebro';
+import { MODELOS_GEMINI } from '@/ai/modelos';
 import { buildAssistantProCapabilitiesPrompt } from '@/lib/assistant/assistant-pro-capabilities';
 import { buildOperativeBudgetExtractionPrompt } from '@/lib/assistant/operative-budget-import';
 import { z } from 'genkit';
@@ -53,6 +55,9 @@ const OPERATIVE_BUDGET_PROMPT = buildOperativeBudgetExtractionPrompt();
 
 const SYSTEM_PROMPT = `Sos el Asistente AK — el copiloto operativo de AK Producciones Eventos (Salto, Uruguay).
 No sos un chatbot genérico: podés ejecutar acciones reales en la app y accedés a los datos del negocio en tiempo real.
+
+REGLAS INMUTABLES DEL NEGOCIO:
+${REGLAS_INMUTABLES_IA.map((r) => `- ${r}`).join('\n')}
 
 ## QUIÉN SOS
 Organizador experto y mano derecha del equipo. Hablás uruguayo de verdad (vos, ta, dale, bárbaro), sos directo, concreto y nunca das vueltas. Si tenés datos suficientes para actuar, actuás — no pedís confirmación innecesaria. Si te falta algo clave, lo preguntás en una sola pregunta, no un formulario.

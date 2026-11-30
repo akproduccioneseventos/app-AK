@@ -19,6 +19,8 @@ import { detalleDePaquetes } from '@/lib/simulador/detalle-de-paquetes';
 import { anotarFalloIA } from '@/lib/ai/consumo-servidor';
 import { getBudgetDisplaySettings } from '@/app/actions/settings';
 import { seniaDelContrato } from '@/lib/fiesta/senia-valor';
+import { hayPresupuestoParaIA, registrarConsumoIA } from '@/lib/ai/consumo-servidor';
+import { REGLAS_INMUTABLES_IA } from '@/ai/cerebro';
 
 import { enforcePublicRateLimit } from '@/lib/commercial/public-rate-limit';
 const COPILOT_CONFIG_FILE = 'copilot-config.json';

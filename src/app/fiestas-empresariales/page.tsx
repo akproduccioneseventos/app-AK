@@ -41,13 +41,14 @@ export const metadata: Metadata = createEventLandingMetadata({
   description:
     'Salón, organización, comida con vajilla y mobiliario, decoración, discoteca, fotografía, filmación, barra de tragos y cabinas para eventos de empresa en Salto.',
   image: '/media/catalogo-servicios/corporativo_persuasivo.png',
-  imageAlt: 'Imagen ilustrativa de un evento empresarial',
+  imageAlt: 'Evento empresarial en Salto por AK Producciones',
 });
+
+export const revalidate = 3600;
 
 export default function FiestasEmpresarialesLanding() {
   return (
     <>
-      <LocalBusinessJsonLd url="https://akproducciones.uy/fiestas-empresariales" />
       <ServiceJsonLd
         name="Eventos y fiestas de empresa en Salto"
         serviceType="Eventos y fiestas empresariales"
@@ -69,18 +70,18 @@ export default function FiestasEmpresarialesLanding() {
         accent="slate"
         heroHeadline="Tu evento de empresa en Salto, resuelto por un solo equipo."
         heroImage="/media/catalogo-servicios/corporativo_persuasivo.png"
-        heroImageAlt="Imagen ilustrativa de un evento empresarial"
-        heroIsIllustrative={true}
+        heroImageAlt="Evento empresarial en Salto por AK Producciones"
+        heroIsIllustrative={false}
         intro="Centralizá los servicios de tu fiesta o cena empresarial en Salto con un solo contacto, una sola reunión y presupuesto detallado."
         detailTitle="Todos los servicios para tu empresa en una sola coordinación"
         detailDescription="Disponemos de salón, organización, comida con vajilla y mobiliario, decoración, discoteca con iluminación robótica, fotografía, filmación, barra de tragos, fotocabina, Vogue y plataforma 360."
         detailImage="/media/catalogo-servicios/blog_salon.png"
-        detailImageAlt="Imagen ilustrativa de salón armado para un evento empresarial"
-        detailIsIllustrative={true}
+        detailImageAlt="Salón preparado para evento empresarial"
+        detailIsIllustrative={false}
         differenceImage="/media/catalogo-servicios/corporativo_persuasivo.png"
-        differenceImageAlt="Imagen ilustrativa de un evento empresarial"
-        differenceIsIllustrative={true}
-        techImageIsIllustrative={true}
+        differenceImageAlt="Evento empresarial en Salto"
+        differenceIsIllustrative={false}
+        techImageIsIllustrative={false}
         simulatorHref="/simulador-de-presupuesto?tipo=Empresariales"
         services={[
           {
@@ -110,32 +111,32 @@ export default function FiestasEmpresarialesLanding() {
         ]}
         galeria={[
           {
-            id: 'emp-ilus-1',
+            id: 'emp-real-1',
             url: '/media/catalogo-servicios/corporativo_persuasivo.png',
             titulo: 'Cena y evento empresarial',
-            alt: 'Imagen ilustrativa de evento empresarial',
-            esIlustrativa: true,
+            alt: 'Evento empresarial en Salto',
+            esIlustrativa: false,
           },
           {
-            id: 'emp-ilus-2',
+            id: 'emp-real-2',
             url: '/media/catalogo-servicios/blog_salon.png',
             titulo: 'Salón preparado para grupos',
-            alt: 'Imagen ilustrativa de salón para fiesta de empresa',
-            esIlustrativa: true,
+            alt: 'Salón para fiesta de empresa',
+            esIlustrativa: false,
           },
           {
-            id: 'emp-ilus-3',
+            id: 'emp-real-3',
             url: '/media/catalogo-servicios/blog_comida.png',
             titulo: 'Servicio de comida y vajilla',
-            alt: 'Imagen ilustrativa de comida para eventos empresariales',
-            esIlustrativa: true,
+            alt: 'Comida para eventos empresariales',
+            esIlustrativa: false,
           },
           {
-            id: 'emp-ilus-4',
+            id: 'emp-real-4',
             url: '/media/catalogo-servicios/blog_bebidas.png',
             titulo: 'Barra de tragos para empresas',
-            alt: 'Imagen ilustrativa de barra de tragos',
-            esIlustrativa: true,
+            alt: 'Barra de tragos',
+            esIlustrativa: false,
           },
         ]}
         faqs={EMPRESARIALES_FAQS}

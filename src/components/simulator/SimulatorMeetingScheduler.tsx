@@ -124,7 +124,7 @@ export function SimulatorMeetingScheduler({
             </div>
             <div className="flex items-center gap-2 text-slate-800 font-bold">
               <Clock className="h-4 w-4 text-emerald-600" />
-              <span>{new Date(bookedResult.appointment.fechaHora).toLocaleTimeString('es-UY', { timeZone: 'America/Montevideo', hour: '2-digit', minute: '2-digit' })} hs</span>
+              <span>{new Date(bookedResult.appointment.fechaHora).toLocaleTimeString('es-UY', { timeZone: 'America/Montevideo', hour: '2-digit', minute: '2-digit', hour12: false })} hs</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <MapPin className="h-4 w-4 text-slate-400" />

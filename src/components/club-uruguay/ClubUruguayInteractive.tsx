@@ -34,6 +34,7 @@ export function SalonMedia({
   priority?: boolean;
   className: string;
 }) {
+  if (!src?.trim()) return null;
   if (canUseNextImage(src)) {
     return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={className} />;
   }

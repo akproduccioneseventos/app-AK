@@ -1,5 +1,5 @@
 'use client';
-import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
+import { AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-contact';
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import Image from 'next/image';
@@ -64,7 +64,7 @@ const DEFAULT_PAGE_DATA: PageData = {
     companyName: 'AK Producciones',
     companyAddress: 'Salto, Uruguay',
     companyTaxId: '',
-    companyContact: '+598 98 355 530',
+    companyContact: AK_WHATSAPP_PARA_MOSTRAR,
     defaultDocumentNotes: '',
     invoiceCustomFooter: '',
   },
@@ -207,6 +207,23 @@ export default function PresentacionLedPage() {
   const hydratedRef = useRef(false);
   const pendingSlideRestoreRef = useRef<number | null>(null);
 
+  // Sincroniza cantidad de invitados cuando se ajusta rápido o desde IA
+  useEffect(() => {
+    const adultos = Number(clientData.invitadosAdultos) || 0;
+    const adolescentes = Number(clientData.invitadosAdolescentes) || 0;
+    const total = adultos + adolescentes;
+    if (total > 0 && clientData.cantidadInvitados !== String(total)) {
+      setClientData(prev => ({ ...prev, cantidadInvitados: String(total) }));
+    }
+  }, [clientData.invitadosAdultos, clientData.invitadosAdolescentes]);
+
+  // Si se elige Club Uruguay, se pone tieneSalon: false para no sumar salón externo encima
+  useEffect(() => {
+    if (clientData.salon?.toLowerCase().includes('club uruguay') && clientData.tieneSalon !== false) {
+      setClientData(prev => ({ ...prev, tieneSalon: false }));
+    }
+  }, [clientData.salon, clientData.tieneSalon]);
+
   // Hydrate state from sessionStorage on mount
   useEffect(() => {
     if (typeof window === 'undefined' || hydratedRef.current) return;
@@ -330,7 +347,7 @@ export default function PresentacionLedPage() {
 
   // Reintento automatico cada 10 segundos si falló la carga o no hay datos
   useEffect(() => {
-    if (!loadError || data) return;
+    if (!loadError || (data && data.servicios && data.servicios.length > 0)) return;
     const interval = setInterval(() => {
       load();
     }, 10000);

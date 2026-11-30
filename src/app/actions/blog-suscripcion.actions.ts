@@ -4,18 +4,34 @@ import { enforcePublicRateLimit } from '@/lib/commercial/public-rate-limit';
 import { PERMISOS } from '@/lib/auth/perfiles';
 import { requirePermisoAlguno } from '@/lib/auth/require-session';
 import { exigirQueNoSalgaAfuera } from '@/lib/auth/solo-lectura';
-import { getBlogPostBySlug } from '@/app/actions/blog';
+import { getBlogPostBySlug, getBlogPosts } from '@/app/actions/blog';
 import { readData } from '@/lib/data-service';
 import { ensureFreshGoogleAccount, sendGoogleGmailMessage } from '@/lib/google-workspace';
 import type { GoogleWorkspaceAccount } from '@/types/google-workspace';
 import { hoyEnUruguay } from '@/lib/utils';
+import { pedirTexto } from '@/ai/cerebro';
+import { getCrmLeads } from '@/app/actions/crm';
 import {
   alcanzoTopeSemanal,
+  getAjustesEnviosBlog,
+  guardarAjustesEnviosBlog,
   listarSuscriptoresActivos,
   marcarNotaEnviadaASuscriptor,
   registrarSuscriptorBlog,
+  type AjustesEnviosBlog,
   type ResultadoRegistroSuscriptor,
 } from '@/lib/blog/suscriptores';
+
+const PALABRAS_PROHIBIDAS = ['garantía', '24/7', 'congelar'];
+
+function validarSinPalabrasProhibidas(texto: string): void {
+  const lower = String(texto || '').toLowerCase();
+  for (const palabra of PALABRAS_PROHIBIDAS) {
+    if (lower.includes(palabra)) {
+      throw new Error(`El texto contiene una palabra no permitida (${palabra}).`);
+    }
+  }
+}
 
 function escapeHtml(text: string): string {
   return String(text || '')
@@ -29,6 +45,7 @@ function escapeHtml(text: string): string {
 export async function suscribirBlogConConsentimiento(input: {
   email: string;
   consentimiento: boolean;
+  nombre?: string;
 }): Promise<ResultadoRegistroSuscriptor> {
   if (process.env.NODE_ENV !== 'test') {
     try {
@@ -45,6 +62,7 @@ export async function suscribirBlogConConsentimiento(input: {
   return registrarSuscriptorBlog({
     email: input?.email || '',
     consentimiento: Boolean(input?.consentimiento),
+    nombre: input?.nombre,
   });
 }
 
@@ -52,6 +70,19 @@ export async function getResumenSuscriptoresBlog(): Promise<{ activos: number }>
   await requirePermisoAlguno(PERMISOS.ADMINISTRACION, PERMISOS.CRM);
   const activos = await listarSuscriptoresActivos();
   return { activos: activos.length };
+}
+
+export async function getAjustesEnviosBlogAction(): Promise<AjustesEnviosBlog> {
+  await requirePermisoAlguno(PERMISOS.ADMINISTRACION, PERMISOS.CRM);
+  return getAjustesEnviosBlog();
+}
+
+export async function guardarAjustesEnviosBlogAction(input: {
+  enviosAutomaticosActivos: boolean;
+  topeDiario: number;
+}): Promise<{ success: boolean }> {
+  await requirePermisoAlguno(PERMISOS.ADMINISTRACION, PERMISOS.CRM);
+  return guardarAjustesEnviosBlog(input);
 }
 
 export type ResultadoEnvioNotaBlog =
@@ -177,6 +208,174 @@ export async function enviarNotaASuscriptoresManual(
     success: true,
     enviados,
     omitidosPorTope,
+    fallidos,
+  };
+}
+
+export async function generarBorradorPublicidadPorMail({
+  tema,
+  publico,
+}: {
+  tema: string;
+  publico: string;
+}): Promise<{ success: boolean; asunto?: string; cuerpoHtml?: string; error?: string }> {
+  await requirePermisoAlguno(PERMISOS.CRM, PERMISOS.ADMINISTRACION);
+
+  const cleanTema = String(tema || '').trim();
+  if (!cleanTema) {
+    return { success: false, error: 'Escribí un tema o producto para generar la publicidad.' };
+  }
+
+  const prompt = `Actuá como redactor comercial experto de AK Producciones (Salto, Uruguay).
+Generá un correo de publicidad persuasivo y elegante dirigido a ${publico} sobre el siguiente tema: "${cleanTema}".
+Devolvé estrictamente un objeto JSON con dos propiedades:
+1. "asunto": Asunto atractivo para el correo (sin spam).
+2. "cuerpoHtml": El contenido principal del correo en HTML limpio y ordenado (párrafos <p>, negritas, enlaces), listo para enviar.
+REGLA ABSOLUTA: No utilices bajo ningún concepto las palabras "garantía", "24/7" ni "congelar".`;
+
+  try {
+    const res = await pedirTexto({ quien: 'remarketing', prompt });
+    const respuesta = res.ok ? res.texto : '';
+    let jsonParsed: any = null;
+    try {
+      const match = respuesta.match(/\{[\s\S]*\}/);
+      if (match) {
+        jsonParsed = JSON.parse(match[0]);
+      }
+    } catch {
+      // fallback
+    }
+
+    const asunto = jsonParsed?.asunto || `Consejo y propuesta especial de AK Producciones: ${cleanTema}`;
+    const cuerpoHtml =
+      jsonParsed?.cuerpoHtml ||
+      `<p>Hola,</p><p>Queremos acercarte nuestra propuesta exclusiva sobre ${escapeHtml(cleanTema)} para hacer inolvidable tu evento en Salto, Uruguay.</p><p>Contactanos para coordinar todos los detalles.</p>`;
+
+    validarSinPalabrasProhibidas(asunto);
+    validarSinPalabrasProhibidas(cuerpoHtml);
+
+    return {
+      success: true,
+      asunto,
+      cuerpoHtml,
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error?.message || 'No se pudo generar el texto con la IA.',
+    };
+  }
+}
+
+export async function enviarPublicidadPorMail({
+  publico,
+  asunto,
+  cuerpoHtml,
+}: {
+  publico: 'suscriptores' | 'prospectos' | 'todos';
+  asunto: string;
+  cuerpoHtml: string;
+}): Promise<{ success: boolean; enviados: number; fallidos: number; error?: string }> {
+  await requirePermisoAlguno(PERMISOS.CRM, PERMISOS.ADMINISTRACION);
+
+  try {
+    await exigirQueNoSalgaAfuera();
+  } catch (error: any) {
+    return { success: false, enviados: 0, fallidos: 0, error: error?.message || 'No autorizado.' };
+  }
+
+  const cleanAsunto = String(asunto || '').trim();
+  const cleanCuerpo = String(cuerpoHtml || '').trim();
+
+  if (!cleanAsunto || !cleanCuerpo) {
+    return { success: false, enviados: 0, fallidos: 0, error: 'Falta el asunto o el cuerpo del correo.' };
+  }
+
+  try {
+    validarSinPalabrasProhibidas(cleanAsunto);
+    validarSinPalabrasProhibidas(cleanCuerpo);
+  } catch (err: any) {
+    return { success: false, enviados: 0, fallidos: 0, error: err?.message || 'Texto no permitido.' };
+  }
+
+  const ajustes = await getAjustesEnviosBlog();
+  const topeDiario = Number(ajustes.topeDiario) || 40;
+
+  const accounts = await readData<GoogleWorkspaceAccount[]>('_google-workspace-accounts.json', []);
+  const companyAccount = Array.isArray(accounts)
+    ? accounts.find((a) => a.kind === 'company')
+    : undefined;
+  const freshCompany = companyAccount
+    ? await ensureFreshGoogleAccount(companyAccount).catch(() => null)
+    : null;
+
+  if (!freshCompany || freshCompany.status !== 'connected' || !freshCompany.accessToken) {
+    return { success: false, enviados: 0, fallidos: 0, error: 'Conectá Google en Ajustes para enviar mails.' };
+  }
+
+  // Recolectar destinatarios con consentimiento y sin baja
+  const destinatariosMap = new Map<string, { email: string; tokenBaja?: string; esSuscriptor: boolean }>();
+
+  if (publico === 'suscriptores' || publico === 'todos') {
+    const suscriptores = await listarSuscriptoresActivos();
+    for (const s of suscriptores) {
+      if (s.email && s.consentimiento && !s.fechaBaja) {
+        destinatariosMap.set(s.email.toLowerCase(), {
+          email: s.email,
+          tokenBaja: s.tokenBaja,
+          esSuscriptor: true,
+        });
+      }
+    }
+  }
+
+  if (publico === 'prospectos' || publico === 'todos') {
+    try {
+      const prospectos = await getCrmLeads();
+      if (Array.isArray(prospectos)) {
+        for (const p of prospectos) {
+          const email = String(p.email || '').trim().toLowerCase();
+          if (email && p.marketingConsent && !destinatariosMap.has(email)) {
+            destinatariosMap.set(email, {
+              email: String(p.email).trim(),
+              esSuscriptor: false,
+            });
+          }
+        }
+      }
+    } catch {
+      // Si falla prospectos, continuamos con suscriptores
+    }
+  }
+
+  const listaDestinatarios = Array.from(destinatariosMap.values()).slice(0, topeDiario);
+  let enviados = 0;
+  let fallidos = 0;
+
+  for (const dest of listaDestinatarios) {
+    let htmlFinal = cleanCuerpo;
+    if (dest.esSuscriptor && dest.tokenBaja) {
+      const bajaUrl = `https://akproducciones.uy/api/suscribirse/baja?token=${encodeURIComponent(dest.tokenBaja)}`;
+      htmlFinal += `
+        <br/><br/>
+        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 28px 0 16px 0;" />
+        <p style="font-size: 12px; color: #64748b; margin: 0;">
+          ¿No querés recibir más estos mails? <a href="${bajaUrl}" style="color: #475569; text-decoration: underline;">Date de baja con un clic acá</a>.
+        </p>
+      `;
+    }
+
+    try {
+      await sendGoogleGmailMessage(freshCompany, dest.email, cleanAsunto, htmlFinal);
+      enviados += 1;
+    } catch {
+      fallidos += 1;
+    }
+  }
+
+  return {
+    success: true,
+    enviados,
     fallidos,
   };
 }

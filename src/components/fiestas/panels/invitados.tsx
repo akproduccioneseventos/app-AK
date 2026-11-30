@@ -608,7 +608,7 @@ function InvitadosEventoContent() {
 
       {/* Guest List */}
       <Card className="print:shadow-none print:border-none print:p-0">
-        <CardHeader className="print:hidden"><CardTitle>Lista de Invitados ({invitados.length})</CardTitle></CardHeader>
+        <CardHeader className="print:hidden"><CardTitle>Lista de Invitados ({invitados.reduce((sum, i) => sum + (i.partySize || 1), 0)})</CardTitle></CardHeader>
         <CardContent className="p-0">
             <Table>
                 <TableHeader>

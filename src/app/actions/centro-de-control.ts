@@ -21,6 +21,7 @@ import { getFiestaById, saveFiesta } from '@/app/actions/fiesta/fiesta.actions';
 import { WHATSAPP_AUTOMATION_INTERNAL_TOKEN } from '@/lib/whatsapp/internal-token';
 import { readData, readDataConDetalle, writeData, mutateDataItem } from '@/lib/data-service';
 import { AsyncMutex } from '@/lib/mutex';
+import { hoyEnUruguay } from '@/lib/utils';
 import type { SocialPost } from '@/types/social-media';
 import {
   getReglasDeLaIA,
@@ -570,7 +571,7 @@ export async function darOrdenPorVozOTexto(
     if ('pregunta' in datosPlan) return { success: false, mensaje: datosPlan.pregunta };
     const plan = datosPlan.plan;
     const { agregadas } = await agregarPropuestasDeduplicadas([{
-      clave: `plan-centro:${plan.tipo}:${plan.fiestaId || plan.clienteNombre || 'general'}:${new Date().toISOString().slice(0, 10)}`,
+      clave: `plan-centro:${plan.tipo}:${plan.fiestaId || plan.clienteNombre || 'general'}:${hoyEnUruguay()}`,
       area: plan.tipo === 'seguimiento_presupuestos' ? 'ventas' : 'fiestas',
       titulo: plan.titulo,
       quePasa: 'El dueño pidió preparar un plan de varios pasos desde el Centro de control.',

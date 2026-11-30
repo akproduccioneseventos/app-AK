@@ -81,6 +81,7 @@ import type { Salon, SalonPago, SalonMetodoPago } from '@/types/salon';
 import { SALON_METODOS_PAGO } from '@/types/salon';
 import { getFiestas } from '@/app/actions/fiesta-actual';
 import { getSalones, addSalonPago, deleteSalonPago, saveSalon } from '@/app/actions/salones';
+import { hoyEnUruguay } from '@/lib/utils';
 import { isClubUruguay } from '@/lib/club-uruguay';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
@@ -238,7 +239,7 @@ function NewPagoDialog({ open, onOpenChange, onSave, fiestas }: NewPagoDialogPro
       });
       onOpenChange(false);
       setForm({
-        fecha: new Date().toISOString().split('T')[0],
+        fecha: hoyEnUruguay(),
         monto: '',
         metodoPago: 'Transferencia',
         referencia: '',

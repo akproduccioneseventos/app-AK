@@ -2,6 +2,7 @@
 
 import type { Invitado, LayoutElement } from '@/types/fiesta';
 
+import { anotarFalloIA } from '@/lib/ai/consumo-servidor';
 import { requireAppSession } from '@/lib/auth/require-session';
 import { enforcePublicRateLimit } from '@/lib/commercial/public-rate-limit';
 import { getFiestaById } from '@/app/actions/fiesta/fiesta.actions';
@@ -210,6 +211,7 @@ REGLA QUE NO SE ROMPE: si un dato de arriba dice NO CARGADO, **no lo inventes ni
     return { success: true, response: response.texto };
   } catch (error: any) {
     console.error("Error in chatWithGuestBot:", error);
+    await anotarFalloIA('asistente-invitado', error?.message || String(error)).catch(() => {});
     return { success: false, response: getMockBotResponse(cleanMessage, fiestaSegura) };
   }
 }

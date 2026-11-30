@@ -1,6 +1,36 @@
 import { NextResponse } from 'next/server';
 import { darDeBajaSuscriptor } from '@/lib/blog/suscriptores';
 
+function resolvePublicOrigin(request: Request): string {
+  if (process.env.NEXT_PUBLIC_APP_URL) {
+    const configured = process.env.NEXT_PUBLIC_APP_URL.trim();
+    if (configured) {
+      return configured.replace(/\/$/, '');
+    }
+  }
+
+  const forwardedProto = request.headers.get('x-forwarded-proto');
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  if (forwardedHost) {
+    const proto = forwardedProto || 'https';
+    const cleanHost = forwardedHost.split(',')[0].trim();
+    if (cleanHost && !cleanHost.includes('0.0.0.0')) {
+      return `${proto}://${cleanHost}`;
+    }
+  }
+
+  const hostHeader = request.headers.get('host');
+  if (hostHeader) {
+    const cleanHost = hostHeader.split(',')[0].trim();
+    if (cleanHost && !cleanHost.includes('0.0.0.0')) {
+      const proto = forwardedProto || (cleanHost.includes('localhost') || cleanHost.includes('127.0.0.1') ? 'http' : 'https');
+      return `${proto}://${cleanHost}`;
+    }
+  }
+
+  return 'https://akproducciones.uy';
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const token = searchParams.get('token') || '';
@@ -14,7 +44,9 @@ export async function GET(request: Request) {
     );
   }
 
-  const destino = new URL(resultado.success ? '/blog?baja=ok' : '/blog?baja=error', request.url);
+  const origin = resolvePublicOrigin(request);
+  const path = resultado.success ? '/blog?baja=ok' : '/blog?baja=error';
+  const destino = new URL(path, origin);
   return NextResponse.redirect(destino, 302);
 }
 

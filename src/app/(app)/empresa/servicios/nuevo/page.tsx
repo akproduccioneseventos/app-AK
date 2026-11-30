@@ -59,9 +59,7 @@ function NuevoServicioContent() {
     }
   }, [categoriaParam, subcategoriaParam])
 
-  const backUrl = (categoriaParam && subcategoriaParam)
-    ? `/empresa/servicios/${categoriaParam}/${subcategoriaParam}`
-    : '/empresa/servicios';
+  const backUrl = '/empresa/servicios';
 
   const handleFormChange = (field: keyof ServicioEmpresa, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));

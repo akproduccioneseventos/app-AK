@@ -19,6 +19,7 @@ import { getCatalogBySlug } from '@/data/event-catalogs';
 import { blogPosts } from '@/data/blog-posts';
 import { CAMPAIGN_LANDING_MAP } from '@/lib/marketing/campaign-landings';
 import { PROMO_PAGES } from '@/lib/marketing/promo-pages';
+import { SALTO_SERVICES } from '@/lib/marketing/salto-service-pages';
 
 function extraerTituloMetadata(title: unknown): string {
   if (!title) return '';
@@ -45,12 +46,12 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
         ),
       ]).catch(() => defaultLandingSettings);
       return {
-        title: `${tituloQueSirve(settings.seo.title)} | Organización Integral de Eventos en Salto`,
+        title: `${tituloQueSirve(settings.seo.title)} | Fiestas en Salto`,
         description: settings.seo.description || defaultLandingSettings.seo.description || '',
       };
     } catch {
       return {
-        title: `${tituloQueSirve(defaultLandingSettings.seo.title)} | Organización Integral de Eventos en Salto`,
+        title: `${tituloQueSirve(defaultLandingSettings.seo.title)} | Fiestas en Salto`,
         description: defaultLandingSettings.seo.description || '',
       };
     }
@@ -188,6 +189,15 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
         description: campaign.description || '',
       };
     }
+  }
+
+  const saltoKey = ruta.replace(/^\//, '');
+  const saltoCfg = SALTO_SERVICES[saltoKey];
+  if (saltoCfg) {
+    return {
+      title: saltoCfg.metaTitle,
+      description: saltoCfg.metaDescription,
+    };
   }
 
   return { title: '', description: '' };

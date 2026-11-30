@@ -4,6 +4,7 @@ import { createEventLandingMetadata } from '@/lib/seo/event-landing';
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd';
 import { ServiceJsonLd } from '@/components/seo/ServiceJsonLd';
 import { FAQJsonLd } from '@/components/seo/FAQJsonLd';
+import testimonialsData from '@/data/testimonials.json';
 import { AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-contact';
 
 const WHATSAPP_LOCAL = `0${AK_WHATSAPP_PARA_MOSTRAR.replace('+598 ', '')}`;
@@ -52,10 +53,25 @@ export const metadata: Metadata = {
   alternates: { canonical: '/bodas' },
 };
 
+export const revalidate = 3600;
+
 export default function BodasLanding() {
+  const bodasTestimonials = (testimonialsData as Array<{
+    id: string;
+    clientName: string;
+    testimonialText: string;
+    isApproved: boolean;
+    fiestaNombre?: string;
+  }>)
+    .filter((t) => t.isApproved)
+    .map((t) => ({
+      quote: t.testimonialText,
+      author: t.clientName,
+      role: t.fiestaNombre || 'Boda / Casamiento',
+      stars: 5,
+    }));
   return (
     <>
-      <LocalBusinessJsonLd url="https://akproducciones.uy/bodas" />
       <ServiceJsonLd
         name="Wedding planner y organizador de bodas en Salto"
         alternateName={['Organizador de bodas Salto', 'Wedding planner Salto']}
@@ -89,7 +105,8 @@ export default function BodasLanding() {
         differenceImage="/media/catalogo-servicios/discoteca-salon-ak-02.jpeg"
         differenceImageAlt="Discoteca y ambientación en salón para casamiento en Salto"
         differenceIsIllustrative={false}
-        techImageIsIllustrative={true}
+        techImageIsIllustrative={false}
+        testimonials={bodasTestimonials}
         salonDescription="Club Uruguay en el centro de Salto (50 a 250 personas según el montaje, Uruguay 754), o el salón o chacra que elijan para su casamiento: nos ocupamos de coordinar todo el armado, los tiempos y los servicios en una sola propuesta."
         simulatorHref="/simulador-de-presupuesto?tipo=Boda"
         extraSection={{
@@ -98,7 +115,11 @@ export default function BodasLanding() {
           body: `Un wedding planner u organizador de bodas centraliza en una sola coordinación cada etapa del casamiento: desde la elección del lugar hasta el último tema de la noche.\n\nEn AK Producciones trabajamos en Salto con un equipo propio para resolver salón (Club Uruguay u otro salón o chacra), comida con vajilla y mobiliario, decoración, discoteca con iluminación robótica, fotografía, filmación, barra de tragos y cronograma del día, con una sola reunión, una sola seña y atención directa por WhatsApp al ${WHATSAPP_LOCAL}.`,
           links: [
             { label: 'Ver guías en el blog', href: '/blog' },
+            { label: 'Blog externo en Blogger', href: 'https://akproduccionessalto.blogspot.com/' },
+            { label: 'Blog en WordPress', href: 'https://akproduccionessalto.wordpress.com/' },
             { label: 'Conocer Salón Club Uruguay', href: '/club-uruguay' },
+            { label: 'Fiestas de 15 Años', href: '/quinceaneras' },
+            { label: 'Cumpleaños', href: '/cumpleanos' },
           ],
         }}
         services={[

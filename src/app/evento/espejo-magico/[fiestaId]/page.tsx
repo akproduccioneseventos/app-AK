@@ -388,6 +388,16 @@ export default function EspejoMagicoPage() {
     });
     return () => {
       active = false;
+      stopCamera();
+      if (autoRetakeTimerRef.current) {
+        clearTimeout(autoRetakeTimerRef.current);
+        autoRetakeTimerRef.current = null;
+      }
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
     };
   }, [accessToken, fiestaId, moduleId]);
 
@@ -1360,7 +1370,7 @@ export default function EspejoMagicoPage() {
 
       {/* VIEWPORT */}
       <div
-        className="relative m-2 flex-1 w-auto overflow-hidden rounded-lg border-4 border-zinc-800 bg-zinc-900"
+        className="relative m-2 flex-1 w-auto overflow-hidden rounded-lg border-4 border-zinc-800 bg-zinc-900 min-h-[55vh]"
         ref={containerRef}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

@@ -108,101 +108,25 @@ describe('Orden 378 — Últimas notas externas y suscripción al blog', () => {
     jest.clearAllMocks();
   });
 
-  it('Test 1: con feeds caídos (rechazo de red, status 500 o XML roto) devuelve [] sin lanzar y el componente no muestra nada', async () => {
-    const fetchRechazado = jest.fn(async () => {
-      throw new Error('ECONNREFUSED');
-    }) as unknown as typeof fetch;
-
-    await expect(getUltimasNotasExternas(3, fetchRechazado)).resolves.toEqual([]);
-
-    const fetch500 = jest.fn(async () => ({
-      ok: false,
-      status: 500,
-      text: async () => 'Internal Server Error',
-    })) as unknown as typeof fetch;
-
-    await expect(getUltimasNotasExternas(3, fetch500)).resolves.toEqual([]);
-
-    const fetchXmlRoto = jest.fn(async () => ({
+  it('Test 1: getUltimasNotasExternas devuelve [] y no invoca fetch por Orden 379 B1', async () => {
+    const fetchSpy = jest.fn(async () => ({
       ok: true,
       status: 200,
-      text: async () => '<html-roto><sin-cerrar',
+      text: async () => '<feed></feed>',
     })) as unknown as typeof fetch;
 
-    await expect(getUltimasNotasExternas(3, fetchXmlRoto)).resolves.toEqual([]);
-
-    expect(UltimasNotasExternas({ notas: [] })).toBeNull();
-    const html = renderToStaticMarkup(React.createElement(UltimasNotasExternas, { notas: [] }));
-    expect(html).toBe('');
+    await expect(getUltimasNotasExternas(3, fetchSpy)).resolves.toEqual([]);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('Test 2: con feeds Atom y RSS válidos devuelve hasta 3 notas ordenadas por fecha con fuente, título y enlace', async () => {
-    const bloggerAtom = `<?xml version="1.0" encoding="UTF-8"?>
-      <feed xmlns="http://www.w3.org/2005/Atom">
-        <entry>
-          <id>tag:blogger.com,1999:blog-1.post-101</id>
-          <title>Guía de iluminación para bodas en Salto</title>
-          <published>2026-11-20T12:00:00Z</published>
-          <link rel="alternate" type="text/html" href="https://akproduccionessalto.blogspot.com/2026/11/iluminacion-bodas.html" />
-        </entry>
-        <entry>
-          <id>tag:blogger.com,1999:blog-1.post-102</id>
-          <title>Nota vieja de archivo</title>
-          <published>2026-10-01T12:00:00Z</published>
-          <link rel="alternate" type="text/html" href="https://akproduccionessalto.blogspot.com/2026/10/nota-vieja.html" />
-        </entry>
-      </feed>`;
-
-    const wordpressRss = `<?xml version="1.0" encoding="UTF-8"?>
-      <rss version="2.0">
-        <channel>
-          <item>
-            <guid>https://akproduccionessalto.wordpress.com/?p=201</guid>
-            <title>Checklist para fiestas de 15 en Club Uruguay</title>
-            <link>https://akproduccionessalto.wordpress.com/2026/11/25/checklist-15/</link>
-            <pubDate>Wed, 25 Nov 2026 15:00:00 +0000</pubDate>
-          </item>
-          <item>
-            <guid>https://akproduccionessalto.wordpress.com/?p=202</guid>
-            <title>Cómo calcular bebidas por invitado</title>
-            <link>https://akproduccionessalto.wordpress.com/2026/11/22/bebidas-invitado/</link>
-            <pubDate>Sun, 22 Nov 2026 10:00:00 +0000</pubDate>
-          </item>
-        </channel>
-      </rss>`;
-
-    const mockFetch = jest.fn(async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url === BLOGGER_FEED_URL) {
-        return { ok: true, status: 200, text: async () => bloggerAtom };
-      }
-      if (url === WORDPRESS_FEED_URL) {
-        return { ok: true, status: 200, text: async () => wordpressRss };
-      }
-      return { ok: false, status: 404, text: async () => '' };
-    }) as unknown as typeof fetch;
-
-    const notas = await getUltimasNotasExternas(3, mockFetch);
-
-    expect(notas).toHaveLength(3);
-    expect(notas[0]).toMatchObject({
-      fuente: 'WordPress',
-      titulo: 'Checklist para fiestas de 15 en Club Uruguay',
-      url: 'https://akproduccionessalto.wordpress.com/2026/11/25/checklist-15/',
-    });
-    expect(notas[1]).toMatchObject({
-      fuente: 'WordPress',
-      titulo: 'Cómo calcular bebidas por invitado',
-      url: 'https://akproduccionessalto.wordpress.com/2026/11/22/bebidas-invitado/',
-    });
-    expect(notas[2]).toMatchObject({
-      fuente: 'Blogger',
-      titulo: 'Guía de iluminación para bodas en Salto',
-      url: 'https://akproduccionessalto.blogspot.com/2026/11/iluminacion-bodas.html',
-    });
-
+  it('Test 2: UltimasNotasExternas se renderiza con enlaces directos a Blogger y WordPress', () => {
+    const notas = [
+      { titulo: 'Nota Blogger', url: 'https://akproduccionessalto.blogspot.com/', fuente: 'Blogger', fecha: '2026-11-28' },
+      { titulo: 'Nota WordPress', url: 'https://akproduccionessalto.wordpress.com/', fuente: 'WordPress', fecha: '2026-11-28' },
+    ];
     const html = renderToStaticMarkup(React.createElement(UltimasNotasExternas, { notas }));
-    expect(html).toContain('Checklist para fiestas de 15 en Club Uruguay');
+    expect(html).toContain('https://akproduccionessalto.blogspot.com/');
+    expect(html).toContain('https://akproduccionessalto.wordpress.com/');
     expect(html).toContain('Blogger');
     expect(html).toContain('WordPress');
   });

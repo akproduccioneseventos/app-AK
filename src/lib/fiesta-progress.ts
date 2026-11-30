@@ -91,13 +91,14 @@ export function calcPagosStatus(fiesta: FiestaEnPlanificacion): AreaStatus {
 export function calcInvitadosStatus(fiesta: FiestaEnPlanificacion): AreaStatus {
   const invitados = fiesta.invitados ?? [];
   const estimados = fiesta.configuracion?.invitadosEstimados ?? 0;
+  const totalPersonas = invitados.reduce((s, g) => s + (g.partySize || 1), 0);
   // PERSONAS, no filas: se compara contra estimados, que son personas.
   const confirmados = invitados
     .filter(i => i.rsvp === 'Confirmado')
     .reduce((total, invitado) => total + (invitado.partySize || 1), 0);
   const dias = diasHastaEvento(fiesta);
 
-  if (invitados.length === 0) {
+  if (totalPersonas === 0) {
     return { status: 'gris', label: statusLabel('gris'), detail: 'Sin invitados cargados', percentage: 0 };
   }
 
@@ -275,7 +276,8 @@ export function calculateOverallProgress(fiesta: FiestaEnPlanificacion): number 
   // Lista de invitados cargada (>50% del estimado): +15%
   const invitados = fiesta.invitados ?? [];
   const estimados = fiesta.configuracion?.invitadosEstimados ?? 0;
-  if (estimados > 0 && invitados.length / estimados > 0.5) progress += 15;
+  const totalPersonas = invitados.reduce((s, g) => s + (g.partySize || 1), 0);
+  if (estimados > 0 && totalPersonas / estimados > 0.5) progress += 15;
 
   // Pagos al día (sin cuotas vencidas): +15%
   const hayVencidas = cuotas.some(c => c.estado === 'vencido');
@@ -355,7 +357,8 @@ export function generateAlertas(fiesta: FiestaEnPlanificacion): AlertaFiesta[] {
     .filter(i => i.rsvp === 'Confirmado')
     .reduce((total, invitado) => total + (invitado.partySize || 1), 0);
   const pctConf = estimados > 0 ? confirmados / estimados : 1;
-  if (pctConf < 0.5 && invitados.length > 0 && dias !== null && dias <= 10 && dias >= 0) {
+  const totalPersonas = invitados.reduce((s, g) => s + (g.partySize || 1), 0);
+  if (pctConf < 0.5 && totalPersonas > 0 && dias !== null && dias <= 10 && dias >= 0) {
     alertas.push({
       id: 'pocos-invitados-confirmados',
       tipo: 'atencion',

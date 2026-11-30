@@ -21,6 +21,7 @@ import { classifyOfflineUploadError } from '@/lib/offline/offline-upload-policy'
 import { SyncStatusIndicator } from '@/components/offline/sync-status-indicator';
 import { KioskUnlockButton } from '@/components/kiosk/kiosk-unlock-button';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { AuthGuard } from '@/components/auth-guard';
 
 /**
  * Convierte una falla tecnica en algo que el invitado pueda entender.
@@ -328,5 +329,9 @@ function VideoVidaClientPageContent({ fiestaId }: { fiestaId: string | null }) {
 export default function VideoVidaPage() {
   const params = useParams<{ fiestaId: string }>();
   const fiestaId = params.fiestaId;
-  return <VideoVidaClientPageContent fiestaId={fiestaId} />;
+  return (
+    <AuthGuard>
+      <VideoVidaClientPageContent fiestaId={fiestaId} />
+    </AuthGuard>
+  );
 }

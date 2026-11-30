@@ -36,6 +36,7 @@ import {
 } from '@/app/actions/evento-en-vivo';
 import type { EventoEnVivoData, VotacionOpcion } from '@/types/fiesta';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { AuthGuard } from '@/components/auth-guard';
 
 const REFRESH_INTERVAL = 10_000;
 
@@ -44,6 +45,14 @@ function randomId() {
 }
 
 export default function OrganizadorPage() {
+  return (
+    <AuthGuard>
+      <OrganizadorPageContent />
+    </AuthGuard>
+  );
+}
+
+function OrganizadorPageContent() {
   const { fiestaId } = useParams<{ fiestaId: string }>();
   const { toast } = useToast();
 
@@ -55,6 +64,7 @@ export default function OrganizadorPage() {
     votaciones: [],
   });
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<'fotos' | 'canciones' | 'mensajes' | 'votaciones'>('fotos');
 
   // New votación form
@@ -63,13 +73,19 @@ export default function OrganizadorPage() {
   const [creandoVotacion, setCreandoVotacion] = useState(false);
 
   const fetchData = useCallback(async () => {
-    const [fiesta, eventoData] = await Promise.all([
-      getFiestaById(fiestaId),
-      getEventoEnVivoData(fiestaId),
-    ]);
-    if (fiesta) setFiestaName(fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento');
-    setData(eventoData);
-    setLoading(false);
+    try {
+      setErrorMsg(null);
+      const [fiesta, eventoData] = await Promise.all([
+        getFiestaById(fiestaId),
+        getEventoEnVivoData(fiestaId),
+      ]);
+      if (fiesta) setFiestaName(fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento');
+      setData(eventoData);
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Error al cargar los datos en vivo');
+    } finally {
+      setLoading(false);
+    }
   }, [fiestaId]);
 
   useEffect(() => {
@@ -147,6 +163,24 @@ export default function OrganizadorPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="w-10 h-10 animate-spin text-purple-500" />
+      </div>
+    );
+  }
+
+  if (errorMsg) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-slate-950 text-white p-4">
+        <Card className="bg-slate-900 border-slate-700 max-w-md w-full">
+          <CardHeader>
+            <CardTitle className="text-red-400 text-lg">Error al cargar el panel</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-slate-300">{errorMsg}</p>
+            <Button onClick={fetchData} className="w-full bg-purple-600 hover:bg-purple-700">
+              <RefreshCw className="w-4 h-4 mr-2" /> Reintentar
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }

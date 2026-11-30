@@ -8,7 +8,7 @@ import {
   shouldDisplayLiveStreamOnScreen,
   type LiveStreamRequest,
 } from '@/lib/social-fiesta/transmision-invitado';
-import { submitScreenLiveStreamAnswer } from '@/app/actions/social-live-stream';
+import { submitScreenLiveStreamAnswer, pushLiveStreamIceCandidate } from '@/app/actions/social-live-stream';
 
 export function LiveStreamScreenReceiver({
   fiestaId,
@@ -25,6 +25,8 @@ export function LiveStreamScreenReceiver({
   const seenCallerCandidates = useRef<Set<string>>(new Set());
   const [secondsLeft, setSecondsLeft] = useState(LIVE_STREAM_MAX_DURATION_SECONDS);
 
+  const streamRequestId = streamRequest?.id;
+
   useEffect(() => {
     if (!shouldDisplayLiveStreamOnScreen(streamRequest)) return;
 
@@ -36,7 +38,7 @@ export function LiveStreamScreenReceiver({
       );
     }, 1000);
     return () => clearInterval(interval);
-  }, [streamRequest]);
+  }, [streamRequestId, streamRequest?.acceptedAt, streamRequest?.maxDurationSeconds]);
 
   useEffect(() => {
     if (!shouldDisplayLiveStreamOnScreen(streamRequest) || !streamRequest.offerSdp) return;
@@ -65,7 +67,11 @@ export function LiveStreamScreenReceiver({
     const localCandidates: string[] = [];
     pc.onicecandidate = (ev) => {
       if (ev.candidate) {
-        localCandidates.push(JSON.stringify(ev.candidate.toJSON()));
+        const json = JSON.stringify(ev.candidate.toJSON());
+        localCandidates.push(json);
+        void pushLiveStreamIceCandidate(fiestaId, streamRequest.id, 'callee', json, {
+          screenToken,
+        });
       }
     };
 
@@ -106,7 +112,7 @@ export function LiveStreamScreenReceiver({
       pc.close();
       pcRef.current = null;
     };
-  }, [fiestaId, streamRequest]);
+  }, [fiestaId, streamRequestId, screenToken]);
 
   if (!shouldDisplayLiveStreamOnScreen(streamRequest)) return null;
 

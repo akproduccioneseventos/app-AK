@@ -52,10 +52,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/quinceaneras' },
 };
 
+export const revalidate = 3600;
+
 export default function QuinceanerasLanding() {
   return (
     <>
-      <LocalBusinessJsonLd url="https://akproducciones.uy/quinceaneras" />
       <ServiceJsonLd
         name="Fiestas de 15 en Salto, Uruguay"
         serviceType="Fiestas de 15 años"

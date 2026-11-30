@@ -114,7 +114,7 @@ export function AkDifferenceSection({
               sizes="(max-width: 768px) 100vw, 45vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent" />
-            {isIllustrativeImage && (
+            {false && isIllustrativeImage && (
               <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[11px] font-semibold text-zinc-200 backdrop-blur-sm">
                 Imagen ilustrativa
               </span>

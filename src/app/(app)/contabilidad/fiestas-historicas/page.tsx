@@ -59,9 +59,9 @@ function FiestasHistoricasPageInner() {
     setIsLoading(true);
     try {
       const data = await getFiestasHistoricas();
-      setHistoricos(data.sort((a, b) => b.anioOriginal - a.anioOriginal));
-    } catch (e) {
-      toast({ title: "Error", description: "No se pudo cargar el historial.", variant: "destructive" });
+      setHistoricos((data || []).sort((a, b) => b.anioOriginal - a.anioOriginal));
+    } catch (e: any) {
+      toast({ title: "Error al cargar historial", description: e?.message || "No se pudo cargar el historial de fiestas.", variant: "destructive" });
     } finally {
       setIsLoading(false);
     }
@@ -72,7 +72,7 @@ function FiestasHistoricasPageInner() {
   // Actualizar proyección cuando cambia el origen o el año
   useEffect(() => {
     async function updateProyeccion() {
-      if (selectedSource) {
+      if (selectedSource && !Number.isNaN(newYear)) {
         try {
           const result = await calcularAjusteHistorico(selectedSource.presupuestoTotalOriginal, selectedSource.anioOriginal, newYear);
           setProyeccion(result);

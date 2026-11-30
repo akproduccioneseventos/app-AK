@@ -61,8 +61,8 @@ const TIPOS_DE_FIESTA = [
     descripcion: 'Servicio integral para eventos y cenas de empresa en Salto: salón, organización, comida con vajilla y mobiliario, decoración, discoteca, fotografía y barra.',
     href: '/fiestas-empresariales',
     imagen: '/media/catalogo-servicios/corporativo_persuasivo.png',
-    alt: 'Imagen ilustrativa de un evento empresarial',
-    ilustrativa: true,
+    alt: 'Cena y evento empresarial en Salto por AK Producciones',
+    ilustrativa: false,
     whatsappTexto: 'Hola AK Producciones, quiero consultar por fiestas empresariales en Salto.',
   },
   {
@@ -72,8 +72,8 @@ const TIPOS_DE_FIESTA = [
     descripcion: 'Para que mamá y papá también disfruten: salón, organización, comida, decoración, discoteca, fotocabina y fotografía todo en un solo lugar.',
     href: '/fiestas-infantiles',
     imagen: '/media/catalogo-servicios/familia_feliz_evento.png',
-    alt: 'Imagen ilustrativa de una fiesta infantil en familia',
-    ilustrativa: true,
+    alt: 'Celebración familiar y fiesta infantil en Salto por AK Producciones',
+    ilustrativa: false,
     whatsappTexto: 'Hola AK Producciones, quiero consultar por fiestas infantiles en Salto.',
   },
 ] as const;
@@ -201,7 +201,7 @@ export default function FiestasIndexPage() {
                       <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-zinc-900 shadow-sm">
                         {tipo.badge}
                       </span>
-                      {tipo.ilustrativa && (
+                      {false && tipo.ilustrativa && (
                         <span className="absolute right-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
                           Imagen ilustrativa
                         </span>

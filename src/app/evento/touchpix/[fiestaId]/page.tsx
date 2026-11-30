@@ -393,6 +393,15 @@ export default function TouchpixPage() {
     return () => {
       active = false;
       stopCamera();
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
     };
   }, [accessToken, fiestaId, stopCamera]);
 
@@ -1627,11 +1636,11 @@ export default function TouchpixPage() {
             <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
           </div>
           {fiesta && (
-            <p className="text-[10px] text-zinc-500 font-semibold tracking-widest uppercase mt-0.5 truncate">{fiesta.eventName}</p>
+            <p className="text-[10px] text-zinc-400 font-semibold tracking-widest uppercase mt-0.5 truncate">{fiesta.eventName}</p>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 max-w-[85vw] sm:max-w-none">
           {!capturedImage && !isProcessing && countdown === null && (
             <BotonComoFunciona clave="touchpix" variant="dark" />
           )}
@@ -1640,14 +1649,23 @@ export default function TouchpixPage() {
             onClick={() => setVoiceEnabled(prev => !prev)}
             aria-label={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
             title={voiceEnabled ? 'Silenciar voz' : 'Activar voz'}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition hover:bg-white/20"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition hover:bg-white/20 text-white"
           >
-            {voiceEnabled ? <Volume2 className="w-5 h-5 text-fuchsia-400" /> : <VolumeX className="w-5 h-5 text-zinc-500" />}
+            {voiceEnabled ? <Volume2 className="w-5 h-5 text-fuchsia-300" /> : <VolumeX className="w-5 h-5 text-zinc-400" />}
           </button>
 
           {!capturedImage && wizardStep === 0 && !errorMsg && fiesta && (
-            <button type="button" onClick={toggleCamera} aria-label="Cambiar cámara" title="Cambiar cámara" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition hover:bg-white/20">
+            <button type="button" onClick={toggleCamera} aria-label="Cambiar cámara" title="Cambiar cámara" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition hover:bg-white/20 text-white">
               <SwitchCamera className="w-5 h-5" />
+            </button>
+          )}
+          {role === 'operator' && (
+            <button
+              onClick={() => router.push(`/evento/hub/${fiestaId}`)}
+              className="px-3 py-1.5 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-full text-slate-200 text-xs font-bold hover:bg-white/20 transition flex items-center gap-1.5"
+            >
+              <Radio className="w-3.5 h-3.5 text-fuchsia-400 animate-pulse" />
+              <span>Cambiar estación</span>
             </button>
           )}
         </div>

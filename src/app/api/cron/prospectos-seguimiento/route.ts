@@ -21,8 +21,10 @@ async function handleCron(request: Request) {
     }
 
     const resultado = await ejecutarPerseguidorPresupuestos(new Date());
-    await marcarCorrida('prospectos-seguimiento');
-    return NextResponse.json(respuestaDeLaTarea(puerta, { ok: true, resultado }));
+    if (resultado?.ok !== false && resultado?.lecturaFallida !== true) {
+      await marcarCorrida('prospectos-seguimiento');
+    }
+    return NextResponse.json(respuestaDeLaTarea(puerta, { ok: resultado?.ok !== false, resultado }));
   } catch (error: any) {
     return NextResponse.json(
       { error: error?.message || 'Error al ejecutar seguimiento de prospectos.' },

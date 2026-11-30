@@ -100,7 +100,7 @@ export function LandingNav({ solid = false, className }: LandingNavProps = {}) {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0 min-h-10 min-w-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500/50">
-            <CompanyLogo size="sm" />
+            <CompanyLogo size="sm" blanco={!isSolidHeader} />
             <span className={cn(
               "hidden whitespace-nowrap font-headline text-lg font-black tracking-tight sm:block",
               isSolidHeader ? "text-slate-950" : "text-white",
@@ -111,7 +111,7 @@ export function LandingNav({ solid = false, className }: LandingNavProps = {}) {
 
           {/* Desktop Nav */}
           <nav className={cn(
-            "hidden md:flex items-center gap-0.5 lg:gap-1 border-b transition-all duration-300",
+            "hidden xl:flex items-center gap-0.5 lg:gap-1 border-b transition-all duration-300",
             isSolidHeader ? "border-transparent" : "border-white/10"
           )}>
             {navLinks.map((link) =>

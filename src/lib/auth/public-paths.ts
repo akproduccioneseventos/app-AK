@@ -98,6 +98,14 @@ export const PUBLIC_PATH_PREFIXES = [
   '/club-uruguay',
   '/pago',
   '/api/cron',
+  // Nuevos prefijos solicitados (Orden 379/380)
+  '/fotocabina-salto',
+  '/plataforma-360-salto',
+  '/dj-e-iluminacion-salto',
+  '/barra-de-tragos-salto',
+  '/catering-salto',
+  '/decoracion-salto',
+  '/salon-de-fiestas-salto',
 ] as const;
 
 export const PUBLIC_EXACT_PATHS = new Set([
@@ -115,6 +123,11 @@ export const PUBLIC_EXACT_PATHS = new Set([
   '/api/payments/mercadopago/checkout',
   '/api/payments/mercadopago/status',
   '/api/payments/mercadopago/webhook',
+  // Nuevas rutas exactas solicitadas
+  '/api/suscribirse',
+  '/api/suscribirse/baja',
+  '/api/enlaces/clic',
+  '/api/asistente/voz-en-vivo/cliente',
 ]);
 
 export const BUDGET_VIEW_REGEX = /^\/presupuestos\/[^/]+\/ver\/?$/;
@@ -141,4 +154,72 @@ const PROTECTED_EVENT_ROUTES = [
 export function isPublicPathPrefix(pathname: string) {
   if (PROTECTED_EVENT_ROUTES.some((pattern) => pattern.test(pathname))) return false;
   return PUBLIC_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + '/'));
+}
+
+export function esRutaPrivadaDelEquipo(pathname: string): boolean {
+  if (PUBLIC_EXACT_PATHS.has(pathname) || isPublicPathPrefix(pathname)) {
+    return false;
+  }
+
+  // Revisar si coincide con PROTECTED_EVENT_ROUTES o con prefijos protegidos del equipo
+  for (const pattern of PROTECTED_EVENT_ROUTES) {
+    if (pattern.test(pathname)) return true;
+  }
+
+  const prefijosPrivados = [
+    '/admin',
+    '/aprobaciones',
+    '/asistente',
+    '/auditoria',
+    '/calendario',
+    '/contabilidad',
+    '/customers',
+    '/empleados',
+    '/empresa',
+    '/eventos',
+    '/fiestas/nueva',
+    '/fiestas/',
+    '/incidentes',
+    '/invoices',
+    '/mi-dia',
+    '/pagos-rapidos',
+    '/perfil',
+    '/playbooks',
+    '/presupuestos',
+    '/proveedores',
+    '/settings',
+    '/agentes-autonomos',
+    '/recursos-multi-evento',
+    '/api',
+    '/portal/mesas',
+    '/video-vida',
+    '/evento/accesos',
+    '/evento/staff',
+    '/evento/impresion',
+    '/evento/control-pantalla',
+    '/evento/moderacion',
+    '/evento/panel',
+    '/dashboard',
+    '/marketing',
+    '/mensajes',
+    '/notas',
+    '/tareas',
+    '/compras',
+    '/analytics',
+    '/control-tower',
+    '/prospectos',
+    '/secretaria-ak',
+  ];
+
+  for (const p of prefijosPrivados) {
+    if (p === '/presupuestos') {
+      if (BUDGET_VIEW_REGEX.test(pathname)) continue;
+      if (pathname.endsWith('/pdf') || pathname.endsWith('/resumen-imprimible')) continue;
+    }
+    if (pathname === p || pathname.startsWith(p + '/')) {
+      return true;
+    }
+  }
+
+  return false;
 }

@@ -75,46 +75,51 @@ export default function AsistenteSettingsPage() {
   });
 
   const cargar = async () => {
-    setLoading(true);
-    const [res, budgetCfg, ajustesRedes] = await Promise.all([
-      getSettingsAsistenteAction(),
-      getBudgetDisplaySettings().catch(() => null),
-      getAjustesRespuestasAction().catch(() => null),
-    ]);
-    if (budgetCfg) {
-      setBudgetSettingsCache(budgetCfg);
-      setWebAssistantEnabled(Boolean(budgetCfg.virtualAssistantEnabled));
-    }
-    const mensajesDirectosGuardado =
-      ajustesRedes && 'mensajesDirectos' in ajustesRedes ? ajustesRedes.mensajesDirectos : undefined;
-    if (typeof mensajesDirectosGuardado === 'boolean') {
-      setMensajesDirectosRedes(mensajesDirectosGuardado);
-    }
-    if (res.success && res.settings) {
-      setSettings(res.settings);
-      setAvisoCelular(res.settings.avisoCelularHabilitado ?? true);
-      setWhatsappDuenio(res.settings.whatsappDuenioHabilitado ?? false);
-      setNumeroDuenio(res.settings.numeroDuenio || AK_WHATSAPP_NUMBER);
-      setHoraInicioNoMolestar(res.settings.horarioNoMolestarInicio ?? 23);
-      setHoraFinNoMolestar(res.settings.horarioNoMolestarFin ?? 8);
-      setResponderConVoz(res.settings.responderConVoz ?? false);
-      setVozSeleccionada(
-        VOCES_IA_DISPONIBLES.some((v) => v.id === res.settings.vozSeleccionada) ? res.settings.vozSeleccionada! : 'Kore',
-      );
-      setVozGeminiActiva(res.settings.vozGeminiActiva !== false);
-      setVozTelefonoActiva(res.settings.vozTelefonoActiva !== false);
-      setVozEnVivoActiva(res.settings.vozEnVivoActiva !== false);
-      setVozEnVivoMinutos(res.settings.vozEnVivoMinutosPorDia ?? 10);
-      setAsistenteProspectosWhatsApp(Boolean(res.settings.asistenteProspectosWhatsApp));
-      if (res.settings.numerosEquipo && res.settings.numerosEquipo.length > 0) {
-        setNumerosEquipo(res.settings.numerosEquipo);
+    try {
+      setLoading(true);
+      const [res, budgetCfg, ajustesRedes] = await Promise.all([
+        getSettingsAsistenteAction().catch(() => ({ success: false, settings: null, reglas: [] })),
+        getBudgetDisplaySettings().catch(() => null),
+        getAjustesRespuestasAction().catch(() => null),
+      ]);
+      if (budgetCfg) {
+        setBudgetSettingsCache(budgetCfg);
+        setWebAssistantEnabled(Boolean(budgetCfg.virtualAssistantEnabled));
       }
-      if (res.settings.asistentesAreas) {
-        setAreas(res.settings.asistentesAreas as any);
+      const mensajesDirectosGuardado =
+        ajustesRedes && 'mensajesDirectos' in ajustesRedes ? ajustesRedes.mensajesDirectos : undefined;
+      if (typeof mensajesDirectosGuardado === 'boolean') {
+        setMensajesDirectosRedes(mensajesDirectosGuardado);
       }
-      setReglas(res.reglas || []);
+      if (res && res.success && res.settings) {
+        setSettings(res.settings as any);
+        setAvisoCelular(res.settings.avisoCelularHabilitado ?? true);
+        setWhatsappDuenio(res.settings.whatsappDuenioHabilitado ?? false);
+        setNumeroDuenio(res.settings.numeroDuenio || AK_WHATSAPP_NUMBER);
+        setHoraInicioNoMolestar(res.settings.horarioNoMolestarInicio ?? 23);
+        setHoraFinNoMolestar(res.settings.horarioNoMolestarFin ?? 8);
+        setResponderConVoz(res.settings.responderConVoz ?? false);
+        setVozSeleccionada(
+          VOCES_IA_DISPONIBLES.some((v) => v.id === res.settings.vozSeleccionada) ? res.settings.vozSeleccionada! : 'Kore',
+        );
+        setVozGeminiActiva(res.settings.vozGeminiActiva !== false);
+        setVozTelefonoActiva(res.settings.vozTelefonoActiva !== false);
+        setVozEnVivoActiva(res.settings.vozEnVivoActiva !== false);
+        setVozEnVivoMinutos(res.settings.vozEnVivoMinutosPorDia ?? 10);
+        setAsistenteProspectosWhatsApp(Boolean(res.settings.asistenteProspectosWhatsApp));
+        if (res.settings.numerosEquipo && res.settings.numerosEquipo.length > 0) {
+          setNumerosEquipo(res.settings.numerosEquipo);
+        }
+        if (res.settings.asistentesAreas) {
+          setAreas(res.settings.asistentesAreas as any);
+        }
+        setReglas(res.reglas || []);
+      }
+    } catch (e) {
+      console.warn('[AsistenteSettings] Error al cargar:', e);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {

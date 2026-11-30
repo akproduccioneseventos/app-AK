@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { NOMBRE_DE_LA_EMPRESA, tituloQueSirve } from '@/lib/seo/titulo-de-la-portada';
 import { cache, Suspense } from "react";
 import { LandingNav } from "@/components/landing/LandingNav";
@@ -70,7 +71,7 @@ const SITE_URL = "https://akproducciones.uy";
 const WHATSAPP_LOCAL = `0${AK_WHATSAPP_PARA_MOSTRAR.replace('+598 ', '')}`;
 
 const DEFAULT_SEO_TITLE =
-  "AK Producciones: wedding planner, organizador de bodas y fiestas de 15 en Salto";
+  "AK Producciones: bodas, 15 años y fiestas en Salto";
 const DEFAULT_SEO_DESCRIPTION = `Wedding planner y organizador de bodas en Salto, Uruguay. También fiestas de 15 años, cumpleaños y eventos en el Salón de Fiestas Club Uruguay. Cotizá por WhatsApp ${WHATSAPP_LOCAL}.`;
 const DEFAULT_OG_IMAGE = "/media/catalogo-servicios/salon-discoteca-ak-01.jpeg";
 const getCachedLandingSettings = cache(getLandingSettings);
@@ -705,7 +706,7 @@ export default async function HomePage() {
   // prospecto pone al día lo que esté vencido de forma diferida en microtarea para no bloquear el primer byte de HTML.
   if (typeof setTimeout === "function") {
     setTimeout(() => {
-      ponerAlDiaAlEntrar(new Date(), "visita").catch(() => null);
+      ponerAlDiaAlEntrar(new Date(), "visita", { soloLasQueNoMandan: true }).catch(() => null);
     }, 2000);
   }
 
@@ -744,7 +745,7 @@ export default async function HomePage() {
       {
         "@type": "EventPlanner",
         name: "AK Producciones",
-        image: defaultFotos.slice(0, 3).map((f) => f.url),
+        image: defaultFotos.slice(0, 3).map((f) => f.url.startsWith('/') ? `https://akproducciones.uy${f.url}` : f.url),
         telephone: AK_WHATSAPP_PARA_MOSTRAR,
         address: {
           "@type": "PostalAddress",
@@ -891,6 +892,25 @@ export default async function HomePage() {
         }
         footer={
           <>
+            <div className="border-t border-zinc-800 bg-zinc-950 px-4 py-8 text-zinc-300">
+              <div className="mx-auto max-w-7xl">
+                <h3 className="text-sm font-black uppercase tracking-widest text-red-500 mb-4">Elegí tu fiesta y servicios en Salto</h3>
+                <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                  <Link href="/bodas" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Bodas</Link>
+                  <Link href="/quinceaneras" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">15 Años</Link>
+                  <Link href="/cumpleanos" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Cumpleaños</Link>
+                  <Link href="/club-uruguay" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Salón Club Uruguay</Link>
+                  <Link href="/blog" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Blog</Link>
+                  <Link href="/fotocabina-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Fotocabina Salto</Link>
+                  <Link href="/plataforma-360-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Plataforma 360 Salto</Link>
+                  <Link href="/dj-e-iluminacion-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">DJ e Iluminación Salto</Link>
+                  <Link href="/barra-de-tragos-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Barra de Tragos Salto</Link>
+                  <Link href="/catering-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Catering Salto</Link>
+                  <Link href="/decoracion-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Decoración Salto</Link>
+                  <Link href="/salon-de-fiestas-salto" className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 hover:border-red-500 hover:text-white transition">Salón de Fiestas Salto</Link>
+                </div>
+              </div>
+            </div>
             <div className="border-t border-white/10 bg-zinc-950 px-4 py-4 text-center">
               <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 text-sm text-zinc-200 sm:flex-row">
                 <span className="font-semibold">Bajá la app de AK</span>

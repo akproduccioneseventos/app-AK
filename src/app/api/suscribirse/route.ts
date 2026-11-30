@@ -28,6 +28,7 @@ export async function POST(request: Request) {
   }
 
   let email = '';
+  let nombre: string | undefined = undefined;
   let consentimiento = false;
 
   const contentType = request.headers.get('content-type') || '';
@@ -36,10 +37,13 @@ export async function POST(request: Request) {
     if (contentType.includes('application/json')) {
       const body = (await request.json()) as Record<string, unknown>;
       email = typeof body?.email === 'string' ? body.email : '';
+      nombre = typeof body?.nombre === 'string' ? body.nombre : undefined;
       consentimiento = parseConsentimiento(body?.consentimiento ?? body?.acepta);
     } else {
       const formData = await request.formData();
       email = String(formData.get('email') || '');
+      const nForm = formData.get('nombre');
+      nombre = nForm !== null ? String(nForm) : undefined;
       consentimiento = parseConsentimiento(
         formData.get('consentimiento') ?? formData.get('acepta'),
       );
@@ -51,7 +55,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const resultado = await registrarSuscriptorBlog({ email, consentimiento });
+  const resultado = await registrarSuscriptorBlog({ email, consentimiento, nombre });
   return NextResponse.json(
     { success: resultado.success, message: resultado.message },
     { status: resultado.success ? 200 : 400 },

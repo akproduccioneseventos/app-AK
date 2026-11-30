@@ -1024,20 +1024,10 @@ export async function consultarAsistenteAK(params: {
     const cobradorConfig = config.find(a => a.id === 'cobrador');
     const objetivos = cobradorConfig?.objetivos || [];
 
-    const canUseAI = await hayPresupuestoParaIA().catch(() => false);
-    if (!canUseAI) {
-      return {
-        success: true,
-        agenteAtendio: 'Contador',
-        respuesta: 'Revisión contable: ' + String.fromCharCode(36) + ' al día.',
-      };
-    }
-
-    await registrarConsumoIA('asistente-dot-contador');
     return {
       success: true,
       agenteAtendio: 'Contador',
-      respuesta: 'Monitoreo contable al día (' + String.fromCharCode(36) + ' al día). Objetivos monitoreados: ' + objetivos.join(', ') + '.',
+      respuesta: 'Revisión contable: ' + String.fromCharCode(36) + ' al día. Objetivos monitoreados: ' + objetivos.join(', ') + '.',
     };
   }
 

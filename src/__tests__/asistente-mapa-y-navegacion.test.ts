@@ -45,6 +45,7 @@ describe('Bloque 1 — Asistente de IA: Mapa y Control de Navegación', () => {
     expect(CUANTAS_PANTALLAS).toBeGreaterThan(100);
     // 186: orden 327: página de enlaces de la biografía (/enlaces).
     // 155: orden 331: consolidación de simulador, planificador (28 -> 5) y estaciones (151 pantallas reales).
-    expect(CUANTAS_PANTALLAS).toBeLessThanOrEqual(155);
+    // 163: orden 380 bloque 5: 7 páginas de servicio en Salto + página propia /catalogo.
+    expect(CUANTAS_PANTALLAS).toBeLessThanOrEqual(163);
   });
 });

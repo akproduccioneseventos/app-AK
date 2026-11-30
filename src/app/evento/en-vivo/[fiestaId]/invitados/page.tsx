@@ -73,14 +73,22 @@ export default function InvitadosPage() {
   const [sendingCrm, setSendingCrm] = useState(false);
   const [crmSuccess, setCrmSuccess] = useState(false);
 
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   const fetchData = useCallback(async () => {
-    const [fiesta, eventoData] = await Promise.all([
-      getPublicGuestEvent(fiestaId),
-      getEventoEnVivoData(fiestaId),
-    ]);
-    if (fiesta) setFiestaName(fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento');
-    setData(eventoData);
-    setLoading(false);
+    try {
+      setErrorMsg(null);
+      const [fiesta, eventoData] = await Promise.all([
+        getPublicGuestEvent(fiestaId),
+        getEventoEnVivoData(fiestaId),
+      ]);
+      if (fiesta) setFiestaName(fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento');
+      setData(eventoData);
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Error al cargar los datos en vivo');
+    } finally {
+      setLoading(false);
+    }
   }, [fiestaId]);
 
   useEffect(() => {
@@ -256,6 +264,24 @@ export default function InvitadosPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-purple-950 to-slate-950">
         <Loader2 className="w-10 h-10 animate-spin text-purple-400" />
+      </div>
+    );
+  }
+
+  if (errorMsg) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-purple-950 to-slate-950 text-white p-4">
+        <Card className="bg-purple-900/40 border-purple-800 max-w-md w-full">
+          <CardHeader>
+            <CardTitle className="text-red-400 text-lg">Error al cargar la fiesta</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-purple-200">{errorMsg}</p>
+            <Button onClick={fetchData} className="w-full bg-purple-600 hover:bg-purple-500">
+              Reintentar
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }

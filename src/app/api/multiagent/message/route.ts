@@ -162,9 +162,7 @@ export async function POST(request: NextRequest) {
     sessionId: typeof body?.sessionId === 'string' ? body.sessionId : undefined,
   });
 
-  if (result.success) {
-    await registrarConsumoIA('multiagente');
-  }
+  if (result.success) { await registrarConsumoIA('multiagente'); }
 
   return NextResponse.json(result);
 }
