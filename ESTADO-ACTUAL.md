@@ -1,12 +1,9 @@
-# Estado actual — 27 de noviembre de 2026
+# Estado actual — 30 de noviembre de 2026
 
-## Publicado
-- #1474 (336–342 + robot sembrado) y #1476 (343–345, auditoría profunda 24/11, Club Uruguay $19.990 y Orden 350 en `main`).
-- `origin/main` trajo órdenes 367 a 376 (vueltas 12–21 de seis especialistas), ya incorporadas en `gemini/orden-346`.
-
-## Rama actual (`gemini/orden-346`) — PR #1475 abierta (sin fusionar)
-- **Incorporada revisión de Claude (`origin/claude/app-debug-stabilize-m70e6z`)** y completada **Orden 377**:
-  * Robot insumos/activos: sembrado de `ing-harina` y `lc_psitio` en `tests/robot/sembrar.ts`, texto `"Guardando..."` en ambos editores, permanencia en `activos-fijos/[id]/editar`, prueba aislada `src/__tests__/el-insumo-y-el-activo-guardan.test.ts`.
-  * E2E: `el-simulador-respeta-el-tipo-de-fiesta.spec.ts` en verde; Touchpix conserva `"con efecto local, la IA no respondió"` también en espera de aprobación y `89-ia-no-frena-la-fila.spec.ts` limpia rutas al cerrar contexto.
-- **Arreglo publicación automática del blog (`src/__tests__/el-blog-publica-solo.test.ts`):** `/public/blog`, `/public/blog/[slug]` y `/sitemap.xml` en `force-dynamic`, aislamiento de `includeInstagram: false` en cron/al-entrar/acciones de blog, `seoSucceeded` sin falsos negativos, alineación a 48h sin pisar `ultimaCorrida.blog` cuando no publicó nota.
-- **Estado PR #1475 (`gemini/orden-346`):** órdenes **346–350, 355–377** + arreglo de blog automático listos y verificados. **Gemini no mergea:** lista para que **Claude** revise y fusione.
+## Rama actual: `gemini/ak-editor-aftershoot-y-video` (desde `main`, PR nueva sin fusionar)
+- Pedido del dueño: salir de la suscripción de Aftershoot usando Lightroom 16 + el editor propio, y que el editor haga también el video.
+- **Hecho:** fotos en subcarpetas, estilo AK real, aprender estilo desde carpetas `.xmp`, preset Personas para Lightroom 16, no pisar recortes, quemadas en ráfaga, Modo Automático (fotos + video + XML Filmora), aviso si falta FFmpeg.
+- **Límite honesto:** el borrado automático de pelos/granitos de Aftershoot no se replica; el retoque de piel va por máscara de Personas en Lightroom 16.
+- **Pendiente del dueño (más tarde):** prueba real con 50 fotos de una fiesta, abrirlas en Lightroom 16 y comparar contra Aftershoot. Instalar FFmpeg (`winget install Gyan.FFmpeg`) para el video.
+- Claude revisa y fusiona. No fusionar sin los controles.
+- Otra sesión trabaja en `gemini/orden-379-380-auditoria-30-11` (órdenes 379/380 y 378): no tocar.
