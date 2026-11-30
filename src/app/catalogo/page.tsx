@@ -8,7 +8,7 @@ import { buildAkWhatsAppUrl } from '@/lib/public-contact';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Catálogo de Servicios para Fiestas en Salto | AK Producciones',
+  title: 'Catálogo de Servicios para Fiestas en Salto',
   description: 'Descubrí todos los servicios de AK Producciones en Salto: salón Club Uruguay, catering, DJ, iluminación, barra de tragos, fotocabina y plataforma 360.',
   alternates: {
     canonical: 'https://akproducciones.uy/catalogo',

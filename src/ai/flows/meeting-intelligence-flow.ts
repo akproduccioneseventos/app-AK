@@ -1,7 +1,6 @@
 import 'server-only';
 
 import { ai, ejecutarPromptConFallback, geminiModel } from '@/ai/genkit';
-import { REGLAS_INMUTABLES_IA } from '@/ai/cerebro';
 import { z } from 'genkit';
 
 const MeetingIntelligenceInputSchema = z.object({
@@ -35,9 +34,6 @@ const meetingIntelligencePrompt = ai.definePrompt({
   input: { schema: MeetingIntelligenceInputSchema },
   output: { schema: MeetingIntelligenceOutputSchema },
   prompt: `Sos el agente de fiesta de AK Producciones. Tu trabajo es convertir una reunion real con cliente en un acta util, simple y accionable.
-
-REGLAS INMUTABLES DEL NEGOCIO:
-${REGLAS_INMUTABLES_IA.map((r) => `- ${r}`).join('\n')}
 
 Reglas:
 - Escribi en espanol claro de Uruguay, sin lenguaje tecnico.

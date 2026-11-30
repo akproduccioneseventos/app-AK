@@ -121,6 +121,7 @@ export default function ServiceSaltoLandingPage({ config }: Props) {
             {config.faqs.map((faq, index) => (
               <div key={index} className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6">
                 <h3 className="text-lg font-semibold text-white mb-2">{faq.question}</h3>
+                {/* no pasa nada si falla: las respuestas de salto-service-pages.ts son textos fijos, sin marcadores {X}. */}
                 <p className="text-slate-300 text-sm leading-relaxed">{faq.answer}</p>
               </div>
             ))}
