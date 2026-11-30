@@ -447,7 +447,8 @@ export async function registerBookingDeposit(data: {
     const fiesta = await readData<any>(`fiestas/${data.fiestaId}.json`, null);
     if (!fiesta) throw new Error('Fiesta no encontrada.');
 
-    const paymentDay = hoyEnUruguay();
+    // El día que eligió quien anota la seña, en hora de Uruguay (no siempre hoy).
+    const paymentDay = hoyEnUruguay(new Date(data.date));
     const paymentReference = [
       'Seña registrada',
       data.fiestaId,

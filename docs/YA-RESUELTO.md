@@ -2,6 +2,16 @@
 
 
 
+## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
+
+- **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.
+- **La seña se anotaba siempre con la fecha de hoy**, aunque se eligiera otra en el formulario. Ahora usa el día elegido, en hora de Uruguay.
+
+```comprobar
+prueba: src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
+usa: hoyEnUruguay(new Date(data.date)) en src/app/actions/invoices.ts
+```
+
 ## 27/11/2026 - Orden 378 (web pública, /blog, feeds y suscripción) + diseño y neuroventas (Rama `gemini/orden-346`)
 
 - **Una sola URL de blog (`/blog` y `/blog/[slug]`), sitemap y robots**:
