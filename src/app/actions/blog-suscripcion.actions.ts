@@ -197,6 +197,7 @@ export async function enviarNotaASuscriptoresManual(
 
     try {
       await sendGoogleGmailMessage(freshCompany, suscriptor.email, subject, html);
+      // no pasa nada si falla: el mail ya salió; sin la marca, a lo sumo vuelve la misma nota el mes siguiente.
       await marcarNotaEnviadaASuscriptor(suscriptor.email, post.slug).catch(() => {});
       enviados += 1;
     } catch {

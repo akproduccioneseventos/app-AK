@@ -259,6 +259,7 @@ export async function registrarSuscriptorBlog({
               lista[idx] = { ...lista[idx], bienvenidaEnviadaAt: ahoraIso };
             }
             return lista;
+          // no pasa nada si falla: la bienvenida ya salió; la marca sólo evita repetirla.
           }).catch(() => {});
         }
       }

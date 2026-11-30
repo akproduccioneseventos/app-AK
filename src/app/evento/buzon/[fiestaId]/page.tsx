@@ -1265,6 +1265,7 @@ export default function GuestBuzonPage() {
           </p>
         </div>
         <div className="flex flex-wrap justify-end gap-2 items-center">
+          {/* no pasa nada si falla: es el botón "Cambiar de estación" del operador, que entra con su sesión, no un enlace de invitado. */}
           <Link href={`/evento/hub/${fiestaId}`} className="text-xs font-bold text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1.5 rounded-lg border border-amber-500/30">
             Cambiar de estación
           </Link>

@@ -798,6 +798,7 @@ export async function pedirVoz({
       }
 
       if (!hayReservaFn && typeof registrarConsumoIA === 'function') {
+        // no pasa nada si falla: el audio ya está; si no se anota el consumo, sólo se cuenta de menos una voz.
         await registrarConsumoIA(quien).catch(() => {});
       }
       return pcmAWav(Buffer.from(audio, 'base64'));

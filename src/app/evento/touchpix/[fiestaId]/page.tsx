@@ -1661,6 +1661,7 @@ export default function TouchpixPage() {
           )}
           {role === 'operator' && (
             <button
+              /* no pasa nada si falla: botón del operador (no del invitado), que vuelve a su hub con su sesión. */
               onClick={() => router.push(`/evento/hub/${fiestaId}`)}
               className="px-3 py-1.5 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-full text-slate-200 text-xs font-bold hover:bg-white/20 transition flex items-center gap-1.5"
             >
