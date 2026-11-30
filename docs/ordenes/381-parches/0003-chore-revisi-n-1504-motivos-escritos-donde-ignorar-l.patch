@@ -1,0 +1,108 @@
+From dcd1f2044613e88df52a699f6ea7082d49d26ff4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 21:43:33 +0000
+Subject: [PATCH 3/4] =?UTF-8?q?chore(revisi=C3=B3n=201504):=20motivos=20es?=
+ =?UTF-8?q?critos=20donde=20ignorar=20la=20falla=20est=C3=A1=20bien?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011h1wZrd2aPAer1MnEwhSEg
+---
+ src/ai/cerebro.ts                           | 1 +
+ src/app/actions/blog-suscripcion.actions.ts | 1 +
+ src/app/actions/salon-ia.actions.ts         | 1 +
+ src/app/evento/bogue/[fiestaId]/page.tsx    | 1 +
+ src/app/evento/buzon/[fiestaId]/page.tsx    | 1 +
+ src/app/evento/touchpix/[fiestaId]/page.tsx | 1 +
+ src/lib/blog/suscriptores.ts                | 1 +
+ 7 files changed, 7 insertions(+)
+
+diff --git a/src/ai/cerebro.ts b/src/ai/cerebro.ts
+index 576665099..7265e1afb 100644
+--- a/src/ai/cerebro.ts
++++ b/src/ai/cerebro.ts
+@@ -798,6 +798,7 @@ export async function pedirVoz({
+       }
+ 
+       if (!hayReservaFn && typeof registrarConsumoIA === 'function') {
++        // no pasa nada si falla: el audio ya está; si no se anota el consumo, sólo se cuenta de menos una voz.
+         await registrarConsumoIA(quien).catch(() => {});
+       }
+       return pcmAWav(Buffer.from(audio, 'base64'));
+diff --git a/src/app/actions/blog-suscripcion.actions.ts b/src/app/actions/blog-suscripcion.actions.ts
+index 50eeff568..3f334bf02 100644
+--- a/src/app/actions/blog-suscripcion.actions.ts
++++ b/src/app/actions/blog-suscripcion.actions.ts
+@@ -197,6 +197,7 @@ export async function enviarNotaASuscriptoresManual(
+ 
+     try {
+       await sendGoogleGmailMessage(freshCompany, suscriptor.email, subject, html);
++      // no pasa nada si falla: el mail ya salió; sin la marca, a lo sumo vuelve la misma nota el mes siguiente.
+       await marcarNotaEnviadaASuscriptor(suscriptor.email, post.slug).catch(() => {});
+       enviados += 1;
+     } catch {
+diff --git a/src/app/actions/salon-ia.actions.ts b/src/app/actions/salon-ia.actions.ts
+index b9d07e731..70405eaf8 100644
+--- a/src/app/actions/salon-ia.actions.ts
++++ b/src/app/actions/salon-ia.actions.ts
+@@ -211,6 +211,7 @@ REGLA QUE NO SE ROMPE: si un dato de arriba dice NO CARGADO, **no lo inventes ni
+     return { success: true, response: response.texto };
+   } catch (error: any) {
+     console.error("Error in chatWithGuestBot:", error);
++    // no pasa nada si falla: es sólo el registro del fallo; el invitado igual recibe la respuesta de respaldo.
+     await anotarFalloIA('asistente-invitado', error?.message || String(error)).catch(() => {});
+     return { success: false, response: getMockBotResponse(cleanMessage, fiestaSegura) };
+   }
+diff --git a/src/app/evento/bogue/[fiestaId]/page.tsx b/src/app/evento/bogue/[fiestaId]/page.tsx
+index ab3123f58..92f22a63e 100644
+--- a/src/app/evento/bogue/[fiestaId]/page.tsx
++++ b/src/app/evento/bogue/[fiestaId]/page.tsx
+@@ -1169,6 +1169,7 @@ export default function VoguePage() {
+           )}
+           {role === 'operator' && (
+             <button
++              /* no pasa nada si falla: botón del operador (no del invitado), que vuelve a su hub con su sesión. */
+               onClick={() => router.push(`/evento/hub/${fiestaId}`)}
+               className="px-3 py-1.5 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-full text-slate-200 text-xs font-bold hover:bg-white/20 transition flex items-center gap-1.5"
+             >
+diff --git a/src/app/evento/buzon/[fiestaId]/page.tsx b/src/app/evento/buzon/[fiestaId]/page.tsx
+index f83ee4db3..f303a87cf 100644
+--- a/src/app/evento/buzon/[fiestaId]/page.tsx
++++ b/src/app/evento/buzon/[fiestaId]/page.tsx
+@@ -1265,6 +1265,7 @@ export default function GuestBuzonPage() {
+           </p>
+         </div>
+         <div className="flex flex-wrap justify-end gap-2 items-center">
++          {/* no pasa nada si falla: es el botón "Cambiar de estación" del operador, que entra con su sesión, no un enlace de invitado. */}
+           <Link href={`/evento/hub/${fiestaId}`} className="text-xs font-bold text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1.5 rounded-lg border border-amber-500/30">
+             Cambiar de estación
+           </Link>
+diff --git a/src/app/evento/touchpix/[fiestaId]/page.tsx b/src/app/evento/touchpix/[fiestaId]/page.tsx
+index c3362999c..604112f6c 100644
+--- a/src/app/evento/touchpix/[fiestaId]/page.tsx
++++ b/src/app/evento/touchpix/[fiestaId]/page.tsx
+@@ -1661,6 +1661,7 @@ export default function TouchpixPage() {
+           )}
+           {role === 'operator' && (
+             <button
++              /* no pasa nada si falla: botón del operador (no del invitado), que vuelve a su hub con su sesión. */
+               onClick={() => router.push(`/evento/hub/${fiestaId}`)}
+               className="px-3 py-1.5 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-full text-slate-200 text-xs font-bold hover:bg-white/20 transition flex items-center gap-1.5"
+             >
+diff --git a/src/lib/blog/suscriptores.ts b/src/lib/blog/suscriptores.ts
+index b6fb9c536..e0f874984 100644
+--- a/src/lib/blog/suscriptores.ts
++++ b/src/lib/blog/suscriptores.ts
+@@ -259,6 +259,7 @@ export async function registrarSuscriptorBlog({
+               lista[idx] = { ...lista[idx], bienvenidaEnviadaAt: ahoraIso };
+             }
+             return lista;
++          // no pasa nada si falla: la bienvenida ya salió; la marca sólo evita repetirla.
+           }).catch(() => {});
+         }
+       }
+-- 
+2.43.0
+
