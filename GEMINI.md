@@ -88,6 +88,9 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
       (sólo enlaces) y arreglá /bodas según el informe del 28/11.
   31. **Orden 380 (`docs/ordenes/380-gemini-seo-28-11.md`), junto con la 379:** robots.txt, 404 de verdad, indexación de
       /bodas y /quinceaneras, y velocidad en el celular.
+  32. **Orden 381 (`docs/ordenes/381-gemini-la-1504-vuelve-con-14-pantallas-rotas.md`), AHORA Y PRIMERO (30/11):** tu
+      propuesta 1504 vuelve. Seguí en tu rama `gemini/orden-379-380-auditoria-30-11`, aplicá los parches de Claude
+      (`git am docs/ordenes/381-parches/*.patch`) y poné en verde las 14 pruebas de pantalla que nombra la orden.
   - **Y de ahora en más, cada orden nueva que salga del robot (351 en adelante) aparece en esta lista: hacela en la
     misma propuesta.**
   - Si una se traba, entregá las otras en la misma propuesta y avisá cuál faltó y por qué.
