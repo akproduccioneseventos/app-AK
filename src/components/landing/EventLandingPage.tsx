@@ -521,7 +521,7 @@ export function EventLandingPage({
                   href={simulatorHref}
                   className={`inline-flex min-w-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition-colors ${theme.primaryBtn}`}
                 >
-                  <span className="truncate">Simular mi fiesta</span>
+                  <span className="truncate">Armar mi presupuesto</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <a
@@ -531,7 +531,7 @@ export function EventLandingPage({
                   className="inline-flex min-w-0 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-bold text-zinc-800 transition-colors hover:bg-zinc-50"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <span className="truncate">Consultar por WhatsApp</span>
+                  <span className="truncate">Hablar por WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -1055,19 +1055,19 @@ export function EventLandingPage({
         <div className="mx-auto flex max-w-md items-center gap-2">
           <Link
             href={simulatorHref}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-red-700 px-3 py-2.5 text-xs font-bold text-white shadow-md active:bg-red-800"
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-red-700 px-2.5 py-2.5 text-[11px] font-bold text-white shadow-md active:bg-red-800"
           >
-            <span className="truncate">Armar presupuesto</span>
+            <span className="truncate">Armar mi presupuesto</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white shadow-md active:bg-emerald-700"
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-2.5 text-[11px] font-bold text-white shadow-md active:bg-emerald-700"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">WhatsApp</span>
+            <span className="truncate">Hablar por WhatsApp</span>
           </a>
         </div>
       </div>
