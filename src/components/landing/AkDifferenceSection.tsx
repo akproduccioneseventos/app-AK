@@ -36,7 +36,7 @@ export function AkDifferenceSection({
   imageAlt = 'Equipo de organización AK Producciones',
   isIllustrativeImage = false,
   eyebrow = 'Descanso mental y control',
-  title = 'Vos disfrutás el abrazo. Nosotros sostenemos toda la noche.',
+  title = 'Vos disfrutás la fiesta. Nosotros coordinamos los detalles.',
   subtitle = 'El verdadero valor de una fiesta completa es llegar sin cansancio ni pendientes. Dejás atrás el estrés de coordinar servicios sueltos para vivir tu celebración presente.',
 }: AkDifferenceSectionProps = {}) {
   const reduceMotion = useReducedMotion();

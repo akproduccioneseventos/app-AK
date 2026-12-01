@@ -152,7 +152,7 @@ export function CTASection({
 
         {/* CTAs con micro-interacciones */}
         <motion.div {...reveal} className="flex flex-col items-center justify-center gap-4">
-          <div className="flex w-full max-w-2xl flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
+          <div className="flex w-full max-w-4xl flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <motion.div
               whileHover={reduceMotion ? undefined : { scale: 1.03, y: -2 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
@@ -167,7 +167,7 @@ export function CTASection({
                   'shadow-2xl shadow-red-950/60 transition-all'
                 )}
               >
-                <span className="truncate">Armar mi propuesta sin compromiso</span>
+                <span>Armar mi propuesta sin compromiso</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </motion.div>
@@ -186,11 +186,11 @@ export function CTASection({
               )}
             >
               <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">Coordinar una entrevista gratuita</span>
+              <span>Coordinar una entrevista gratuita</span>
             </motion.button>
           </div>
 
-          <div className="flex w-full max-w-2xl flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
+          <div className="flex w-full max-w-4xl flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <motion.a
               href={waHref}
               target="_blank"
@@ -206,7 +206,7 @@ export function CTASection({
               )}
             >
               <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{ctaLabel}</span>
+              <span>{ctaLabel}</span>
             </motion.a>
             <motion.a
               href={`tel:${whatsappNumber.replace(/[\s-]/g, '').replace(/^([^+])/, '+$1')}`}

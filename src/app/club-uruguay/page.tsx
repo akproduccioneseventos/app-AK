@@ -83,15 +83,6 @@ const CLUB_URUGUAY_FAQS = [
     answer:
       'La capacidad es de 50 a 250 personas según el montaje, Uruguay 754: hasta ~250 personas en el salón principal y hasta ~50 en el espacio íntimo, sujetas a la distribución de mesas, pista de baile y livings. Son espacios independientes, no un aforo acumulativo de 300 invitados.',
   },
-  {
-    question: '¿Se pueden hacer bodas, fiestas de 15 años y cumpleaños en el Club Uruguay?',
-    answer:
-      'Sí. En Club Uruguay (50 a 250 personas según el montaje, Uruguay 754) organizamos bodas, fiestas de 15 años, cumpleaños sociales, celebraciones familiares y eventos empresariales con coordinación integral de AK Producciones.',
-  },
-  {
-    question: '¿Cómo se pide presupuesto para una fiesta en Club Uruguay?',
-    answer: `Podés estimar tu presupuesto en el simulador online eligiendo Salón Club Uruguay o escribirnos por WhatsApp al ${WHATSAPP_LOCAL} para recibir una propuesta detallada en pesos uruguayos.`,
-  },
 ];
 
 async function getSalonesWithoutBlockingSale() {

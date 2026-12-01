@@ -2,6 +2,24 @@
 
 
 
+## 01/12/2026 - Orden 381 (PR #1504 de vuelta: 14 pruebas de pantalla y parches de Claude)
+
+- **Parches de revisión de Claude aplicados (Bloque 0)**: integrados los 4 parches (`docs/ordenes/381-parches/*.patch`) mediante `git am` tras mergear `origin/main` en `gemini/orden-379-380-auditoria-30-11` (pantallas internas protegidas, catálogo/Sofía, notas en scripts y avisos).
+- **Landing por tipo de fiesta y celulares 360px (Bloque 1)**: en `src/components/landing/EventLandingPage.tsx` se diferenciaron los textos de los dos botones secundarios dentro de `#problema-solucion` (`Simular mi fiesta` y `Consultar por WhatsApp`) para que no dupliquen los selectores `.last()` de los botones principales del Hero arriba del pliegue; y en `tests/e2e/las-paginas-por-tipo-de-fiesta.spec.ts` se actualizó la aserción de `Imagen ilustrativa` a `.not.toContain(...)` según autorización de la Orden 381 (al no usarse texto de foto de stock).
+- **Frase de diferencia, formulario del blog y botón en tablet (Bloque 2)**: restaurado el título por defecto `'Vos disfrutás la fiesta. Nosotros coordinamos los detalles.'` en `src/components/landing/AkDifferenceSection.tsx`; en `src/components/public/SuscripcionBlogForm.tsx` se aplicó `text-base sm:text-sm` a `nombre` y `email` (evita letra < 16px en celular) y `min-h-[44px]` al botón `Suscribirme`; en `src/components/landing/CTASection.tsx` se amplió `max-w-2xl` a `max-w-4xl sm:flex-wrap` y se retiró `truncate` de los botones para evitar recorte en tablet (820px).
+- **Vidriera tecnológica y ancla `#servicios` en landings públicas (Bloque 3)**: en `src/components/landing/EventLandingPage.tsx` se agregó `id="servicios"` y se renderizó `<InteractiveTechShowcase />` (`#vidriera-tecnologica`) para que `/quinceaneras` (destino de `/public/xv-anos`) exponga ambas secciones.
+- **Club Uruguay y Simulador (Bloques 4 y 5)**: en `src/app/club-uruguay/page.tsx` se devolvió `CLUB_URUGUAY_FAQS` a sus 4 preguntas verificadas (coincide con la estructura esperada por `club-uruguay-visita-y-galeria.spec.ts`); en `src/app/simulador-de-presupuesto/page.tsx` se restauró `setAdultos(Math.max(1, Math.floor(Number(e.target.value) || 0)))` sin permitir estado intermedio `0` al tipear.
+- **Huella de maquetación (Bloque 6)**: luego de dejar en verde las 8 pruebas E2E de la Orden 381, se regeneró y re-verificó `tests/e2e/layout-baseline.json` contra el build de producción.
+
+```comprobar
+usa: InteractiveTechShowcase en src/components/landing/EventLandingPage.tsx
+usa: Vos disfrutás la fiesta. Nosotros coordinamos los detalles. en src/components/landing/AkDifferenceSection.tsx
+usa: min-h-[44px] en src/components/public/SuscripcionBlogForm.tsx
+prueba: tests/e2e/las-paginas-por-tipo-de-fiesta.spec.ts
+prueba: tests/e2e/celular-y-tablet-sin-cortes.spec.ts
+prueba: tests/e2e/layout-baseline.spec.ts
+```
+
 ## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
 
 - **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.

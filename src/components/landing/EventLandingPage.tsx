@@ -41,6 +41,7 @@ import { getGaleriaFotosByTipoFiesta } from '@/app/actions/galeria';
 import { getSalonesPublicos } from '@/app/actions/salones';
 import { CURATED_CLUB_URUGUAY_PHOTOS, dedupeSalonPhotos, type SalonPhoto } from '@/lib/salon-helper';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { InteractiveTechShowcase } from '@/components/public/InteractiveTechShowcase';
 import type { GaleriaFoto } from '@/types/galeria';
 import type { Testimonial } from '@/types/feedback';
 import fallbackTestimonials from '@/data/testimonials.json';
@@ -520,7 +521,7 @@ export function EventLandingPage({
                   href={simulatorHref}
                   className={`inline-flex min-w-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition-colors ${theme.primaryBtn}`}
                 >
-                  <span className="truncate">Armar mi presupuesto</span>
+                  <span className="truncate">Simular mi fiesta</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <a
@@ -530,7 +531,7 @@ export function EventLandingPage({
                   className="inline-flex min-w-0 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-bold text-zinc-800 transition-colors hover:bg-zinc-50"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <span className="truncate">Hablar por WhatsApp</span>
+                  <span className="truncate">Consultar por WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -617,7 +618,7 @@ export function EventLandingPage({
           }}
           className="ak-section-slide bg-zinc-50 py-16 sm:py-24"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div id="servicios" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className={`text-sm font-bold uppercase tracking-widest ${theme.badgeText}`}>
                 Todos los servicios en un solo lugar
@@ -840,6 +841,8 @@ export function EventLandingPage({
           featureCards={TECH_HIGHLIGHTS}
           isIllustrativeImage={techImageIsIllustrative}
         />
+
+        <InteractiveTechShowcase />
 
         {/* Salón destacado Club Uruguay */}
         <SalonDestacadoSection

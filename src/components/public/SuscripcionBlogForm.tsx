@@ -114,7 +114,7 @@ export function SuscripcionBlogForm({
           aria-label="Tu nombre opcional"
           disabled={loading}
           className={cn(
-            'w-full rounded-md border px-3 py-2 text-sm outline-none transition focus:ring-2',
+            'w-full rounded-md border px-3 py-2 text-base sm:text-sm outline-none transition focus:ring-2',
             isDark
               ? 'border-white/20 bg-zinc-900 text-white placeholder:text-zinc-400 focus:border-red-500 focus:ring-red-500/30'
               : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-red-700 focus:ring-red-700/20',
@@ -133,7 +133,7 @@ export function SuscripcionBlogForm({
           aria-label="Tu correo electrónico"
           disabled={loading}
           className={cn(
-            'w-full min-w-0 flex-1 rounded-md border px-3 py-2 text-sm outline-none transition focus:ring-2',
+            'w-full min-w-0 flex-1 rounded-md border px-3 py-2 text-base sm:text-sm outline-none transition focus:ring-2',
             isDark
               ? 'border-white/20 bg-zinc-900 text-white placeholder:text-zinc-400 focus:border-red-500 focus:ring-red-500/30'
               : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-red-700 focus:ring-red-700/20',
@@ -142,7 +142,7 @@ export function SuscripcionBlogForm({
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-red-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-600 disabled:opacity-60"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-red-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-600 disabled:opacity-60 min-h-[44px]"
         >
           {loading ? (
             <>

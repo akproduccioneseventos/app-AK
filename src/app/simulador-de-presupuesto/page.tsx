@@ -3306,8 +3306,7 @@ function SimuladorContent() {
                                             type="number"
                                             min={1}
                                             value={adultos || ''}
-                                            onChange={e => { const val = e.target.value; setAdultos(val === '' ? 0 : Number(val)); }}
-                                            onBlur={() => setAdultos(prev => Math.max(1, Math.floor(prev || 1)))}
+                                            onChange={e => setAdultos(Math.max(1, Math.floor(Number(e.target.value) || 0)))}
                                             className="h-12 rounded-xl bg-white text-slate-900 border-slate-200 focus-visible:ring-primary font-bold"
                                         />
                                     </div>
