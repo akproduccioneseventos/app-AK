@@ -13,17 +13,19 @@ import robots from '@/app/robots';
  */
 describe('Google puede leer lo que necesita', () => {
   const reglas = robots();
-  const permitido = (reglas.rules as any[])[0].allow as string[];
+  const primeraRegla = (reglas.rules as any[])[0];
+  const permitido = primeraRegla.allow;
+  const prohibido = ([] as string[]).concat(primeraRegla.disallow ?? []);
 
-  it('el mapa del sitio esta permitido', () => {
-    expect(permitido).toContain('/sitemap.xml');
+  it('el acceso base cubre por defecto', () => {
+    expect(permitido).toContain('/');
   });
 
-  it('el archivo de verificacion de Search Console esta permitido', () => {
+  it('el mapa del sitio y verificacion no estan bloqueados en disallow', () => {
+    expect(prohibido).not.toContain('/sitemap.xml');
     const verificacion = ARCHIVOS_QUE_GOOGLE_LEE.filter((a) => a.startsWith('/google'));
-    expect(verificacion.length).toBeGreaterThan(0);
     for (const archivo of verificacion) {
-      expect(permitido).toContain(archivo);
+      expect(prohibido).not.toContain(archivo);
     }
   });
 

@@ -203,7 +203,7 @@ function DayCell({ day, currentMonth, events, onEventClick, activeDragId }: DayC
     <div
       ref={setNodeRef}
       className={cn(
-        'relative min-h-[80px] sm:min-h-[100px] p-1 border-r border-b last:border-r-0 transition-colors',
+        'relative min-h-[80px] sm:min-h-[100px] p-1 border-r border-b last:border-r-0 transition-colors min-w-0 overflow-hidden',
         !isCurrentMonth && 'bg-muted/30',
         isOver && 'bg-primary/10 ring-1 ring-inset ring-primary'
       )}
@@ -732,7 +732,7 @@ export default function CalendarioInteractivoPage() {
 
                 const dateObj = new Date(appt.fechaHora);
                 const fechaStr = dateObj.toLocaleDateString('es-UY', { weekday: 'short', day: '2-digit', month: 'short' });
-                const horaStr = dateObj.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+                const horaStr = dateObj.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false });
                 const initial = appt.clienteNombre ? appt.clienteNombre.charAt(0).toUpperCase() : 'C';
                 const esPasadaSinCerrar =
                   appt.estado === 'Agendada' && !Number.isNaN(dateObj.getTime()) && dateObj.getTime() < Date.now();
@@ -948,7 +948,7 @@ export default function CalendarioInteractivoPage() {
           </div>
 
           <DialogFooter className="gap-2">
-            <DialogClose asChild><Button variant="outline" className="border-white/20 text-slate-300 hover:text-white hover:bg-white/10">Cancelar</Button></DialogClose>
+            <DialogClose asChild><Button variant="outline" className="border-white/20 text-slate-300 hover:text-white hover:bg-white/10" disabled={isSubmittingCita}>Cancelar</Button></DialogClose>
             <Button onClick={handleCreateCita} disabled={isSubmittingCita} className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black rounded-xl shadow-lg transition-transform active:scale-95">
               {isSubmittingCita
                 ? (citaEnEdicion ? 'Guardando...' : 'Agendando...')

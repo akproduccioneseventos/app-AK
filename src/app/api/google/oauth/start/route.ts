@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   const kind = searchParams.get('kind') === 'employee' ? 'employee' : 'company';
   const employeeId = searchParams.get('employeeId') || undefined;
   const returnTo = searchParams.get('returnTo') || undefined;
-  const publicOrigin = getPublicAppOrigin(origin);
+  const publicOrigin = getPublicAppOrigin(origin, request.headers);
 
   const result = buildGoogleAuthUrl({ kind, employeeId, returnTo, uid: session.user.userId }, publicOrigin);
   if (!result.success) {

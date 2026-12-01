@@ -857,7 +857,7 @@ function VerPresupuestoContent({ params }: { params: { id: string } }) {
   }
 
   return (
-    <div className="bg-gray-100 min-h-screen py-6 print:bg-white print:py-0 print:min-h-0 font-sans">
+    <div className="bg-gray-100 min-h-screen py-6 pb-24 print:bg-white print:py-0 print:min-h-0 font-sans">
         {/* ── QUICK ACTION BAR ────────────────────────────────── */}
         {isOperatorBudgetAccess && avisoMargen && (
           <div className="print:hidden max-w-3xl mx-auto px-4 mb-4">

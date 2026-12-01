@@ -1,6 +1,6 @@
 'use client';
 
-import { getBudgetCollectibleTotal } from '@/lib/budget/financial-guardrails';
+import { hoyEnUruguay } from '@/lib/utils';
 
 import { obtenerIntento, terminarIntento } from '@/lib/intento-de-guardado';
 import React, { useState, useEffect, useCallback } from 'react';
@@ -24,7 +24,7 @@ import { enlaceDeDocumentoDelCliente } from '@/lib/clientes/enlace-documento';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { StatusBadge as InvoiceStatusBadge } from '@/components/status-badge';
-import { isConfirmedClientPayment } from '@/lib/budget/financial-guardrails';
+import { isConfirmedClientPayment, getBudgetCollectibleTotal } from '@/lib/budget/financial-guardrails';
 
 const formatCurrency = (amount?: number, currency: string = 'UYU') => {
   if (amount === undefined || isNaN(amount)) return "N/A";

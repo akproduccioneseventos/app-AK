@@ -203,7 +203,7 @@ export default function ControlPantallaPage() {
     };
   }, [refrescarEstado, refrescarFotos, refrescarLiveStreams]);
 
-  // Ejecutor de acciones con manejo de fallas y rollback
+  // Ejecutor de acciones con manejo de fallas estricto
   const ejecutarAccion = async (
     accion: () => Promise<{ success: boolean; error?: string }>,
     optimista?: () => void,
@@ -217,7 +217,7 @@ export default function ControlPantallaPage() {
       const res = await accion();
       if (!res.success) {
         if (revertir) revertir();
-        setErrorMessage('No llegó a la pantalla. Probá de nuevo');
+        setErrorMessage(res.error || 'No llegó a la pantalla. Probá de nuevo');
       } else {
         await refrescarEstado(true);
       }

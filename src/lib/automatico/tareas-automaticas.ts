@@ -37,6 +37,7 @@ const CRON_ID_A_NOMBRE_ENTRAR: Record<string, string> = {
   'recordar-invitacion-no-abierta': 'recordar_invitacion',
   'recordatorio-a-los-invitados': 'recordatorio_invitados',
   'asistente-proactivo': 'asistente_proactivo',
+  'blog-suscriptores-mensual': 'blog_mensual',
 };
 
 import {
@@ -73,6 +74,18 @@ export const TAREAS_AUTOMATICAS: TareaAutomatica[] = [
     nombre: 'Escribir las notas del blog',
     siNoCorre: 'No se publica ninguna nota nueva, y la web deja de sumar paginas por las que la gente la encuentra.',
     cadaHoras: 48, // 1 nota cada 2 días (alineado con SEO_INTERVAL_MS y al-entrar-a-la-app)
+  },
+  {
+    id: 'blog-suscriptores-mensual',
+    nombre: 'Resumen mensual del blog a suscriptores',
+    siNoCorre: 'Los suscriptores activos no reciben el resumen mensual automático de las nuevas notas del blog.',
+    cadaHoras: 24,
+  },
+  {
+    id: 'avisos-al-cliente',
+    nombre: 'Avisos automáticos al cliente',
+    siNoCorre: 'Los clientes no reciben los avisos programados previos a su evento.',
+    cadaHoras: 24,
   },
   {
     id: 'metricas-de-redes',
@@ -114,12 +127,6 @@ export const TAREAS_AUTOMATICAS: TareaAutomatica[] = [
     id: 'recordatorio-a-los-invitados',
     nombre: 'Recordarle al invitado antes de la fiesta',
     siNoCorre: 'Los invitados confirmados no reciben la dirección, hora ni enlace a su invitación dos días antes ni el día de la fiesta.',
-    cadaHoras: 24,
-  },
-  {
-    id: 'avisos-al-cliente',
-    nombre: 'Preparar avisos de recordatorio al cliente',
-    siNoCorre: 'Los clientes no reciben recordatorios de música, video o menú antes del evento.',
     cadaHoras: 24,
   },
   {
@@ -362,5 +369,3 @@ export async function estadoDelDespertador(ahora: Date = new Date()): Promise<Es
     };
   }
 }
-
-

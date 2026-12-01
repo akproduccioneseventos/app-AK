@@ -14,20 +14,40 @@ export default function BarraStatsPage() {
   const fiestaId = params.fiestaId as string;
   const [dashboard, setDashboard] = useState<BarTechnologyDashboard | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
-      const res = await getBarraTecnologicaDashboard(fiestaId);
-      if (res.success && res.data) {
-        setDashboard(res.data);
+      try {
+        const res = await getBarraTecnologicaDashboard(fiestaId);
+        if (res.success && res.data) {
+          setDashboard(res.data);
+          setLoadError(null);
+        } else {
+          setLoadError(res.error || 'No se pudieron cargar las estadísticas de la barra.');
+        }
+      } catch (err: any) {
+        setLoadError(err?.message || 'Error de conexión al cargar estadísticas.');
+      } finally {
+        setIsLoading(false);
       }
-      setIsLoading(false);
     }
     load();
   }, [fiestaId]);
 
   if (isLoading) {
     return <div className="flex min-h-screen items-center justify-center bg-zinc-950"><Loader2 className="w-10 h-10 animate-spin text-rose-500" /></div>;
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 text-white p-6 text-center space-y-4">
+        <AlertTriangle className="w-12 h-12 text-rose-500" />
+        <h1 className="text-xl font-bold">Error al cargar estadísticas</h1>
+        <p className="text-sm text-zinc-400 max-w-md">{loadError}</p>
+        <button onClick={() => window.location.reload()} className="px-4 py-2 bg-rose-600 rounded-lg text-xs font-bold hover:bg-rose-500">Reintentar</button>
+      </div>
+    );
   }
 
   const orders = dashboard?.orders || [];

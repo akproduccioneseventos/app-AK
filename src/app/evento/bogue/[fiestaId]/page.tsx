@@ -336,6 +336,16 @@ export default function VoguePage() {
       });
     return () => {
       active = false;
+      stopCamera();
+      if (autoResetTimerRef.current) {
+        clearTimeout(autoResetTimerRef.current);
+        autoResetTimerRef.current = null;
+      }
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
     };
   }, [accessToken, fiestaId, loadAttempt]);
 
@@ -1121,7 +1131,7 @@ export default function VoguePage() {
       {flash && <div className="absolute inset-0 bg-white z-50 animate-pulse" />}
 
       {/* HEADER */}
-      <div className="absolute top-0 left-0 right-0 z-20 p-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
+      <div className="absolute top-0 left-0 right-0 z-30 p-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
         <button onClick={() => router.back()} aria-label="Volver" title="Volver" className="rounded-lg bg-white/10 p-2 backdrop-blur-md transition hover:bg-white/20">
           <ArrowLeft className="w-6 h-6" />
         </button>
@@ -1129,18 +1139,19 @@ export default function VoguePage() {
           <h1 className="text-sm font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-fuchsia-500 flex items-center gap-1.5 justify-center">
             <Flame className="w-4 h-4 fill-pink-500" /> Vogue Boomerang
           </h1>
-          {fiesta && <p className="text-xs font-semibold text-zinc-300">{fiesta.eventName}</p>}
+          {fiesta && <p className="text-xs font-semibold text-slate-200">{fiesta.eventName}</p>}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 max-w-[85vw] sm:max-w-none">
           {localStatus === 'idle' && (
             <>
+              <BotonComoFunciona clave="vogue" variant="dark" />
               <button
                 type="button"
                 onClick={() => setVoiceEnabled(!voiceEnabled)}
                 aria-label={voiceEnabled ? 'Desactivar indicaciones por voz' : 'Activar indicaciones por voz'}
                 title={voiceEnabled ? 'Desactivar indicaciones por voz' : 'Activar indicaciones por voz'}
                 className={`p-2 rounded-full backdrop-blur-md transition ${
-                  voiceEnabled ? 'bg-pink-500/20 text-pink-400 border border-pink-500/30' : 'bg-white/10 text-white'
+                  voiceEnabled ? 'bg-pink-500/20 text-pink-300 border border-pink-500/30' : 'bg-white/10 text-white'
                 }`}
               >
                 {voiceEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
@@ -1150,11 +1161,21 @@ export default function VoguePage() {
                 onClick={toggleCamera}
                 aria-label="Cambiar cámara"
                 title="Cambiar cámara"
-                className="rounded-full bg-white/10 p-2 backdrop-blur-md transition hover:bg-white/20 motion-reduce:transition-none"
+                className="rounded-full bg-white/10 p-2 backdrop-blur-md transition hover:bg-white/20 text-white motion-reduce:transition-none"
               >
                 <RefreshCw className="w-5 h-5" />
               </button>
             </>
+          )}
+          {role === 'operator' && (
+            <button
+              /* no pasa nada si falla: botón del operador (no del invitado), que vuelve a su hub con su sesión. */
+              onClick={() => router.push(`/evento/hub/${fiestaId}`)}
+              className="px-3 py-1.5 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-full text-slate-200 text-xs font-bold hover:bg-white/20 transition flex items-center gap-1.5"
+            >
+              <Radio className="w-3.5 h-3.5 text-pink-400 animate-pulse" />
+              <span>Cambiar estación</span>
+            </button>
           )}
         </div>
       </div>
@@ -1206,7 +1227,7 @@ export default function VoguePage() {
 
                 {/* Selector táctil de fondo virtual */}
                 <div className="flex flex-col gap-2 w-full pt-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 text-left">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-200 text-left">
                     Elegí el fondo
                   </p>
                   <div className="grid grid-cols-3 gap-2">
@@ -1216,7 +1237,7 @@ export default function VoguePage() {
                       className={`h-12 rounded-xl text-xs font-black transition border ${
                         fondoVirtual.tipo === 'ninguno'
                           ? 'bg-white text-zinc-950 border-white shadow-lg'
-                          : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                          : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
                       }`}
                     >
                       Sin fondo
@@ -1227,7 +1248,7 @@ export default function VoguePage() {
                       className={`h-12 rounded-xl text-xs font-black transition border ${
                         fondoVirtual.tipo === 'desenfoque'
                           ? 'bg-pink-500 text-white border-pink-500 shadow-lg'
-                          : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                          : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
                       }`}
                     >
                       Fondo borroso
@@ -1244,13 +1265,13 @@ export default function VoguePage() {
                         className={`h-12 rounded-xl text-xs font-black transition border ${
                           fondoVirtual.tipo === 'imagen'
                             ? 'bg-fuchsia-500 text-white border-fuchsia-500 shadow-lg'
-                            : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                            : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
                         }`}
                       >
                         De la fiesta
                       </button>
                     ) : (
-                      <div className="h-12 rounded-xl border border-white/5 bg-white/5 flex items-center justify-center text-[10px] text-zinc-500 font-bold">
+                      <div className="h-12 rounded-xl border border-white/5 bg-white/5 flex items-center justify-center text-[10px] text-slate-400 font-bold">
                         Sin fondo extra
                       </div>
                     )}

@@ -19,8 +19,9 @@ import { getCustomerById } from '@/app/actions/customers';
 import { getPresupuestoById } from '@/app/actions/presupuestos';
 import { getInvoiceById } from '@/app/actions/invoices';
 import { getCompanyInfo, getInvoiceTemplateSettings, getContractTemplate, getBudgetDisplaySettings } from '@/app/actions/settings';
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import { hoyEnUruguay } from '@/lib/utils';
 import { calcularEstadoDeCuenta } from '@/lib/budget/saldo-con-ajuste';
 import { cobrosDelRecibo } from '@/lib/budget/cobros-del-recibo';
 
@@ -51,6 +52,11 @@ const formatCurrency = (amount?: number) => {
 const formatDate = (dateString?: string) => {
   if (!dateString) return '—';
   try {
+    const [a, m, d] = dateString.slice(0, 10).split('-');
+    if (a && m && d) {
+      const fecha = new Date(Number(a), Number(m) - 1, Number(d));
+      return fecha.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
     const date = new Date(dateString);
     const utcDate = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
     return utcDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -62,6 +68,11 @@ const formatDate = (dateString?: string) => {
 const formatDateLong = (dateString?: string) => {
   if (!dateString) return '—';
   try {
+    const [a, m, d] = dateString.slice(0, 10).split('-');
+    if (a && m && d) {
+      const fecha = new Date(Number(a), Number(m) - 1, Number(d));
+      return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
     const date = new Date(dateString);
     const utcDate = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
     return utcDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -162,11 +173,11 @@ function ReciboPagoContent({ fiestaId }: { fiestaId: string | null }) {
       let salonContractText: string | null = null;
       if (includeContrato) {
         const masterTemplate = await getContractTemplate();
-        let text = fiestaData.contratoServicioTexto || masterTemplate;
+        let text = fiestaData.contratoSalonTexto || fiestaData.contratoServicioTexto || masterTemplate;
         // El anexo salía con `{{HITO_30}}`, `{{HITO_50}}` y `{{FECHA_SALDO_TOTAL}}` escritos en el papel: el recibo no
         // calculaba las fechas de la cláusula 3 (auditoría del 18/11/2026, A18-02). Se completan siempre, también en un
         // texto guardado que haya quedado con huecos; un contrato firmado en el portal no se toca.
-        const todayAnexo = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const todayAnexo = hoyEnUruguay();
         const fechasDelContrato = conSinonimos(reemplazosDeFechasDelContrato(
           fiestaData.configuracion.fechaEvento,
           fiestaData.contratoDatos?.fechaFirmaContrato || presupuestoData?.timestamp,
@@ -176,7 +187,7 @@ function ReciboPagoContent({ fiestaId }: { fiestaId: string | null }) {
           text = completarMarcadoresPendientes(text, fechasDelContrato);
         }
         if (!fiestaData.contratoServicioTexto) {
-          const today = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          const today = hoyEnUruguay();
           let seniaValue = '__________________________';
           if (loadedInvoices.length > 0) {
             const firstPayment = loadedInvoices[0]?.payments?.[0];
@@ -313,7 +324,7 @@ function ReciboPagoContent({ fiestaId }: { fiestaId: string | null }) {
     ? `REC-${invoices[0].invoiceNumber}`
     : `REC-${fiestaId?.slice(-6).toUpperCase() ?? '000000'}`;
 
-  const today = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const today = hoyEnUruguay();
 
   const isPaid = saldoPendiente <= 0;
 

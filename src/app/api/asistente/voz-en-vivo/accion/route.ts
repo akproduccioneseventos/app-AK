@@ -7,6 +7,8 @@ import { ejecutarAccionSecretario } from '@/app/actions/multiagent';
 import { mutateGenericJsonArray } from '@/lib/generic-json-store';
 import { getFiestas } from '@/app/actions/fiesta/fiesta.actions';
 import { calculateFiestaPreparationScore } from '@/lib/fiesta/preparation-score';
+import { createNotification } from '@/lib/notifications/create-notification';
+import { anotarFalloIA } from '@/lib/ai/consumo-servidor';
 
 interface IntentoVoz {
   clave: string;
@@ -262,16 +264,35 @@ export async function POST(request: Request) {
         }
 
         case 'anotar_recordatorio': {
+          if (!puede(usuario, PERMISOS.ORGANIZACION)) {
+            return {
+              success: false,
+              error: 'Tu perfil no tiene permiso de ORGANIZACION para anotar recordatorios.',
+            };
+          }
+          const textoRec = argumentos.recordatorio || 'Recordatorio';
+          const fechaRec = argumentos.fechaHora || new Date().toISOString();
           const nuevo = {
             id: `rec_${Date.now()}`,
-            texto: argumentos.recordatorio || 'Recordatorio',
-            fechaHora: argumentos.fechaHora || new Date().toISOString(),
+            texto: textoRec,
+            fechaHora: fechaRec,
             creadoPor: usuario.email,
           };
           await mutateGenericJsonArray<any>('asistente/recordatorios.json', (recs) => [...recs, nuevo]);
+          try {
+            // no-mira-el-resultado: el recordatorio ya se guardó; el aviso es sólo un extra.
+            await createNotification({
+              titulo: 'Nuevo recordatorio por voz',
+              mensaje: textoRec,
+              tipo: 'info',
+              rolDestino: 'admin',
+            });
+          } catch (notifErr) {
+            console.warn('[VozAccion] Error creando notificación real:', notifErr);
+          }
           respuestaEjecucion = {
             success: true,
-            mensaje: `Recordatorio anotado para ${nuevo.fechaHora}.`,
+            mensaje: `Recordatorio anotado para ${fechaRec}.`,
             recordatorio: nuevo,
           };
           break;
@@ -357,6 +378,12 @@ export async function POST(request: Request) {
         }
 
         case 'preparar_borrador_whatsapp': {
+          if (!puede(usuario, PERMISOS.CRM)) {
+            return {
+              success: false,
+              error: 'Tu perfil no tiene permiso de CRM para preparar borradores de WhatsApp.',
+            };
+          }
           const targetName = argumentos.destinatario || argumentos.targetName || 'Cliente';
           const targetPhone = argumentos.telefono || argumentos.targetPhone || '';
           const messageText = argumentos.mensaje || argumentos.messageText || '';
@@ -407,6 +434,7 @@ export async function POST(request: Request) {
         }
       }
     } catch (err: any) {
+      await anotarFalloIA('voz-equipo', err?.message || 'Error desconocido en voz en vivo');
       respuestaEjecucion = {
         success: false,
         error: err.message || 'Error al ejecutar la acción.',

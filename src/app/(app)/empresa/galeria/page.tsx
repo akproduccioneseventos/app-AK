@@ -202,28 +202,31 @@ export default function GaleriaAdminPage() {
         getServiciosEmpresa(),
       ]);
       setFotos(
-        data.fotos
+        (data?.fotos || [])
           .map((f) => ({ ...f, categoria: normalizarCategoriaGaleria(f.categoria) || 'General' }))
           .sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0) || a.orden - b.orden),
       );
       setVideos(
-        data.videos
+        (data?.videos || [])
           .map((v) => ({ ...v, categoria: normalizarCategoriaGaleria(v.categoria) || 'General' }))
           .sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0) || a.orden - b.orden),
       );
       setServiciosCatalogo(
-        [...servicios]
+        [...(servicios || [])]
           .filter((s) => s.tipoItem === 'Servicio' || !s.tipoItem)
           .sort((a, b) => a.nombre.localeCompare(b.nombre)),
       );
       // Extract unique service names and categories from catalog
       const names = Array.from(new Set([
-        ...servicios.map(s => s.nombre),
-        ...servicios.filter(s => s.categoria).map(s => s.categoria!),
+        ...(servicios || []).map(s => s.nombre),
+        ...(servicios || []).filter(s => s.categoria).map(s => s.categoria!),
       ])).sort();
       setServicioNames(names);
-    } catch {
-      toast({ title: 'Error', description: 'No se pudo cargar la galería.', variant: 'destructive' });
+    } catch (err: any) {
+      toast({ title: 'Error de carga', description: err?.message || 'No se pudo cargar la galería del servidor.', variant: 'destructive' });
+      setFotos([]);
+      setVideos([]);
+      setServiciosCatalogo([]);
     } finally {
       setIsLoading(false);
     }

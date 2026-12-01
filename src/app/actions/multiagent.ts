@@ -62,7 +62,7 @@ export async function sendMultiAgentMessage(
   }
 
   try {
-    if (!options?.agentType || options?.agentType === 'central') {
+    if (!options?.agentType || options?.agentType === 'central' || options?.agentType === ('encargado' as any)) {
       const { ejecutarEncargado } = await import('@/lib/multiagent/encargado');
       return await ejecutarEncargado({
         message,
@@ -890,9 +890,10 @@ export async function ejecutarAccionSecretario(input: {
   }
 
   if (accion === 'preparar_mail') {
+    const { AK_WHATSAPP_PARA_MOSTRAR } = await import('@/lib/public-contact');
     const targetEmail = datos.email || datos.recipientEmail || datos.targetEmail || '';
     const targetName = datos.nombre || datos.recipientName || datos.targetName || 'Cliente';
-    const targetPhone = datos.telefono || datos.targetPhone || '098355530';
+    const targetPhone = datos.telefono || datos.targetPhone || AK_WHATSAPP_PARA_MOSTRAR;
     const subject = datos.asunto || datos.subject || 'Información de tu evento';
     const body = datos.cuerpo || datos.body || '';
 

@@ -135,7 +135,7 @@ export default function DJPage() {
               <p className="text-[11px] text-zinc-400 truncate">{eventName}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <BotonComoFunciona clave="pedir-cancion" variant="dark" />
             <button
               onClick={() => setShowPlayed(v => !v)}

@@ -13,12 +13,13 @@ import { metadata as expMetadata } from '@/app/experiencia-ak/page';
 import { metadata as privacidadMetadata } from '@/app/privacidad/page';
 import { metadata as simMetadata } from '@/app/simulador-de-presupuesto/layout';
 import { metadata as simAkMetadata } from '@/app/simulador-ak/layout';
-import { metadata as blogListMetadata } from '@/app/public/blog/page';
+import { metadata as blogListMetadata } from '@/app/blog/page';
 import { metadata as enlacesMetadata } from '@/app/enlaces/page';
 import { getCatalogBySlug } from '@/data/event-catalogs';
 import { blogPosts } from '@/data/blog-posts';
 import { CAMPAIGN_LANDING_MAP } from '@/lib/marketing/campaign-landings';
 import { PROMO_PAGES } from '@/lib/marketing/promo-pages';
+import { SALTO_SERVICES } from '@/lib/marketing/salto-service-pages';
 
 function extraerTituloMetadata(title: unknown): string {
   if (!title) return '';
@@ -45,12 +46,12 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
         ),
       ]).catch(() => defaultLandingSettings);
       return {
-        title: `${tituloQueSirve(settings.seo.title)} | Organización Integral de Eventos en Salto`,
+        title: `${tituloQueSirve(settings.seo.title)} | Fiestas en Salto`,
         description: settings.seo.description || defaultLandingSettings.seo.description || '',
       };
     } catch {
       return {
-        title: `${tituloQueSirve(defaultLandingSettings.seo.title)} | Organización Integral de Eventos en Salto`,
+        title: `${tituloQueSirve(defaultLandingSettings.seo.title)} | Fiestas en Salto`,
         description: defaultLandingSettings.seo.description || '',
       };
     }
@@ -140,7 +141,7 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
     };
   }
 
-  if (ruta === '/public/blog') {
+  if (ruta === '/blog') {
     return {
       title: extraerTituloMetadata(blogListMetadata.title),
       description: String(blogListMetadata.description || ''),
@@ -154,8 +155,8 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
     };
   }
 
-  if (ruta.startsWith('/public/blog/')) {
-    const slug = ruta.replace('/public/blog/', '');
+  if (ruta.startsWith('/blog/')) {
+    const slug = ruta.replace('/blog/', '');
     const post = blogPosts.find((p) => p.slug === slug);
     return {
       title: post?.title ? `${post.title} | Blog AK Producciones` : '',
@@ -188,6 +189,15 @@ export async function getMetadataRealDeRuta(ruta: string): Promise<{ title: stri
         description: campaign.description || '',
       };
     }
+  }
+
+  const saltoKey = ruta.replace(/^\//, '');
+  const saltoCfg = SALTO_SERVICES[saltoKey];
+  if (saltoCfg) {
+    return {
+      title: saltoCfg.metaTitle,
+      description: saltoCfg.metaDescription,
+    };
   }
 
   return { title: '', description: '' };

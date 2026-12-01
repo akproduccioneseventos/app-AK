@@ -27,6 +27,7 @@ import { Badge } from '@/components/ui/badge';
 import { getFiestaById } from '@/app/actions/fiesta/fiesta.actions';
 import { getPresupuestoById } from '@/app/actions/presupuestos';
 import { getEmpleados } from '@/app/actions/empleados';
+import { getMenuById } from '@/app/actions/menus-catering';
 import { getRoles } from '@/app/actions/roles';
 import { armarHojaDeCocina, type HojaDeCocina } from '@/lib/catering/hoja-de-cocina';
 import { formatearFechaEvento } from '@/lib/fechas/formato-fecha-evento';
@@ -88,7 +89,7 @@ function OrdenDeEventoContenido() {
         fiestaData.configuracion?.invitadosAdultos ??
         Math.max(0, (Number(fiestaData.configuracion?.invitadosEstimados) || 0) - chicos);
 
-      const platos = (presupuesto?.itemsPresupuestados || [])
+      const platos: Array<{ nombre: string; categoria?: string; alergenos?: string[] }> = (presupuesto?.itemsPresupuestados || [])
         .filter(
           (item) =>
             item.idServicioCatalogo?.startsWith('dish_') ||
@@ -99,6 +100,25 @@ function OrdenDeEventoContenido() {
           nombre: item.nombreServicio,
           categoria: item.categoriaServicio,
         }));
+
+      if (fiestaData.menuAsignadoId) {
+        try {
+          const menuData = await getMenuById(fiestaData.menuAsignadoId);
+          if (Array.isArray(menuData?.items)) {
+            const yaIncluidos = new Set(platos.map((p) => p.nombre.trim().toLowerCase()));
+            menuData.items.forEach((plato) => {
+              if (!plato?.name || yaIncluidos.has(plato.name.trim().toLowerCase())) return;
+              platos.push({
+                nombre: plato.name,
+                categoria: plato.type || 'Menú Asignado',
+                alergenos: plato.allergenTags,
+              });
+            });
+          }
+        } catch {
+          // ignore
+        }
+      }
 
       setHojaCocina(armarHojaDeCocina(fiestaData, platos, { adultos, chicos }));
     } catch (e: any) {
@@ -334,15 +354,25 @@ function OrdenDeEventoContenido() {
             <div className="text-sm text-slate-500">No se registraron alergias ni restricciones en invitados confirmados.</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
-              {confirmadosConAlergia.map((inv) => (
-                <div key={inv.id} className="border p-2 rounded bg-red-50/40 border-red-100">
-                  <span className="font-semibold block">{inv.nombre}</span>
-                  <span className="text-xs text-red-700">
-                    {condicionesDelInvitado(inv).join(' + ') || 'Especial'}
-                    {inv.alergiasEspecificas ? ` (${inv.alergiasEspecificas})` : ''}
-                  </span>
-                </div>
-              ))}
+              {confirmadosConAlergia.map((inv) => {
+                const count = inv.partySize || 1;
+                return (
+                  <div key={inv.id} className="border p-2 rounded bg-red-50/40 border-red-100">
+                    <div className="flex justify-between items-start">
+                      <span className="font-semibold block">{inv.nombre}</span>
+                      {count > 1 && (
+                        <span className="text-xs bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-bold">
+                          {count} pers.
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs text-red-700 block mt-0.5">
+                      {condicionesDelInvitado(inv).join(' + ') || 'Especial'}
+                      {inv.alergiasEspecificas ? ` (${inv.alergiasEspecificas})` : ''}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

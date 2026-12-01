@@ -3,8 +3,9 @@ import { isFileNotFoundError } from '@/lib/error-utils';
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
-import { hasAppSession } from '@/lib/auth/require-session';
 import { verifyPortalSession } from '@/lib/security/portal-session';
+import { requireEventPermission, PERMISOS } from '@/lib/auth/event-access';
+import { verifySession } from '@/lib/auth/session-token';
 
 export async function GET(
   request: NextRequest,
@@ -13,12 +14,30 @@ export async function GET(
   const params = await props.params;
   const { fiestaId, filename } = params;
 
-  if (!(await hasAppSession()) && !(await verifyPortalSession(fiestaId))) {
-    return new NextResponse('Unauthorized', { status: 401 });
-  }
-
   if (!fiestaId || !filename) {
     return new NextResponse('Fiesta ID and Filename are required', { status: 400 });
+  }
+
+  const session = await verifySession();
+  const hasSession = session.success && !!session.user;
+
+  let hasAccess = false;
+  if (await verifyPortalSession(fiestaId)) {
+    hasAccess = true;
+  } else if (hasSession) {
+    try {
+      await requireEventPermission(fiestaId, [PERMISOS.ORGANIZACION, PERMISOS.NOCHE, PERMISOS.ADMINISTRACION]);
+      hasAccess = true;
+    } catch {
+      hasAccess = false;
+    }
+  }
+
+  if (!hasAccess) {
+    if (!hasSession) {
+      return new NextResponse('Unauthorized', { status: 401 });
+    }
+    return new NextResponse('Forbidden', { status: 403 });
   }
 
   // Sanitize to prevent directory traversal

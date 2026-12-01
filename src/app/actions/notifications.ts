@@ -358,7 +358,7 @@ export async function checkAndCreateReunionReminders(
 
         // 1. Alerta prioritaria: En 1 hora (entre 0 y 75 minutos antes)
         if (diffMinutes > 0 && diffMinutes <= 75) {
-          const mensaje = `⏰ Reunión en 1 hora: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })}hs.`;
+          const mensaje = `⏰ Reunión en 1 hora: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })}hs.`;
           const result = await createNotification(
             {
               mensaje,
@@ -375,8 +375,8 @@ export async function checkAndCreateReunionReminders(
         // 2. Recordatorio general para hoy o mañana
         if (daysUntilMeeting >= 0 && daysUntilMeeting <= 1) {
           const mensaje = isToday(meetingDate)
-            ? `🤝 Reunión HOY: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })}hs.`
-            : `🤝 Reunión Mañana: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })}hs.`;
+            ? `🤝 Reunión HOY: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })}hs.`
+            : `🤝 Reunión Mañana: "${reunion.titulo}" con ${contacto}${lugarStr} a las ${meetingDate.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })}hs.`;
 
           const result = await createNotification(
             {

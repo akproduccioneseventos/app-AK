@@ -55,9 +55,9 @@ async function restoreJsonFile(file: File) {
 }
 
 export async function POST(request: Request) {
-  // El auditor prueba todo menos los borrados masivos (17/11/2026).
-  await (await import('@/lib/auth/solo-lectura')).exigirQueNoBorreTodo();
   try {
+    await (await import('@/lib/auth/solo-lectura')).exigirQueNoBorreTodo();
+
     // Restaurar pisa TODOS los datos del negocio. Tener sesion no alcanza: eso lo tiene
     // cualquier operador de fiesta. Lo encontro Codex el 16 de septiembre de 2026 (BKP02).
     const { requirePermiso } = await import('@/lib/auth/require-session');
@@ -104,6 +104,16 @@ export async function POST(request: Request) {
     const fileNames = Object.keys(zip.files).filter(name => !zip.files[name].dir);
     const jsonFiles = fileNames.filter(name => name.endsWith('.json') && !isBackupMetadataFile(name));
     if (jsonFiles.length === 0) return NextResponse.json({ error: 'El archivo ZIP no contiene datos validos para restaurar.' }, { status: 400 });
+
+    let totalUncompressedSize = 0;
+    const MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024; // 100 MB
+    for (const fileName of jsonFiles) {
+      const content = await zip.files[fileName].async('string');
+      totalUncompressedSize += Buffer.byteLength(content, 'utf8');
+    }
+    if (totalUncompressedSize > MAX_UNCOMPRESSED_BYTES) {
+      return NextResponse.json({ error: 'El tamaño total descomprimido del ZIP supera el límite permitido de 100 MB.' }, { status: 413 });
+    }
 
     const bundleFileName = jsonFiles.find((fileName) => fileName.toLowerCase().includes('import') || fileName.toLowerCase().includes('confirmad'));
     if (bundleFileName) {
@@ -156,7 +166,11 @@ export async function POST(request: Request) {
         if (fileName === 'fiestas.json' && Array.isArray(data)) {
           for (const fiesta of data) {
             if (!fiesta?.id) continue;
-            await writeData(`fiestas/${fiesta.id}.json`, fiesta, undefined, { skipAutoBackup: true, esRestauracion: true });
+            const fiestaId = String(fiesta.id);
+            if (fiestaId.includes('/') || fiestaId.includes('..') || fiestaId.includes('\\')) {
+              return NextResponse.json({ error: `ID de fiesta inseguro: "${fiestaId}".` }, { status: 400 });
+            }
+            await writeData(`fiestas/${fiestaId}.json`, fiesta, undefined, { skipAutoBackup: true, esRestauracion: true });
           }
           summary.fiestas = data.filter((fiesta: any) => fiesta?.id).length;
         } else {
@@ -194,7 +208,8 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     logger.error('[Backup] Error restoring backup:', error.message || error);
+    const isAuditorBlock = error?.message?.includes('Acceso de auditor');
     const details = process.env.NODE_ENV === 'production' ? undefined : error.message;
-    return NextResponse.json({ error: 'Fallo al restaurar el backup.', details }, { status: 500 });
+    return NextResponse.json({ error: 'Fallo al restaurar el backup.', details }, { status: isAuditorBlock ? 403 : 500 });
   }
 }

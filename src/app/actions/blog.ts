@@ -5,6 +5,7 @@ import { mutateGenericJsonArray } from '@/lib/generic-json-store';
 import { PERMISOS } from '@/lib/auth/perfiles';
 import { requirePermisoAlguno } from '@/lib/auth/require-session';
 import type { BlogPost } from '@/types/blog';
+import { hoyEnUruguay } from '@/lib/utils';
 import { blogPosts as defaultBlogPosts } from '@/data/blog-posts';
 import { corregirPromesasDelBlog } from '@/lib/blog/sin-promesas';
 
@@ -26,7 +27,7 @@ export async function saveBlogPost(
   try {
     const postNormalizado: BlogPost = {
       ...post,
-      publishedAt: post.publishedAt || new Date().toISOString().split('T')[0],
+      publishedAt: post.publishedAt || hoyEnUruguay(),
     };
     await mutateGenericJsonArray<BlogPost>(BLOG_FILE, (posts) => {
       const lista = [...(Array.isArray(posts) ? posts : [])];

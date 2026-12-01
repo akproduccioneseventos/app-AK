@@ -12,6 +12,7 @@
 import { readData, writeData } from '@/lib/data-service';
 import { getAjustesRespuestasComentarios } from '@/lib/social-media/comments-backfill';
 import { atenderProspectoUnificado } from '@/lib/whatsapp/asistente-de-prospectos';
+import { hoyEnUruguay } from '@/lib/utils';
 
 export type CanalMensaje =
   | 'whatsapp'
@@ -349,7 +350,7 @@ export async function evaluarRespuestaAutomatica(params: {
   }
 
   // 6. Tope diario de 3 respuestas por remitente en comentarios públicos
-  const hoyStr = new Date().toISOString().split('T')[0];
+  const hoyStr = hoyEnUruguay();
   const registroTopes = await readData<Record<string, { fecha: string; count: number }>>(ARCHIVO_TOPES_RESPUESTAS, {});
   const userRecord = registroTopes[remitenteId] || { fecha: hoyStr, count: 0 };
   const countHoy = userRecord.fecha === hoyStr ? userRecord.count : 0;

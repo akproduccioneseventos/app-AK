@@ -89,7 +89,7 @@ test.describe('Orden 347 — Las páginas por tipo de fiesta', () => {
     await page.goto('/bodas', { waitUntil: 'domcontentloaded' });
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toContain('Boda producida por AK');
-    expect(bodyText).toContain('Imagen ilustrativa');
+    expect(bodyText).not.toContain('Imagen ilustrativa');
     expect(bodyText).not.toMatch(/fiesta de 15.*reseña/i);
 
     await page.goto('/15-anos', { waitUntil: 'domcontentloaded' });

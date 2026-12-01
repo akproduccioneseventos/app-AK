@@ -621,7 +621,7 @@ export async function generateDraftPostsFromPartyPhotos(
 
     const salon = fiesta.configuracion?.nombreLugar || 'Salto, Uruguay';
     const fecha = fiesta.configuracion?.fechaEvento || '';
-    const invitadosCount = fiesta.invitados?.length;
+    const invitadosCount = (fiesta.invitados ?? []).reduce((sum, g) => sum + (g.partySize || 1), 0);
 
     // Contexto verificado de la fiesta sin inventar datos
     const partyContext = `Fiesta: ${nombreEvento}. Tipo: ${tipoEvento}. Salón: ${salon}.${fecha ? ` Fecha: ${fecha}.` : ''}${invitadosCount ? ` Invitados: ${invitadosCount}.` : ''}`;

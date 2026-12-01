@@ -116,21 +116,28 @@ export function AsistenteBandejaInner() {
 
   const cargarDatos = useCallback(async () => {
     setLoading(true);
-    const res = await getBandejaAsistenteAction(areaFiltro === 'todas' ? undefined : areaFiltro);
-    if (res.success) {
-      setPropuestas(res.propuestas || []);
-      setResumen(res.resumen || null);
-      if (res.settings?.metasMes) {
-        setMetaInput(res.settings.metasMes);
+    try {
+      const res = await getBandejaAsistenteAction(areaFiltro === 'todas' ? undefined : areaFiltro).catch(() => ({ success: false, propuestas: [], resumen: null, settings: null }));
+      if (res && res.success) {
+        setPropuestas(res.propuestas || []);
+        setResumen(res.resumen || null);
+        if (res.settings?.metasMes) {
+          setMetaInput(res.settings.metasMes);
+        }
+      } else {
+        setPropuestas([]);
+        setResumen(null);
       }
-    } else {
+    } catch (e: any) {
       toast({
         title: 'Error',
-        description: res.error || 'Error al cargar la bandeja del asistente',
+        description: e?.message || 'Error al cargar la bandeja del asistente',
         variant: 'destructive',
       });
+      setPropuestas([]);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [areaFiltro, toast]);
 
   useEffect(() => {
@@ -519,19 +526,20 @@ function AsistenteAutomaticoPanel({ initialTareas }: { initialTareas: EstadoDeTa
     setLoading(true);
     try {
       const [dataTareas, dataDespertador, dataAgentes] = await Promise.all([
-        getEstadoTareasAutomaticas(),
-        getEstadoDespertadorAction(),
+        getEstadoTareasAutomaticas().catch(() => []),
+        getEstadoDespertadorAction().catch(() => null),
         getAgentesConfig().catch(() => [] as ConfiguracionAgente[]),
       ]);
-      setTareas(dataTareas);
+      setTareas(Array.isArray(dataTareas) ? dataTareas : []);
       setDespertador(dataDespertador);
-      setAgentes(dataAgentes);
+      setAgentes(Array.isArray(dataAgentes) ? dataAgentes : []);
     } catch (err: any) {
       toast({
         title: 'Error',
         description: err?.message || 'No se pudo actualizar el estado automático.',
         variant: 'destructive',
       });
+      setTareas([]);
     } finally {
       setLoading(false);
     }
@@ -1149,16 +1157,16 @@ function AsistenteHubContent({ initialTareas = [], initialGasto = null }: Asiste
       {tab === 'equipo' && (
         <div className="flex flex-wrap gap-1.5">
           {[
-            { id: 'general', label: 'Todos los agentes' },
+            { id: 'general', label: 'Encargado General' },
             { id: 'contable', label: 'Agente Contable' },
             { id: 'fiestas', label: 'Agente Fiestas' },
           ].map((ag) => (
             <button
               key={ag.id}
               type="button"
-              onClick={() => setTab('equipo', ag.id)}
+              onClick={() => setTab('equipo', ag.id === 'general' ? 'central' : ag.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
-                agente === ag.id ? 'bg-primary text-primary-foreground' : 'border border-slate-200 bg-white text-slate-600'
+                (agente === ag.id || (ag.id === 'general' && agente === 'central')) ? 'bg-primary text-primary-foreground' : 'border border-slate-200 bg-white text-slate-600'
               }`}
             >
               {ag.label}
@@ -1196,7 +1204,7 @@ function AsistenteHubContent({ initialTareas = [], initialGasto = null }: Asiste
       {tab === 'hablale' && (
         <AsistenteHablalePanel onOpenVoice={() => setTab('hablale', agente, { hablar: '1' })} />
       )}
-      {tab === 'equipo' && agente === 'general' && <EquipoPanel />}
+      {tab === 'equipo' && (agente === 'general' || agente === 'central') && <EquipoPanel />}
       {tab === 'equipo' && agente === 'contable' && <ContablePanel />}
       {tab === 'equipo' && agente === 'fiestas' && <FiestasPanel />}
       {tab === 'memoria' && <MemoriaPanel />}

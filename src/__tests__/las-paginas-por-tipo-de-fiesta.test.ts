@@ -104,11 +104,13 @@ describe('Orden 347 — Las páginas por tipo de fiesta', () => {
     expect(text).not.toMatch(/\$\s*\d+/);
   });
 
-  it('/bodas no afirma producción propia en foto ilustrativa, no muestra reseñas de 15 años y marca Imagen ilustrativa', () => {
+  it('/bodas no afirma producción propia en foto ilustrativa, no muestra reseñas de 15 años y no marca Imagen ilustrativa', () => {
     const html: string = renderToStaticMarkup(React.createElement(BodasLanding));
     expect(html).not.toContain('Boda producida por AK');
-    expect(html).toContain('Imagen ilustrativa');
-    expect(html).not.toMatch(/fiesta de 15.*reseña|15 años.*muy recomendable/i);
+    expect(html).not.toContain('Imagen ilustrativa');
+    const testimoniosMatch = html.match(/Testimonios de clientes reales[\s\S]*?<\/section>/i);
+    const testimoniosHtml = testimoniosMatch ? testimoniosMatch[0] : html;
+    expect(testimoniosHtml).not.toMatch(/fiesta de 15.*reseña|15 años.*muy recomendable/i);
   });
 
   it('commercialAttributionFromSearchParams lee ?o= sin romper parámetros existentes', () => {

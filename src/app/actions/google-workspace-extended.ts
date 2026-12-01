@@ -1,6 +1,6 @@
 'use server';
 import { requirePermisoAlguno } from '@/lib/auth/require-session';
-import { requireEventPermission } from '@/lib/auth/event-access';
+import { AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-contact';
 import { exigirQueNoSalgaAfuera } from '@/lib/auth/solo-lectura';
 import { PERMISOS } from '@/lib/auth/perfiles';
 
@@ -17,6 +17,7 @@ import {
   type GoogleWorkspaceEventInput,
 } from '@/lib/google-workspace';
 import type { ClientPaymentNotification, FiestaEnPlanificacion, Invitado, Reunion } from '@/types/fiesta';
+import { requireEventPermission } from '@/lib/auth/event-access';
 import type { PagoCliente } from '@/types/presupuesto';
 import type { GoogleWorkspaceAccount, GoogleWorkspaceSyncRecord } from '@/types/google-workspace';
 
@@ -660,7 +661,7 @@ export async function notifyClientPortalKeyRecovery(fiestaId: string) {
         <p>Nos pediste la clave de tu portal de <strong>${escapeHtml(getFiestaTitle(fiesta))}</strong>. Es esta:</p>
         <p style="font-size:22px;font-weight:bold;letter-spacing:1px">${escapeHtml(clave)}</p>
         <p>Si no fuiste vos quien la pidio, avisanos y te la cambiamos.</p>
-        <p>AK Producciones Eventos · Salto, Uruguay · 098 355 530</p>
+        <p>AK Producciones Eventos · Salto, Uruguay · ${AK_WHATSAPP_PARA_MOSTRAR}</p>
       </div>
     `,
   });

@@ -1,3 +1,7 @@
+import 'server-only';
+import { REGLAS_INMUTABLES_IA } from '@/ai/cerebro';
+import { hayPresupuestoParaIA, registrarConsumoIA } from '@/lib/ai/consumo-servidor';
+
 export interface AnalyzeCodebaseInput {
   specification: string;
 }
@@ -22,6 +26,15 @@ function hasAny(text: string, terms: string[]) {
 
 export async function analyzeCodebase(input: AnalyzeCodebaseInput): Promise<AnalyzeCodebaseOutput> {
   const spec = input.specification.toLowerCase();
+
+  if (await hayPresupuestoParaIA()) {
+    try {
+      await registrarConsumoIA('analisis-codigo');
+    } catch {
+      // ignore
+    }
+  }
+
   const completedModules: AnalysisItem[] = [];
   const missingModules: AnalysisItem[] = [];
   const errorsAndBugs: AnalysisItem[] = [];
@@ -31,7 +44,7 @@ export async function analyzeCodebase(input: AnalyzeCodebaseInput): Promise<Anal
     completedModules.push({
       module: 'Multiagente AK',
       status: 'Implementado con revisión necesaria',
-      details: 'Existe flujo IA y widget flotante, pero debe probarse en producción que responda con datos reales y que no tape acciones importantes en móvil.',
+      details: `Reglas inmutables aplicadas: ${REGLAS_INMUTABLES_IA[0]}. Existe flujo IA y widget flotante, pero debe probarse en producción que responda con datos reales y que no tape acciones importantes en móvil.`,
     });
   }
 

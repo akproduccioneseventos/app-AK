@@ -45,11 +45,11 @@ export function CompanyLogo({ size = 'md', className, src, animate = true, blanc
       transition={{ duration: 0.3 }}
       className={cn('relative shrink-0 transition-transform duration-300', container, className)}
     >
-      {(!isLoaded || hasError) && (
+      {hasError && (
         <div
           aria-hidden="true"
           className={cn(
-            'absolute inset-0 flex items-center justify-center rounded-full bg-red-600 font-black text-white shadow-md animate-pulse',
+            'absolute inset-0 flex items-center justify-center rounded-full bg-red-600 font-black text-white shadow-md',
             text
           )}
         >
@@ -62,7 +62,8 @@ export function CompanyLogo({ size = 'md', className, src, animate = true, blanc
           alt="AK Producciones"
           width={pixels}
           height={pixels}
-          className={cn('h-full w-full object-contain transition-opacity duration-300', filtroBlanco, isLoaded ? 'opacity-100' : 'opacity-0')}
+          priority
+          className={cn('h-full w-full object-contain transition-opacity duration-300 opacity-100', filtroBlanco)}
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
         />
@@ -74,7 +75,7 @@ export function CompanyLogo({ size = 'md', className, src, animate = true, blanc
             alt="AK Producciones"
             width={pixels}
             height={pixels}
-            className={cn('h-full w-full object-contain transition-opacity duration-300', filtroBlanco, isLoaded ? 'opacity-100' : 'opacity-0')}
+            className={cn('h-full w-full object-contain transition-opacity duration-300 opacity-100', filtroBlanco)}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
           />

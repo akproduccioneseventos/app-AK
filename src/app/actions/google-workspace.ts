@@ -34,6 +34,7 @@ import {
   GOOGLE_WORKSPACE_SCOPES,
   type GoogleWorkspaceEventInput,
 } from '@/lib/google-workspace';
+import { requireEventPermission } from '@/lib/auth/event-access';
 import type { Empleado } from '@/types/empleado';
 import type { FiestaEnPlanificacion, PersonalAsignadoDetalleStorage } from '@/types/fiesta';
 import type {
@@ -46,7 +47,7 @@ import type {
 } from '@/types/google-workspace';
 import type { Rol } from '@/types/rol';
 import { requirePermiso } from '@/lib/auth/require-session';
-import { requireEventPermission } from '@/lib/auth/event-access';
+import { AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-contact';
 
 const ACCOUNTS_FILE = '_google-workspace-accounts.json';
 const SYNC_FILE = '_google-workspace-sync.json';
@@ -132,6 +133,26 @@ async function freshConnectedAccount(account?: GoogleWorkspaceAccount) {
   const fresh = await ensureFreshGoogleAccount(account);
   if (fresh.status !== 'connected' || !fresh.accessToken) {
     return fresh;
+  }
+  if (
+    fresh.accessToken !== account.accessToken ||
+    (() => {
+      const expiresMs = account.expiresAt ? Date.parse(account.expiresAt) : NaN;
+      const freshExpiresMs = fresh.expiresAt ? Date.parse(fresh.expiresAt) : NaN;
+      return !Number.isNaN(expiresMs) && !Number.isNaN(freshExpiresMs) && freshExpiresMs !== expiresMs;
+    })() ||
+    fresh.refreshToken !== account.refreshToken
+  ) {
+    try {
+      const accounts = await readAccounts();
+      const idx = accounts.findIndex((a) => a.id === account.id);
+      if (idx !== -1) {
+        accounts[idx] = fresh;
+        await writeData(ACCOUNTS_FILE, accounts);
+      }
+    } catch (e) {
+      console.warn('[Google Workspace] No se pudo persistir token refrescado:', e);
+    }
   }
   return fresh;
 }
@@ -593,7 +614,7 @@ export async function syncAppointmentToGoogleWorkspace(appointment: CrmAppointme
             <p style="margin: 4px 0;"><strong>🎉 Tipo de Celebración:</strong> ${escapeHtml(appointment.eventoTipo || 'Evento')}</p>
           </div>
           <p>En esta entrevista repasaremos la propuesta, presupuestos y tecnología para tu gran día.</p>
-          <p style="font-size: 13px; color: #64748b; margin-top: 20px;">AK Producciones | WhatsApp: 098 355 530 | Salto, Uruguay</p>
+          <p style="font-size: 13px; color: #64748b; margin-top: 20px;">AK Producciones | WhatsApp: ${AK_WHATSAPP_PARA_MOSTRAR} | Salto, Uruguay</p>
         </div>
       `;
       try {

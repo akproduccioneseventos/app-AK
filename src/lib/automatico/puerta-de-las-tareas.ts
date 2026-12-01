@@ -54,7 +54,8 @@ export type NombreDeTareaProgramada =
   | 'prospectos-seguimiento'
   | 'recordatorio-a-los-invitados'
   | 'avisos-al-cliente'
-  | 'recordar-invitacion-no-abierta';
+  | 'recordar-invitacion-no-abierta'
+  | 'blog-suscriptores-mensual';
 
 /**
  * Las que pueden correr sin contrasena cuando no hay ninguna configurada.

@@ -476,7 +476,7 @@ function SalonLayoutContent() {
 
   const handleElementRotation = (elementId: string) => {
     if (!decoracion) return;
-    setDecoracion({ ...decoracion, salonElements: (decoracion.salonElements || []).map(el => el.id === elementId ? { ...el, rotation: (el.rotation || 0) + 45 % 360 } : el ) });
+    setDecoracion({ ...decoracion, salonElements: (decoracion.salonElements || []).map(el => el.id === elementId ? { ...el, rotation: ((el.rotation || 0) + 45) % 360 } : el ) });
   };
 
   const handleElementLayering = (elementId: string, direction: 'up' | 'down') => {

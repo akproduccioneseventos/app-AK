@@ -172,19 +172,21 @@ function ReciboContratoContent({ params }: { params: { id: string } }) {
     const summary = getBudgetPaymentSummary(presupuesto, {
       includeAnnualAdjustment: true,
     });
-    // Se guarda tambien el total sin ajuste, para poder mostrarlo desglosado. Si
-    // el cliente ve un numero mas alto que el del presupuesto y nadie se lo
-    // explica, la discusion arranca justo al firmar.
     const base = getBudgetPaymentSummary(presupuesto).total;
+    const sumPaidReal = pagosList.reduce((s, p) => s + (p.monto || 0), 0);
+    const querySenia = searchParams.get('senia');
+    const parsedSenia = querySenia && !isNaN(Number(querySenia)) ? Number(querySenia) : 0;
+    const effectivePaid = sumPaidReal > parsedSenia ? sumPaidReal : Math.max(summary.paid, parsedSenia);
+    const effectiveBalance = Math.max(0, summary.total - effectivePaid);
     return {
       totalCosto: summary.total,
       totalBase: base,
       ajusteAnual: Math.max(0, summary.total - base),
-      totalPagado: summary.paid,
-      saldoPendiente: summary.balance,
+      totalPagado: effectivePaid,
+      saldoPendiente: effectiveBalance,
       pagos: pagosList,
     };
-  }, [presupuesto]);
+  }, [presupuesto, contractSettings, searchParams]);
 
   /** Build the first seña amount from the first recorded payment, or default to 0. */
   const montoSenia = pagos.find(isConfirmedClientPayment)?.monto ?? 0;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, PlusCircle, Trash2, ArrowUp, ArrowDown, Save, Loader2, RefreshCw, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowLeft, ExternalLink, PlusCircle, Trash2, ArrowUp, ArrowDown, Save, Loader2, RefreshCw, CheckCircle2, Clock, Mail, Sparkles, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +20,14 @@ import type { CatalogoSettings, PresentacionLedSettings } from '@/types/contenid
 import { useAutoSave } from '@/hooks/use-auto-save';
 import { AutoSaveIndicator } from '@/components/ui/auto-save-indicator';
 import { getBlogPosts, saveBlogPost, deleteBlogPost, getEstadoBlogAdmin, type EstadoBlogAdmin } from '@/app/actions/blog';
+import {
+  getResumenSuscriptoresBlog,
+  getAjustesEnviosBlogAction,
+  guardarAjustesEnviosBlogAction,
+  enviarNotaASuscriptoresManual,
+  generarBorradorPublicidadPorMail,
+  enviarPublicidadPorMail,
+} from '@/app/actions/blog-suscripcion.actions';
 import { runMarketingAutomationFromAdmin } from '@/app/actions/marketing-automation';
 import { RecontactoAutomaticoCard } from '@/components/marketing/recontacto-automatico-card';
 import { GastoIaCard } from '@/components/marketing/gasto-ia-card';
@@ -47,6 +55,8 @@ export default function ContenidoPublicoSettingsPage() {
   const [estadoBlogAdmin, setEstadoBlogAdmin] = useState<EstadoBlogAdmin | null>(null);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
   const [blogActionLoading, setBlogActionLoading] = useState(false);
+  const [suscriptoresActivos, setSuscriptoresActivos] = useState<number | null>(null);
+  const [sendingBlogSlug, setSendingBlogSlug] = useState<string | null>(null);
   const [generatingAI, setGeneratingAI] = useState(false);
   const [automationStatus, setAutomationStatus] = useState<{
     success?: boolean;
@@ -57,6 +67,16 @@ export default function ContenidoPublicoSettingsPage() {
     error?: string;
     warning?: string;
   } | null>(null);
+
+  // Estados para la tarjeta "Mandar publicidad por mail"
+  const [enviosAutomaticosActivos, setEnviosAutomaticosActivos] = useState(true);
+  const [topeDiario, setTopeDiario] = useState(40);
+  const [publicoDestino, setPublicoDestino] = useState<'suscriptores' | 'prospectos' | 'todos'>('suscriptores');
+  const [temaPublicidad, setTemaPublicidad] = useState('');
+  const [asuntoPublicidad, setAsuntoPublicidad] = useState('');
+  const [cuerpoPublicidad, setCuerpoPublicidad] = useState('');
+  const [generandoIA, setGenerandoIA] = useState(false);
+  const [enviandoPublicidad, setEnviandoPublicidad] = useState(false);
 
   const handleRunMarketingAutomation = async (force = true) => {
     setGeneratingAI(true);
@@ -85,16 +105,126 @@ export default function ContenidoPublicoSettingsPage() {
 
   const loadBlog = useCallback(async () => {
     try {
-      const [posts, estado] = await Promise.all([
+      const [posts, estado, resumenSuscriptores, ajustesEnvios] = await Promise.all([
         getBlogPosts(),
         getEstadoBlogAdmin().catch(() => null),
+        getResumenSuscriptoresBlog().catch(() => null),
+        getAjustesEnviosBlogAction().catch(() => null),
       ]);
       setBlogPosts(posts);
       if (estado) setEstadoBlogAdmin(estado);
+      if (resumenSuscriptores) setSuscriptoresActivos(resumenSuscriptores.activos);
+      if (ajustesEnvios) {
+        setEnviosAutomaticosActivos(ajustesEnvios.enviosAutomaticosActivos);
+        setTopeDiario(ajustesEnvios.topeDiario);
+      }
     } catch {
       toast({ title: 'Error', description: 'No se pudieron cargar los artículos del blog.', variant: 'destructive' });
     }
   }, [toast]);
+
+  const handleGuardarAjustesEnvios = async (nuevoActivo: boolean, nuevoTope: number) => {
+    try {
+      await guardarAjustesEnviosBlogAction({ enviosAutomaticosActivos: nuevoActivo, topeDiario: nuevoTope });
+      setEnviosAutomaticosActivos(nuevoActivo);
+      setTopeDiario(nuevoTope);
+      toast({ title: 'Ajustes guardados', description: 'Configuración de envíos actualizada correctamente.' });
+    } catch {
+      toast({ title: 'Error', description: 'No se pudieron guardar los ajustes.', variant: 'destructive' });
+    }
+  };
+
+  const handleGenerarTextoIA = async () => {
+    if (!temaPublicidad.trim()) {
+      toast({ title: 'Falta el tema', description: 'Escribí un tema para que la IA redacte la publicidad.', variant: 'destructive' });
+      return;
+    }
+    setGenerandoIA(true);
+    try {
+      const res = await generarBorradorPublicidadPorMail({ tema: temaPublicidad, publico: publicoDestino });
+      if (res.success) {
+        if (res.asunto) setAsuntoPublicidad(res.asunto);
+        if (res.cuerpoHtml) setCuerpoPublicidad(res.cuerpoHtml);
+        toast({ title: 'Texto generado', description: 'La IA redactó el correo comercial correctamente.' });
+      } else {
+        toast({ title: 'Error', description: res.error || 'No se pudo generar el texto.', variant: 'destructive' });
+      }
+    } catch {
+      toast({ title: 'Error', description: 'Error al conectar con la IA.', variant: 'destructive' });
+    } finally {
+      setGenerandoIA(false);
+    }
+  };
+
+  const handleEnviarPublicidadManual = async () => {
+    if (!asuntoPublicidad.trim() || !cuerpoPublicidad.trim()) {
+      toast({ title: 'Faltan datos', description: 'Completá el asunto y el cuerpo del correo antes de enviar.', variant: 'destructive' });
+      return;
+    }
+    if (!window.confirm(`¿Estás seguro de enviar esta publicidad a ${publicoDestino}? Se respetará el tope diario y los consentimientos.`)) {
+      return;
+    }
+
+    setEnviandoPublicidad(true);
+    try {
+      const res = await enviarPublicidadPorMail({
+        publico: publicoDestino,
+        asunto: asuntoPublicidad,
+        cuerpoHtml: cuerpoPublicidad,
+      });
+      if (res.success) {
+        toast({
+          title: 'Publicidad enviada',
+          description: `Enviados con éxito: ${res.enviados} · Fallidos: ${res.fallidos}`,
+        });
+      } else {
+        toast({ title: 'No se pudo enviar', description: res.error || 'Ocurrió un error al enviar.', variant: 'destructive' });
+      }
+    } catch {
+      toast({ title: 'Error', description: 'Error al conectar con el servidor.', variant: 'destructive' });
+    } finally {
+      setEnviandoPublicidad(false);
+    }
+  };
+
+  const handleSendPostToSubscribers = async (post: BlogPost) => {
+    const totalTexto =
+      suscriptoresActivos !== null
+        ? `${suscriptoresActivos} suscriptor${suscriptoresActivos === 1 ? '' : 'es'} activos`
+        : 'tus suscriptores activos';
+    if (
+      !window.confirm(
+        `¿Querés enviar la nota "${post.title}" por mail a ${totalTexto}? Se respeta el tope semanal y no se reenvía a quien ya la recibió.`,
+      )
+    ) {
+      return;
+    }
+
+    setSendingBlogSlug(post.slug);
+    try {
+      const res = await enviarNotaASuscriptoresManual(post.slug);
+      if (res.success) {
+        toast({
+          title: 'Envío de nota finalizado',
+          description: `Enviados: ${res.enviados} · Omitidos por tope o ya recibida: ${res.omitidosPorTope} · Fallidos: ${res.fallidos}`,
+        });
+      } else {
+        toast({
+          title: 'No se pudo enviar',
+          description: res.error || 'No se pudo enviar la nota por mail.',
+          variant: 'destructive',
+        });
+      }
+    } catch {
+      toast({
+        title: 'Error',
+        description: 'Error al conectar con el servidor para enviar los mails.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSendingBlogSlug(null);
+    }
+  };
 
   const handleSavePost = async (post: BlogPost) => {
     setBlogActionLoading(true);
@@ -186,8 +316,6 @@ export default function ContenidoPublicoSettingsPage() {
     data: autoSaveData,
     onSave: async (d) => {
       if (!d.presentacion || !d.catalogo) return { success: false, error: 'Sin datos' };
-      // Los dos resultados se miran: antes se anunciaba "guardado" aunque el
-      // guardado hubiera fallado y el texto de la web publica no cambiaba.
       const [presentacion, catalogo] = await Promise.all([
         savePresentacionLedSettings(d.presentacion),
         saveCatalogoSettings(tipoCatalogo, d.catalogo),
@@ -487,13 +615,146 @@ export default function ContenidoPublicoSettingsPage() {
         </CardContent>
       </Card>
 
+      {/* TARJETA NUEVA: Mandar publicidad por mail */}
+      <Card className="border-red-200 shadow-sm">
+        <CardHeader className="bg-red-50/50 rounded-t-xl">
+          <div className="flex items-center justify-between">
+            <div className="space-y-1">
+              <CardTitle className="text-xl flex items-center gap-2 text-slate-950">
+                <Mail className="h-5 w-5 text-red-700" />
+                Mandar publicidad por mail
+              </CardTitle>
+              <CardDescription>
+                Configurá los envíos automáticos de bienvenida y resumen mensual, y enviá campañas publicitarias asistidas por IA.
+              </CardDescription>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6 pt-6">
+          {/* Configuración de envíos automáticos */}
+          <div className="grid md:grid-cols-2 gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div className="flex items-center justify-between gap-4">
+              <div className="space-y-0.5">
+                <Label className="text-sm font-bold">Envíos automáticos activos</Label>
+                <p className="text-xs text-slate-500">Bienvenida al suscribirse y resumen mensual del blog.</p>
+              </div>
+              <input
+                type="checkbox"
+                checked={enviosAutomaticosActivos}
+                onChange={(e) => handleGuardarAjustesEnvios(e.target.checked, topeDiario)}
+                className="h-5 w-5 accent-red-700 cursor-pointer"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-sm font-bold">Tope diario de envíos automáticos / publicidad</Label>
+              <Input
+                type="number"
+                min={1}
+                max={500}
+                value={topeDiario}
+                onChange={(e) => {
+                  const val = Number(e.target.value) || 40;
+                  setTopeDiario(val);
+                }}
+                onBlur={() => handleGuardarAjustesEnvios(enviosAutomaticosActivos, topeDiario)}
+              />
+            </div>
+          </div>
+
+          {/* Formulario de envío de publicidad manual / IA */}
+          <div className="space-y-4 border-t pt-4">
+            <h3 className="text-base font-bold text-slate-900">Nueva campaña publicitaria por mail</h3>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Destinatarios</Label>
+                <Select value={publicoDestino} onValueChange={(val: 'suscriptores' | 'prospectos' | 'todos') => setPublicoDestino(val)}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="suscriptores">Suscriptores del blog</SelectItem>
+                    <SelectItem value="prospectos">Prospectos del CRM con consentimiento</SelectItem>
+                    <SelectItem value="todos">Todos (Suscriptores + Prospectos)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Tema / Producto para la IA</Label>
+                <div className="flex gap-2">
+                  <Input
+                    value={temaPublicidad}
+                    onChange={(e) => setTemaPublicidad(e.target.value)}
+                    placeholder="Ej: Promoción de temporada de bodas con pantalla LED"
+                  />
+                  <Button
+                    type="button"
+                    onClick={handleGenerarTextoIA}
+                    disabled={generandoIA || !temaPublicidad.trim()}
+                    className="bg-indigo-700 hover:bg-indigo-600 shrink-0"
+                  >
+                    {generandoIA ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 mr-1.5" />}
+                    Pedir texto a la IA
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Asunto del correo</Label>
+              <Input
+                value={asuntoPublicidad}
+                onChange={(e) => setAsuntoPublicidad(e.target.value)}
+                placeholder="Asunto atractivo para la campaña..."
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Cuerpo del correo (HTML seguro)</Label>
+              <Textarea
+                value={cuerpoPublicidad}
+                onChange={(e) => setCuerpoPublicidad(e.target.value)}
+                rows={6}
+                placeholder="Escribí o generá con la IA el contenido del correo..."
+              />
+            </div>
+
+            {/* Vista previa renderizada segura */}
+            {cuerpoPublicidad && (
+              <div className="space-y-2">
+                <Label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Vista previa renderizada</Label>
+                <div
+                  className="p-4 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: cuerpoPublicidad }}
+                />
+              </div>
+            )}
+
+            <div className="flex justify-end pt-2">
+              <Button
+                type="button"
+                onClick={handleEnviarPublicidadManual}
+                disabled={enviandoPublicidad || !asuntoPublicidad.trim() || !cuerpoPublicidad.trim()}
+                className="bg-red-700 hover:bg-red-600 font-bold min-w-44"
+              >
+                {enviandoPublicidad ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
+                Enviar publicidad por mail
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader className="space-y-4">
           {/* Información de publicación del blog */}
           <div className="space-y-1.5 pb-2 border-b border-slate-100">
-            <div className="text-sm font-semibold text-slate-700 flex flex-wrap items-center gap-2">
+            <div className="text-sm font-semibold text-slate-700 flex flex-wrap items-center justify-between gap-2">
               <span>
                 Última nota publicada: {estadoBlogAdmin?.ultimaNota?.fecha || 'Sin notas aún'}. Próxima: {estadoBlogAdmin?.proximaFecha || '-'}.
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                <Mail className="h-3.5 w-3.5 text-red-700" />
+                Suscriptores activos por mail: {suscriptoresActivos ?? 'Cargando...'}
               </span>
             </div>
             {estadoBlogAdmin?.ultimoFallo && (
@@ -566,10 +827,24 @@ export default function ContenidoPublicoSettingsPage() {
                 <div>
                   <h4 className="font-bold text-slate-900">{post.title}</h4>
                   <p className="text-xs text-muted-foreground">
-                    URL: /public/blog/{post.slug} | Categoría: <span className="font-semibold">{post.category}</span>
+                    URL: /blog/{post.slug} | Categoría: <span className="font-semibold">{post.category}</span>
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    onClick={() => handleSendPostToSubscribers(post)}
+                    variant="outline"
+                    size="sm"
+                    disabled={sendingBlogSlug === post.slug || blogActionLoading}
+                  >
+                    {sendingBlogSlug === post.slug ? (
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    ) : (
+                      <Mail className="w-4 h-4 mr-2" />
+                    )}
+                    Enviar por mail
+                  </Button>
                   <Button onClick={() => setEditingPost(post)} variant="outline" size="sm">
                     Editar
                   </Button>

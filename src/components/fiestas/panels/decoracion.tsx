@@ -228,6 +228,7 @@ function DecoracionYDisenoEventoContent() {
   const [isMobileLibraryOpen, setIsMobileLibraryOpen] = useState(false);
   const [isMobilePropertiesOpen, setIsMobilePropertiesOpen] = useState(false);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoSaveRetriesRef = useRef(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(false);
   const salonSceneRef = useRef<SalonSceneRef | null>(null);
@@ -339,11 +340,16 @@ function DecoracionYDisenoEventoContent() {
       const ninos = listaInvitados.reduce((acc: number, g) => acc + getGuestKidsCount(g), 0);
       setConteoInvitados({ adultos, ninos, total: adultos + ninos });
 
-      // Load design zones
+      // Load design zones (preserve local unsaved edits if canvasHasChanges)
       if (loadedDecoracion.zonasDiseno && loadedDecoracion.zonasDiseno.length > 0) {
-        setZonasDiseno(loadedDecoracion.zonasDiseno);
-        setSelectedZonaId(loadedDecoracion.zonasDiseno[0].id?.trim() || 'zona_principal');
-      } else {
+        setZonasDiseno(prev => {
+          if (canvasHasChanges) return prev;
+          return loadedDecoracion.zonasDiseno as ZonaDiseno[];
+        });
+        if (!canvasHasChanges) {
+          setSelectedZonaId(loadedDecoracion.zonasDiseno[0].id?.trim() || 'zona_principal');
+        }
+      } else if (!canvasHasChanges) {
         const defaultZonas: ZonaDiseno[] = [{
           id: 'zona_principal',
           nombre: 'Zona Principal',
@@ -353,11 +359,11 @@ function DecoracionYDisenoEventoContent() {
         setSelectedZonaId('zona_principal');
       }
 
-      // Load global canvas elements
+      // Load global canvas elements (preserve local unsaved edits if canvasHasChanges)
       const vistaDecorativa = fiestaData.decoracion?.vistaDecorativa ?? loadedDecoracion.vistaDecorativa;
-      if (vistaDecorativa?.elementos) {
+      if (vistaDecorativa?.elementos && !canvasHasChanges) {
         setCanvasElementos(vistaDecorativa.elementos);
-      } else {
+      } else if (!canvasHasChanges && !vistaDecorativa?.elementos) {
         setCanvasElementos([]);
       }
       if (vistaDecorativa?.fondoColor) {
@@ -825,11 +831,19 @@ function DecoracionYDisenoEventoContent() {
           setCanvasHasChanges(false);
         }
         setAutoSaveError(null);
+        autoSaveRetriesRef.current = 0;
       } else throw new Error(result.error || 'Error al guardar el canvas');
     } catch (err: any) {
       if (silent) {
-        setAutoSaveError('No se pudo guardar automáticamente — reintentando...');
+        autoSaveRetriesRef.current += 1;
+        if (autoSaveRetriesRef.current >= 3) {
+          setAutoSaveError('Error al guardar automáticamente — se detuvieron los reintentos. Guarde manualmente.');
+          toast({ title: 'Autoguardado pausado', description: 'Se superó el límite de reintentos automáticos. Utilice el botón Guardar.', variant: 'destructive' });
+        } else {
+          setAutoSaveError('No se pudo guardar automáticamente — reintentando...');
+        }
       } else {
+        setAutoSaveError(null);
         toast({ title: 'Error al guardar', description: err.message || 'No se pudo guardar el canvas', variant: 'destructive' });
       }
     } finally {
@@ -885,9 +899,10 @@ function DecoracionYDisenoEventoContent() {
     setIsMobileLibraryOpen(false);
   }, []);
 
-  // Auto-save 2 seconds after the last canvas change
+  // Auto-save 2 seconds after the last canvas change (stop if max retries reached)
   useEffect(() => {
     if (!canvasHasChanges && !autoSaveError) return;
+    if (autoSaveRetriesRef.current >= 3) return;
     if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
     autoSaveTimerRef.current = setTimeout(() => {
       saveCanvas(true);

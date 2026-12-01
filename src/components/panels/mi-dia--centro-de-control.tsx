@@ -268,7 +268,7 @@ export default function CentroDeControlPage() {
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
         <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
         <h2 className="text-xl font-bold text-slate-800">Cargando el Centro de Control...</h2>
-        <p className="text-sm text-slate-500">Preparando tus reglas y tareas pendientes.</p>
+        <p className="text-sm text-slate-600">Preparando tus reglas y tareas pendientes.</p>
       </div>
     );
   }
@@ -300,7 +300,7 @@ export default function CentroDeControlPage() {
             <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
               Centro de Control
             </h1>
-            <p className="text-sm md:text-base text-slate-500">
+            <p className="text-sm md:text-base text-slate-600">
               Mandale a la IA, dale el visto bueno a lo que preparó y mirá cómo aprende de vos.
             </p>
           </div>
@@ -458,7 +458,7 @@ export default function CentroDeControlPage() {
                 <Check className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">¡Todo al día, bo!</h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto">
+              <p className="text-sm text-slate-600 max-w-md mx-auto">
                 No tenés propuestas ni mensajes esperando tu visto bueno en este momento.
               </p>
             </Card>
@@ -493,7 +493,7 @@ export default function CentroDeControlPage() {
                       {/* Texto propuesto o editor */}
                       {enEdicion ? (
                         <div className="space-y-2">
-                          <label className="text-xs font-bold text-slate-500 uppercase">
+                          <label className="text-xs font-bold text-slate-600 uppercase">
                             Editar texto a tu gusto:
                           </label>
                           <textarea
@@ -580,7 +580,7 @@ export default function CentroDeControlPage() {
               <h2 className="text-base md:text-lg font-bold text-slate-900">
                 Reglas de autonomía de la IA
               </h2>
-              <p className="text-xs md:text-sm text-slate-500">
+              <p className="text-xs md:text-sm text-slate-600">
                 Elegí con total libertad qué hace sola, qué te consulta y qué queda apagado.
               </p>
             </div>
@@ -612,7 +612,7 @@ export default function CentroDeControlPage() {
                           </Badge>
                         )}
                       </div>
-                      <p className="text-xs md:text-sm text-slate-500">{regla.descripcion}</p>
+                      <p className="text-xs md:text-sm text-slate-600">{regla.descripcion}</p>
                     </div>
 
                     {/* Selector con las 3 opciones exactas */}
@@ -694,13 +694,13 @@ export default function CentroDeControlPage() {
 
           {/* Lista de acciones tomadas sola */}
           <div className="space-y-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 px-1">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-600 px-1">
               Registro de acciones autónomas recientes
             </h3>
 
             {accionesSolas.length === 0 ? (
               <Card className="p-8 text-center rounded-2xl border border-slate-200 bg-white">
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-slate-600">
                   Aún no hay acciones registradas en modo autónomo.
                 </p>
               </Card>

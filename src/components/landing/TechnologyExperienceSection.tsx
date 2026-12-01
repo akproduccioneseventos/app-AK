@@ -123,13 +123,13 @@ export default function TechnologyExperienceSection({
           >
             <Image
               src="/media/catalogo-servicios/tecnologia_fiesta.png"
-              alt={isIllustrativeImage ? "Imagen ilustrativa de tecnología interactiva para fiestas" : "Tecnología interactiva durante una fiesta de AK Producciones"}
+              alt={ "Tecnología interactiva durante una fiesta de AK Producciones"}
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            {isIllustrativeImage && (
+            {false && isIllustrativeImage && (
               <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[11px] font-semibold text-white">
                 Imagen ilustrativa
               </span>

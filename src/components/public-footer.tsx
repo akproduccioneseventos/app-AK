@@ -4,9 +4,12 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Facebook, Instagram, Music, MessageSquare, Building2, MapPin, Sparkles, Phone, ArrowUpRight, ShieldCheck, Heart } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
+import { SuscripcionBlogForm } from '@/components/public/SuscripcionBlogForm';
 import { getSocialConnectionsPublicas } from '@/app/actions/social-connections';
 import { cn } from '@/lib/utils';
 import { AK_WHATSAPP_NUMBER, AK_SOCIAL_LINKS, AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-contact';
+
+const WHATSAPP_LOCAL = `0${AK_WHATSAPP_PARA_MOSTRAR.replace('+598 ', '')}`;
 
 function PinterestIcon({ className }: { className?: string }) {
   return (
@@ -177,22 +180,22 @@ export function PublicFooter({ className }: PublicFooterProps) {
                 </Link>
               </li>
               <li>
-                <a href="#landing-services" onClick={(e) => handleAnchorClick(e, '#landing-services')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
+                <Link href="/#landing-services" onClick={(e) => handleAnchorClick(e, '#landing-services')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-500 group-hover:w-3 transition-all duration-300" />
                   Gastronomía y catering
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#landing-services" onClick={(e) => handleAnchorClick(e, '#landing-services')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
+                <Link href="/#landing-services" onClick={(e) => handleAnchorClick(e, '#landing-services')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-500 group-hover:w-3 transition-all duration-300" />
                   Discoteca & Pistas de Luces LED
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#landing-technology" onClick={(e) => handleAnchorClick(e, '#landing-technology')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
+                <Link href="/#landing-technology" onClick={(e) => handleAnchorClick(e, '#landing-technology')} className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-500 group-hover:w-3 transition-all duration-300" />
                   Plataforma 360° & Fotocabina QR
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/bodas" className="min-h-10 hover:text-white transition-colors flex items-center gap-2 group">
@@ -242,22 +245,22 @@ export function PublicFooter({ className }: PublicFooterProps) {
                 </Link>
               </li>
               <li>
-                <a href="#landing-gallery" onClick={(e) => handleAnchorClick(e, '#landing-gallery')} className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/#landing-gallery" onClick={(e) => handleAnchorClick(e, '#landing-gallery')} className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <span className="text-zinc-500 group-hover:text-white transition-colors">→</span>
                   Galería de Eventos Reales
-                </a>
+                </Link>
               </li>
               <li>
-                <Link href="/public/blog" className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/blog" className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <span className="text-zinc-500 group-hover:text-white transition-colors">→</span>
                   Blog & Guías de Organización
                 </Link>
               </li>
               <li>
-                <a href="#landing-testimonials-faq" onClick={(e) => handleAnchorClick(e, '#landing-testimonials-faq')} className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/#landing-testimonials-faq" onClick={(e) => handleAnchorClick(e, '#landing-testimonials-faq')} className="min-h-10 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <span className="text-zinc-500 group-hover:text-white transition-colors">→</span>
                   Testimonios & Preguntas Frecuentes
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/login" className="hover:text-white transition-colors text-zinc-300 flex items-center gap-1.5">
@@ -281,7 +284,7 @@ export function PublicFooter({ className }: PublicFooterProps) {
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                <a href={`tel:+${AK_WHATSAPP_NUMBER}`} className="inline-flex min-h-10 items-center hover:text-white transition-colors font-bold">{AK_WHATSAPP_PARA_MOSTRAR}</a>
+                <a href={`tel:+${AK_WHATSAPP_NUMBER}`} className="inline-flex min-h-10 items-center hover:text-white transition-colors font-bold">{WHATSAPP_LOCAL}</a>
               </p>
               <p className="text-[11px] text-zinc-400 pt-1 border-t border-white/5 leading-relaxed">
                 Coordinación presencial el día de tu celebración.
@@ -321,9 +324,14 @@ export function PublicFooter({ className }: PublicFooterProps) {
 
         </div>
 
+        {/* Suscripción al Blog */}
+        <div className="pt-8 border-t border-white/10">
+          <SuscripcionBlogForm variant="dark" />
+        </div>
+
         {/* Bottom Copyright Row */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-zinc-400">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-zinc-400 flex-wrap justify-center">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left flex-wrap justify-center">
             <p>© {new Date().getFullYear()} AK Producciones Eventos. Todos los derechos reservados.</p>
             <span className="hidden sm:inline text-zinc-600">·</span>
             <p className="text-zinc-500">
@@ -334,11 +342,23 @@ export function PublicFooter({ className }: PublicFooterProps) {
               de Protección de Datos Personales.
             </p>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <Link href="/bodas" className="inline-flex min-h-10 items-center hover:text-white transition">Bodas</Link>
+            <Link href="/quinceaneras" className="inline-flex min-h-10 items-center hover:text-white transition">15 Años</Link>
+            <Link href="/cumpleanos" className="inline-flex min-h-10 items-center hover:text-white transition">Cumpleaños</Link>
             <Link href="/club-uruguay" className="inline-flex min-h-10 items-center hover:text-white transition">Club Uruguay</Link>
+            <Link href="/blog" className="inline-flex min-h-10 items-center hover:text-white transition">Blog</Link>
+            <a href="https://akproduccionessalto.blogspot.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center hover:text-white transition">Blogger</a>
+            <a href="https://akproduccionessalto.wordpress.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center hover:text-white transition">WordPress</a>
+            <Link href="/fotocabina-salto" className="inline-flex min-h-10 items-center hover:text-white transition">Fotocabina</Link>
+            <Link href="/plataforma-360-salto" className="inline-flex min-h-10 items-center hover:text-white transition">360°</Link>
+            <Link href="/dj-e-iluminacion-salto" className="inline-flex min-h-10 items-center hover:text-white transition">DJ & Luces</Link>
+            <Link href="/barra-de-tragos-salto" className="inline-flex min-h-10 items-center hover:text-white transition">Barra</Link>
+            <Link href="/catering-salto" className="inline-flex min-h-10 items-center hover:text-white transition">Catering</Link>
+            <Link href="/decoracion-salto" className="inline-flex min-h-10 items-center hover:text-white transition">Decoración</Link>
+            <Link href="/salon-de-fiestas-salto" className="inline-flex min-h-10 items-center hover:text-white transition">Salón</Link>
             <Link href="/simulador-de-presupuesto" className="inline-flex min-h-10 items-center hover:text-white transition">Simulador</Link>
             <Link href="/privacidad" className="inline-flex min-h-10 items-center hover:text-white transition">Privacidad</Link>
-            <Link href="/login" className="inline-flex min-h-10 items-center hover:text-white transition text-zinc-500">Acceso Staff</Link>
           </div>
         </div>
 

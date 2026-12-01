@@ -278,7 +278,7 @@ export default async function MiDiaPage() {
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">{reg.hallazgos.join('. ') || 'Sin novedades'}</p>
                 <div className="text-[10px] text-slate-400">
-                  {new Date(reg.ejecutadoEn).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Montevideo' })} hs
+                  {new Date(reg.ejecutadoEn).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Montevideo' })} hs
                 </div>
               </div>
             ))}

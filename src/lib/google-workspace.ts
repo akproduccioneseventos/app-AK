@@ -123,9 +123,30 @@ export function decodeGoogleState(rawState: string | null): GoogleOAuthState | n
   }
 }
 
-export function getPublicAppOrigin(origin?: string) {
-  const configuredOrigin = process.env.NEXT_PUBLIC_APP_URL || origin || '';
-  return configuredOrigin.replace(/\/$/g, '');
+export function getPublicAppOrigin(origin?: string, headersList?: Headers | { [key: string]: string | undefined }) {
+  let candidate = '';
+  const envUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (envUrl && isUsableGoogleRedirectOrigin(envUrl.replace(/\/$/g, ''))) {
+    candidate = envUrl.replace(/\/$/g, '');
+  } else if (origin && isUsableGoogleRedirectOrigin(origin.replace(/\/$/g, ''))) {
+    candidate = origin.replace(/\/$/g, '');
+  } else if (headersList) {
+    const getHeader = (name: string) => {
+      if (typeof (headersList as Headers).get === 'function') {
+        return (headersList as Headers).get(name);
+      }
+      return (headersList as { [key: string]: string | undefined })[name] || (headersList as { [key: string]: string | undefined })[name.toLowerCase()];
+    };
+    const xForwardedHost = getHeader('x-forwarded-host');
+    const xForwardedProto = getHeader('x-forwarded-proto') || 'https';
+    const host = getHeader('host');
+    const h = xForwardedHost || host;
+    if (h && !h.includes('0.0.0.0') && !h.includes('[::]') && isUsableGoogleRedirectOrigin(`${xForwardedProto}://${h}`.replace(/\/$/g, ''))) {
+      candidate = `${xForwardedProto}://${h}`.replace(/\/$/g, '');
+    }
+  }
+
+  return candidate ? candidate.replace(/\/$/g, '') : '';
 }
 
 function isUsableGoogleRedirectOrigin(origin: string) {

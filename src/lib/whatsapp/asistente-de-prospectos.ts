@@ -4,6 +4,7 @@ import { mutateDataItem, readData, writeData } from '@/lib/data-service';
 import { buildWhatsAppLink, normalizeUruguayPhone } from '@/lib/commercial/contact';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import type { AsistenteSettings } from '@/lib/asistente/avisar-al-duenio';
+import type { CrmLead } from '@/types/crm';
 import {
   enlaceAlSimuladorDelProspecto,
   extraerDatosPresupuestoProspecto,
@@ -19,7 +20,7 @@ import {
 } from '@/ai/genkit';
 import { MODELOS_GEMINI } from '@/ai/modelos';
 import { pedirTexto } from '@/ai/cerebro';
-import type { CrmLead } from '@/types/crm';
+import { hoyEnUruguay } from '@/lib/utils';
 
 import {
   MENSAJE_BIENVENIDA_PROSPECTO,
@@ -175,7 +176,7 @@ export function extraerDatosDeTextoProspecto(texto: string, ahora: Date = new Da
       const m = MESES_MAP[mSinAnio[2].toLowerCase()] || '01';
       const currentYear = ahora.getUTCFullYear();
       let candidate = `${currentYear}-${m}-${d}`;
-      if (candidate < ahora.toISOString().slice(0, 10)) {
+      if (candidate < hoyEnUruguay()) {
         candidate = `${currentYear + 1}-${m}-${d}`;
       }
       base.fecha = candidate;
@@ -293,7 +294,7 @@ function coincideLeadConCanal(l: CrmLead, canal: CanalProspecto, remitenteId: st
   }
   if (Array.isArray(l.conversacion)) {
     return l.conversacion.some(
-      (m) => m.canal === canal && String(m.meta?.senderId || '') === remitenteId,
+      (m: NonNullable<CrmLead['conversacion']>[number]) => m.canal === canal && String(m.meta?.senderId || '') === remitenteId,
     );
   }
   return false;

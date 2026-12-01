@@ -60,6 +60,8 @@ function GalleryMedia({
 }) {
   const [loaded, setLoaded] = useState(false);
 
+  if (!src?.trim()) return null;
+
   return (
     <>
       {!loaded && (
@@ -244,7 +246,8 @@ export function GallerySection({ images, galeriaFotos }: GallerySectionProps) {
   useEffect(() => {
     if (!visorAbierto) return;
     const focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus());
-    return () => {
+
+  return () => {
       cancelAnimationFrame(focusFrame);
       const previo = previousFocusRef.current;
       if (previo && previo.isConnected) previo.focus();
@@ -264,7 +267,8 @@ export function GallerySection({ images, galeriaFotos }: GallerySectionProps) {
       }
     };
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+
+  return () => document.removeEventListener("keydown", handleKeyDown);
   }, [displayedImages.length, lightboxIndex]);
 
   const handleShareWhatsApp = (image: LandingGalleryItem) => {
@@ -353,7 +357,8 @@ export function GallerySection({ images, galeriaFotos }: GallerySectionProps) {
         >
           {displayedImages.map((image, index) => {
             const visible = textoVisibleDeLaFoto(image);
-            return (
+
+  return (
               <motion.button
                 key={`${image.id}-${image.src}`}
                 type="button"
@@ -468,7 +473,8 @@ export function GallerySection({ images, galeriaFotos }: GallerySectionProps) {
               {(() => {
                 const currentImg = displayedImages[lightboxIndex];
                 const visible = textoVisibleDeLaFoto(currentImg);
-                return (
+
+  return (
                   <div className="mt-3 flex items-center justify-between gap-3 bg-zinc-900 px-4 py-3 text-white">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold">

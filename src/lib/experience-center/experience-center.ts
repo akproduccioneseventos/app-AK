@@ -163,10 +163,12 @@ function countConfirmedGuests(fiesta: FiestaEnPlanificacion): number {
 
 function countRejectedGuests(fiesta: FiestaEnPlanificacion): number {
   const guests = fiesta.invitados ?? [];
-  return guests.filter((guest) => {
-    const rsvp = String(asRecord(guest).rsvp ?? '').toLowerCase();
-    return rsvp.includes('rechaz') || rsvp.includes('no asiste') || rsvp === 'no';
-  }).length;
+  return guests
+    .filter((guest) => {
+      const rsvp = String(asRecord(guest).rsvp ?? '').toLowerCase();
+      return rsvp.includes('rechaz') || rsvp.includes('no asiste') || rsvp === 'no';
+    })
+    .reduce((total, guest) => total + (Number(asRecord(guest).partySize) || 1), 0);
 }
 
 function countFilledStaff(fiesta: FiestaEnPlanificacion): number {
@@ -310,7 +312,7 @@ export function buildExperienceCenter(fiesta: FiestaEnPlanificacion): Experience
   const socialScore = getSocialFinalScore(fiesta);
   const clientAreas = buildClientFinalReadiness(fiesta);
   const socialAreas = buildSocialFinalReadiness(fiesta);
-  const guestsTotal = fiesta.invitados?.length ?? 0;
+  const guestsTotal = (fiesta.invitados ?? []).reduce((sum, g) => sum + (Number(asRecord(g).partySize) || 1), 0);
   const guestsConfirmed = countConfirmedGuests(fiesta);
   const guestsRejected = countRejectedGuests(fiesta);
   const guestsPending = Math.max(guestsTotal - guestsConfirmed - guestsRejected, 0);
