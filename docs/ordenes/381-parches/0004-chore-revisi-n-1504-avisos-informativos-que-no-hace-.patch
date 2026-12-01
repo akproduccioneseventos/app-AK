@@ -1,0 +1,43 @@
+From b7964f075634c2409b0d5aa3b806c4f6dc9da2e0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 21:43:54 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?chore(revisi=C3=B3n=201504):=20avisos=20inf?=
+ =?UTF-8?q?ormativos=20que=20no=20hace=20falta=20mirar?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011h1wZrd2aPAer1MnEwhSEg
+---
+ src/app/api/asistente/voz-en-vivo/accion/route.ts | 1 +
+ src/lib/automatico/al-entrar-a-la-app.ts          | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/src/app/api/asistente/voz-en-vivo/accion/route.ts b/src/app/api/asistente/voz-en-vivo/accion/route.ts
+index 4e842ae8b..6a9cdb87d 100644
+--- a/src/app/api/asistente/voz-en-vivo/accion/route.ts
++++ b/src/app/api/asistente/voz-en-vivo/accion/route.ts
+@@ -280,6 +280,7 @@ export async function POST(request: Request) {
+           };
+           await mutateGenericJsonArray<any>('asistente/recordatorios.json', (recs) => [...recs, nuevo]);
+           try {
++            // no-mira-el-resultado: el recordatorio ya se guardó; el aviso es sólo un extra.
+             await createNotification({
+               titulo: 'Nuevo recordatorio por voz',
+               mensaje: textoRec,
+diff --git a/src/lib/automatico/al-entrar-a-la-app.ts b/src/lib/automatico/al-entrar-a-la-app.ts
+index 68351a0ad..5861d9807 100644
+--- a/src/lib/automatico/al-entrar-a-la-app.ts
++++ b/src/lib/automatico/al-entrar-a-la-app.ts
+@@ -246,6 +246,7 @@ export async function ponerAlDiaAlEntrar(
+               if (diffMs > 4 * 24 * 60 * 60 * 1000) {
+                 const diasSinNota = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+                 const { createNotification } = await import('@/lib/notifications/create-notification');
++                // no-mira-el-resultado: es un aviso informativo; si no sale, vuelve a intentarse la próxima vez.
+                 await createNotification({
+                   titulo: 'Blog sin publicaciones recientes',
+                   mensaje: `Hace ${diasSinNota} días que no se publica una nueva nota en el blog.`,
+-- 
+2.43.0
+

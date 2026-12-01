@@ -1,0 +1,144 @@
+From 3c83c807b754aebb1df07b47249e2ef37a8af432 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 21:41:53 +0000
+Subject: [PATCH 1/4] =?UTF-8?q?fix(revisi=C3=B3n=201504):=20pantallas=20de?=
+ =?UTF-8?q?l=20equipo=20sin=20ingreso=20y=20fecha=20de=20la=20se=C3=B1a?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011h1wZrd2aPAer1MnEwhSEg
+---
+ docs/YA-RESUELTO.md                           | 10 ++++
+ ...una-pantalla-interna-queda-abierta.test.ts | 49 +++++++++++++++++++
+ src/app/actions/invoices.ts                   |  3 +-
+ src/lib/auth/public-paths.ts                  | 14 +++---
+ 4 files changed, 68 insertions(+), 8 deletions(-)
+ create mode 100644 src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
+
+diff --git a/docs/YA-RESUELTO.md b/docs/YA-RESUELTO.md
+index 12baa6ec5..7c5567310 100644
+--- a/docs/YA-RESUELTO.md
++++ b/docs/YA-RESUELTO.md
+@@ -2,6 +2,16 @@
+ 
+ 
+ 
++## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
++
++- **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.
++- **La seña se anotaba siempre con la fecha de hoy**, aunque se eligiera otra en el formulario. Ahora usa el día elegido, en hora de Uruguay.
++
++```comprobar
++prueba: src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
++usa: hoyEnUruguay(new Date(data.date)) en src/app/actions/invoices.ts
++```
++
+ ## 27/11/2026 - Orden 378 (web pública, /blog, feeds y suscripción) + diseño y neuroventas (Rama `gemini/orden-346`)
+ 
+ - **Una sola URL de blog (`/blog` y `/blog/[slug]`), sitemap y robots**:
+diff --git a/src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts b/src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
+new file mode 100644
+index 000000000..67a3b0596
+--- /dev/null
++++ b/src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
+@@ -0,0 +1,49 @@
++/**
++ * Orden 380 (entrega 1504): para que una dirección inexistente dé 404, la puerta pasó a dejar
++ * entrar todo lo que no estuviera en una lista de pantallas del equipo. Esa lista se olvidó de
++ * /personal, /recepcion, /mantenimiento, /signup y de /evento/[id]: quedaban sin pedir ingreso.
++ * Este control recorre TODAS las carpetas de pantallas y exige que cada una sea pública a
++ * propósito o del equipo. Una carpeta nueva que no esté en ninguna de las dos frena acá.
++ */
++import fs from 'fs';
++import path from 'path';
++import { PUBLIC_EXACT_PATHS, isPublicPathPrefix, esRutaPrivadaDelEquipo } from '@/lib/auth/public-paths';
++
++const APP = path.join(process.cwd(), 'src/app');
++const NO_SON_PANTALLAS = new Set(['actions', 'ai', 'fonts', 'api']);
++
++function carpetas(dir: string): string[] {
++  return fs
++    .readdirSync(dir, { withFileTypes: true })
++    .filter((e) => e.isDirectory() && !NO_SON_PANTALLAS.has(e.name) && !e.name.startsWith('('))
++    .map((e) => e.name);
++}
++
++describe('ninguna pantalla interna queda abierta sin ingreso', () => {
++  const rutas = [...carpetas(APP), ...carpetas(path.join(APP, '(app)'))].map((c) => `/${c}`);
++  const eventos = carpetas(path.join(APP, 'evento')).map((c) => `/evento/${c.startsWith('[') ? 'x1' : c}`);
++
++  it.each([...rutas, ...eventos])('%s es pública a propósito o pide ingreso', (ruta) => {
++    for (const p of [ruta, `${ruta}/x1`]) {
++      const publica = PUBLIC_EXACT_PATHS.has(p) || isPublicPathPrefix(p);
++      expect({ ruta: p, cubierta: publica || esRutaPrivadaDelEquipo(p) }).toEqual({ ruta: p, cubierta: true });
++    }
++  });
++
++  it('las pantallas del personal y de recepción piden ingreso', () => {
++    expect(esRutaPrivadaDelEquipo('/personal/emp1')).toBe(true);
++    expect(esRutaPrivadaDelEquipo('/recepcion/f1')).toBe(true);
++    expect(esRutaPrivadaDelEquipo('/evento/f1')).toBe(true);
++  });
++
++  it('una dirección inexistente no pide ingreso (da 404)', () => {
++    expect(esRutaPrivadaDelEquipo('/no-existe-xyz')).toBe(false);
++  });
++});
++
++describe('la seña se anota con el día elegido', () => {
++  it('usa la fecha del formulario en hora de Uruguay, no la de hoy', () => {
++    const src = fs.readFileSync(path.join(process.cwd(), 'src/app/actions/invoices.ts'), 'utf8');
++    expect(src).toContain('const paymentDay = hoyEnUruguay(new Date(data.date));');
++  });
++});
+diff --git a/src/app/actions/invoices.ts b/src/app/actions/invoices.ts
+index 7942a6b2d..083adf928 100644
+--- a/src/app/actions/invoices.ts
++++ b/src/app/actions/invoices.ts
+@@ -447,7 +447,8 @@ export async function registerBookingDeposit(data: {
+     const fiesta = await readData<any>(`fiestas/${data.fiestaId}.json`, null);
+     if (!fiesta) throw new Error('Fiesta no encontrada.');
+ 
+-    const paymentDay = hoyEnUruguay();
++    // El día que eligió quien anota la seña, en hora de Uruguay (no siempre hoy).
++    const paymentDay = hoyEnUruguay(new Date(data.date));
+     const paymentReference = [
+       'Seña registrada',
+       data.fiestaId,
+diff --git a/src/lib/auth/public-paths.ts b/src/lib/auth/public-paths.ts
+index 1994fb1b7..83ec226d1 100644
+--- a/src/lib/auth/public-paths.ts
++++ b/src/lib/auth/public-paths.ts
+@@ -178,7 +178,7 @@ export function esRutaPrivadaDelEquipo(pathname: string): boolean {
+     '/empresa',
+     '/eventos',
+     '/fiestas/nueva',
+-    '/fiestas/',
++    '/fiestas', // /fiestas a secas es pública (va antes); /fiestas/<id> es del equipo
+     '/incidentes',
+     '/invoices',
+     '/mi-dia',
+@@ -193,12 +193,12 @@ export function esRutaPrivadaDelEquipo(pathname: string): boolean {
+     '/api',
+     '/portal/mesas',
+     '/video-vida',
+-    '/evento/accesos',
+-    '/evento/staff',
+-    '/evento/impresion',
+-    '/evento/control-pantalla',
+-    '/evento/moderacion',
+-    '/evento/panel',
++    // Todo /evento que no esté en la lista pública es del equipo (como antes de la orden 380).
++    '/evento',
++    '/personal',
++    '/recepcion',
++    '/mantenimiento',
++    '/signup',
+     '/dashboard',
+     '/marketing',
+     '/mensajes',
+-- 
+2.43.0
+
