@@ -13,5 +13,6 @@ test.describe('El catálogo lleva lo elegido al simulador (Orden 277)', () => {
       page.waitForURL(/\/simulador-de-presupuesto\?paquete=completo/, { waitUntil: 'commit' }),
       enlace.click(),
     ]);
+    expect(new URL(page.url()).searchParams.get('paquete')).toBe('completo');
   });
 });
