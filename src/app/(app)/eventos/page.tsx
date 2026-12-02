@@ -755,7 +755,7 @@ export default function GestorFiestasPage() {
                 <div
                   key={fiesta.id}
                   className={cn(
-                    'grid gap-4 p-4 transition-colors hover:bg-muted/20 grid-cols-1 sm:grid-cols-[96px_minmax(0,1.5fr)_minmax(0,1fr)_auto] sm:items-center print:break-inside-avoid',
+                    'grid gap-4 p-4 transition-colors hover:bg-muted/20 md:grid-cols-[96px_minmax(200px,1.5fr)_minmax(180px,1fr)_auto] md:items-center print:break-inside-avoid',
                     index > 0 && 'border-t',
                   )}
                 >
@@ -887,7 +887,7 @@ export default function GestorFiestasPage() {
               {fiestasDemo.map((fiesta) => (
                 <div
                   key={fiesta.id}
-                  className="grid gap-4 p-4 transition-colors hover:bg-amber-100/30 grid-cols-1 sm:grid-cols-[96px_minmax(0,1.5fr)_minmax(0,1fr)_auto] sm:items-center"
+                  className="grid gap-4 p-4 transition-colors hover:bg-amber-100/30 md:grid-cols-[96px_minmax(200px,1.5fr)_minmax(180px,1fr)_auto] md:items-center"
                 >
                   <div className="rounded-md bg-amber-100/80 px-3 py-2 text-center">
                     <p className="text-xs font-semibold uppercase text-amber-800">Modelo</p>
