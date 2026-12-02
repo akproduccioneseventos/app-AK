@@ -1565,6 +1565,10 @@ matafuego.
 
 ## CÓMO SE TRABAJA: resultados, no relato
 
+**Orden del dueño, 2 de diciembre de 2026 ("encarecidamente", para TODOS los chats):** nada de avisos técnicos sobre la
+subida, la verificación, si algo "está frenado", commits o ramas. Ni cuando el sistema avisa que falta subir: eso se
+resuelve en silencio. Al dueño sólo: **"está pronto"**, **"está publicado"** o **qué falta y para cuándo**, en una línea.
+
 **Orden del dueño, 25 de noviembre de 2026:** *"no vuelvas a poner lo que ponés al final… no soy programador"*. **Nunca
 cerrar un mensaje con el estado de la verificación, de la rama, de lo guardado o sin guardar, ni de los datos de prueba.**
 Si pregunta algo, se contesta eso y se corta. El aviso de "falta commitear" del sistema se resuelve en silencio, sin
