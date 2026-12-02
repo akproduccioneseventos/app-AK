@@ -1,11 +1,14 @@
-# Estado actual — 1 de diciembre de 2026
+# Estado actual — 2 de diciembre de 2026
 
-## Rama activa (`gemini/orden-379-380-auditoria-30-11`)
-- PR #1504 abierta en GitHub, actualizada con `origin/main` y la Orden 381 completa.
-- Aplicados los 4 parches de Claude (Bloque 0), resueltos los Bloques 1 a 5 (landing, formulario de suscripción, `CTASection`, `InteractiveTechShowcase` + `#servicios`, Club Uruguay FAQs y simulador `adultos`), regenerada y verificada `tests/e2e/layout-baseline.json` (Bloque 6).
+## Publicado hoy
+- #1507: entrega 1504 de Gemini (378 B8, 379, 380, auditoría, 381) con arreglos de Claude.
+- #1508: orden 382 para Gemini (las 156 órdenes a medias, 427 renglones) y `GEMINI.md` al día.
 
-## Verificación pasada
-- Controles estáticos (`typecheck`, `lint`, `check:acentos`, `lo-que-se-dijo`, `las-formas-que-mienten`), Jest completo, build de producción, las 8 pruebas E2E de la Orden 381 y `layout-baseline.spec.ts`.
+## En curso
+- Rama `claude/app-debug-stabilize-m70e6z`: junta la 1505 de Gemini (AK Editor v2.1). Sus 72 pruebas de Python pasan
+  (hace falta `pip install -r herramientas/ak-editor/requirements.txt` y `pillow` con `--ignore-installed`). Falta la
+  puerta y fusionar.
 
 ## Qué sigue
-- Claude revisa y fusiona la PR #1504 en GitHub (Gemini nunca fusiona).
+- Esperar la entrega de Gemini de la orden 382 y revisarla con `revisar-pr`.
+- El robot gratis hasta cero errores (tarea "Robot AK hasta cero errores").

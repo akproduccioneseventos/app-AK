@@ -22,6 +22,8 @@ prueba: tests/e2e/layout-baseline.spec.ts
 
 ## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
 
+- **2/12/2026:** la prueba de la trivia en el celular tenía la fiesta fija el 1/11 y al mes la pantalla pasaba al modo "después de la fiesta": ahora usa el día de hoy en Uruguay. Y la prueba del tope diario de respuestas solas armaba el día con la hora de Greenwich (de noche ya era mañana): ahora usa `hoyEnUruguay`.
+
 - **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.
 - **La seña se anotaba siempre con la fecha de hoy**, aunque se eligiera otra en el formulario. Ahora usa el día elegido, en hora de Uruguay.
 
@@ -17459,3 +17461,10 @@ prueba: src/__tests__/el-blog-no-lee-feeds-externos.test.ts
 prueba: src/__tests__/la-suscripcion-al-blog.test.ts
 prueba: src/__tests__/auditoria-30-11-regresiones.test.ts
 ```
+
+## 30 de noviembre de 2026 — AK Editor: fotos estilo Aftershoot para Lightroom 16 y Modo Automático
+
+- **Qué estaba mal:** el editor de fotos no entraba en subcarpetas de cámara (`794ND750`), usaba una receta fija que no se parecía al estilo real del dueño, "Aprender mi estilo" no leía carpetas con `.xmp` y no se aplicaba después, una ráfaga toda quemada dejaba pasar a la mejor, y corrido sobre una carpeta ya editada pisaba el recorte y el enderezado del dueño.
+- **Qué se hizo:** busca fotos en subcarpetas (RAW y JPG); la receta base sale del estilo real medido en las carpetas de Alejandro y Luciana (contraste ~24, altas luces -60, sombras +33, blancos -63, nitidez 70, ruido 30/25, lente activada); "Aprender mi estilo" lee carpetas de `.xmp` editados (ignora las rechazadas) y el estilo aprendido se aplica solo al procesar; las elegidas quedan en `Verde`; no se pisa un recorte/enderezado que ya existía; la vista Antes/Después muestra contraste, luces, sombras, saturación, enderezado y recorte; botón para generar un preset de "Retoque Personas" para Lightroom 16. Nueva pestaña **Modo Automático**: fotos (.xmp) + video + XML de Filmora 16 + Video de Vida + redes, buscando en subcarpetas. Si falta FFmpeg avisa en vez de romper.
+- **Por qué así:** todo se escribe en `.xmp` al lado del original, sin tocar crudos; el color final y las máscaras de piel/pelo/dientes los hace Lightroom 16 en un clic con el preset. Retocar píxeles desde código deja la piel de plástico y puede cambiar caras reales (no sirve para bodas ni 15 años).
+- **Falso positivo / límite conocido:** este editor NO reemplaza el borrado de pelos sueltos y granitos de Aftershoot: eso queda en Lightroom (a mano o con el preset). 4 pruebas de video necesitan FFmpeg instalado en la PC; sin FFmpeg fallan, igual que antes.

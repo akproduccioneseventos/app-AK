@@ -60,39 +60,76 @@ AJUSTES_BASE_ESCENAS: Dict[str, Dict[str, Any]] = {
         "Exposure2012": 0.0,
         "Temperature": 4500,
         "Tint": 10,
-        "Contrast2012": 10,
-        "Highlights2012": -15,
-        "Shadows2012": 20,
-        "Whites2012": 10,
-        "Blacks2012": -5,
-        "Vibrance": 15,
-        "Saturation": 5,
+        "Contrast2012": 24,
+        "Highlights2012": -60,
+        "Shadows2012": 33,
+        "Whites2012": -63,
+        "Blacks2012": 0,
+        "Vibrance": 0,
+        "Saturation": 0,
+        "Sharpness": 70,
+        "SharpenRadius": 1.6,
+        "SharpenDetail": 25,
+        "SharpenEdgeMasking": 24,
+        "LuminanceSmoothing": 30,
+        "ColorNoiseReduction": 25,
+        "LensProfileEnable": 1,
+        "CameraProfile": "Adobe Standard",
     },
     "Exterior día": {
         "Exposure2012": 0.0,
         "Temperature": 5400,
         "Tint": 5,
-        "Contrast2012": 5,
-        "Highlights2012": -20,
-        "Shadows2012": 15,
-        "Whites2012": 15,
-        "Blacks2012": -10,
-        "Vibrance": 10,
-        "Saturation": 5,
+        "Contrast2012": 20,
+        "Highlights2012": -60,
+        "Shadows2012": 33,
+        "Whites2012": -63,
+        "Blacks2012": 0,
+        "Vibrance": 0,
+        "Saturation": 0,
+        "Sharpness": 70,
+        "SharpenRadius": 1.6,
+        "SharpenDetail": 25,
+        "SharpenEdgeMasking": 24,
+        "LuminanceSmoothing": 30,
+        "ColorNoiseReduction": 25,
+        "LensProfileEnable": 1,
+        "CameraProfile": "Adobe Standard",
     },
     "Torta y velas": {
         "Exposure2012": 0.20,
         "Temperature": 3200,
         "Tint": 0,
-        "Contrast2012": 15,
-        "Highlights2012": -30,
-        "Shadows2012": 25,
-        "Whites2012": 5,
-        "Blacks2012": -5,
-        "Vibrance": 20,
-        "Saturation": 10,
+        "Contrast2012": 25,
+        "Highlights2012": -60,
+        "Shadows2012": 33,
+        "Whites2012": -63,
+        "Blacks2012": 0,
+        "Vibrance": 0,
+        "Saturation": 0,
+        "Sharpness": 70,
+        "SharpenRadius": 1.6,
+        "SharpenDetail": 25,
+        "SharpenEdgeMasking": 24,
+        "LuminanceSmoothing": 30,
+        "ColorNoiseReduction": 25,
+        "LensProfileEnable": 1,
+        "CameraProfile": "Adobe Standard",
     },
 }
+
+
+def buscar_fotos_en_carpeta(carpeta: str) -> List[str]:
+    """Busca fotos en la carpeta y TODAS sus subcarpetas (ej. 794ND750, 795ND750)."""
+    extensiones = {".nef", ".cr2", ".cr3", ".arw", ".dng", ".raw", ".orf", ".rw2", ".jpg", ".jpeg", ".png"}
+    if not carpeta or not os.path.isdir(carpeta):
+        return []
+    rutas = set()
+    for raiz, _dirs, archivos in os.walk(carpeta):
+        for nombre in archivos:
+            if os.path.splitext(nombre)[1].lower() in extensiones:
+                rutas.add(os.path.join(raiz, nombre))
+    return sorted(rutas)
 
 
 def calcular_sha256(ruta_archivo: str) -> str:
@@ -203,7 +240,13 @@ def detectar_caras(
     h_img, w_img = img.shape[:2]
 
     # Convertir a espacio de color YCrCb para segmentación de piel
-    ycrcb = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb)
+    medias = [float(np.mean(img[:, :, c])) for c in range(3)]
+    img_piel = img
+    if max(medias) - min(medias) > 35.0:
+        prom = sum(medias) / 3.0
+        factores = [prom / max(m, 1.0) for m in medias]
+        img_piel = np.clip(img.astype(np.float32) * np.array(factores, dtype=np.float32), 0, 255).astype(np.uint8)
+    ycrcb = cv2.cvtColor(img_piel, cv2.COLOR_BGR2YCrCb)
     # Rango de tono de piel típico
     mascara_piel = cv2.inRange(ycrcb, np.array([0, 133, 77]), np.array([255, 173, 127]))
 
@@ -649,11 +692,13 @@ def actualizar_o_crear_xmp(
         li.text = item
 
     # 3. Enderezado (crs:CropAngle)
-    if crop_angle is not None and (0.3 <= abs(crop_angle) <= 5.0):
+    ya_tenia_angulo = bool((desc.attrib.get("{http://ns.adobe.com/camera-raw-settings/1.0/}CropAngle") or "").strip())
+    if crop_angle is not None and not ya_tenia_angulo and (0.3 <= abs(crop_angle) <= 5.0):
         desc.set("{http://ns.adobe.com/camera-raw-settings/1.0/}CropAngle", f"{crop_angle:.6f}")
 
     # 4. Recorte (crs:CropLeft, etc.)
-    if crop_data:
+    ya_tenia_recorte = desc.attrib.get("{http://ns.adobe.com/camera-raw-settings/1.0/}HasCrop") == "True"
+    if crop_data and not ya_tenia_recorte:
         desc.set("{http://ns.adobe.com/camera-raw-settings/1.0/}HasCrop", "True")
         desc.set("{http://ns.adobe.com/camera-raw-settings/1.0/}CropLeft", f"{crop_data['CropLeft']:.6f}")
         desc.set("{http://ns.adobe.com/camera-raw-settings/1.0/}CropTop", f"{crop_data['CropTop']:.6f}")
@@ -882,8 +927,15 @@ def simular_edicion_foto(
     tint: float = 0.0,
     texture: float = 0.0,
     clarity: float = 0.0,
+    contrast: float = 0.0,
+    highlights: float = 0.0,
+    shadows: float = 0.0,
+    vibrance: float = 0.0,
+    saturation: float = 0.0,
+    crop_angle: Optional[float] = None,
+    crop_data: Optional[Dict[str, float]] = None,
 ) -> np.ndarray:
-    """Simula sobre una imagen (miniatura) los ajustes de revelado con OpenCV."""
+    """Simula sobre una imagen (miniatura) los ajustes de revelado y encuadre con OpenCV."""
     if img is None or img.size == 0:
         return img
 
@@ -903,13 +955,71 @@ def simular_edicion_foto(
     if tint != 0.0:
         res[:, :, 1] *= (1.0 - 0.01 * tint)
 
-    # 4. Textura / Claridad
+    # 4. Contraste
+    if contrast != 0.0:
+        factor_c = max(0.1, 1.0 + (contrast / 100.0) * 0.5)
+        res = (res - 128.0) * factor_c + 128.0
+
+    # 5. Luces (Highlights) y Sombras (Shadows) suaves
+    if highlights != 0.0 or shadows != 0.0:
+        lum = np.mean(np.clip(res, 0.0, 255.0), axis=2, keepdims=True) / 255.0
+        if highlights != 0.0:
+            peso_h = np.clip((lum - 0.5) * 2.0, 0.0, 1.0)
+            res += peso_h * (highlights / 100.0) * 45.0
+        if shadows != 0.0:
+            peso_s = np.clip((0.5 - lum) * 2.0, 0.0, 1.0)
+            res += peso_s * (shadows / 100.0) * 45.0
+
+    # 6. Vibrance y Saturación
+    if vibrance != 0.0 or saturation != 0.0:
+        res_u8 = np.clip(res, 0.0, 255.0).astype(np.uint8)
+        hsv = cv2.cvtColor(res_u8, cv2.COLOR_BGR2HSV).astype(np.float32)
+        sat_factor = max(0.0, 1.0 + (saturation / 100.0))
+        if vibrance != 0.0:
+            sat_norm = hsv[:, :, 1] / 255.0
+            vib_factor = np.maximum(0.0, 1.0 + (vibrance / 100.0) * (1.0 - sat_norm))
+            hsv[:, :, 1] = np.clip(hsv[:, :, 1] * sat_factor * vib_factor, 0.0, 255.0)
+        else:
+            hsv[:, :, 1] = np.clip(hsv[:, :, 1] * sat_factor, 0.0, 255.0)
+        res = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+
+    # 7. Textura / Claridad
     if clarity != 0.0 or texture != 0.0:
         blur = cv2.GaussianBlur(res, (0, 0), 2.0)
         peso = (clarity + texture) * 0.005
         res = cv2.addWeighted(res, 1.0 + peso, blur, -peso, 0)
 
-    return np.clip(res, 0, 255).astype(np.uint8)
+    out = np.clip(res, 0, 255).astype(np.uint8)
+
+    # 8. Rotación por crop_angle
+    if crop_angle is not None and abs(float(crop_angle)) > 1e-6:
+        h, w = out.shape[:2]
+        if h > 0 and w > 0:
+            centro = (w / 2.0, h / 2.0)
+            matriz = cv2.getRotationMatrix2D(centro, -float(crop_angle), 1.0)
+            out = cv2.warpAffine(
+                out,
+                matriz,
+                (w, h),
+                flags=cv2.INTER_LINEAR,
+                borderMode=cv2.BORDER_REFLECT_101,
+            )
+
+    # 9. Recorte normalizado por crop_data
+    if crop_data:
+        left = float(crop_data.get("CropLeft", 0.0))
+        top = float(crop_data.get("CropTop", 0.0))
+        right = float(crop_data.get("CropRight", 1.0))
+        bottom = float(crop_data.get("CropBottom", 1.0))
+        if 0.0 <= left < right <= 1.0 and 0.0 <= top < bottom <= 1.0:
+            h, w = out.shape[:2]
+            x1 = max(0, min(w - 1, int(round(left * w))))
+            y1 = max(0, min(h - 1, int(round(top * h))))
+            x2 = max(x1 + 1, min(w, int(round(right * w))))
+            y2 = max(y1 + 1, min(h, int(round(bottom * h))))
+            out = out[y1:y2, x1:x2].copy()
+
+    return out
 
 
 def volver_al_original(ruta_foto: str) -> bool:
@@ -937,6 +1047,10 @@ def volver_al_original(ruta_foto: str) -> bool:
                 "Exposure2012", "Temperature", "Tint", "Contrast2012",
                 "Highlights2012", "Shadows2012", "Whites2012", "Blacks2012",
                 "Texture", "Clarity2012", "Dehaze", "Vibrance", "Saturation",
+                "Sharpness", "SharpenRadius", "SharpenDetail", "SharpenEdgeMasking",
+                "LuminanceSmoothing", "ColorNoiseReduction", "LensProfileEnable",
+                "CameraProfile", "HasCrop", "CropAngle", "CropLeft",
+                "CropTop", "CropRight", "CropBottom",
                 "PresetType", "SupportsColor"
             ])
         ]
@@ -952,6 +1066,81 @@ def volver_al_original(ruta_foto: str) -> bool:
         return False
 
 
+def _obtener_carpeta_estilo_estandar() -> str:
+    """Devuelve la carpeta estándar de presets y estilo AK en CameraRaw/Lightroom."""
+    appdata = os.environ.get("APPDATA", "")
+    if appdata:
+        return os.path.join(appdata, "Adobe", "CameraRaw", "Settings", "AK")
+    return os.path.join(os.path.expanduser("~"), "AK_Estilo_Fotos")
+
+
+def generar_preset_retoque_personas_lr(carpeta_salida: Optional[str] = None) -> str:
+    """Genera el preset 'AK Retoque Personas LR16.xmp' para Lightroom Classic."""
+    destino = carpeta_salida if carpeta_salida is not None else _obtener_carpeta_estilo_estandar()
+    os.makedirs(destino, exist_ok=True)
+    ruta_preset = os.path.join(destino, "AK Retoque Personas LR16.xmp")
+
+    root = ET.Element("{adobe:ns:meta/}xmpmeta")
+    rdf = ET.SubElement(root, "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF")
+    desc = ET.SubElement(rdf, "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description")
+    desc.set("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", "")
+
+    crs_ns = "http://ns.adobe.com/camera-raw-settings/1.0/"
+    atributos = {
+        "PresetType": "Normal",
+        "Name": "AK Retoque Personas LR16",
+        "SupportsColor": "True",
+        "Clarity2012": "-5",
+        "Texture": "-10",
+        "Sharpness": "65",
+        "LuminanceSmoothing": "35",
+        "ColorNoiseReduction": "25",
+    }
+    for k, v in atributos.items():
+        desc.set(f"{{{crs_ns}}}{k}", v)
+
+    xml_str = ET.tostring(root, encoding="utf-8")
+    with open(ruta_preset, "wb") as f:
+        f.write(b'<?xml version="1.0" encoding="UTF-8"?>\n')
+        f.write(xml_str)
+
+    return ruta_preset
+
+
+def cargar_estilo_aprendido(ruta_estilo: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """Carga estilo-ak.json desde la ruta dada o la carpeta estándar de CameraRaw/Lightroom."""
+    candidatos: List[str] = []
+    if ruta_estilo is not None:
+        if os.path.isdir(ruta_estilo):
+            candidatos.append(os.path.join(ruta_estilo, "estilo-ak.json"))
+        else:
+            candidatos.append(ruta_estilo)
+    else:
+        appdata = os.environ.get("APPDATA", "")
+        if appdata:
+            candidatos.append(os.path.join(appdata, "Adobe", "CameraRaw", "Settings", "AK", "estilo-ak.json"))
+        candidatos.append(os.path.join(os.path.expanduser("~"), "AK_Estilo_Fotos", "estilo-ak.json"))
+
+    for ruta_json in candidatos:
+        if ruta_json and os.path.isfile(ruta_json):
+            try:
+                with open(ruta_json, "r", encoding="utf-8") as f:
+                    datos = json.load(f)
+                if isinstance(datos, dict) and isinstance(datos.get("ajustes_base"), dict):
+                    return datos
+            except Exception:
+                return None
+    return None
+
+
+CLAVES_ESTILO_TONAL_Y_DETALLE = (
+    "Contrast2012", "Highlights2012", "Shadows2012", "Whites2012", "Blacks2012",
+    "Texture", "Clarity2012", "Dehaze", "Vibrance", "Saturation",
+    "Sharpness", "SharpenRadius", "SharpenDetail", "SharpenEdgeMasking",
+    "LuminanceSmoothing", "ColorNoiseReduction", "LensProfileEnable", "CameraProfile",
+)
+
+
 def procesar_seleccion_fotos(
     rutas_fotos: List[str],
     umbral_borrosa: float = 100.0,
@@ -959,6 +1148,8 @@ def procesar_seleccion_fotos(
     fotos_referencia_agasajada: Optional[List[str]] = None,
     caras_agasajada_override: Optional[Dict[str, bool]] = None,
     progreso_callback: Optional[Callable[[int, int, str], None]] = None,
+    ruta_estilo_aprendido: Optional[str] = None,
+    usar_estilo_aprendido: bool = True,
 ) -> Dict[str, Any]:
     """Ejecuta el proceso completo de selección, calificación y revelado estilo Aftershoot.
 
@@ -1139,6 +1330,9 @@ def procesar_seleccion_fotos(
             if mejor["es_oscura"]:
                 mejor["estado"] = "rechazada"
                 mejor["motivo_rechazo"] = "Muy oscura"
+            elif mejor["es_quemada"]:
+                mejor["estado"] = "rechazada"
+                mejor["motivo_rechazo"] = "Quemada"
             elif mejor["es_borrosa"]:
                 mejor["estado"] = "rechazada"
                 mejor["motivo_rechazo"] = "Borrosa"
@@ -1150,7 +1344,9 @@ def procesar_seleccion_fotos(
 
             for repetida in grupo[1:]:
                 repetida["estado"] = "rechazada"
-                if repetida["es_borrosa"]:
+                if repetida["es_quemada"]:
+                    repetida["motivo_rechazo"] = "Quemada / Repetida"
+                elif repetida["es_borrosa"]:
                     repetida["motivo_rechazo"] = "Borrosa / Repetida"
                 elif repetida["ojos_cerrados"]:
                     repetida["motivo_rechazo"] = "Ojos cerrados / Repetida"
@@ -1160,6 +1356,10 @@ def procesar_seleccion_fotos(
                     repetida["motivo_rechazo"] = "Repetida"
 
     # 4. Escribir metadatos .xmp y ajustes de revelado para cada foto
+    estilo_aprendido = cargar_estilo_aprendido(ruta_estilo_aprendido) if usar_estilo_aprendido else None
+    ajustes_aprendidos = estilo_aprendido.get("ajustes_base", {}) if isinstance(estilo_aprendido, dict) else {}
+    camera_profile_aprendido = estilo_aprendido.get("camera_profile") if isinstance(estilo_aprendido, dict) else None
+
     total_elegidas = 0
     total_rechazadas = 0
     cant_agasajada = 0
@@ -1172,7 +1372,7 @@ def procesar_seleccion_fotos(
             if item.get("contiene_agasajada"):
                 cant_agasajada += 1
 
-            label = ""
+            label = "Verde"
             rating = calcular_estrellas_calidad(
                 var_lap=item["var_lap"],
                 brillo_medio=item["brillo_medio"],
@@ -1185,8 +1385,16 @@ def procesar_seleccion_fotos(
             escena = clasificar_escena(img_foto, iso=item.get("iso"))
             item["escena"] = escena
 
-            # Ajuste de escena base
+            # Ajuste de escena base + fusión de claves tonales/detalle del estilo aprendido
             ajuste_base = dict(AJUSTES_BASE_ESCENAS.get(escena, AJUSTES_BASE_ESCENAS["Salón noche"]))
+            if ajustes_aprendidos:
+                for clave in CLAVES_ESTILO_TONAL_Y_DETALLE:
+                    if clave in ajustes_aprendidos and ajustes_aprendidos[clave] is not None:
+                        ajuste_base[clave] = ajustes_aprendidos[clave]
+            if camera_profile_aprendido and not (
+                "CameraProfile" in ajustes_aprendidos and ajustes_aprendidos["CameraProfile"]
+            ):
+                ajuste_base["CameraProfile"] = camera_profile_aprendido
 
             # Corrección por foto (Bloque 1: Exposure2012 y Temperature)
             ajustes_desarrollo = calcular_correccion_foto(img_foto, ajuste_base)
@@ -1229,10 +1437,23 @@ def procesar_seleccion_fotos(
     }
 
 
+def _leer_valor_xmp(desc: ET.Element, ns: str, campo: str) -> Optional[str]:
+    """Lee un campo XMP desde atributo o elemento hijo de rdf:Description."""
+    clave = f"{{{ns}}}{campo}"
+    val = desc.attrib.get(clave)
+    if val is not None and str(val).strip():
+        return str(val).strip()
+    hijo = desc.find(clave)
+    if hijo is not None and hijo.text and hijo.text.strip():
+        return hijo.text.strip()
+    return None
+
+
 def aprender_mi_estilo(
     ruta_lrcat: Optional[str] = None,
     ruta_fotos_editadas: Optional[str] = None,
     carpeta_salida: Optional[str] = None,
+    ruta_carpeta_xmp: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Aprende el estilo fotográfico del usuario (Orden 280 — Bloque 3).
 
@@ -1242,30 +1463,31 @@ def aprender_mi_estilo(
        Si el catálogo está vacío o no tiene fotos editadas, no inventa presets.
     2. Si hay fotos editadas JPG: extrae estadísticas de color en espacio Lab
        por zonas de luz (sombras, medios, altas).
-    3. Genera los presets .xmp ('AK Salón noche.xmp', 'AK Exterior día.xmp', 'AK Torta y velas.xmp')
+    3. Si se pasa ruta_carpeta_xmp: recorre recursivamente los .xmp editados
+       (ignorando rechazadas y .ak_backup) para aprender medianas y CameraProfile.
+    4. Genera los presets .xmp ('AK Salón noche.xmp', 'AK Exterior día.xmp', 'AK Torta y velas.xmp')
        y el archivo estilo-ak.json.
     """
     if carpeta_salida is None:
-        # Carpeta estándar de CameraRaw / Lightroom en Windows
-        appdata = os.environ.get("APPDATA", "")
-        if appdata:
-            carpeta_salida = os.path.join(appdata, "Adobe", "CameraRaw", "Settings", "AK")
-        else:
-            carpeta_salida = os.path.join(os.path.expanduser("~"), "AK_Estilo_Fotos")
+        carpeta_salida = _obtener_carpeta_estilo_estandar()
 
     presets_generados: Dict[str, Dict[str, Any]] = {}
     archivos_salida: List[str] = []
     datos_estilo_json: Optional[Dict[str, Any]] = None
 
-    # Parámetros develop estándar que buscamos extraer
+    # Parámetros develop estándar que buscamos extraer (lista ampliada)
     nombres_params = [
         "Exposure2012", "Temperature", "Tint", "Contrast2012",
         "Highlights2012", "Shadows2012", "Whites2012", "Blacks2012",
-        "Texture", "Clarity2012", "Dehaze", "Vibrance", "Saturation"
+        "Texture", "Clarity2012", "Dehaze", "Vibrance", "Saturation",
+        "Sharpness", "SharpenRadius", "SharpenDetail", "SharpenEdgeMasking",
+        "LuminanceSmoothing", "ColorNoiseReduction", "LensProfileEnable",
     ]
 
     tiene_datos_lrcat = False
+    tiene_datos_xmp = False
     ajustes_por_param: Dict[str, List[float]] = {p: [] for p in nombres_params}
+    conteo_camera_profile: Dict[str, int] = {}
 
     # 1. Leer catálogo SQLite .lrcat
     if ruta_lrcat and os.path.exists(ruta_lrcat):
@@ -1360,8 +1582,52 @@ def aprender_mi_estilo(
                 }
                 tiene_fotos_editadas = True
 
-    # REGLA ESTRICTA: Si el catálogo está vacío y no hay fotos editadas, no generar presets inventados
-    if not tiene_datos_lrcat and not tiene_fotos_editadas:
+    # 3. Leer carpetas con archivos .xmp editados
+    if ruta_carpeta_xmp and os.path.exists(ruta_carpeta_xmp):
+        xmp_ns = "http://ns.adobe.com/xap/1.0/"
+        crs_ns = "http://ns.adobe.com/camera-raw-settings/1.0/"
+
+        for root_dir, _dirs, files in os.walk(ruta_carpeta_xmp):
+            if ".ak_backup" in root_dir:
+                continue
+            for nombre in sorted(files):
+                if ".ak_backup" in nombre.lower() or not nombre.lower().endswith(".xmp"):
+                    continue
+                ruta_xmp = os.path.join(root_dir, nombre)
+                try:
+                    tree = ET.parse(ruta_xmp)
+                    root = tree.getroot()
+                    desc = root.find(".//{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description")
+                    if desc is None:
+                        continue
+                except Exception:
+                    continue
+
+                label_val = _leer_valor_xmp(desc, xmp_ns, "Label")
+                rating_val = _leer_valor_xmp(desc, xmp_ns, "Rating")
+                if label_val == "Rechazada" or rating_val == "0":
+                    continue
+
+                encontrados = False
+                for p in nombres_params:
+                    val_str = _leer_valor_xmp(desc, crs_ns, p)
+                    if val_str is not None:
+                        try:
+                            val = float(val_str)
+                            ajustes_por_param[p].append(val)
+                            encontrados = True
+                        except ValueError:
+                            pass
+
+                cam_prof = _leer_valor_xmp(desc, crs_ns, "CameraProfile")
+                if cam_prof:
+                    conteo_camera_profile[cam_prof] = conteo_camera_profile.get(cam_prof, 0) + 1
+
+                if encontrados:
+                    tiene_datos_xmp = True
+
+    # REGLA ESTRICTA: Si no hay datos en catálogo, fotos editadas ni archivos .xmp, no generar presets inventados
+    if not tiene_datos_lrcat and not tiene_fotos_editadas and not tiene_datos_xmp:
         return {"presets": {}, "estilo_json": None, "archivos_generados": []}
 
     os.makedirs(carpeta_salida, exist_ok=True)
@@ -1371,16 +1637,19 @@ def aprender_mi_estilo(
     for p, valores in ajustes_por_param.items():
         if valores:
             medianas_ajustes[p] = round(float(np.median(valores)), 2)
-        else:
-            # Si no vino de lrcat, no forzar parámetros arbitrarios
-            pass
+
+    camera_profile_detectado: Optional[str] = None
+    if conteo_camera_profile:
+        camera_profile_detectado = max(conteo_camera_profile.items(), key=lambda kv: kv[1])[0]
 
     # Generar preset principal por escena
     # AK Salón noche: se nutre de las medianas aprendidas
     escenas = ["AK Salón noche", "AK Exterior día", "AK Torta y velas"]
 
     for escena in escenas:
-        preset_dict = dict(medianas_ajustes)
+        preset_dict: Dict[str, Any] = dict(medianas_ajustes)
+        if camera_profile_detectado:
+            preset_dict["CameraProfile"] = camera_profile_detectado
         # Adaptaciones leves por tipo de escena si no se segmentó por ISO
         if escena == "AK Exterior día" and "Temperature" in preset_dict:
             # Exterior día suele ser ligeramente más frío que salón noche con luces de tungsteno
@@ -1419,6 +1688,8 @@ def aprender_mi_estilo(
         "ajustes_base": medianas_ajustes,
         "estadisticas_lab": estadisticas_lab,
     }
+    if camera_profile_detectado:
+        datos_estilo_json["camera_profile"] = camera_profile_detectado
 
     ruta_json = os.path.join(carpeta_salida, "estilo-ak.json")
     with open(ruta_json, "w", encoding="utf-8") as f:

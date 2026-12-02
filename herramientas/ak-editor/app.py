@@ -32,8 +32,11 @@ import base64
 from fotos import (
     AJUSTES_BASE_ESCENAS,
     aprender_mi_estilo,
+    buscar_fotos_en_carpeta,
     calcular_correccion_foto,
+    cargar_estilo_aprendido,
     clasificar_escena,
+    generar_preset_retoque_personas_lr,
     leer_foto,
     procesar_seleccion_fotos,
     simular_edicion_foto,
@@ -151,11 +154,13 @@ def ejecutar_modo_automatico(
     anl = Analizador(alm)
 
     # 1. Registrar y analizar videos
-    extensiones_video = ("*.mp4", "*.mov", "*.m4v", "*.avi", "*.MP4", "*.MOV")
+    ext_video = {".mp4", ".mov", ".m4v", ".avi", ".mkv"}
     rutas_video = []
-    for ext in extensiones_video:
-        rutas_video.extend(glob.glob(os.path.join(carpeta_entrada, ext)))
-    rutas_video = sorted(list(set(rutas_video)))
+    for raiz, _dirs, archivos in os.walk(carpeta_entrada):
+        for nombre in archivos:
+            if os.path.splitext(nombre)[1].lower() in ext_video:
+                rutas_video.append(os.path.join(raiz, nombre))
+    rutas_video = sorted(set(rutas_video))
 
     for rv in rutas_video:
         arch_id = anl.registrar_archivo(rv)
@@ -188,11 +193,24 @@ def ejecutar_modo_automatico(
     # 4. Video de Vida si hay fotos
     ESTADO_AUTOMATICO["paso_actual"] = "video_vida"
     ESTADO_AUTOMATICO["mensaje"] = "Revisando y generando Video de Vida..."
-    extensiones_foto = ("*.jpg", "*.jpeg", "*.png", "*.JPG", "*.JPEG", "*.PNG")
-    rutas_foto = []
-    for ext in extensiones_foto:
-        rutas_foto.extend(glob.glob(os.path.join(carpeta_entrada, ext)))
-    rutas_foto = sorted(list(set(rutas_foto)))
+    todas_las_fotos = buscar_fotos_en_carpeta(carpeta_entrada)
+    resumen_fotos_xmp = None
+    if todas_las_fotos:
+        ESTADO_AUTOMATICO["paso_actual"] = "fotos"
+        ESTADO_AUTOMATICO["mensaje"] = "Eligiendo, enderezando y editando fotos (.xmp)..."
+        try:
+            res_fotos = procesar_seleccion_fotos(todas_las_fotos)
+            resumen_fotos_xmp = {
+                "total": res_fotos["total"],
+                "elegidas": res_fotos["elegidas"],
+                "rechazadas": res_fotos["rechazadas"],
+            }
+            elegidas_set = {d["ruta"] for d in res_fotos["detalles"] if d.get("estado") == "elegida"}
+            todas_las_fotos = [r for r in todas_las_fotos if r in elegidas_set] or todas_las_fotos
+        except Exception as e_fotos:
+            errores.append(f"Fotos falló: {e_fotos}")
+    ext_jpg_png = {".jpg", ".jpeg", ".png"}
+    rutas_foto = sorted(r for r in todas_las_fotos if os.path.splitext(r)[1].lower() in ext_jpg_png)
 
     ruta_vida_mp4 = None
     if rutas_foto:
@@ -235,6 +253,13 @@ def ejecutar_modo_automatico(
     except Exception as e_wf:
         print(f"[Automático] Wfolio omitido: {e_wf}")
 
+    ruta_xml_filmora = None
+    if cortes:
+        try:
+            ruta_xml_filmora = exportar_timeline_filmora(cortes, os.path.join(carpeta_salida, "proyecto_filmora.xml"))
+        except Exception as e_xml:
+            errores.append(f"XML de Filmora falló: {e_xml}")
+
     todo_ok = bool(exportar_ok) and len(errores) == 0
     motivo_fallo = "; ".join(errores) if errores else ("" if exportar_ok else "Falló la exportación del video principal.")
 
@@ -247,6 +272,8 @@ def ejecutar_modo_automatico(
         "video_final_mp4": ruta_video_final if (exportar_ok and os.path.exists(ruta_video_final)) else None,
         "video_de_vida_mp4": ruta_vida_mp4 if (ruta_vida_mp4 and os.path.exists(ruta_vida_mp4)) else None,
         "videos_redes": clips_redes,
+        "fotos_xmp": resumen_fotos_xmp,
+        "proyecto_filmora_xml": ruta_xml_filmora,
         "wfolio": resumen_wfolio,
         "mensaje_entrega_listo": (
             f"Hola {fiesta_nombre}, tu material ya está editado y listo para ver."
@@ -790,11 +817,7 @@ class AKEditorHandler(BaseHTTPRequestHandler):
 
             def tarea_fotos():
                 try:
-                    extensiones = ("*.nef", "*.NEF", "*.jpg", "*.JPG", "*.jpeg", "*.JPEG", "*.png", "*.PNG", "*.cr2", "*.CR2", "*.arw", "*.ARW", "*.dng", "*.DNG")
-                    rutas = []
-                    for ext in extensiones:
-                        rutas.extend(glob.glob(os.path.join(carpeta, ext)))
-                    rutas = sorted(list(set(rutas)))
+                    rutas = buscar_fotos_en_carpeta(carpeta)
 
                     if not rutas:
                         ESTADO_FOTOS["mensaje"] = "No se encontraron fotos en la carpeta."
@@ -858,6 +881,11 @@ class AKEditorHandler(BaseHTTPRequestHandler):
             if not params:
                 escena = clasificar_escena(img_orig)
                 base = dict(AJUSTES_BASE_ESCENAS.get(escena, AJUSTES_BASE_ESCENAS["Salón noche"]))
+                estilo = cargar_estilo_aprendido()
+                if estilo and isinstance(estilo.get("ajustes_base"), dict):
+                    for k in ("Contrast2012", "Highlights2012", "Shadows2012", "Whites2012", "Blacks2012", "Texture", "Clarity2012", "Vibrance", "Saturation"):
+                        if k in estilo["ajustes_base"]:
+                            base[k] = estilo["ajustes_base"][k]
                 params = calcular_correccion_foto(img_orig, base)
 
             exp = float(params.get("Exposure2012", 0.0))
@@ -866,7 +894,16 @@ class AKEditorHandler(BaseHTTPRequestHandler):
             tex = float(params.get("Texture", 0))
             clar = float(params.get("Clarity2012", 0))
 
-            img_edit = simular_edicion_foto(img_orig, exposure=exp, temperature=temp, tint=tint, texture=tex, clarity=clar)
+            img_edit = simular_edicion_foto(
+                img_orig, exposure=exp, temperature=temp, tint=tint, texture=tex, clarity=clar,
+                contrast=float(params.get("Contrast2012", 0)),
+                highlights=float(params.get("Highlights2012", 0)),
+                shadows=float(params.get("Shadows2012", 0)),
+                vibrance=float(params.get("Vibrance", 0)),
+                saturation=float(params.get("Saturation", 0)),
+                crop_angle=(det or {}).get("crop_angle"),
+                crop_data=(det or {}).get("crop_data"),
+            )
 
             orig_b64 = codificar_miniatura_b64(img_orig)
             edit_b64 = codificar_miniatura_b64(img_edit)
@@ -883,11 +920,20 @@ class AKEditorHandler(BaseHTTPRequestHandler):
             lrcat = body.get("lrcat", "").strip() or None
             fotos_editadas = body.get("fotos_editadas", "").strip() or None
             salida = body.get("salida", "").strip() or None
+            carpeta_xmp = body.get("carpeta_xmp", "").strip() or None
 
             try:
-                res = aprender_mi_estilo(ruta_lrcat=lrcat, ruta_fotos_editadas=fotos_editadas, carpeta_salida=salida)
+                res = aprender_mi_estilo(ruta_lrcat=lrcat, ruta_fotos_editadas=fotos_editadas, carpeta_salida=salida, ruta_carpeta_xmp=carpeta_xmp)
                 ESTADO_FOTOS["estilo_aprendido"] = res
                 self._responder_json(200, {"ok": True, "resultado": res})
+            except Exception as e:
+                self._responder_json(500, {"error": str(e)})
+            return
+
+        if ruta == "/api/fotos/preset-personas-lr":
+            try:
+                ruta_preset = generar_preset_retoque_personas_lr()
+                self._responder_json(200, {"ok": True, "ruta": ruta_preset})
             except Exception as e:
                 self._responder_json(500, {"error": str(e)})
             return
@@ -1122,6 +1168,7 @@ HTML_INTERFAZ = """<!DOCTYPE html>
     <button class="nav-tab" onclick="cambiarPestana('redes')">Redes</button>
     <button class="nav-tab" onclick="cambiarPestana('wfolio')">Wfolio</button>
     <button class="nav-tab" onclick="cambiarPestana('exportar')">Exportar a Filmora</button>
+    <button class="nav-tab" onclick="cambiarPestana('automatico')">Modo Automático</button>
   </nav>
 
   <main>
@@ -1328,7 +1375,13 @@ HTML_INTERFAZ = """<!DOCTYPE html>
           <input type="text" id="input-estilo-jpgs" class="form-input" placeholder="C:\\Fotos\\Editadas_Exportadas">
         </div>
 
+        <div class="form-group">
+          <label class="form-label">Carpeta con fotos + .xmp ya editados (Aftershoot / Lightroom)</label>
+          <input type="text" id="input-estilo-xmp" class="form-input" placeholder="C:\\Fotos\\Alejandro_editado">
+        </div>
+
         <button class="btn btn-outline" onclick="aprenderEstiloFotos()">Aprender mi estilo y armar presets</button>
+        <button class="btn btn-outline" onclick="generarPresetPersonasLR()">Generar preset Retoque Personas (Lightroom 16)</button>
         <div id="resultado-aprender-estilo" style="margin-top: 1rem; font-size: 0.85rem; color: #047857;"></div>
       </div>
     </div>
@@ -1481,6 +1534,31 @@ HTML_INTERFAZ = """<!DOCTYPE html>
         <div id="enlace-wfolio-box" style="margin-top: 1rem; display: none; padding: 0.75rem 1rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 0.85rem;">
           <strong>Enlace privado del álbum:</strong> <a id="enlace-wfolio-link" href="#" target="_blank" style="color: var(--color-primario); font-weight: 600; text-decoration: underline;"></a>
         </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA: MODO AUTOMATICO -->
+    <div id="tab-automatico" class="tab-content">
+      <div class="card">
+        <h2>Modo Automático: fiesta completa</h2>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">
+          Busca videos y fotos en la carpeta y en todas sus subcarpetas. Elige y edita las fotos (.xmp para Lightroom), arma el video, el XML para Filmora 16, el Video de Vida y los clips para redes. Tus originales no se tocan.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Nombre de la fiesta</label>
+          <input type="text" id="input-auto-fiesta" class="form-input" placeholder="XV_Sofia">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Carpeta con videos y fotos</label>
+          <input type="text" id="input-auto-carpeta" class="form-input" placeholder="C:\\Fiestas\\XV_Sofia">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pista de música (opcional)</label>
+          <input type="text" id="input-auto-musica" class="form-input" placeholder="C:\\Musica\\cancion.mp3">
+        </div>
+        <button class="btn btn-primary" onclick="ejecutarModoAutomaticoUI()">Procesar Fiesta Completa (Fotos + Video + Filmora)</button>
+        <div id="progreso-auto-texto" style="font-size: 0.85rem; font-weight: 600; color: #334155; margin-top: 1rem;">Listo para comenzar</div>
+        <div id="resumen-auto" style="margin-top: 0.75rem; font-size: 0.85rem; color: #047857; white-space: pre-line;"></div>
       </div>
     </div>
 
@@ -1725,7 +1803,11 @@ HTML_INTERFAZ = """<!DOCTYPE html>
         Temperatura: <code>${p.Temperature || 5000} K</code> |
         Matiz (Tint): <code>${p.Tint || 0}</code> |
         Textura: <code>${p.Texture || 0}</code> |
-        Claridad: <code>${p.Clarity2012 || 0}</code>
+        Claridad: <code>${p.Clarity2012 || 0}</code> |
+        Contraste: <code>${p.Contrast2012 || 0}</code> |
+        Altas luces: <code>${p.Highlights2012 || 0}</code> |
+        Sombras: <code>${p.Shadows2012 || 0}</code> |
+        Blancos: <code>${p.Whites2012 || 0}</code>
       `;
     }
 
@@ -1757,14 +1839,15 @@ HTML_INTERFAZ = """<!DOCTYPE html>
     async function aprenderEstiloFotos() {
       const lrcat = document.getElementById('input-estilo-lrcat').value.trim();
       const fotos_editadas = document.getElementById('input-estilo-jpgs').value.trim();
-      if (!lrcat && !fotos_editadas) {
-        return alert('Por favor ingresá la ruta al catálogo .lrcat o la carpeta de JPGs editados');
+      const carpeta_xmp = document.getElementById('input-estilo-xmp').value.trim();
+      if (!lrcat && !fotos_editadas && !carpeta_xmp) {
+        return alert('Por favor ingresá el catálogo .lrcat, la carpeta de JPGs editados o la carpeta con .xmp editados');
       }
       document.getElementById('resultado-aprender-estilo').innerText = 'Analizando ajustes y aprendiendo estilo...';
       const res = await fetch('/api/fotos/aprender-estilo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lrcat, fotos_editadas })
+        body: JSON.stringify({ lrcat, fotos_editadas, carpeta_xmp })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -1778,6 +1861,41 @@ HTML_INTERFAZ = """<!DOCTYPE html>
       } else {
         document.getElementById('resultado-aprender-estilo').innerText = '¡Estilo aprendido! Presets generados: ' + nombres.join(', ') + ' y archivo estilo-ak.json.';
       }
+    }
+
+    async function generarPresetPersonasLR() {
+      const res = await fetch('/api/fotos/preset-personas-lr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const data = await res.json();
+      document.getElementById('resultado-aprender-estilo').innerText = res.ok ? ('Preset generado en: ' + data.ruta + '. Importalo en Lightroom y aplicalo a las fotos con la palabra clave "con personas".') : ('Error: ' + (data.error || 'desconocido'));
+    }
+
+    async function ejecutarModoAutomaticoUI() {
+      const fiesta = document.getElementById('input-auto-fiesta').value.trim() || 'Fiesta';
+      const carpeta = document.getElementById('input-auto-carpeta').value.trim();
+      const musica = document.getElementById('input-auto-musica').value.trim();
+      if (!carpeta) return alert('Ingresá la carpeta con los videos y fotos');
+      const res = await fetch('/api/automatico/ejecutar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ carpeta, fiesta, musica }) });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'No se pudo iniciar el modo automático');
+      sondearAutomatico();
+    }
+
+    async function sondearAutomatico() {
+      const res = await fetch('/api/automatico/estado');
+      const d = await res.json();
+      document.getElementById('progreso-auto-texto').innerText = d.mensaje || '';
+      const r = d.resultado;
+      if (r) {
+        const f = r.fotos_xmp;
+        document.getElementById('resumen-auto').innerText =
+          'Videos procesados: ' + (r.total_videos_procesados || 0) + '\\n' +
+          'Cortes: ' + (r.total_cortes_generados || 0) + '\\n' +
+          'Fotos: ' + (f ? (f.elegidas + ' elegidas, ' + f.rechazadas + ' rechazadas (.xmp listos)') : 'sin fotos') + '\\n' +
+          'Video final: ' + (r.video_final_mp4 || 'no se generó') + '\\n' +
+          'XML Filmora 16: ' + (r.proyecto_filmora_xml || 'no se generó') + '\\n' +
+          'Video de Vida: ' + (r.video_de_vida_mp4 || 'no se generó');
+      }
+      if (d.en_progreso) setTimeout(sondearAutomatico, 1500);
     }
 
     // Video de Vida
