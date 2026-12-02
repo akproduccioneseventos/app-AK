@@ -80,8 +80,8 @@ usa: html5-qrcode en src/app/evento/bienvenida/[fiestaId]/page.tsx
 usa: Acercá el QR en src/app/evento/bienvenida/[fiestaId]/page.tsx
 usa: tableNumber en src/app/evento/bienvenida/[fiestaId]/page.tsx
 usa: tableNumber en src/app/actions/videos-invitados.ts
-usa: /evento/bienvenida/ en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
-usa: videosParaInvitadosActivo en src/app/(app)/fiestas/nueva/portal-cliente/page.tsx
+usa: /evento/bienvenida/ en src/components/fiestas/panels/entretenimiento.tsx
+usa: videosParaInvitadosActivo en src/components/fiestas/panels/portal-cliente.tsx
 no-usa: presupuestar_prospecto en src/lib/asistente/por-whatsapp.ts
 no-usa: portalClient en src/lib/fiesta/actualizar-fiesta.ts
 prueba: tests/e2e/el-totem-de-bienvenida.spec.ts

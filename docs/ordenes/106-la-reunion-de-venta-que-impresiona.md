@@ -390,7 +390,7 @@ usa: handleVerSalonDecorado en src/app/(app)/empresa/configurador-reunion/page.t
 usa: aplicarFraseArmado en src/app/(app)/empresa/configurador-reunion/page.tsx
 # Bloque 14 — el video resumen sin IA de video
 usa: generarVideoResumenWebM en src/components/album/TuVideoDeLaFiestaModal.tsx
-usa: idDeYoutube en src/app/(app)/empresa/configurador-reunion/page.tsx
+usa: idDeYoutube en src/components/settings/panels/videos-de-ayuda.tsx
 usa: createDemoFiesta en src/app/(app)/empresa/configurador-reunion/page.tsx
 prueba: src/__tests__/dos-servidores-no-pierden-invitados.test.ts
 usa: calcularNitidez en src/app/evento/social/[fiestaId]/page.tsx

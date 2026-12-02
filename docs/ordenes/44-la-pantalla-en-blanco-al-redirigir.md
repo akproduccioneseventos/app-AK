@@ -76,7 +76,7 @@ la escena en vez del bloque oculto. **Esto se arregla primero**, o la vista 3D n
 ## Cómo se comprueba que está hecho
 
 ```comprobar
-usa: next/dynamic en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: next/dynamic en src/components/fiestas/panels/decoracion.tsx
 prueba: tests/e2e/las-pantallas-no-quedan-en-blanco-al-redirigir.spec.ts
 # Bloque 1 (verificado el 25/9)
 prueba: tests/e2e/las-pantallas-no-quedan-en-blanco-al-redirigir.spec.ts

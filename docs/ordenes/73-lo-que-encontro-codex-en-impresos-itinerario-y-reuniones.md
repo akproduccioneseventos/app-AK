@@ -36,8 +36,8 @@ cargado. Y poné la sesión con `ponerSesionDelEquipo(context, baseURL)` de
 **Qué NO tocar:** los textos de los carteles y el diseño. Andan y son decisión del dueño.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/carteleria/page.tsx
-usa: formatearFechaEvento en src/app/(app)/fiestas/nueva/carteleria/page.tsx
+archivo: src/components/fiestas/panels/carteleria.tsx
+usa: formatearFechaEvento en src/components/fiestas/panels/carteleria.tsx
 prueba: tests/e2e/la-carteleria-dice-la-verdad.spec.ts
 ```
 
@@ -82,7 +82,7 @@ prueba: src/__tests__/el-menu-impreso-no-pierde-lo-escrito.test.ts
    en pantalla qué pasó.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/numeros-mesa/page.tsx
+archivo: src/components/fiestas/panels/numeros-mesa.tsx
 prueba: src/__tests__/las-mesas-se-cuentan-una-sola-vez.test.ts
 ```
 
@@ -106,8 +106,8 @@ prueba: src/__tests__/las-mesas-se-cuentan-una-sola-vez.test.ts
    pasó.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/fotografia/page.tsx
-usa: updateFotografiaYFilmacionFiestaActual en src/app/(app)/fiestas/nueva/fotografia/page.tsx
+archivo: src/components/fiestas/panels/fotografia.tsx
+usa: updateFotografiaYFilmacionFiestaActual en src/components/fiestas/panels/fotografia.tsx
 prueba: tests/e2e/las-entregas-de-fotografia-no-se-pisan.spec.ts
 ```
 
@@ -131,7 +131,7 @@ prueba: tests/e2e/las-entregas-de-fotografia-no-se-pisan.spec.ts
 
 ```comprobar
 archivo: src/app/actions/fiesta/fiesta.actions.ts
-usa: updateProgramaFiestaActual en src/app/(app)/fiestas/nueva/itinerario/page.tsx
+usa: updateProgramaFiestaActual en src/components/fiestas/panels/itinerario.tsx
 prueba: src/__tests__/el-itinerario-no-borra-lo-que-hiciste.test.ts
 ```
 

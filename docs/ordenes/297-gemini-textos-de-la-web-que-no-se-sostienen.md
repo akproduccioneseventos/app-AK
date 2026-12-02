@@ -80,7 +80,7 @@ no-usa: en el CRM en src/components/landing/EventLandingPage.tsx
 no-usa: medir esta campaña en src/components/landing/LeadCaptureForm.tsx
 no-usa: Oficina & Atención en src/components/public-footer.tsx
 no-usa: sonido robótico en src/app/club-uruguay/page.tsx
-no-usa: Instantaneo en src/app/simulador/page.tsx
+no-usa: Instantaneo en src/app/simulador-de-presupuesto/page.tsx
 no-usa: Después (IA) en src/components/public/InteractiveTechShowcase.tsx
 prueba: src/__tests__/la-web-no-inventa-testimonios.test.ts
 prueba: src/__tests__/la-web-no-muestra-notas-internas.test.ts

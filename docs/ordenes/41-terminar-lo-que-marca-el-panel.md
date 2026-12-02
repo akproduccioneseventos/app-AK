@@ -126,7 +126,7 @@ usa: customAudioRef en src/app/evento/plataforma-360/[fiestaId]/page.tsx
 usa: cuadrosDelLoop en src/app/evento/bogue/[fiestaId]/page.tsx
 usa: brandText en src/app/evento/espejo-magico/[fiestaId]/page.tsx
 usa: procesarFondoCanvas en src/app/evento/espejo-magico/[fiestaId]/page.tsx
-usa: getGuestAdultsCount en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: getGuestAdultsCount en src/components/fiestas/panels/decoracion.tsx
 usa: social-gallery en src/app/evento/album/[fiestaId]/page.tsx
 prueba: tests/e2e/la-fotocabina-tiene-todo.spec.ts
 prueba: tests/e2e/las-estaciones-respetan-los-ajustes.spec.ts

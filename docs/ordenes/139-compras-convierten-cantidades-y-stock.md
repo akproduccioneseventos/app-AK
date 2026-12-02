@@ -56,9 +56,9 @@ NO cerrado, NO corregido por esta orden. Sin cambio productivo ni fusion de Code
 
 ```comprobar
 archivo: src/lib/compras/unidades.ts
-usa: consolidarCompras( en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: consolidarCompras( en src/components/panels/catering--lista-compras.tsx
 prueba: docs/evidencias/88-compras-unidad-consumidor.spec.ts
 prueba: src/__tests__/compras-suman-en-la-misma-unidad.test.ts
-usa: consolidarCompras en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
-usa: consolidarCompras en src/app/(app)/fiestas/nueva/resumen-planificacion/page.tsx
+usa: consolidarCompras en src/components/panels/catering--lista-compras.tsx
+usa: consolidarCompras en src/components/panels/catering--lista-compras.tsx
 ```

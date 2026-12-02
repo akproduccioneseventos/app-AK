@@ -771,9 +771,9 @@ olvida.
 **Barrido:** orden 104.
 
 ```comprobar
-no-usa: .slice(0, 6) en src/app/(app)/fiestas/nueva/orden-de-evento/page.tsx
+no-usa: .slice(0, 6) en src/components/fiestas/panels/orden-de-evento.tsx
 usa: cronogramaNotas en src/types/fiesta.ts
-no-usa: void persistItemPatch en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+no-usa: void persistItemPatch en src/components/fiestas/panels/carga-operativa.tsx
 ```
 
 ## 02/10/2026 — Tres cosas de la 1248 que vio Codex y yo no

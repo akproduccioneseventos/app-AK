@@ -134,7 +134,7 @@ y validar en navegador con artefactoQA actual porClaude. No certificado global.
 
 ```comprobar
 archivo: src/app/evento/dj/[fiestaId]/page.tsx
-usa: saveListaMusica en src/app/portal-cliente/[id]/musica/page.tsx
+usa: saveListaMusica en src/components/panels/portal--musica.tsx
 usa: listaMusicaPortal en src/app/evento/dj/[fiestaId]/page.tsx
 prueba: docs/evidencias/132-portal-menu-musica.test.tsx
 archivo: src/app/evento/barra/[fiestaId]/listo/page.tsx

@@ -33,6 +33,6 @@ Las rutas/simbolos existen en la fuente comprobada. El bloque no sustituye prueb
 
 ```comprobar
 archivo: src/app/actions/fiesta/armar-web-con-ia.actions.ts
-usa: crearTresPropuestasDeWeb en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
+usa: crearTresPropuestasDeWeb en src/components/fiestas/panels/pagina-web.tsx
 prueba: docs/evidencias/704-propuestas-datos-dialogo.cjs
 ```

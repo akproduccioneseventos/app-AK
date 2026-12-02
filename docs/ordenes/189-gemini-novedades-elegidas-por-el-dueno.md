@@ -151,7 +151,7 @@ invitación impresa y sobre el papel aparece un video.**
 usa: extraerDescriptorFacial en src/app/evento/galeria/[fiestaId]/page.tsx
 usa: mind-ar en src/app/evento/ar/[fiestaId]/page.tsx
 usa: hayPresupuestoParaIA en src/app/actions/games.actions.ts
-usa: armarMesasInteligente en src/app/(app)/fiestas/nueva/invitados/page.tsx
+usa: armarMesasInteligente en src/components/fiestas/panels/invitados.tsx
 usa: CrowdSyncShow en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
 usa: buildWhatsAppLink en src/app/(app)/mi-dia/page.tsx
 usa: Agregar a inicio en src/components/pwa-install-button.tsx
@@ -162,4 +162,6 @@ prueba: src/__tests__/el-armador-de-mesas-no-guarda-sin-confirmar.test.ts
 prueba: tests/e2e/la-pantalla-gigante-llena-la-pantalla.spec.ts
 prueba: tests/e2e/iphone-ve-como-instalar.spec.ts
 prueba: src/__tests__/aprobar-en-un-toque-no-manda-solo.test.ts
+# Bloque 6
+usa: coldplay_pulsing en src/app/actions/crowd-sync.ts
 ```

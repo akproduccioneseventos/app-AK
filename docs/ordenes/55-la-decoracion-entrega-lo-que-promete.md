@@ -142,9 +142,9 @@ en el portal del cliente, y que lo escrito en el del cliente **sí aparece**.
 ```comprobar
 archivo: src/components/decoracion/VistaDecorativaEditor.tsx
 archivo: src/app/actions/fiesta/decoracion.actions.ts
-usa: generarVisualizacionSalonAi en src/app/(app)/fiestas/nueva/decoracion/page.tsx
-usa: fotosGeneradasAi en src/app/(app)/fiestas/nueva/decoracion/page.tsx
-usa: notaDecoracionParaElCliente en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: generarVisualizacionSalonAi en src/components/fiestas/panels/decoracion.tsx
+usa: fotosGeneradasAi en src/components/fiestas/panels/decoracion.tsx
+usa: notaDecoracionParaElCliente en src/components/fiestas/panels/decoracion.tsx
 prueba: tests/e2e/la-decoracion-se-baja-y-se-genera.spec.ts
 ```
 

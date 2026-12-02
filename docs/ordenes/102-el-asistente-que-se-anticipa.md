@@ -175,7 +175,7 @@ archivo: src/app/api/cron/asistente-proactivo/route.ts
 usa: asistente-proactivo en src/lib/automatico/puerta-de-las-tareas.ts
 usa: ejecutarAgentesAutonomos en src/app/api/cron/asistente-proactivo/route.ts
 archivo: src/app/(app)/asistente/page.tsx
-archivo: src/app/(app)/settings/asistente/page.tsx
+archivo: src/components/settings/panels/asistente.tsx
 usa: sendPushNotificationToAll en src/lib/asistente/avisar-al-duenio.ts
 usa: sendMetaWhatsAppMessage en src/lib/asistente/avisar-al-duenio.ts
 prueba: src/__tests__/el-asistente-se-anticipa.test.ts

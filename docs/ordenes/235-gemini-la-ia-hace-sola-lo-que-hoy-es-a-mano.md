@@ -201,15 +201,15 @@ usa: media url en src/ai/flows/extract-receipt-data.ts
 # Bloque 4
 usa: autoGenerarBorradoresSemanales en src/app/api/cron/asistente-proactivo/route.ts
 usa: readiness en src/app/(app)/fiestas/nueva/tareas/client.tsx
-usa: briefDj en src/app/(app)/fiestas/nueva/musica/page.tsx
-usa: generateTestimonialAction en src/app/(app)/settings/feedback/page.tsx
-usa: analyzeEventPlan en src/app/(app)/fiestas/nueva/reuniones/page.tsx
+usa: briefDj en src/components/fiestas/panels/musica.tsx
+usa: generateTestimonialAction en src/components/settings/panels/feedback.tsx
+usa: analyzeEventPlan en src/components/fiestas/panels/reuniones.tsx
 # Bloque 9
 usa: generateAiPostEventMaterial en src/lib/agentes/motor-agentes.ts
-usa: estacionamiento en src/app/(app)/fiestas/nueva/logistica/page.tsx
+usa: estacionamiento en src/components/panels/fiesta--logistica.tsx
 usa: menu en src/app/(app)/fiestas/nueva/alergias/page.tsx
-usa: suggestPalette en src/app/(app)/fiestas/nueva/decoracion/page.tsx
-no-usa: consola en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+usa: suggestPalette en src/components/fiestas/panels/decoracion.tsx
+no-usa: consola en src/components/panels/invitados--layout.tsx
 usa: getConversacionesAsistenteCliente en src/app/(app)/fiestas/nueva/page.tsx
 prueba: src/__tests__/la-ia-trabaja-sola-235.test.ts
 prueba: tests/e2e/la-ia-trabaja-sola.spec.ts

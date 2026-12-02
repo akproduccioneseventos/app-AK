@@ -195,11 +195,11 @@ usa: muro-fotos en src/lib/experience-ak/demo-fiesta-factory.ts
 archivo: src/lib/clientes/enlace-documento.ts
 usa: enlaceDeDocumentoDelCliente en src/app/(app)/customers/[id]/page.tsx
 usa: getFiestas en src/app/(app)/customers/[id]/page.tsx
-no-usa: configuración: { nombreEvento en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
+no-usa: configuración: { nombreEvento en src/components/fiestas/panels/pagina-web.tsx
 archivo: src/app/actions/fiesta/vista-de-muestra.actions.ts
 usa: enlaceDeInvitadoDeMuestra en src/app/(app)/fiestas/[id]/centro/page.tsx
 usa: hoyEnUruguay en src/app/portal/c/[accessKey]/PublicPortalClientExperience.tsx
-usa: grid-cols-2 sm:grid-cols-4 en src/app/(app)/fiestas/nueva/en-vivo/page.tsx
+usa: grid-cols-2 sm:grid-cols-4 en src/components/panels/fiesta--en-vivo.tsx
 usa: cleanMojibakeString en src/lib/commercial-lifecycle/commercial-lifecycle.ts
 prueba: src/__tests__/el-calendario-lleva-la-hora-de-uruguay.test.ts
 prueba: src/__tests__/la-playlist-no-se-cae-con-un-tipo-desconocido.test.tsx
@@ -209,7 +209,7 @@ prueba: src/__tests__/el-portal-no-anuncia-el-gran-dia-despues.test.ts
 prueba: tests/e2e/el-error-de-la-invitacion-se-lee.spec.ts
 archivo: docs/evidencias/285-enlaces-con-datos-guardados.md
 no-usa: tracking-normal text-foreground en src/components/ui/card.tsx
-usa: grid-cols-2 sm:grid-cols-3 en src/app/(app)/centro-de-control/page.tsx
+usa: grid-cols-2 sm:grid-cols-3 en src/components/panels/mi-dia--centro-de-control.tsx
 usa: hoyEnUruguay en src/app/(app)/fiestas/nueva/page.tsx
 usa: hoyEnUruguay en src/app/invitacion/[fiestaId]/invitacion-publica-client.tsx
 prueba: src/__tests__/el-titulo-hereda-el-color-de-su-tarjeta.test.tsx

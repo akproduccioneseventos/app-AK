@@ -118,7 +118,7 @@ export default async function PostFiestaPage(props: PageProps) {
             icon: Share2,
             title: 'Compartir Carpeta',
             text: esEquipo
-              ? 'Facilidad de acceso a wfolio y Google Drive para descargas masivas de alta calidad.'
+              ? 'Acceso directo a la galería oficial para descargar fotos y videos en alta calidad.'
               : 'Accedé a tu galería de recuerdos en alta calidad para guardar y compartir.',
           },
         ].map((item) => (

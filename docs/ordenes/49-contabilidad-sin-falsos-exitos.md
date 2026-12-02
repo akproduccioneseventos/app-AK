@@ -167,7 +167,7 @@ El script de sondas si existe y fue ejecutado; sus fallos son evidencia, no arre
 
 ```comprobar
 archivo: docs/evidencias/49-sondas-contables.cjs
-usa: updateCuotaEstado en src/app/(app)/fiestas/nueva/plan-pagos/page.tsx
+usa: updateCuotaEstado en src/components/fiestas/panels/plan-pagos.tsx
 usa: addPagoToPresupuesto en src/app/(app)/pagos-rapidos/page.tsx
 usa: addPaymentToInvoice en src/app/(app)/invoices/[id]/page.tsx
 usa: getCashFlowProjection en src/app/(app)/empresa/contabilidad/flujo-caja/page.tsx

@@ -188,7 +188,7 @@ no-usa: "use server" en src/lib/data-service.ts
 no-usa: 'use server' en src/lib/generic-json-store.ts
 no-usa: 'use server' en src/lib/firebase-sync.ts
 no-usa: || a.proveedor === b.proveedor en src/app/actions/fiesta/catering.actions.ts
-usa: hoyEnUruguay en src/app/(app)/fiestas/nueva/plan-pagos/page.tsx
+usa: hoyEnUruguay en src/components/fiestas/panels/plan-pagos.tsx
 usa: getBudgetCollectibleTotal en src/lib/automatico/parte-manana.ts
 usa: getBudgetCollectibleTotal en src/lib/agentes/motor-agentes.ts
 usa: isConfirmedClientPayment en src/lib/costos/ganancia-evento.ts

@@ -105,7 +105,7 @@ archivo: src/app/buscar/page.tsx
 archivo: src/app/mantenimiento/page.tsx
 archivo: src/lib/buscador/buscar-sitio.ts
 archivo: src/app/actions/novedades-suscripcion.ts
-usa: CompartirArticulo en src/app/public/blog/[slug]/page.tsx
+usa: CompartirArticulo en src/app/blog/[slug]/page.tsx
 usa: Migas de pan en src/app/public/[eventType]/page.tsx
 prueba: src/__tests__/orden-18-web-completa.test.ts
 ```

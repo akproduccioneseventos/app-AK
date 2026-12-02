@@ -92,7 +92,7 @@ el equipo las vea en la pantalla de decoración de adentro. Cuando sube, **avisa
 **Cada línea pide el RESULTADO, no el ingrediente.**
 
 ```comprobar
-usa: addInvitado en src/app/(app)/fiestas/nueva/invitados/page.tsx
+usa: addInvitado en src/components/fiestas/panels/invitados.tsx
 archivo: src/app/api/cron/recordatorio-a-los-invitados/route.ts
 usa: marcarCorrida('recordatorio-a-los-invitados' en src/app/api/cron/recordatorio-a-los-invitados/route.ts
 usa: verifyPortalSession en src/app/actions/fiesta/portal.actions.ts
@@ -103,7 +103,7 @@ prueba: tests/e2e/el-cliente-le-escribe-al-equipo.spec.ts
 usa: marcarCorrida en src/app/api/cron/recordatorio-a-los-invitados/route.ts
 # Bloque 4 (verificado el 25/9)
 usa: subirIdeasDecoracionCliente en src/app/portal/[fiestaId]/decoracion/page.tsx
-usa: fotosIdeasCliente en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: fotosIdeasCliente en src/components/fiestas/panels/decoracion.tsx
 ```
 
 **Y las pruebas de navegador tienen que mirar el resultado:**

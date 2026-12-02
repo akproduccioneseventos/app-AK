@@ -580,6 +580,8 @@ archivo: docs/ordenes/329-gemini-todas-las-fotos-a-wfolio-y-a-las-redes.md
 prueba: src/__tests__/el-aviso-de-meta-no-reescribe-fiestas-y-los-enlaces-llevan-a-donde-dicen.test.ts
 usa: AK_SOCIAL_LINKS en src/app/api/enlaces/clic/route.ts
 usa: hoyEnUruguay en src/lib/presencia-digital/enlaces-bio.ts
+```
+
 ## 20/11/2026 - Orden 328: lo que hizo Claude (el resto volvió a Gemini)
 
 - El muro rechazaba en el celular las fotos que medía movidas u oscuras ("Esta foto no está permitida"): nadie lo había

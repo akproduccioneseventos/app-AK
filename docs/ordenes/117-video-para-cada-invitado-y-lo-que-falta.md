@@ -160,19 +160,19 @@ archivo: src/app/actions/videos-invitados.ts
 usa: verifyPortalSession en src/app/actions/videos-invitados.ts
 usa: videoPersonal en src/app/actions/public-guest-portal.ts
 usa: videoPersonal en src/app/invitacion/[fiestaId]/invitado/[guestId]/page.tsx
-usa: guardarVideoParaInvitados en src/app/portal-cliente/[id]/videos-invitados/page.tsx
+usa: guardarVideoParaInvitados en src/components/panels/portal--videos-invitados.tsx
 usa: videosParaInvitadosActivo en src/types/fiesta.ts
 prueba: src/__tests__/el-video-para-cada-invitado.test.ts
 usa: videoDeBienvenida en src/app/evento/bienvenida/[fiestaId]/page.tsx
 usa: Acercá el QR en src/app/evento/bienvenida/[fiestaId]/page.tsx
-usa: /evento/bienvenida/ en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
+usa: /evento/bienvenida/ en src/components/fiestas/panels/entretenimiento.tsx
 prueba: tests/e2e/el-totem-de-bienvenida.spec.ts
 # Bloque 2
 usa: modoConversacion en src/components/multiagent/multiagent-widget.tsx
 # Bloque 3
 usa: prepararBorradorProspectoAnuncio en src/lib/asistente/por-whatsapp.ts
 # Bloque 4
-usa: SpeechRecognition en src/app/(app)/empresa/configurador-reunion/page.tsx
+usa: SpeechRecognition en src/components/reuniones/MeetingIntelligenceRecorder.tsx
 # Bloque 5
 prueba: tests/e2e/la-pantalla-gigante-anda.spec.ts
 # Bloque 6

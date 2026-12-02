@@ -55,6 +55,6 @@ salió**.
 
 ```comprobar
 usa: requireAppSession en src/app/actions/preferencias-avisos.ts
-usa: leerPreferenciasDeAvisos en src/app/(app)/settings/notifications/page.tsx
+usa: leerPreferenciasDeAvisos en src/components/settings/panels/notifications.tsx
 prueba: src/__tests__/los-avisos-respetan-lo-que-se-apago.test.ts
 ```

@@ -113,6 +113,9 @@ usa: Esa factura ya no existe en src/app/actions/invoices.ts
 usa: tiene cobros o contrato firmado en src/app/actions/presupuestos.ts
 usa: armarResumenParaElContador en src/lib/contabilidad/mandar-resumen-al-contador.ts
 no-usa: Math.round en src/lib/contabilidad/resumen-para-el-contador.ts
+# Bloque 4
+usa: comprobarFiestasEnUso en src/app/actions/activos-fijos.ts
+usa: fiestasFuturasConEsteEmpleado en src/app/actions/empleados.ts
 prueba: src/__tests__/la-factura-no-se-borra-mientras-se-cobra.test.ts
 prueba: src/__tests__/el-contador-recibe-los-centavos.test.ts
 ```

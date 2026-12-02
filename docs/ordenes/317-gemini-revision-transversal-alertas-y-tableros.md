@@ -69,8 +69,8 @@ Hecho por Claude el 17/11:
 ```comprobar
 usa: ventasEnElPeriodo en src/app/actions/analytics.ts
 usa: Sin guardar todavía en src/components/catering/MenuForm.tsx
-usa: getDashboardKpiData en src/app/(app)/alertas/page.tsx
-usa: últimos 12 meses en src/app/analytics/page.tsx
+usa: getDashboardKpiData en src/app/actions/control-tower.ts
+usa: últimos 12 meses en src/components/panels/analytics.tsx
 prueba: src/__tests__/el-centro-de-alertas-cuenta-lo-del-panel.test.ts
 prueba: tests/e2e/el-tablero-dice-que-cuenta.spec.ts
 archivo: docs/evidencias/cuentas-del-auditor.md

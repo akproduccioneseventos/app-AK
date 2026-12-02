@@ -66,7 +66,7 @@ Hacelo en esta misma propuesta.
 ```comprobar
 usa: marcarCorrida('avisos-al-cliente') en src/app/api/cron/avisos-al-cliente/route.ts
 usa: marcarCorrida('recordar-invitacion-no-abierta') en src/app/api/cron/recordar-invitacion-no-abierta/route.ts
-usa: Array.isArray(itinerario) en src/app/(app)/fiestas/nueva/itinerario/page.tsx
+usa: Array.isArray(itinerario) en src/components/fiestas/panels/itinerario.tsx
 usa: hoyEnUruguay en src/lib/invitaciones/recordatorio-no-abiertas.ts
 no-usa: options: { publicRsvp?: boolean } = { publicRsvp: true } en src/lib/fiesta/actualizar-fiesta.ts
 prueba: src/__tests__/el-multiagente-tiene-tope.test.ts

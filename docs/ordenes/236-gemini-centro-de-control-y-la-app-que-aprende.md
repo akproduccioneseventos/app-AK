@@ -148,14 +148,14 @@ Corré esas solas, después `npx tsc --noEmit`, `npx jest --silent` y `npm run "
 `npm run mapa:generar`.
 
 ```comprobar
-archivo: src/app/(app)/centro-de-control/page.tsx
+archivo: src/components/panels/mi-dia--centro-de-control.tsx
 archivo: src/lib/ia/reglas-de-la-ia.ts
 # Bloque 3 — órdenes en una frase
-usa: darOrdenPorVozOTexto en src/app/(app)/centro-de-control/page.tsx
+usa: darOrdenPorVozOTexto en src/components/panels/mi-dia--centro-de-control.tsx
 archivo: src/lib/ia/aprender-de-lo-aprobado.ts
-usa: Para tu OK en src/app/(app)/centro-de-control/page.tsx
-usa: Tus reglas en src/app/(app)/centro-de-control/page.tsx
-usa: Lo que hizo sola en src/app/(app)/centro-de-control/page.tsx
+usa: Para tu OK en src/components/panels/mi-dia--centro-de-control.tsx
+usa: Tus reglas en src/components/panels/mi-dia--centro-de-control.tsx
+usa: Lo que hizo sola en src/components/panels/mi-dia--centro-de-control.tsx
 usa: reglas-de-la-ia en src/lib/agentes/motor-agentes.ts
 usa: aprenderDeLoAprobado en src/ai/flows/armar-web-del-evento-flow.ts
 prueba: src/__tests__/el-centro-de-control-manda.test.ts

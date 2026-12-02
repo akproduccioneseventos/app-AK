@@ -72,7 +72,7 @@ motivo en rojo.
 
 ```comprobar
 usa: seoError en src/lib/automatico/al-entrar-a-la-app.ts
-usa: Última nota publicada en src/app/(app)/settings/contenido-publico/page.tsx
+usa: Última nota publicada en src/components/settings/panels/contenido-publico.tsx
 usa: generate-blog-post en src/app/api/cron-despachador/route.ts
 prueba: src/__tests__/el-blog-no-dice-que-publico-sin-publicar.test.ts
 ```
@@ -122,6 +122,6 @@ no-usa: catch(() => null) en src/app/actions/tareas-automaticas.actions.ts
 usa: ok: false en src/app/api/cron/generate-blog-post/route.ts
 usa: ok: false en src/app/api/cron/metricas-de-redes/route.ts
 usa: confidence en src/components/receipt-processor.tsx
-usa: No se pudo armar el testimonio en src/app/(app)/settings/feedback/page.tsx
+usa: No se pudo armar el testimonio en src/components/settings/panels/feedback.tsx
 usa: versión base sin IA en src/ai/flows/armar-web-del-evento-flow.ts
 ```

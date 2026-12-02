@@ -72,7 +72,7 @@ no-usa: generateBudgetAndLeadFromSimulator en src/lib/asistente/por-whatsapp.ts
 usa: enlaceAlSimuladorDelProspecto en src/lib/asistente/por-whatsapp.ts
 prueba: src/__tests__/una-orden-no-se-cumple-con-un-comentario.test.ts
 # Bloque 4: las mesas ya salen de la escena automática
-usa: generarEscenaAutomatica( en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+usa: generarEscenaAutomatica( en src/components/panels/invitados--layout.tsx
 # Bloque 2: lo de la 183 sigue donde está
 usa: reponerLoDelPerfil en src/lib/fiesta/recortar-para-afuera.ts
 ```

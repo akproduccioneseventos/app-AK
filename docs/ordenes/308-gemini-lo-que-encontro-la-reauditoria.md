@@ -44,5 +44,5 @@ para esta fiesta", no "No pudimos cargar".
 usa: esSesionDeSoloLectura en src/app/(app)/eventos/page.tsx
 prueba: tests/e2e/lo-que-borra-no-se-ve-para-el-auditor.spec.ts
 prueba: tests/e2e/el-contrato-abre-con-la-sesion-del-equipo.spec.ts
-no-usa: Stonk en src/app/(app)/empresa/menus/tragos/page.tsx
+no-usa: Stonk en src/components/panels/menus--tragos.tsx
 ```

@@ -315,7 +315,7 @@ prueba: tests/e2e/la-portada-no-dice-cero.spec.ts
 usa: searchParams.get('tipo') en src/app/simulador-de-presupuesto/page.tsx
 prueba: tests/e2e/el-simulador-respeta-el-tipo-de-fiesta.spec.ts
 no-usa: +500 en src/types/landing-editor.ts
-no-usa: +500 en src/app/catalogo/[tipo]/page.tsx
+no-usa: +500 en src/app/presentacion-led/page.tsx
 no-usa: +10 años en src/data/presentacion.ts
 usa: textoQuePromete en src/lib/blog-ai-generator.ts
 usa: corregirPromesasDelBlog en src/app/actions/blog.ts

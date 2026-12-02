@@ -148,6 +148,6 @@ usa: momentTag en src/app/evento/galeria/[fiestaId]/page.tsx
 usa: clasificar_escena en herramientas/ak-editor/wfolio.py
 usa: Volver a armar en src/components/social-gallery/PrepararGrillaDeCara.tsx
 archivo: src/lib/caras/extractor-facial.ts
-archivo: src/app/(app)/fiestas/nueva/muro-social/page.tsx
+archivo: src/components/fiestas/panels/muro-social.tsx
 archivo: src/lib/firebase/server-messaging.ts
 ```

@@ -149,7 +149,7 @@ no-usa: durante esta semana en src/components/landing/CTASection.tsx
 usa: hoyEnUruguay en src/app/actions/promos.ts
 prueba: src/__tests__/la-promocion-de-la-portada-sale-de-lo-cargado.test.ts
 archivo: src/lib/videos-de-ayuda.ts
-archivo: src/app/(app)/settings/videos-de-ayuda/page.tsx
+archivo: src/components/settings/panels/videos-de-ayuda.tsx
 usa: VideoDeAyuda en src/app/portal-invitado/[fiestaId]/[guestId]/page.tsx
 usa: VideoDeAyuda en src/app/evento/hub/[fiestaId]/page.tsx
 usa: VideoDeAyuda en src/app/portal-cliente/[id]/page.tsx

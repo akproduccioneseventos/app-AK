@@ -65,9 +65,9 @@ cliente— y arreglá igual los que anuncien sin mirar.
 3. Rompé las dos a propósito y verificá que se pongan en rojo.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/musica/pdf/page.tsx
-usa: clipboard en src/app/(app)/fiestas/nueva/musica/pdf/page.tsx
+archivo: src/components/panels/pdf--musica.tsx
+usa: clipboard en src/components/panels/pdf--musica.tsx
 prueba: tests/e2e/la-hoja-del-dj-dice-la-verdad.spec.ts
 # Bloque 1 (verificado el 25/9)
-usa: formatearFechaEvento en src/app/(app)/fiestas/nueva/musica/pdf/page.tsx
+usa: formatearFechaEvento en src/components/panels/pdf--musica.tsx
 ```

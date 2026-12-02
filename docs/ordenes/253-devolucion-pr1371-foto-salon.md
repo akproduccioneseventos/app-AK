@@ -63,7 +63,7 @@ No fusionar documentacion sola; Codex no afirma que otraIA ya empezo.
 ```comprobar
 archivo: src/app/actions/fiesta/decoracion.actions.ts
 usa: generarFotoDelSalonDesdeElPortal en src/components/salon-3d/Salon3DClienteView.tsx
-usa: generarVisualizacionSalonAi en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: generarVisualizacionSalonAi en src/components/fiestas/panels/decoracion.tsx
 archivo: src/components/salon-3d/Salon3DClienteView.tsx
 usa: Salon3DClienteView en src/app/portal/[fiestaId]/decoracion/page.tsx
 archivo: src/lib/ai/gemini-image.ts

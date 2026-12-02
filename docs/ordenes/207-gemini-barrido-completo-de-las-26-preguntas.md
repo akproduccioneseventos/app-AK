@@ -74,11 +74,11 @@ de cocina cada 50, utilero cada 25 y barman cada 75. Claude se lo preguntó al d
 usa: recordatorio-a-los-invitados en src/lib/automatico/al-entrar-a-la-app.ts
 usa: filtrarPorEstacion( en src/app/evento/album/[fiestaId]/page.tsx
 usa: bogue en src/components/kiosk/kiosk-setup.tsx
-usa: EventSelectionRequired en src/app/(app)/fiestas/nueva/gestion-documental/page.tsx
+usa: EventSelectionRequired en src/components/fiestas/panels/gestion-documental.tsx
 usa: readDataConDetalle en src/app/actions/agenda.ts
 usa: idDelIntento en src/app/actions/historicos.ts
 prueba: src/__tests__/un-permiso-que-no-se-mira-no-frena.test.ts
-usa: tabParam en src/app/(app)/fiestas/nueva/en-vivo/page.tsx
+usa: tabParam en src/components/panels/fiesta--en-vivo.tsx
 # Bloque 6
 usa: pitchText en src/app/(app)/presupuestos/[id]/edit/page.tsx
 archivo: src/lib/fiesta/personal-por-invitados.ts

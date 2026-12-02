@@ -94,7 +94,7 @@ y dos capturas. Dos fallos de contraste y dos controles de persistencia PASS.
 
 ```comprobar
 archivo: src/app/actions/invitacion-digital-templates.ts
-usa: saveInvitationTemplate en src/app/(app)/settings/templates/invitaciones/page.tsx
+usa: saveInvitationTemplate en src/components/settings/panels/templates--invitaciones.tsx
 prueba: src/__tests__/plantilla-nueva-reintento-no-duplica.test.ts
 archivo: src/app/portal/[fiestaId]/decoracion/page.tsx
 usa: showFeedbackForm en src/app/portal/[fiestaId]/decoracion/page.tsx

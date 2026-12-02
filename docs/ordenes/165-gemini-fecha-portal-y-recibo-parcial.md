@@ -118,7 +118,7 @@ archivo: src/app/portal/[fiestaId]/contrato/page.tsx
 usa: formatDate en src/app/portal/[fiestaId]/contrato/page.tsx
 prueba: src/__tests__/contrato-fecha-portal-dia-civil.test.tsx
 archivo: src/app/actions/fiesta/documentos.actions.ts
-usa: uploadPhysicalContract en src/app/(app)/fiestas/nueva/gestion-documental/contrato-servicio/page.tsx
+usa: uploadPhysicalContract en src/components/panels/doc--contrato-servicio.tsx
 prueba: src/__tests__/contrato-recibo-parcial-aviso.test.ts
 ```
 

@@ -148,7 +148,7 @@ No crear archivos vacios ni comentarios con simbolos para satisfacer el control.
 
 ```comprobar
 archivo: docs/evidencias/45-matriz-pendientes.md
-usa: getSocialPosts en src/app/(app)/empresa/redes-sociales/page.tsx
-usa: getEntertainmentGuestPath en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
+usa: getSocialPosts en src/components/panels/empresa--redes-sociales.tsx
+usa: getEntertainmentGuestPath en src/components/fiestas/panels/entretenimiento.tsx
 prueba: tests/e2e/45-recorridos-pendientes.spec.ts
 ```

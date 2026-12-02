@@ -74,6 +74,10 @@ SÉPTIMA: DISPOSICIONES FINALES
 Ambas partes declaran haber leído y aceptado las cláusulas del presente contrato, firmando en señal de conformidad dos (2) ejemplares de idéntico tenor.`;
 }
 
+export function formatearNumeroDocumentoContrato(anio: number, secuencia: number): string {
+  return `AK-${anio}-${String(Math.max(1, Math.floor(secuencia))).padStart(3, '0')}`;
+}
+
 export interface GenerarTextoContratoServiciosParams {
   fiesta: Pick<FiestaEnPlanificacion, 'configuracion' | 'contratoDatos'>;
   cliente?: Customer | null;
@@ -140,6 +144,9 @@ export function generarTextoContratoServicios({
     '{{PRESUPUESTO_TOTAL}}': formatMonedaContrato(
       presupuesto?.totalConDescuento ?? presupuesto?.costoTotalEstimado,
     ),
+    '{{EVENTO_HORA}}': fiesta.configuracion?.horaInicio || (presupuesto as any)?.horaInicio || 'A confirmar',
+    '{{HORA_EVENTO}}': fiesta.configuracion?.horaInicio || (presupuesto as any)?.horaInicio || 'A confirmar',
+    '{{NUMERO_DOCUMENTO}}': formatearNumeroDocumentoContrato(new Date().getFullYear(), Number((presupuesto as any)?.numero || 1)),
     '{{SENIA}}': seniaValue,
     '{{HITO_30}}': hitos.hito30 || 'al primer tercio del plazo',
     '{{HITO_50}}': hitos.hito50 || 'a la mitad del plazo',
@@ -154,5 +161,8 @@ export function generarTextoContratoServicios({
   Object.entries(conSinonimos(replacements)).forEach(([key, val]) => {
     text = text.replaceAll(key, val);
   });
+  text = text.replaceAll('el al primer tercio del plazo', 'al primer tercio del plazo')
+             .replaceAll('el a la mitad del plazo', 'a la mitad del plazo')
+             .replaceAll('el al ', 'al ');
   return text;
 }

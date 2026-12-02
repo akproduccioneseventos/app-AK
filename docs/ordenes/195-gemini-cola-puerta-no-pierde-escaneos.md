@@ -52,8 +52,8 @@ dos ingresos persistidos.
 - Integrar con la tanda, no abrir/fusionar una PR por cada hallazgo.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.tsx
-usa: sincronizarCola en src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.tsx
+archivo: src/components/panels/invitados--checkin-scanner.tsx
+usa: sincronizarCola en src/components/panels/invitados--checkin-scanner.tsx
 prueba: docs/evidencias/149-checkin-cola.mjs
 prueba: src/__tests__/la-cola-de-la-puerta-no-borra-escaneos-nuevos.test.ts
 ```

@@ -79,12 +79,12 @@ Al pasar al medio de impresion desaparece TODO el encabezado documental: titulo 
 `docs/evidencias/135-kitchen-results.json` (se entrega comprimido), carpeta `135-kitchen-artifacts`: PDFs reales de Chromium, `cabecera-impresion.json` y capturas. La sonda original tambien se conserva en `135-core-results.json` comprimido y `135-core-original-spec.ts.gz`; la variante posterior captura el PDF antes de fallar la misma aceptacion, no cambia el resultado esperado.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
-usa: armarHojaDeCocina en src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
+archivo: src/components/panels/catering--hoja-de-cocina.tsx
+usa: armarHojaDeCocina en src/components/panels/catering--hoja-de-cocina.tsx
 prueba: docs/evidencias/135-cocina-agenda-3d.spec.ts
-usa: cabecera-documento en src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
-usa: cabecera-documento en src/app/(app)/fiestas/nueva/gestion-documental/contrato-servicio/page.tsx
-usa: cabecera-documento en src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
+usa: cabecera-documento en src/components/panels/catering--hoja-de-cocina.tsx
+usa: cabecera-documento en src/components/panels/doc--contrato-servicio.tsx
+usa: cabecera-documento en src/components/panels/personal--recibos.tsx
 usa: header:not(.cabecera-documento) en src/app/globals.css
 prueba: src/__tests__/la-hoja-de-cocina-se-imprime-con-cabecera.test.tsx
 ```

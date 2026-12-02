@@ -93,7 +93,7 @@ lleva a fotos, sin login de administrador ni tarjeta de contacto como destino.
 ```comprobar
 archivo: src/app/actions/fiesta/fiesta.actions.ts
 usa: saveFiesta en src/app/actions/fiesta/configuracion.actions.ts
-usa: updateConfiguracionFiestaActual en src/app/(app)/fiestas/nueva/configuracion/page.tsx
+usa: updateConfiguracionFiestaActual en src/components/fiestas/panels/configuracion.tsx
 archivo: src/components/landing/LandingNav.tsx
 usa: LandingNav en src/app/page.tsx
 prueba: src/__tests__/auditoria-73-guardado-concurrente.test.ts

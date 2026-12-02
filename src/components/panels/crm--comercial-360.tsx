@@ -47,7 +47,7 @@ export default function Commercial360Page() {
           <Card><CardContent className="space-y-5 p-6 sm:p-8">
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-slate-700 shadow-sm"><Presentation className="h-4 w-4 text-emerald-700" />Presentacion comercial conectada con CRM, presupuesto y LED</div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{visualModel.title}</h1>
-            <p className="max-w-3xl text-base text-muted-foreground">Esta pantalla hace visible el trabajo posterior a la PR #445: presentacion comercial, simulador, descuento visual, seguimiento, galeria comercial y Portal LED.</p>
+            <p className="max-w-3xl text-base text-muted-foreground">Esta pantalla hace visible el trabajo posterior a la unificación: presentacion comercial, simulador, descuento visual, seguimiento, galeria comercial y Portal LED.</p>
             <div className="flex flex-wrap gap-3">
               <Button asChild><Link href="/presentacion-led"><Monitor className="mr-2 h-4 w-4" />Abrir Portal LED</Link></Button>
               <Button asChild variant="outline"><Link href="/galeria-led"><GalleryHorizontalEnd className="mr-2 h-4 w-4" />Ver galeria LED</Link></Button>

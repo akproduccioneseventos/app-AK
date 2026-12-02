@@ -171,21 +171,21 @@ En `docs/COMPARACION-CON-EL-RUBRO.md`, sumá las líneas de todo lo nuevo:
 Cada línea con su `usa:` apuntando a la **pantalla que lo usa**.
 
 ```comprobar
-usa: cuadrosDelLoop en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
-usa: vueltas360 en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
-usa: tamanoPapel en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
-usa: recorteSinTela en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
+usa: cuadrosDelLoop en src/components/fiestas/panels/entretenimiento.tsx
+usa: vueltas360 en src/components/fiestas/panels/entretenimiento.tsx
+usa: tamanoPapel en src/components/fiestas/panels/entretenimiento.tsx
+usa: recorteSinTela en src/components/fiestas/panels/entretenimiento.tsx
 usa: fondoMuroImagenUrl en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
 usa: segundosPorFoto en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
 usa: tamanoFotosMosaico en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
-usa: fondoMuro en src/app/(app)/fiestas/nueva/muro-social/page.tsx
+usa: fondoMuro en src/components/fiestas/panels/muro-social.tsx
 archivo: src/lib/social-fiesta/limite-de-impresion.ts
 usa: puedeImprimir en src/app/evento/impresion/[fiestaId]/page.tsx
 usa: marcoEnImpresion en src/app/evento/impresion/[fiestaId]/page.tsx
-usa: /evento/impresion/ en src/app/(app)/fiestas/nueva/pantallas-totem/page.tsx
+usa: /evento/impresion/ en src/components/panels/fiesta--pantallas-totem.tsx
 usa: Esperando conexión en src/app/evento/totem/[fiestaId]/[totemId]/page.tsx
 archivo: src/lib/entertainment/copiar-configuracion.ts
-usa: copiarConfiguracion en src/app/(app)/fiestas/nueva/entretenimiento/page.tsx
+usa: copiarConfiguracion en src/components/fiestas/panels/entretenimiento.tsx
 prueba: src/__tests__/los-ajustes-del-panel-llegan-a-la-estacion.test.ts
 prueba: tests/e2e/el-muro-se-configura.spec.ts
 prueba: src/__tests__/el-limite-de-impresion-por-invitado.test.ts

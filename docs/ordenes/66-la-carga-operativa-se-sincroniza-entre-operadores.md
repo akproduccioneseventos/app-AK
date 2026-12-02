@@ -69,9 +69,9 @@ navegador— sobre la misma fiesta:
    escrito arriba del archivo.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
-usa: actualizadoAt en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+archivo: src/components/fiestas/panels/carga-operativa.tsx
+usa: actualizadoAt en src/components/fiestas/panels/carga-operativa.tsx
 prueba: tests/e2e/la-carga-operativa-se-sincroniza.spec.ts
 # Bloque 2 (hecho en la orden 85)
-usa: mergeRemoteOperationalState en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+usa: mergeRemoteOperationalState en src/components/fiestas/panels/carga-operativa.tsx
 ```

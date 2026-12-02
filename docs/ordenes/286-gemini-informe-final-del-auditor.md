@@ -98,12 +98,12 @@ Usalo en lo que ve el cliente y el invitado: `src/app/portal/[fiestaId]/moodboar
   color del texto de cada opción es distinto del fondo de su botón; y cada pestaña tiene nombre accesible.
 
 ```comprobar
-usa: getBackupStatus en src/app/(app)/settings/backup-final/page.tsx
+usa: getBackupStatus en src/components/settings/panels/backup-final.tsx
 usa: avisarAlDuenio en src/app/actions/backup.ts
-usa: formatearFechaEvento en src/app/(app)/fiestas/nueva/decoracion/pdf/page.tsx
-usa: formatearFechaEvento en src/app/(app)/fiestas/nueva/configuracion/page.tsx
+usa: formatearFechaEvento en src/components/panels/pdf--decoracion.tsx
+usa: formatearFechaEvento en src/components/fiestas/panels/configuracion.tsx
 no-usa: T00:00:00Z en src/app/portal/page.tsx
-no-usa: href="/fiestas/nueva/decoracion"> en src/app/(app)/fiestas/nueva/decoracion/pdf/page.tsx
+no-usa: href="/fiestas/nueva/decoracion"> en src/components/panels/pdf--decoracion.tsx
 usa: aria-label en src/app/evento/en-vivo/[fiestaId]/invitados/page.tsx
 archivo: src/components/ui/imagen-con-respaldo.tsx
 usa: ImagenConRespaldo en src/app/portal/[fiestaId]/moodboard/page.tsx
