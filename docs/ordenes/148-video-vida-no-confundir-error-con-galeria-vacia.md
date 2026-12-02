@@ -52,7 +52,7 @@ usa: getLifeStoryVideoPhotos en src/app/video-vida/[fiestaId]/page.tsx
 usa: MENSAJE_LECTURA_FALLIDA en src/app/video-vida/[fiestaId]/page.tsx
 usa: lectura.estado en src/app/api/video-vida-photos/[fiestaId]/download/route.ts
 usa: lectura.estado en src/app/evento/video-vida/[fiestaId]/page.tsx
-usa: lectura.estado en src/app/(app)/fiestas/nueva/video-vida/page.tsx
+usa: lectura.estado en src/components/fiestas/panels/video-vida.tsx
 prueba: src/__tests__/video-vida-error-de-lectura-no-es-galeria-vacia.test.tsx
 prueba: src/__tests__/video-vida-descarga-avisa-lo-que-falta.test.ts
 prueba: tests/e2e/video-vida-error-lectura.spec.ts

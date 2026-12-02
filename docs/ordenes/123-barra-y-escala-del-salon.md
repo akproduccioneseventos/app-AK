@@ -116,7 +116,7 @@ archivo: src/app/actions/fiesta/barra-tecnologica.actions.ts
 usa: changeBarDrinkOrder en src/app/invitacion/[fiestaId]/invitado/[guestId]/MiniQuiosco.tsx
 usa: cancelBarDrinkOrder en src/app/invitacion/[fiestaId]/invitado/[guestId]/MiniQuiosco.tsx
 archivo: src/app/actions/salon-layout-templates.ts
-usa: saveSalonLayoutTemplate en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+usa: saveSalonLayoutTemplate en src/components/panels/invitados--layout.tsx
 usa: pixelsPerMeter en src/components/salon-3d/SalonScene.tsx
 prueba: src/__tests__/barra-72-cambio-y-reintento-autorizado.test.ts
 prueba: src/__tests__/salon-72-plantilla-conserva-escala.test.ts

@@ -44,7 +44,7 @@ Que no haya servicio realmente debe seguir mostrando el vacio honesto.
 ```comprobar
 archivo: src/lib/client-portal/public-fiesta.ts
 usa: mapFiestaToClientPortal en src/app/actions/fiesta/portal.actions.ts
-archivo: src/app/portal-cliente/[id]/fotos-video/page.tsx
-usa: getFiestaForPortalSession en src/app/portal-cliente/[id]/fotos-video/page.tsx
+archivo: src/components/panels/portal--fotos-video.tsx
+usa: getFiestaForPortalSession en src/components/panels/portal--fotos-video.tsx
 prueba: docs/evidencias/86-entrega-portal.spec.ts
 ```

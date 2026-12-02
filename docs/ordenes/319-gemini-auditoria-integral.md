@@ -70,5 +70,5 @@ Hecho por Claude el 17/11:
 prueba: tests/firebase/editar-empleado-se-guarda.test.ts
 prueba: tests/e2e/el-salon-nuevo-se-crea.spec.ts
 prueba: src/__tests__/el-check-in-se-puede-deshacer.test.ts
-usa: Generar balance de cierre en src/app/(app)/multiagente/acciones/page.tsx
+usa: Generar balance de cierre en src/components/asistente/panels/acciones.tsx
 ```

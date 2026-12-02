@@ -1,4 +1,6 @@
 import { formatearFechaEvento } from '@/lib/fechas/formato-fecha-evento';
+import { evaluarFoto, type EvaluacionFoto } from './elegir-las-mejores';
+export { evaluarFoto, type EvaluacionFoto };
 /**
  * ARMADOR INTELIGENTE DEL ÁLBUM DEL RECUERDO (Orden 28 + Orden 324)
  *

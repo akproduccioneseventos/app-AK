@@ -61,7 +61,7 @@ No fusionar esta orden/documentacion sola. Incorporarla a la siguiente propuesta
 archivo: src/app/actions/fiesta/fiesta.actions.ts
 usa: saveFiesta en src/app/actions/fiesta-actual.ts
 archivo: src/app/actions/fiesta/catering.actions.ts
-usa: updateShoppingListStatus en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: updateShoppingListStatus en src/components/panels/catering--lista-compras.tsx
 archivo: src/app/actions/social-media.ts
 usa: syncInstagramPosts en src/lib/marketing-automation.ts
 prueba: src/__tests__/auditoria-71-campos-y-compras.test.ts

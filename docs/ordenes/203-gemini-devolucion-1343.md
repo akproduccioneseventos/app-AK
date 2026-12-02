@@ -65,7 +65,7 @@ sus niveles de riesgo.
 no-usa: status: 'draft' en src/lib/asistente/por-whatsapp.ts
 archivo: src/lib/mensajes/bandeja-unica.ts
 usa: atenderProspectoAnuncioWhatsApp( en src/app/api/whatsapp/webhook/route.ts
-no-usa: // ak_checkin_pendientes_ en src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.tsx
+no-usa: // ak_checkin_pendientes_ en src/components/panels/invitados--checkin-scanner.tsx
 no-usa: // FranjaTranquilidad en src/components/budget/BudgetDocument.tsx
 no-usa: usuario.role === 'admin' en src/app/api/asistente/voz-en-vivo/accion/route.ts
 usa: filtrarPorEstacion( en src/app/evento/galeria/[fiestaId]/page.tsx

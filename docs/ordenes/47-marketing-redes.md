@@ -96,8 +96,8 @@ Si Gemini extrae helpers para corregir, actualizar los simbolos con sus consumid
 archivo: src/components/social-media/SocialPostCard.tsx
 usa: handleCopyText en src/components/social-media/SocialPostCard.tsx
 usa: handleOneTouchPublish en src/components/social-media/SocialPostCard.tsx
-usa: SocialPostCard en src/app/(app)/empresa/redes-sociales/page.tsx
-usa: TopeDeGastoControl en src/app/(app)/contabilidad/crm/marketing-ads/page.tsx
+usa: SocialPostCard en src/components/panels/empresa--redes-sociales.tsx
+usa: TopeDeGastoControl en src/components/panels/crm--marketing-ads.tsx
 prueba: tests/e2e/47-redes-confirmaciones-y-videos.spec.ts
 prueba: src/__tests__/47-publicidad-datos-verificados.test.ts
 ```

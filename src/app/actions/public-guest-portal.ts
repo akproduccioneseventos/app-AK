@@ -77,6 +77,7 @@ export async function getPublicGuestEvent(
 }
 
 export interface PublicMenuNocheData {
+  menuAsignadoId?: string;
   menuNombre: string;
   platos: Array<{
     id: string;
@@ -143,6 +144,7 @@ export async function getPublicGuestPortalData(
             categoria: t.categoria || t.category || undefined,
           }));
         menuNoche = {
+          menuAsignadoId: fiesta.menuAsignadoId,
           menuNombre: matchedMenu.name,
           platos: (matchedMenu.items || []).map((item) => ({
             id: item.id,

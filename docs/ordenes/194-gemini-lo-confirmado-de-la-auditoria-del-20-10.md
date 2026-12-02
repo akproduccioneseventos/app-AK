@@ -251,5 +251,7 @@ prueba: src/__tests__/auditoria-gemini-20-10-permisos.test.ts
 prueba: src/__tests__/auditoria-gemini-20-10-no-miente.test.ts
 prueba: src/__tests__/el-portal-ve-lo-que-muestra.test.ts
 prueba: tests/e2e/los-enlaces-del-invitado-llevan-quien-es.spec.ts
-no-usa: npsScore >= 9 && en src/app/(app)/settings/feedback/page.tsx
+no-usa: npsScore >= 9 && en src/components/settings/panels/feedback.tsx
+# Bloque 5
+archivo: docs/COMO-AUDITAR.md
 ```

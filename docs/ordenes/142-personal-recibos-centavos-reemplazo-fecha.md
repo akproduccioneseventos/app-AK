@@ -60,11 +60,11 @@ No marcar area completa ni0errores por helper verde o archivo existente.
 No fusionar la PR documental sola; incluir evidencia en entrega productiva.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
-usa: calculateSalaryBreakdown en src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
+archivo: src/components/panels/personal--recibos.tsx
+usa: calculateSalaryBreakdown en src/components/panels/personal--recibos.tsx
 archivo: src/app/(app)/empleados/[id]/historial/page.tsx
 usa: uploadAndSaveSignedReceipt en src/app/(app)/empleados/[id]/historial/page.tsx
 prueba: docs/evidencias/91-personal-recibo-final.spec.ts
 prueba: src/__tests__/recibos-del-personal-suman-y-se-reemplazan.test.ts
-usa: calculateSalaryBreakdown en src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
+usa: calculateSalaryBreakdown en src/components/panels/personal--recibos.tsx
 ```

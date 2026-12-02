@@ -42,8 +42,8 @@ estado al día sí lo diga. Probá la función `comoEstaElRespaldo` con los cuat
 una prueba que se escriba la lógica adentro**: tiene que importar la pantalla de verdad.
 
 ```comprobar
-archivo: src/app/(app)/settings/backup/page.tsx
-usa: comoEstaElRespaldo en src/app/(app)/settings/backup/page.tsx
+archivo: src/components/settings/panels/backup.tsx
+usa: comoEstaElRespaldo en src/components/settings/panels/backup.tsx
 prueba: src/__tests__/el-cartel-de-respaldo-no-miente.test.ts
 ```
 

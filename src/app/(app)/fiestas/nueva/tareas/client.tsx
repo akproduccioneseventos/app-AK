@@ -326,7 +326,8 @@ function TareasEventoContent() {
   const formatDateDisplay = (dateString?: string, timeString?: string): string => {
     if (!dateString) return 'Sin fecha';
     try {
-        let datePart = formatDateFn(new Date(dateString), "d MMM yy", { locale: es });
+        const parsed = parseEventDate(dateString, timeString);
+        let datePart = formatDateFn(parsed || new Date(dateString), "d MMM yy", { locale: es });
         if (timeString) {
             datePart += ` a las ${timeString}`;
         }
@@ -341,8 +342,9 @@ function TareasEventoContent() {
     const upcomingTasks = tareas
       .filter(task => !task.completada && task.fechaLimite)
       .map(task => {
-        let dueDateTime = new Date(task.fechaLimite!);
-        if (task.horaVencimiento) {
+        const parsed = parseEventDate(task.fechaLimite!, task.horaVencimiento);
+        let dueDateTime = parsed || new Date(task.fechaLimite!);
+        if (task.horaVencimiento && !parsed) {
           const [hours, minutes] = task.horaVencimiento.split(':');
           dueDateTime.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
         } else {

@@ -85,10 +85,10 @@ criollo: dónde quedó cada cosa). La prueba `src/__tests__/mapa-de-la-app-al-di
 ```comprobar
 usa: pestana en src/app/(app)/fiestas/nueva/page.tsx
 usa: paso en src/app/portal/page.tsx
-usa: Campañas y anuncios en src/app/marketing/page.tsx
+usa: Campañas y anuncios en src/lib/marketing/marketing-hub.ts
 usa: Marketing y Redes en src/components/main-nav.tsx
-no-usa: Nuevo Lead / Contacto en src/app/(app)/admin/page.tsx
-no-usa: Marketing 360 en src/app/(app)/admin/page.tsx
+no-usa: Nuevo Lead / Contacto en src/components/panels/mi-dia--centro-de-control.tsx
+no-usa: Marketing 360 en src/components/panels/mi-dia--centro-de-control.tsx
 # Bloque 4
 archivo: docs/MANUAL-DE-LA-APP.md
 prueba: src/__tests__/la-fiesta-en-cinco-pestanas.test.ts

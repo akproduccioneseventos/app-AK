@@ -73,7 +73,7 @@ usa: addPagoToPresupuesto en src/app/(app)/pagos-rapidos/page.tsx
 archivo: src/app/actions/gastos.ts
 usa: saveGastoGeneral en src/app/(app)/empresa/contabilidad/gastos/page.tsx
 archivo: src/app/actions/payment-plans.ts
-usa: savePlanDePagos en src/app/(app)/fiestas/nueva/plan-pagos/page.tsx
+usa: savePlanDePagos en src/components/fiestas/panels/plan-pagos.tsx
 archivo: src/lib/commercial-flow/ledger-service.ts
 usa: calculateFinancialLedger en src/app/actions/dashboard.ts
 prueba: src/__tests__/auditoria-70-contabilidad.test.ts

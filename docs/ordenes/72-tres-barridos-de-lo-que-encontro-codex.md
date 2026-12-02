@@ -36,8 +36,8 @@ carga que termina siempre en `finally`.
 pasó y qué hacer (como en regalos: "entrá desde la fiesta"). Nunca dejarla en blanco.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/regalos/page.tsx
-usa: setIsLoading(false) en src/app/(app)/fiestas/nueva/regalos/page.tsx
+archivo: src/components/fiestas/panels/regalos.tsx
+usa: setIsLoading(false) en src/components/fiestas/panels/regalos.tsx
 prueba: src/__tests__/ninguna-pantalla-se-queda-cargando.test.ts
 ```
 
@@ -95,8 +95,10 @@ fotos, mensajes y equipos sí son tuyos.
 
 ```comprobar
 archivo: src/lib/compras/unidades.ts
-usa: consolidarCompras( en src/app/(app)/fiestas/nueva/resumen-planificacion/page.tsx
+usa: consolidarCompras( en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/las-claves-de-agrupacion-no-mienten.test.ts
+# Bloque 1
+usa: setIsLoading en src/components/fiestas/panels/regalos.tsx
 ```
 
 ---

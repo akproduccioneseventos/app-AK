@@ -229,10 +229,10 @@ usa: voz-en-vivo/cliente en src/components/portal/AsistenteDelCliente.tsx
 no-usa: voz-en-vivo en src/components/invitacion/AsistenteDelInvitado.tsx
 prueba: src/__tests__/la-voz-del-cliente-tiene-tope-y-el-invitado-no-habla.test.ts
 usa: objetivos en src/lib/agentes/motor-agentes.ts
-usa: apodo en src/app/(app)/settings/agentes-autonomos/page.tsx
+usa: apodo en src/components/settings/panels/agentes-autonomos.tsx
 usa: getHistorialAgentes en src/app/(app)/mi-dia/page.tsx
 prueba: src/__tests__/los-dots-de-ak-respetan-las-cuatro-reglas.test.ts
-usa: hablar=1 en src/app/manifest.ts
+usa: hablar=1 en public/manifest.webmanifest
 usa: get('hablar') en src/components/multiagent/multiagent-widget.tsx
 usa: server-messaging en src/app/api/cron/asistente-proactivo/route.ts
 prueba: src/__tests__/el-asistente-avisa-a-cada-uno-lo-suyo.test.ts

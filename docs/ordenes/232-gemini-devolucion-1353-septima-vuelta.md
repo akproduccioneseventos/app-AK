@@ -59,4 +59,6 @@ usa: /fiestas/nueva/logistica en tests/e2e/las-pantallas-no-quedan-cargando.spec
 usa: /fiestas/nueva/reuniones/imprimir en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
 prueba: tests/e2e/la-app-ordenada.spec.ts
 prueba: tests/e2e/el-centro-de-redes-tiene-cinco-solapas.spec.ts
+# Bloque 3
+prueba: tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
 ```

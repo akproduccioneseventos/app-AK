@@ -74,6 +74,6 @@ el mismo caso antes de agregar otra.
 
 ```comprobar
 archivo: src/app/actions/fiesta/fiesta.actions.ts
-usa: getFiestaById en src/app/(app)/fiestas/nueva/configuracion/page.tsx
+usa: getFiestaById en src/components/fiestas/panels/configuracion.tsx
 prueba: src/__tests__/frontera-general-de-fiestas.test.ts
 ```

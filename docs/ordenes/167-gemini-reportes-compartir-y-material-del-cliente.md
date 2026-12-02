@@ -198,17 +198,17 @@ Romper cada arreglo y ver que falla. Reemplazar las líneas `prueba:` de abajo p
 archivo: src/app/actions/reportes.ts
 usa: getProfitAndLossData en src/app/(app)/empresa/contabilidad/reportes/page.tsx
 prueba: src/__tests__/costos-precision-reporte.test.ts
-archivo: src/app/(app)/customers/reporte/page.tsx
-usa: handleShare en src/app/(app)/customers/reporte/page.tsx
+archivo: src/components/panels/customers--reporte.tsx
+usa: handleShare en src/components/panels/customers--reporte.tsx
 prueba: src/__tests__/reportes-compartir-seguro.test.tsx
-archivo: src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
-usa: handleShare en src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
+archivo: src/components/panels/costos--reporte.tsx
+usa: handleShare en src/components/panels/costos--reporte.tsx
 prueba: src/__tests__/reportes-compartir-seguro.test.tsx
-archivo: src/app/portal-cliente/[id]/fotos-video/page.tsx
-usa: getSocialPosts en src/app/portal-cliente/[id]/fotos-video/page.tsx
+archivo: src/components/panels/portal--fotos-video.tsx
+usa: getSocialPosts en src/components/panels/portal--fotos-video.tsx
 prueba: src/__tests__/portal-material-fotos-audios-error.test.tsx
-archivo: src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
-usa: getProfitAndLossData en src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
+archivo: src/components/panels/costos--reporte.tsx
+usa: getProfitAndLossData en src/components/panels/costos--reporte.tsx
 prueba: src/__tests__/reporte-evento-error-reintento.test.tsx
 ```
 

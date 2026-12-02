@@ -329,6 +329,54 @@ function SimuladorContent() {
     }), [searchParams]);
     const shouldReduceMotion = useReducedMotion();
     const [hasStarted, setHasStarted] = useState(false);
+    const [step, setStep] = useState(1);
+
+    const hasTrackedEmpezo = useRef(false);
+    const hasTrackedTermino = useRef(false);
+    const hasTrackedReunion = useRef(false);
+
+    const trackMomentoSimulador = useCallback((momento: 'empezo' | 'termino' | 'coordinoReunion') => {
+        if (momento === 'empezo') {
+            if (!hasTrackedEmpezo.current) {
+                hasTrackedEmpezo.current = true;
+                fetch('/api/simulador/medicion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ momento }),
+                }).catch(() => undefined);
+            }
+        } else if (momento === 'termino') {
+            if (!hasTrackedTermino.current) {
+                hasTrackedTermino.current = true;
+                fetch('/api/simulador/medicion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ momento }),
+                }).catch(() => undefined);
+            }
+        } else if (momento === 'coordinoReunion') {
+            if (!hasTrackedReunion.current) {
+                hasTrackedReunion.current = true;
+                fetch('/api/simulador/medicion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ momento }),
+                }).catch(() => undefined);
+            }
+        }
+    }, []);
+
+    useEffect(() => {
+        if (hasStarted) {
+            trackMomentoSimulador('empezo');
+        }
+    }, [hasStarted, trackMomentoSimulador]);
+
+    useEffect(() => {
+        if (step === 5) {
+            trackMomentoSimulador('termino');
+        }
+    }, [step, trackMomentoSimulador]);
     // Si la URL trae ?paso=1 o ?paso= inválido al entrar sin datos, aterriza en la bienvenida (!hasStarted).
     // Si trae parámetros de flujo (tipo, eventType, mes, extra, paquete) sin ?paso= inválido, abre directo el paso 1 (Datos).
     useEffect(() => {
@@ -345,7 +393,6 @@ function SimuladorContent() {
         setHasStarted(true);
       }
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
-    const [step, setStep] = useState(1);
     const [serverActionReloadError, setServerActionReloadError] = useState(false);
 
     useEffect(() => {
@@ -1336,6 +1383,7 @@ function SimuladorContent() {
     };
 
     const handleWhatsAppQuickConsult = () => {
+        trackMomentoSimulador('coordinoReunion');
         const destination = toWhatsAppNumber(whatsappNumber);
         const texto = `¡Hola AK Producciones! Soy ${clienteNombre}. Quiero coordinar una reunión para revisar el presupuesto de mi ${eventoTipo}.`;
         window.open(`https://wa.me/${destination}?text=${encodeURIComponent(texto)}`, '_blank');
@@ -1924,6 +1972,7 @@ function SimuladorContent() {
             setHasStarted(true);
             setStep(1);
             if (typeof window !== 'undefined') window.scrollTo(0, 0);
+            trackMomentoSimulador('empezo');
         };
 
         const sectionMotionProps = shouldReduceMotion

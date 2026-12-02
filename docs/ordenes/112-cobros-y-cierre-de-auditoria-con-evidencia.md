@@ -184,7 +184,7 @@ archivo: src/app/actions/invoices.ts
 usa: addPaymentToInvoice en src/app/(app)/invoices/[id]/page.tsx
 prueba: docs/evidencias/sondas/64-cobros-source-probe.cjs
 archivo: src/app/actions/payment-plans.ts
-usa: updateCuotaEstado en src/app/(app)/fiestas/nueva/plan-pagos/page.tsx
+usa: updateCuotaEstado en src/components/fiestas/panels/plan-pagos.tsx
 prueba: docs/evidencias/sondas/64-cobros-source-probe.cjs
 archivo: scripts/codex-limpio.mjs
 usa: codex-limpio.mjs en .claude/hooks/session-start.sh

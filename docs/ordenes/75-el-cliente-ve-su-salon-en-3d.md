@@ -92,8 +92,8 @@ pisa un plano que ya tiene cosas**: si `decoracion.salonElements` no está vací
 pregunta antes.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
-usa: generarEscenaAutomatica( en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+archivo: src/components/panels/invitados--layout.tsx
+usa: generarEscenaAutomatica( en src/components/panels/invitados--layout.tsx
 prueba: src/__tests__/el-salon-se-arma-solo-con-lo-contratado.test.ts
 ```
 
@@ -117,8 +117,10 @@ pantalla del layout **es una pieza que no ve nadie**. Van las dos mitades o no v
 
 ```comprobar
 archivo: src/components/salon-3d/SalonScene.tsx
-usa: barra en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+usa: barra en src/components/panels/invitados--layout.tsx
 prueba: src/__tests__/la-vista-3d-pone-cada-mueble-en-su-lugar.test.ts
+# Bloque 2
+usa: SalonScene en src/components/fiestas/panels/decoracion.tsx
 ```
 
 ---

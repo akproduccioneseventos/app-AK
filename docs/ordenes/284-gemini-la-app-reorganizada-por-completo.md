@@ -163,4 +163,6 @@ prueba: src/__tests__/el-mapa-de-la-app-es-uno-solo.test.ts
 prueba: src/__tests__/el-menu-lee-del-mapa.test.ts
 prueba: tests/e2e/cada-casa-tiene-su-barra.spec.ts
 prueba: tests/e2e/planificar-tiene-un-solo-orden.spec.ts
+# Bloque 3
+usa: 'recursos' en src/lib/navegacion/mapa.ts
 ```

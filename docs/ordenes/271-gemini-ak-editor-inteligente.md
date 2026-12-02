@@ -135,8 +135,8 @@ En `herramientas/ak-editor/pruebas/` con `pytest`, usando **videos y audios arma
    Ese número dice si vale la pena seguir afinando.
 
 ```comprobar
-archivo: src/app/(app)/edicion-videos/page.tsx
-usa: /edicion-videos en src/components/main-nav.tsx
+archivo: src/components/panels/edicion-videos.tsx
+usa: edicion-videos en src/components/fiestas/panels/fotografia.tsx
 archivo: scripts/empaquetar-ak-editor.mjs
 archivo: herramientas/ak-editor/instalar.bat
 archivo: herramientas/ak-editor/AK Editor.bat

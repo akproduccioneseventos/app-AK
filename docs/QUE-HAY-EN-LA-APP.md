@@ -743,7 +743,7 @@ usa: generarGifDesdeImagenes en src/app/evento/bogue/[fiestaId]/page.tsx
 usa: cinemaMode en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
 usa: hayQuePedirPermiso en src/app/evento/espejo-magico/[fiestaId]/page.tsx
 usa: generateGeminiImage en src/app/actions/espejo-magico-ai.ts
-usa: armarHojaDeCocina en src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
+usa: armarHojaDeCocina en src/components/panels/catering--hoja-de-cocina.tsx
 usa: revisarAgendaDeAK en src/components/settings/LimpiarAgenda.tsx
 usa: QRCodeSVG en src/app/evento/muro-en-vivo/[fiestaId]/afiche/page.tsx
 archivo: src/app/evento/inicio/page.tsx

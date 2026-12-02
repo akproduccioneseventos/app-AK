@@ -96,10 +96,10 @@ prueba: docs/evidencias/94-qr-imagen.spec.ts
 prueba: docs/evidencias/92-entrada-pendientes.spec.ts
 usa: qrParaDescargarEntero en src/app/invitacion/[fiestaId]/invitado/[guestId]/page.tsx
 usa: qrParaDescargarEntero en src/app/invitacion/[fiestaId]/rsvp/page.tsx
-usa: qrConZonaBlanca en src/app/(app)/fiestas/nueva/invitados/page.tsx
+usa: qrConZonaBlanca en src/components/fiestas/panels/invitados.tsx
 usa: qrConZonaBlanca en src/components/invitacion/edit/ControlPanel.tsx
 usa: qrConZonaBlanca en src/components/invitacion/edit/SeccionRedesSociales.tsx
-usa: qrConZonaBlanca en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
+usa: qrConZonaBlanca en src/components/fiestas/panels/pagina-web.tsx
 prueba: src/__tests__/el-qr-descargado-tiene-zona-blanca.test.ts
 prueba: tests/e2e/qr-descargado-lector-real.spec.ts
 prueba: docs/evidencias/99-qr-retest.spec.ts

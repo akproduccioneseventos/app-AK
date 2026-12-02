@@ -77,12 +77,14 @@ tope diario. Nada de precios ni promesas prohibidas (garantía, 24/7, congelar).
   queda como prospecto en el CRM (una sola vez); el mensual sale una vez por persona por mes y no a quien se dio de baja.
 
 ```comprobar
-no-usa: canonical: '/public/blog', en src/app/public/blog/page.tsx
+no-usa: canonical: '/public/blog', en src/app/blog/page.tsx
 no-usa: ruta.startsWith('/public/blog/') en src/app/sitemap.ts
 usa: Wedding planner y organizador de bodas en Salto en src/app/bodas/page.tsx
-usa: akproduccionessalto.wordpress.com en src/app/public/blog/page.tsx
+usa: akproduccionessalto.wordpress.com en src/lib/blog/ultimas-notas.ts
 prueba: src/__tests__/la-suscripcion-al-blog.test.ts
 prueba: tests/e2e/la-web-y-el-blog-del-27-11.spec.ts
+# Bloque 1
+usa: canonical en src/app/blog/page.tsx
 ```
 
 ## Barrido en toda la app

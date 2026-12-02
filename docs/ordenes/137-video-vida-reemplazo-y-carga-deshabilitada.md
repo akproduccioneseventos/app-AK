@@ -81,7 +81,7 @@ archivo: src/app/actions/fiesta/video-vida.actions.ts
 usa: saveLifeStoryVideoPhoto en src/app/video-vida/[fiestaId]/page.tsx
 prueba: docs/evidencias/87-video-vida-reemplazo.spec.ts
 archivo: src/app/actions/fiesta/video-vida.actions.ts
-usa: getLifeStoryVideoPhotos en src/app/(app)/fiestas/nueva/video-vida/page.tsx
+usa: getLifeStoryVideoPhotos en src/components/fiestas/panels/video-vida.tsx
 usa: getLifeStoryVideoPhotos en src/app/api/video-vida-photos/[fiestaId]/download/route.ts
 prueba: src/__tests__/video-vida-descarga-avisa-lo-que-falta.test.ts
 prueba: src/__tests__/video-vida-cierre-y-reemplazo.test.ts

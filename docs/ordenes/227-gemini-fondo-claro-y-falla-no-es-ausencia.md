@@ -91,18 +91,18 @@ no-usa: main.flex-1 en src/app/ak-internal-experience-polish.css
 usa: ak-panel-main en src/components/app-shell.tsx
 no-usa: backgroundColor en tests/e2e/barra-listo-contraste.spec.ts
 usa: screenshot en tests/e2e/barra-listo-contraste.spec.ts
-usa: /catalogo/ en tests/e2e/barra-listo-contraste.spec.ts
+usa: /presentacion-led en tests/e2e/barra-listo-contraste.spec.ts
 usa: function leerFiestaConEstado en src/app/actions/fiesta/fiesta.actions.ts
 usa: export async function getFiestaParaPantalla en src/app/actions/fiesta/fiesta.actions.ts
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/carta-tragos/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/carteleria/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/menu-mesa/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/invitados/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/muro-social/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/en-vivo/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/modulo-invitado/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/pantallas-totem/page.tsx
-usa: getFiestaParaPantalla en src/app/(app)/fiestas/nueva/gestion-documental/page.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/carta-tragos.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/carteleria.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/menu-mesa.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/invitados.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/muro-social.tsx
+usa: getFiestaParaPantalla en src/components/panels/fiesta--en-vivo.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/modulo-invitado.tsx
+usa: getFiestaParaPantalla en src/components/panels/fiesta--pantallas-totem.tsx
+usa: getFiestaParaPantalla en src/components/fiestas/panels/gestion-documental.tsx
 usa: No se pudo cargar la factura en src/app/(app)/invoices/[id]/page.tsx
 prueba: src/__tests__/una-falla-de-lectura-no-dice-que-no-existe.test.tsx
 prueba: src/__tests__/387-factura-error-no-es-ausencia.test.tsx

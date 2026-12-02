@@ -180,7 +180,7 @@ mano en esa pantalla. No toques el resto de las claves `presentacion_*`.
   la dirección de crear trae las dos `entradas=`.
 
 ```comprobar
-usa: paquete= en src/app/catalogo/[tipo]/page.tsx
+usa: paquete= en src/app/catalogo/page.tsx
 usa: searchParams.get('paquete') en src/app/simulador-de-presupuesto/page.tsx
 usa: tipoEventoInicial en src/components/landing/HeroSection.tsx
 usa: tipoEventoInicial en src/app/bodas/page.tsx
@@ -194,7 +194,7 @@ prueba: src/__tests__/la-galeria-cuenta-lo-que-se-ve.test.tsx
 prueba: tests/e2e/el-resumen-no-se-pisa.spec.ts
 prueba: tests/e2e/sofia-contesta-en-el-paso-del-telefono.spec.ts
 no-usa: seña del 30% del total en src/data/event-catalogs/shared.ts
-usa: SENIA en src/app/catalogo/[tipo]/page.tsx
+usa: SENIA en src/app/catalogo/page.tsx
 usa: bookingDepositAmount en src/app/simulador-ak/page.tsx
 no-usa: formatCurrency(36000) en src/app/simulador-de-presupuesto/page.tsx
 no-usa: const precioReal = 36000 en src/app/simulador-de-presupuesto/page.tsx
@@ -204,7 +204,7 @@ usa: AK_INSTAGRAM_HANDLE en src/app/evento/muro-en-vivo/[fiestaId]/page.tsx
 usa: AK_INSTAGRAM_HANDLE en src/app/actions/fiesta/barra-tecnologica.actions.ts
 usa: AK_INSTAGRAM_HANDLE en src/lib/barra-tecnologica.ts
 no-usa: 20% del total como seña en src/components/presupuestos/paso-4-resumen.tsx
-no-usa: Se requiere el 30 % del total en src/app/catalogo/[tipo]/page.tsx
+no-usa: Se requiere el 30 % del total en src/app/presentacion-led/page.tsx
 no-usa: Precio Real: $36.000 en src/lib/budget/simulator-budget-pdf.ts
 usa: entradas en src/app/(app)/presupuestos/nuevo/crear/page.tsx
 prueba: src/__tests__/las-estaciones-muestran-el-instagram-de-ak.test.ts

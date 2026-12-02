@@ -105,7 +105,7 @@ usa: Sin alcohol en src/app/evento/barra/[fiestaId]/page.tsx
 usa: Sin alcohol en src/app/invitacion/[fiestaId]/invitado/[guestId]/MiniQuiosco.tsx
 usa: SIN ALCOHOL en src/app/evento/barra/[fiestaId]/barman/page.tsx
 usa: nombreSinAlcohol en src/components/invitacion/templates/CartaTragosMenu.tsx
-usa: mayores de 18 en src/app/(app)/fiestas/nueva/carteleria/page.tsx
+usa: mayores de 18 en src/components/fiestas/panels/carteleria.tsx
 prueba: src/__tests__/la-barra-no-le-da-alcohol-a-un-menor.test.ts
 prueba: tests/e2e/la-barra-con-o-sin-alcohol.spec.ts
 ```

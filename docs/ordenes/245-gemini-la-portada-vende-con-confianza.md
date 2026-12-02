@@ -76,6 +76,8 @@ usa: Coordinar una entrevista gratuita en src/components/landing/HeroSection.tsx
 usa: EntrevistaGratuitaModal en src/components/landing/CTASection.tsx
 usa: SimulatorMeetingScheduler en src/components/landing/EntrevistaGratuitaModal.tsx
 prueba: tests/e2e/la-portada-vende-con-confianza.spec.ts
+# Bloque 3
+prueba: tests/e2e/la-portada-vende-con-confianza.spec.ts
 ```
 
 ## Bloque 4 — lo que se confirmó de una segunda auditoría (27/10/2026)

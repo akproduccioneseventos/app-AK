@@ -102,7 +102,7 @@ usa: getComputedStyle en tests/e2e/barra-listo-contraste.spec.ts
 usa: /evento/buzon/ en tests/e2e/barra-listo-contraste.spec.ts
 usa: /evento/en-vivo/ en tests/e2e/barra-listo-contraste.spec.ts
 usa: /experiencia en tests/e2e/barra-listo-contraste.spec.ts
-usa: /tecnologia en tests/e2e/barra-listo-contraste.spec.ts
+usa: /presentacion-led en tests/e2e/barra-listo-contraste.spec.ts
 prueba: tests/e2e/barra-listo-contraste.spec.ts
 prueba: docs/evidencias/423-barra-pixeles.spec.ts
 ```

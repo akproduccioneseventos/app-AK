@@ -155,7 +155,7 @@ usa: aplicarEstiloAK en src/app/evento/touchpix/[fiestaId]/page.tsx
 usa: aplicarEstiloAK en src/app/evento/espejo-magico/[fiestaId]/page.tsx
 usa: aplicarEstiloAK en src/app/evento/social/[fiestaId]/page.tsx
 no-usa: aplicarEstiloAK en src/app/evento/plataforma-360/[fiestaId]/page.tsx
-archivo: src/app/(app)/settings/estilo-fotos/page.tsx
+archivo: src/components/settings/panels/estilo-fotos.tsx
 usa: requirePermiso en src/app/actions/estilo-fotos.ts
 prueba: herramientas/ak-editor/pruebas/test_fotos_elige.py
 prueba: herramientas/ak-editor/pruebas/test_fotos_endereza_sin_cortar_caras.py

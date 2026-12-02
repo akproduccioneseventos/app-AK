@@ -91,7 +91,7 @@ promesa. Sus palabras: *"que lo hagan de verdad"*.
 
 ```comprobar
 archivo: src/app/actions/playbooks.ts
-usa: comprasSugeridas en src/app/(app)/fiestas/nueva/catering/page.tsx
+usa: comprasSugeridas en src/components/fiestas/panels/catering.tsx
 usa: historialNoAnotado en src/app/(app)/playbooks/page.tsx
 prueba: src/__tests__/las-guias-de-armado-no-duplican-tareas.test.ts
 ```

@@ -63,7 +63,7 @@ segundo y el tercero se tienen que poner en rojo.
 
 ```comprobar
 archivo: src/app/api/video-vida-photos/[fiestaId]/download/route.ts
-usa: X-Fotos-Fallidas en src/app/(app)/fiestas/nueva/video-vida/page.tsx
+usa: X-Fotos-Fallidas en src/components/fiestas/panels/video-vida.tsx
 usa: FALTAN_FOTOS en src/app/api/video-vida-photos/[fiestaId]/download/route.ts
 prueba: src/__tests__/video-vida-descarga-avisa-lo-que-falta.test.ts
 ```

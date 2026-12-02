@@ -124,11 +124,11 @@ firma real de la función (mirá su definición en `src/lib/google-workspace.ts`
 suma a `fallados`; y un reintento no manda dos veces al mismo invitado.
 
 ```comprobar
-no-usa: invitadosAdultos || Number(fiesta.configuracion?.invitadosEstimados) en src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
+no-usa: invitadosAdultos || Number(fiesta.configuracion?.invitadosEstimados) en src/components/panels/catering--hoja-de-cocina.tsx
 usa: cronogramaNotas en src/types/fiesta.ts
 usa: registrarMantenimientoDeEquipo en src/app/(app)/empresa/activos-fijos/[id]/editar/page.tsx
-no-usa: .slice(0, 6) en src/app/(app)/fiestas/nueva/orden-de-evento/page.tsx
-no-usa: void persistItemPatch en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+no-usa: .slice(0, 6) en src/components/fiestas/panels/orden-de-evento.tsx
+no-usa: void persistItemPatch en src/components/fiestas/panels/carga-operativa.tsx
 usa: ak-equipo en src/app/(app)/empresa/activos-fijos/page.tsx
 usa: evaluarReglasParaFiesta(fiesta, undefined, activos) en src/app/actions/alertas.actions.ts
 ```

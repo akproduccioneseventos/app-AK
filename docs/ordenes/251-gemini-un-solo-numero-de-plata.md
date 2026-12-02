@@ -114,7 +114,7 @@ lo pasa por la cuenta real de la app: tienen que dar el mismo saldo.
 ```comprobar
 usa: comisionProveedor en src/app/actions/reportes.ts
 usa: pagosCliente en src/app/actions/analytics.ts
-usa: pagosCliente en src/app/admin/finanzas/page.tsx
+usa: pagosCliente en src/components/contabilidad/panels/finanzas.tsx
 usa: getBudgetPaymentSummary en src/lib/asistente/por-whatsapp.ts
 no-usa: sobre lo que falte en src/data/preguntas-frecuentes-contrato.ts
 prueba: src/__tests__/un-solo-numero-de-plata.test.ts

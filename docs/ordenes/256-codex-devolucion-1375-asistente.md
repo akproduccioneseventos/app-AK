@@ -81,4 +81,6 @@ usa: anticipador en src/app/actions/agentes-autonomos.ts
 usa: getClientPromotionalPhotoConsent en src/__tests__/contrato-fecha-portal-dia-civil.test.tsx
 prueba: src/__tests__/solo-contesta-a-los-de-la-publicidad.test.ts
 prueba: src/lib/asistente/whatsapp-voz.test.ts
+# Bloque 3
+usa: ejecutarAgenteManual en src/components/settings/panels/agentes-autonomos.tsx
 ```

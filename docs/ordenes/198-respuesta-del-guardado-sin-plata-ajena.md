@@ -104,7 +104,7 @@ Misma causa de respuesta cruda en ambas ramas, no nueva orden independiente.
 ```comprobar
 prueba: src/__tests__/las-fugas-de-plata-no-crecen.test.ts
 archivo: src/app/actions/fiesta/fiesta.actions.ts
-usa: saveFiesta en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
+usa: saveFiesta en src/components/fiestas/panels/pagina-web.tsx
 usa: recortarFiestaPorPerfil en src/app/actions/fiesta/fiesta.actions.ts
 prueba: docs/evidencias/150-salidas-perfil.mjs
 prueba: docs/evidencias/150-frontera-guardado.mjs

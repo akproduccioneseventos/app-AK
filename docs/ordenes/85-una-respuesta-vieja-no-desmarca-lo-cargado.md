@@ -39,6 +39,6 @@ Se da por buena cuando **se pone en rojo** con la función de antes.
 
 ```comprobar
 archivo: src/lib/logistica/mezclar-carga.ts
-usa: mezclar-carga en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+usa: mezclar-carga en src/components/fiestas/panels/carga-operativa.tsx
 prueba: src/__tests__/carga-respuestas-viejas-sin-marca.test.ts
 ```

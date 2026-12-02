@@ -72,8 +72,8 @@ donde dos invitados a la vez se ven entre sí.
 4. **El regalo ya reservado:** reservarlo de nuevo **no** devuelve éxito y la pantalla lo dice.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/regalos/page.tsx
+archivo: src/components/fiestas/panels/regalos.tsx
 usa: claimGift en src/app/actions/fiesta/regalos.actions.ts
-usa: Cargar sugerencias en src/app/(app)/fiestas/nueva/regalos/page.tsx
+usa: Cargar sugerencias en src/components/fiestas/panels/regalos.tsx
 prueba: tests/e2e/la-lista-de-regalos-queda-como-la-dejaron.spec.ts
 ```

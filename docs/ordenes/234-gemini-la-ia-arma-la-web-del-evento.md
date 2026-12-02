@@ -101,8 +101,8 @@ las últimas líneas de cada uno en la propuesta.
 archivo: src/ai/flows/armar-web-del-evento-flow.ts
 usa: hayPresupuestoParaIA en src/ai/flows/armar-web-del-evento-flow.ts
 usa: requireFiestaWriteAccess en src/app/actions/fiesta/armar-web-con-ia.actions.ts
-usa: armarWebConIA en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
-usa: Deshacer en src/app/(app)/fiestas/nueva/pagina-web/page.tsx
+usa: armarWebConIA en src/components/fiestas/panels/pagina-web.tsx
+usa: Deshacer en src/components/fiestas/panels/pagina-web.tsx
 prueba: src/__tests__/la-ia-arma-la-web-sin-inventar.test.ts
 prueba: tests/e2e/la-ia-arma-la-web-del-evento.spec.ts
 ```
@@ -135,10 +135,10 @@ web completa en segundos → se ajusta conversando. Lo nuestro tiene que ser má
 
 ```comprobar
 # Bloque 5 — tres versiones
-archivo: src/app/portal-cliente/[id]/tu-web/page.tsx
+archivo: src/components/panels/portal--tu-web.tsx
 usa: propuestasDeWeb en src/app/actions/fiesta/armar-web-con-ia.actions.ts
 usa: verifyPortalSession en src/app/actions/fiesta/armar-web-con-ia.actions.ts
-usa: elegirPropuestaDeWeb en src/app/portal-cliente/[id]/tu-web/page.tsx
+usa: elegirPropuestaDeWeb en src/components/panels/portal--tu-web.tsx
 prueba: tests/e2e/la-quinceaniera-elige-su-web.spec.ts
 ```
 

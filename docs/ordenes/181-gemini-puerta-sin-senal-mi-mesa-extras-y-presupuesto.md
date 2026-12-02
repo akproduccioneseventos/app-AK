@@ -67,7 +67,7 @@ tabla de ítems (~274). Muestra, sólo con datos que ya existen:
   el mismo con y sin la franja, y la franja lista los regalos.
 
 ```comprobar
-usa: ak_checkin_pendientes_ en src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.tsx
+usa: ak_checkin_pendientes_ en src/components/panels/invitados--checkin-scanner.tsx
 usa: escaneadoEn en src/app/actions/fiesta/invitados.actions.ts
 usa: /evento/hub/ en src/app/evento/mi-mesa/[fiestaId]/page.tsx
 usa: totem_touch_ia en src/app/portal/page.tsx

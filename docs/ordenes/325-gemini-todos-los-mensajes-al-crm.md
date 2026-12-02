@@ -230,5 +230,7 @@ usa: conversacion en src/types/crm.ts
 archivo: src/ai/genkit.ts
 archivo: src/lib/ai/consumo-servidor.ts
 archivo: src/lib/social-media/clasificador-comentarios.ts
-usa: reservarConsumoIA en src/lib/ai/decisiones.ts
+usa: reservarConsumoIA en src/ai/cerebro.ts
+# Bloque 6
+prueba: src/__tests__/orden-325-bloques-1-2-6-7.test.ts
 ```

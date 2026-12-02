@@ -68,6 +68,12 @@ Hecho por Claude el 16/11:
 ```comprobar
 archivo: src/__tests__/el-repositorio-no-lleva-datos-personales.test.ts
 usa: America/Montevideo en src/app/(app)/mi-dia/page.tsx
-usa: /settings/budget-display en src/app/(app)/settings/page.tsx
+usa: /settings/budget-display en src/app/(app)/empresa/contabilidad/page.tsx
 prueba: src/__tests__/el-repositorio-no-lleva-datos-personales.test.ts
+# Bloque 2
+usa: adultos en src/app/(app)/presupuestos/nuevo/crear/page.tsx
+# Bloque 4
+usa: carga en src/components/fiestas/panels/carga-operativa.tsx
+# Bloque 5
+usa: Política de Señas y Reservas en src/app/(app)/settings/page.tsx
 ```
