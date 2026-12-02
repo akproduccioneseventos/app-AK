@@ -20,18 +20,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
-const VERSION_ZIP = 'v2.0';
+const VERSION_ZIP = 'v2.1';
 
 const MODOS_EDITOR = [
   {
     nombre: 'Edición',
     estado: 'Disponible' as const,
-    descripcion: 'Sincronización multicámara, vals con música continua, discursos intactos y exportación XML a Filmora 16.',
+    descripcion: 'Busca los videos también dentro de subcarpetas, sincroniza multicámara, mantiene el vals con música continua, respeta discursos y exporta XML a Filmora 16 o MP4 terminado.',
   },
   {
     nombre: 'Fotos',
     estado: 'Disponible' as const,
-    descripcion: 'Descarte inteligente de fotos borrosas y ojos cerrados, enderezado y recorte 3:2, y presets automáticos para Lightroom Classic.',
+    descripcion: 'Descarta borrosas, ojos cerrados, oscuras, quemadas y repetidas (también en subcarpetas), endereza y recorta 3:2, aprende tu estilo desde carpetas con .xmp editados y genera un preset de Personas para Lightroom 16.',
+  },
+  {
+    nombre: 'Modo Automático',
+    estado: 'Disponible' as const,
+    descripcion: 'Procesa la fiesta completa de una vez: fotos (.xmp), video MP4, XML para Filmora 16, Video de Vida y clips para redes.',
   },
   {
     nombre: 'Video de Vida',

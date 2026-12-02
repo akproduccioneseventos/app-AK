@@ -1361,6 +1361,15 @@ equivocar"*.
 no, correr sueltas sólo las tandas que faltaban (`node scripts/run-playwright-production.mjs <archivos>`). Y la puerta
 larga no se lanza con un tope menor al que necesita: con navegador completo lleva más de dos horas.
 
+### 63. Publicar una orden sin su línea en `LO-QUE-NO-VI.md` porque la puerta de "sólo documentos" no corrió Jest
+
+**Pasó el 2 de diciembre de 2026.** Publiqué la orden 382 sin su línea "- Orden 382 → pregunta M". La puerta dijo "son
+documentos" y dio verde, pero hay pruebas de Jest que leen `docs/`: la principal quedó con una prueba en rojo, y lo vi
+recién en la puerta siguiente.
+
+**Qué se hace distinto:** toda orden nueva lleva, en el mismo commit, su línea en `LO-QUE-NO-VI.md` y en `barridos.json`, y
+antes de publicar documentos se corre `npx jest src/__tests__/cada-` (segundos).
+
 ### 19. Volver atrás el cambio de otra IA sin preguntar para qué lo había hecho
 
 **Pasó el 25 de septiembre de 2026.** Gemini le había sacado la sesión a una acción de insumos y
@@ -1555,6 +1564,10 @@ matafuego.
 
 
 ## CÓMO SE TRABAJA: resultados, no relato
+
+**Orden del dueño, 2 de diciembre de 2026 ("encarecidamente", para TODOS los chats):** nada de avisos técnicos sobre la
+subida, la verificación, si algo "está frenado", commits o ramas. Ni cuando el sistema avisa que falta subir: eso se
+resuelve en silencio. Al dueño sólo: **"está pronto"**, **"está publicado"** o **qué falta y para cuándo**, en una línea.
 
 **Orden del dueño, 25 de noviembre de 2026:** *"no vuelvas a poner lo que ponés al final… no soy programador"*. **Nunca
 cerrar un mensaje con el estado de la verificación, de la rama, de lo guardado o sin guardar, ni de los datos de prueba.**

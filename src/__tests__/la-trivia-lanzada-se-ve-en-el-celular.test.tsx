@@ -44,6 +44,7 @@ jest.mock('@/components/invitacion/SpotifySongSearch', () => ({ SpotifySongSearc
 jest.mock('@/components/ayuda/VideoDeAyuda', () => ({ VideoDeAyuda: () => null }));
 
 import SocialEventPage from '@/app/evento/social/[fiestaId]/page';
+import { hoyEnUruguay } from '@/lib/utils';
 
 beforeAll(() => {
   Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true });
@@ -54,7 +55,8 @@ afterAll(() => { Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
 let LANZADA = new Date().toISOString();
 const eventoConTrivia = (extra: any = {}) => ({
   id: 'f1',
-  configuracion: { nombreEvento: 'Quince de Ana', fechaEvento: '2026-11-01' },
+  // La fiesta es hoy: con una fecha fija la prueba vencía al mes.
+  configuracion: { nombreEvento: 'Quince de Ana', fechaEvento: hoyEnUruguay() },
   socialGallerySettings: {
     enabled: true,
     activeGame: {
