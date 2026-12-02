@@ -454,7 +454,7 @@ async function dejarLaFiestaContratada(
                     await avanzarProspectoPorVenta(leadId, {
                         getStages: getCrmStages,
                         mutateLead: (id, fn) =>
-                            mutateDataItem('crm-leads.json', 'crm_leads', id, (actual) => fn(actual) ?? actual),
+                            mutateDataItem('crm-leads.json', 'prospectos', id, (actual) => fn(actual) ?? actual),
                     });
                 }
             } catch (e) {
@@ -467,7 +467,7 @@ async function dejarLaFiestaContratada(
                     await avanzarProspectoPorVenta(leadId, {
                         getStages: getCrmStages,
                         mutateLead: (id, fn) =>
-                            mutateDataItem('crm-leads.json', 'crm_leads', id, (actual) => fn(actual) ?? actual),
+                            mutateDataItem('crm-leads.json', 'prospectos', id, (actual) => fn(actual) ?? actual),
                     });
                 } catch (e) {
                     console.warn("No se pudo avanzar lead:", e);

@@ -319,7 +319,7 @@ async function sincronizarEstadoEnCrmLead(
     if (!objetivo?.id) return undefined;
 
     if (process.env.AK_USE_LOCAL_JSON_ONLY !== 'true' && typeof mutateDataItem === 'function') {
-      const actualizado = await mutateDataItem<CrmLead>('crm-leads.json', 'crm_leads', objetivo.id, (actual) => ({
+      const actualizado = await mutateDataItem<CrmLead>('crm-leads.json', 'prospectos', objetivo.id, (actual) => ({
         ...actual,
         ...patch,
         updatedAt: new Date().toISOString(),

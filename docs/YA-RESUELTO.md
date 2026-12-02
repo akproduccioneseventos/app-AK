@@ -33,6 +33,18 @@ prueba: tests/e2e/celular-y-tablet-sin-cortes.spec.ts
 prueba: tests/e2e/layout-baseline.spec.ts
 ```
 
+## 2/12/2026 - Revisión de la entrega 1510 (orden 382)
+
+- **El prospecto se guardaba donde el CRM no mira:** al cerrar una venta (1510) y al pasar a una persona en el asistente de
+  WhatsApp (de antes), el cambio se guardaba en la colección `crm_leads`; el CRM lee `prospectos`. Ahora van a `prospectos`, y
+  un control recorre toda la app comparando cada guardado de a un registro con `FILE_TO_COLLECTION`.
+
+```comprobar
+prueba: src/__tests__/se-guarda-en-la-coleccion-que-se-lee.test.ts
+no-usa: 'crm-leads.json', 'crm_leads' en src/app/actions/presupuestos.ts
+no-usa: 'crm-leads.json', 'crm_leads' en src/lib/whatsapp/asistente-de-prospectos.ts
+```
+
 ## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
 
 - **2/12/2026:** la prueba de la trivia en el celular tenía la fiesta fija el 1/11 y al mes la pantalla pasaba al modo "después de la fiesta": ahora usa el día de hoy en Uruguay. Y la prueba del tope diario de respuestas solas armaba el día con la hora de Greenwich (de noche ya era mañana): ahora usa `hoyEnUruguay`.

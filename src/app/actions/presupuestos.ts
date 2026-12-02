@@ -721,7 +721,7 @@ async function guardarPresupuestoSinTurno(
         await avanzarProspectoPorVenta(updated.leadId, {
           getStages: getCrmStages,
           mutateLead: (id, fn) =>
-            mutateDataItem('crm-leads.json', 'crm_leads', id, (actual) => fn(actual) ?? actual),
+            mutateDataItem('crm-leads.json', 'prospectos', id, (actual) => fn(actual) ?? actual),
         });
       } catch (err) {
         console.warn('avanzarProspectoPorVenta:', err);
