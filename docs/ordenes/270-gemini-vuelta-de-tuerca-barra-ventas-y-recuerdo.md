@@ -97,7 +97,7 @@ Si el dueño y la secretaria cambian dos reglas casi a la vez, se pierde una, y 
 ```comprobar
 usa: tragoSeOfreceEnLaFecha en src/lib/carta-tragos-master.ts
 usa: fechaEvento en src/app/actions/fiesta/barra-tecnologica.actions.ts
-usa: meses en src/app/(app)/empresa/menus/tragos/page.tsx
+usa: meses en src/components/panels/menus--tragos.tsx
 prueba: src/__tests__/los-tragos-salen-segun-la-temporada.test.ts
 usa: vistoPorElClienteAt en src/app/actions/presupuestos.ts
 prueba: src/__tests__/el-equipo-se-entera-cuando-abren-el-presupuesto.test.ts

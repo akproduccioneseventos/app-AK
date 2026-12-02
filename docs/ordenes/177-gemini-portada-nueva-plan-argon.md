@@ -190,7 +190,7 @@ usa: Simular mi presupuesto en src/components/landing/ServicesSection.tsx
 no-usa: Cotizar mi fiesta en src/components/landing/LaAppDeTuFiestaSection.tsx
 no-usa: Cotizá tu evento en src/components/landing/CTASection.tsx
 usa: Acceso Staff & Equipo AK en src/components/public-footer.tsx
-usa: +200 en src/components/landing/StatsSection.tsx
+usa: FIESTAS_BASE en src/components/landing/StatsSection.tsx
 archivo: src/types/landing-editor.ts
 prueba: tests/e2e/la-portada-nueva.spec.ts
 prueba: src/__tests__/datos-para-google-de-la-portada.test.ts

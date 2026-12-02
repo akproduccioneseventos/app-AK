@@ -73,18 +73,18 @@ de las pantallas (carta de tragos, invitados y pantallas del tótem).
 archivo: src/app/(app)/invoices/[id]/page.tsx
 usa: ViewInvoicePage en src/app/(app)/invoices/[id]/page.tsx
 no-usa: if (isLoadingInvoice || !invoice || !templateSettings) en src/app/(app)/invoices/[id]/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/carta-tragos/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/carteleria/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/menu-mesa/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/invitados/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/muro-social/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/en-vivo/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/modulo-invitado/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/pantallas-totem/page.tsx
-no-usa: if (isLoading || !fiesta) en src/app/(app)/fiestas/nueva/gestion-documental/page.tsx
-no-usa: if (loading || !presentacion || !catalogo) en src/app/(app)/settings/contenido-publico/page.tsx
-no-usa: if (isLoading || !settings) en src/app/(app)/settings/contratos/clausulas/page.tsx
-no-usa: if (isLoading || !settings) en src/app/(app)/settings/whatsapp/page.tsx
-no-usa: if (isLoading || !templates) en src/app/(app)/settings/whatsapp-templates/page.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/carta-tragos.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/carteleria.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/menu-mesa.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/invitados.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/muro-social.tsx
+no-usa: if (isLoading || !fiesta) en src/components/panels/fiesta--en-vivo.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/modulo-invitado.tsx
+no-usa: if (isLoading || !fiesta) en src/components/panels/fiesta--pantallas-totem.tsx
+no-usa: if (isLoading || !fiesta) en src/components/fiestas/panels/gestion-documental.tsx
+no-usa: if (loading || !presentacion || !catalogo) en src/components/settings/panels/contenido-publico.tsx
+no-usa: if (isLoading || !settings) en src/components/settings/panels/contratos--clausulas.tsx
+no-usa: if (isLoading || !settings) en src/components/settings/panels/whatsapp.tsx
+no-usa: if (isLoading || !templates) en src/components/settings/panels/whatsapp-templates.tsx
 prueba: src/__tests__/factura-ausente-no-queda-cargando.test.tsx
 ```

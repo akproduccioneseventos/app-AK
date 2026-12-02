@@ -44,7 +44,7 @@ líneas de las dos cosas.
 
 ```comprobar
 prueba: tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
-usa: /fiestas/nueva/carta-tragos en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
+usa: /fiestas/nueva/logistica en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
 usa: /fiestas/nueva/modulo-invitado en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
 usa: /settings/contratos/clausulas en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts
 usa: /settings/whatsapp-templates en tests/e2e/las-pantallas-no-quedan-cargando.spec.ts

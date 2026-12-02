@@ -60,6 +60,6 @@ Una sola tanda/PR; no fusionar sin permiso; no declarar0errores de toda la app.
 
 ```comprobar
 archivo: src/app/actions/google-workspace.ts
-usa: getGoogleWorkspaceDashboard en src/app/(app)/settings/google-workspace/page.tsx
+usa: getGoogleWorkspaceDashboard en src/components/settings/panels/google-workspace.tsx
 prueba: src/__tests__/google-workspace-muestra-el-estado-real-de-la-cuenta.test.tsx
 ```

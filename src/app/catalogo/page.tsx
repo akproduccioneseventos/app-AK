@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { LandingNav } from '@/components/landing/LandingNav';
 import { PublicFooter } from '@/components/public-footer';
 import { buildAkWhatsAppUrl } from '@/lib/public-contact';
+import { DEFAULT_BOOKING_DEPOSIT_AMOUNT } from '@/lib/budget/formal-budget';
+
+const SENIA = DEFAULT_BOOKING_DEPOSIT_AMOUNT;
 
 export const revalidate = 3600;
 
@@ -109,11 +112,12 @@ export default function CatalogoPage() {
         </section>
 
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center border-t border-slate-900 mt-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">¿Querés cotizar tu evento en Salto?</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">¿Querés cotizar tu evento en Salto?</h2>
+          <p className="text-slate-400 text-sm mb-4">Reserva de fecha oficial con seña desde \$ {SENIA.toLocaleString('es-UY')}.</p>
           <p className="text-slate-300 mb-8">Utilizá nuestro simulador interactivo de presupuestos o comunicate directamente con nuestro equipo.</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href="/simulador-de-presupuesto"
+              href="/simulador-de-presupuesto?paquete=completo"
               className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shadow-lg shadow-amber-500/20"
             >
               Simular Presupuesto en Línea

@@ -199,8 +199,8 @@ Un operador ve los accesos a cobros, facturas y contabilidad, que después el se
 
 ```comprobar
 # Bloque 7
-usa: puede en src/app/(app)/admin/page.tsx
-no-usa: en tiempo real en src/app/(app)/admin/page.tsx
+usa: puede en src/components/panels/mi-dia--centro-de-control.tsx
+no-usa: en tiempo real en src/components/panels/mi-dia--centro-de-control.tsx
 ```
 
 ## Bloque 8 — un perfil inválido con rol viejo de administrador entra como dueño (Codex 719, 27/10/2026)
@@ -251,11 +251,12 @@ Corré solas las cuatro de Jest. Después corré `npx tsc --noEmit`, `npx jest -
 ```comprobar
 usa: actualizarFiesta en src/app/admin/ventas/page.tsx
 usa: marca en src/app/actions/fiesta/fiesta.actions.ts
-usa: idIntento en src/app/admin/carga-historicos/page.tsx
+usa: idIntento en src/components/panels/carga-historicos.tsx
 usa: versionDeSesion en src/lib/auth/require-session.ts
 usa: versionDeSesion en src/app/actions/auth.ts
-usa: Tiene que quedar al menos un dueño en src/app/actions/auth.ts
-usa: Por cobrar en src/app/admin/finanzas/page.tsx
+# Bloque 4
+usa: Tiene que quedar al menos un dueño. en src/app/actions/auth.ts
+usa: Por cobrar en src/components/contabilidad/panels/finanzas.tsx
 prueba: src/__tests__/una-pantalla-vieja-del-duenio-no-pisa-cuotas.test.ts
 prueba: src/__tests__/la-carga-historica-no-duplica.test.ts
 prueba: src/__tests__/una-sesion-vieja-se-corta.test.ts

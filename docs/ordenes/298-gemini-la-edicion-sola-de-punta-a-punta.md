@@ -107,4 +107,6 @@ prueba: herramientas/ak-editor/pruebas/test_modo_automatico.py
 prueba: tests/e2e/presupuestos-abre-rapido.spec.ts
 prueba: tests/e2e/en-vivo-se-lee-en-el-celular.spec.ts
 prueba: tests/e2e/la-presentacion-lleva-las-entradas.spec.ts
+# Bloque 9
+prueba: tests/e2e/la-app-ordenada.spec.ts
 ```

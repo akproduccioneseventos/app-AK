@@ -49,8 +49,8 @@ Dos sospechas para mirar primero, **y hay que medir cuál es antes de tocar**:
   peor que no tenerlo.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/decoracion/page.tsx
-usa: is3DMode en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+archivo: src/components/fiestas/panels/decoracion.tsx
+usa: is3DMode en src/components/fiestas/panels/decoracion.tsx
 prueba: tests/e2e/la-vista-3d-muestra-los-muebles.spec.ts
 ```
 

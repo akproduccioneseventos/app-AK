@@ -133,16 +133,16 @@ Palabras del dueño: *"Salón propio no es; hay que ofrecer el Club Uruguay pero
   `scrollWidth <= clientWidth`.
 
 ```comprobar
-no-usa: Salón propio en src/app/marketing/page.tsx
+no-usa: Salón propio en src/components/panels/empresa--marketing.tsx
 no-usa: salón propio en src/ai/flows/marketing-agent-flow.ts
 no-usa: salón propio en src/ai/flows/multiagent-flow.ts
 no-usa: toISOString().substring(0, 16) en src/components/social-media/NewPostDialog.tsx
-usa: SITE_URL en src/app/marketing/page.tsx
-no-usa: [NOMBRE] en src/app/marketing/page.tsx
-no-usa: [X] años en src/app/marketing/page.tsx
-usa: dedupeImportedEventCopies en src/app/(app)/empresa/dashboard/page.tsx
-usa: ultimoFallo en src/app/(app)/settings/tareas-automaticas/page.tsx
-usa: ELIMINAR en src/app/(app)/settings/datos/page.tsx
+usa: SITE_URL en src/app/enlaces/page.tsx
+no-usa: [NOMBRE] en src/components/panels/empresa--marketing.tsx
+no-usa: [X] años en src/components/panels/empresa--marketing.tsx
+usa: dedupeImportedEventCopies en src/app/actions/dashboard.ts
+usa: ultimoFallo en src/components/settings/panels/tareas-automaticas.tsx
+usa: ELIMINAR en src/components/settings/panels/datos.tsx
 no-usa: sobre el valor señado en src/data/event-catalogs/shared.ts
 prueba: src/__tests__/la-hora-de-la-publicacion-es-la-de-uruguay.test.ts
 prueba: src/__tests__/el-texto-de-marketing-sale-completo.test.ts
@@ -150,4 +150,12 @@ prueba: herramientas/ak-editor/pruebas/test_wfolio_no_dice_subido_sin_ver.py
 prueba: src/__tests__/el-editor-que-se-baja-es-el-de-ahora.test.ts
 prueba: src/__tests__/el-panel-no-cuenta-fiestas-dos-veces.test.ts
 prueba: tests/e2e/cuatro-pantallas-entran-en-el-celular.spec.ts
+# Bloque 2
+usa: marketing en src/components/panels/empresa--marketing.tsx
+# Bloque 3
+usa: galeria en src/app/(app)/empresa/galeria/page.tsx
+# Bloque 4
+usa: ak-editor en scripts/empaquetar-ak-editor.mjs
+# Bloque 5
+usa: error en src/components/settings/panels/tareas-automaticas.tsx
 ```

@@ -41,6 +41,6 @@ aparezca: hay que tocar el interruptor, guardar, y comprobar que ese momento ya 
 recibe el cliente.
 
 ```comprobar
-usa: visibleParaCliente en src/app/(app)/fiestas/nueva/itinerario/page.tsx
+usa: visibleParaCliente en src/components/fiestas/panels/itinerario.tsx
 prueba: src/__tests__/el-equipo-elige-que-ve-el-cliente.test.ts
 ```

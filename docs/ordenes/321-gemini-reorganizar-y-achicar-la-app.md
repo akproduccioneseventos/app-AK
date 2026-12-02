@@ -159,4 +159,6 @@ usa: redirects en next.config.js
 no-usa: '/mas' en src/lib/navegacion/mapa.ts
 usa: videoFrameTemplate en src/app/actions/buzon.ts
 prueba: src/__tests__/las-direcciones-viejas-siguen-andando.test.ts
+# Bloque 5
+usa: PESTANAS_FIESTA en src/lib/fiesta/fiesta-modules.ts
 ```

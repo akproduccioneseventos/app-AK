@@ -19,6 +19,9 @@ import { PERMISOS } from '@/lib/auth/perfiles';
 import { getBudgetCollectibleTotal } from '@/lib/budget/financial-guardrails';
 import { getBudgetDisplaySettings } from '@/app/actions/settings';
 import { seniaDelContrato } from '@/lib/fiesta/sena-del-contrato';
+import { avanzarProspectoPorVenta } from '@/lib/crm/avanzar-por-venta';
+import { getCrmStages } from '@/app/actions/crm';
+import { mutateDataItem } from '@/lib/data-service';
 
 /** Returns a pre-signing summary for the given event so the UI can show it. */
 export async function getContractSigningSummary(fiestaId: string): Promise<{
@@ -444,8 +447,31 @@ async function dejarLaFiestaContratada(
             try {
                 const { syncFiestaFromBudget } = await import('./fiesta.actions');
                 await syncFiestaFromBudget(updatedFiesta.id);
+
+                const presupuesto = await getPresupuestoById(updatedFiesta.presupuestoId);
+                const leadId = (updatedFiesta as any).leadId || presupuesto?.leadId;
+                if (leadId) {
+                    await avanzarProspectoPorVenta(leadId, {
+                        getStages: getCrmStages,
+                        mutateLead: (id, fn) =>
+                            mutateDataItem('crm-leads.json', 'prospectos', id, (actual) => fn(actual) ?? actual),
+                    });
+                }
             } catch (e) {
-                console.warn("No se pudo sincronizar fiesta desde presupuesto:", e);
+                console.warn("No se pudo sincronizar fiesta desde presupuesto o avanzar lead:", e);
+            }
+        } else {
+            const leadId = (updatedFiesta as any).leadId;
+            if (leadId) {
+                try {
+                    await avanzarProspectoPorVenta(leadId, {
+                        getStages: getCrmStages,
+                        mutateLead: (id, fn) =>
+                            mutateDataItem('crm-leads.json', 'prospectos', id, (actual) => fn(actual) ?? actual),
+                    });
+                } catch (e) {
+                    console.warn("No se pudo avanzar lead:", e);
+                }
             }
         }
 

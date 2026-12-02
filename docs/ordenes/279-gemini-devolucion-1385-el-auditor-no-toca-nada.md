@@ -66,6 +66,8 @@ Volvé a armar el zip (`npm run editor:empaquetar`) y sumá `herramientas/ak-edi
 no-usa: appSession.user?.perfil === 'dueno' en src/lib/security/portal-session.ts
 usa: exigirQueSePuedaGuardar en src/lib/google-workspace.ts
 usa: .venv en scripts/empaquetar-ak-editor.mjs
+# Bloque 1
+usa: cacheEstadoAuditor en src/lib/auth/session-token.ts
 prueba: src/__tests__/el-auditor-cerrado-no-entra.test.ts
 prueba: src/__tests__/el-duenio-no-firma-como-cliente.test.ts
 prueba: src/__tests__/el-editor-baja-liviano.test.ts

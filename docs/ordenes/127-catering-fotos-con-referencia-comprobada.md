@@ -166,7 +166,7 @@ Las dos pruebas nuevas existen: la de Jest corre en verde (y en rojo al cambiar 
 
 ```comprobar
 archivo: src/lib/catering/menu-images.ts
-usa: getCateringDishImage en src/app/(app)/empresa/menus/catalogo/page.tsx
+usa: getCateringDishImage en src/components/panels/menus--catalogo.tsx
 usa: getCateringDishImage en src/app/simulador-de-presupuesto/page.tsx
 archivo: src/data/menus-catering.json
 archivo: src/app/actions/menus-catering.ts

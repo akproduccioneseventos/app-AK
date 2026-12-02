@@ -73,7 +73,7 @@ No declarar toda la app sin errores ni esta orden ejecutada por existir.
 
 ```comprobar
 archivo: src/app/actions/conexiones-estado.actions.ts
-usa: getEstadoConexiones en src/app/(app)/settings/sincronizaciones/page.tsx
+usa: getEstadoConexiones en src/components/settings/panels/sincronizaciones.tsx
 prueba: src/__tests__/redes-sociales-error-de-lectura-con-reintento.test.tsx
 prueba: src/__tests__/sincronizaciones-error-de-lectura-e-historial-instagram.test.tsx
 ```

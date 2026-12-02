@@ -170,10 +170,10 @@ de abajo por las rutas reales.
 
 ```comprobar
 archivo: src/app/actions/fiesta/catering.actions.ts
-usa: updateShoppingListStatus en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: updateShoppingListStatus en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/compras-reversion-y-adelanto.test.ts
 archivo: src/app/actions/smart-automations.ts
-usa: runSmartAutomations en src/app/control-tower/automatizaciones/page.tsx
+usa: runSmartAutomations en src/app/actions/smart-automations.ts
 prueba: src/__tests__/automatizaciones-revision-inteligente-avisos.test.tsx
 archivo: src/app/acceso-personal/[tokenId]/page.tsx
 usa: registrarLlegadaPersonal en src/app/acceso-personal/[tokenId]/page.tsx

@@ -406,7 +406,7 @@ que elige la plantilla:
 ---
 
 ```comprobar
-usa: saveScheduledMessage en src/app/(app)/alertas/page.tsx
+usa: saveScheduledMessage en src/components/panels/mi-dia--alertas.tsx
 prueba: src/__tests__/los-avisos-al-cliente-quedan-en-la-bandeja.test.ts
 usa: recontactosEnviados en src/lib/marketing/recontacto-automatico.ts
 prueba: src/__tests__/el-seguimiento-va-en-pasos.test.ts
@@ -416,18 +416,18 @@ usa: recicladoDe en src/lib/presencia-digital/publicador.ts
 prueba: src/__tests__/volver-a-publicar-copia-y-programa.test.ts
 usa: esPregunta en src/lib/social-media/comments-backfill.ts
 prueba: src/__tests__/la-respuesta-a-comentarios-no-inventa.test.ts
-archivo: src/app/(app)/fiestas/nueva/reunion-organizacion/page.tsx
+archivo: src/components/fiestas/panels/reunion-organizacion.tsx
 prueba: tests/e2e/la-reunion-de-organizacion-guarda-donde-corresponde.spec.ts
 usa: registrarQueAbrioLaInvitacion en src/app/invitacion/[fiestaId]/invitado/[guestId]/page.tsx
 prueba: src/__tests__/la-invitacion-no-abierta-se-recuerda-sola.test.ts
-archivo: src/app/(app)/fiestas/nueva/orden-de-evento/page.tsx
+archivo: src/components/fiestas/panels/orden-de-evento.tsx
 prueba: tests/e2e/la-orden-de-evento-junta-todo.spec.ts
-usa: ak-equipo: en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+usa: ak-equipo: en src/components/fiestas/panels/carga-operativa.tsx
 prueba: src/__tests__/el-qr-marca-el-equipo-correcto.test.ts
 usa: mantenimiento en src/app/(app)/empresa/activos-fijos/[id]/editar/page.tsx
 prueba: src/__tests__/el-mantenimiento-avisa-antes-de-la-fiesta.test.ts
 usa: geolocation en src/app/acceso-personal/[tokenId]/page.tsx
 prueba: src/__tests__/la-llegada-con-ubicacion-mide-bien.test.ts
-usa: tipoEvento en src/app/(app)/fiestas/nueva/itinerario/page.tsx
+usa: tipoEvento en src/components/fiestas/panels/itinerario.tsx
 prueba: src/__tests__/la-plantilla-se-sugiere-por-tipo.test.ts
 ```

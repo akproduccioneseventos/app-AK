@@ -868,7 +868,7 @@ export function PresenciaDigitalClient({ initialData, initialPosts }: Props) {
         <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl flex items-center gap-3 text-slate-300 text-sm">
           <AlertCircle className="w-5 h-5 text-slate-400 shrink-0" />
           <div>
-            <span className="font-bold text-white">Sin datos todavía</span> — Todavía no hay registro de publicaciones recientes en tus redes conectadas.
+            <span className="font-bold text-white">Sin datos de publicaciones</span> — Todavía no hay registro de publicaciones recientes en tus redes conectadas.
           </div>
         </div>
       ) : review.inactivePlatforms && review.inactivePlatforms.length > 0 ? (

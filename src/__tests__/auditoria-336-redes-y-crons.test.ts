@@ -526,7 +526,7 @@ describe('Orden 336 Bloque 5 (Sección H)', () => {
     });
     expect(mockMutateDataItem).toHaveBeenCalledWith(
       'crm-leads.json',
-      'crm_leads',
+      'prospectos',
       'lead_handoff_1',
       expect.any(Function),
     );

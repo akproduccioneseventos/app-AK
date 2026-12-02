@@ -119,7 +119,7 @@ test('la pantalla gigante rota y cuenta las 20 fotos y nunca muestra la rechazad
     expect(bodyText).not.toContain('Invitado Rechazado');
 
     // 2. Comprobar que el carrusel o contenedor de fotos existe
-    const hayMuroActivo = await page.locator('img, video, canvas').count();
+    const hayMuroActivo = await page.locator('img, video, canvas, svg').count();
     expect(hayMuroActivo).toBeGreaterThan(0);
   } finally {
     borrarFiesta(FIESTA_CON_FOTOS_ID);

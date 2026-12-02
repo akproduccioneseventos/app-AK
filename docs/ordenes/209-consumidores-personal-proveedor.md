@@ -65,7 +65,7 @@ El trabajo manual del dueno no forma parte de esta orden ni de pendientes de Cod
 ```comprobar
 archivo: src/lib/fiesta/personal-por-invitados.ts
 usa: buscarRol en src/app/actions/fiesta/fiesta.actions.ts
-usa: syncFiestaFromBudget en src/app/(app)/fiestas/nueva/configuracion/page.tsx
+usa: syncFiestaFromBudget en src/components/fiestas/panels/configuracion.tsx
 archivo: src/app/proveedor/acceso/[token]/page.tsx
 usa: getProveedorByToken en src/app/proveedor/acceso/[token]/page.tsx
 prueba: docs/evidencias/178-claude-delta-contratos.mjs

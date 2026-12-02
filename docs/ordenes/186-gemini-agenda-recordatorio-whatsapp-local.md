@@ -86,7 +86,7 @@ prueba de contraste propuesta sigue PENDIENTE. Incluir ambos arreglos en la
 misma tanda, no abrir una PR por cada uno.
 
 ```comprobar
-archivo: src/app/(app)/contabilidad/crm/agenda/page.tsx
-usa: toWhatsAppDigits en src/app/(app)/contabilidad/crm/agenda/page.tsx
+archivo: src/components/panels/crm--agenda.tsx
+usa: toWhatsAppDigits en src/components/panels/crm--agenda.tsx
 prueba: tests/e2e/136-maestros.spec.ts
 ```

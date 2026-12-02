@@ -111,4 +111,8 @@ usa: armarContextoDelNegocio en src/app/actions/centro-de-control.ts
 usa: enlaceAlSimuladorDelProspecto en src/app/api/whatsapp/webhook/route.ts
 usa: sendMetaWhatsAppMessage en src/app/api/whatsapp/webhook/route.ts
 prueba: src/__tests__/el-prospecto-del-anuncio-va-al-simulador.test.ts
+# Bloque 3
+usa: mutateGenericJsonArray en src/lib/agentes/motor-agentes.ts
+# Bloque 4
+usa: armarContextoDelNegocio en src/app/actions/centro-de-control.ts
 ```

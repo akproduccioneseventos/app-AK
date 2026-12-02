@@ -4,6 +4,13 @@ import { readData, writeData } from '@/lib/data-service';
 import type { MarketingTemplate, ChecklistItem, MarketingData } from '@/types/marketing';
 import { requireAdminSession, requireAppSession, requirePermisoAlguno } from '@/lib/auth/require-session';
 import { PERMISOS } from '@/lib/auth/perfiles';
+import { obtenerMedicionMesSimulador, ConteoMensualSimulador } from '@/lib/marketing/medicion-simulador';
+
+export async function getMedicionSimuladorMesAction(): Promise<ConteoMensualSimulador> {
+  await requirePermisoAlguno(PERMISOS.ADMINISTRACION, PERMISOS.CRM);
+  return obtenerMedicionMesSimulador();
+}
+
 
 const TEMPLATES_FILE = 'marketing-templates.json';
 const CHECKLIST_FILE = 'marketing-checklist.json';

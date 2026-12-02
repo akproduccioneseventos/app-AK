@@ -81,6 +81,8 @@ no-usa: Suma de todas las facturas generadas en src/app/(app)/empresa/contabilid
 prueba: src/__tests__/la-contabilidad-dice-lo-que-cuenta.test.ts
 usa: detalleCobros en src/app/actions/poner-al-dia.ts
 usa: detalleCobros en src/app/(app)/empresa/contabilidad/poner-al-dia/page.tsx
+# Bloque 3
+usa: idsDeEtapaGanadora en src/lib/crm/avanzar-por-venta.ts
 prueba: src/__tests__/poner-al-dia-aplica-solo-lo-que-arma-el-servidor.test.ts
 prueba: src/__tests__/el-crm-avanza-con-la-venta.test.ts
 prueba: src/__tests__/el-presupuesto-muestra-el-ajuste.test.ts

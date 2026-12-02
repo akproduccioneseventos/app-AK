@@ -63,6 +63,6 @@ No alcanza con que la pantalla abra. Hay que medir el **resultado**:
 
 ```comprobar
 usa: element.rotation en src/components/salon-3d/SalonScene.tsx
-usa: pixelsPerMeter en src/app/(app)/fiestas/nueva/invitados/layout/page.tsx
+usa: pixelsPerMeter en src/components/panels/invitados--layout.tsx
 prueba: src/__tests__/el-3d-dibuja-lo-que-dice-el-plano.test.ts
 ```

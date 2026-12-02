@@ -83,7 +83,7 @@ clientes reales** (lo confirmó el dueño). **La plantilla de contrato con su do
 ```comprobar
 no-usa: Firebase en src/app/post-fiesta/[fiestaId]/page.tsx
 no-usa: sin aspecto de catalogo interno en src/app/presentacion-led/slides/portada-slide.tsx
-no-usa: PR #445 en src/app/(app)/contabilidad/comercial-360/page.tsx
+no-usa: PR #445 en src/components/panels/crm--comercial-360.tsx
 no-usa: Mas de 4 horas en src/app/simulador-de-presupuesto/page.tsx
 no-usa: Oficina AK Producciones en src/components/simulator/SimulatorMeetingScheduler.tsx
 prueba: src/__tests__/los-nombres-rotos-se-reparan.test.ts

@@ -52,7 +52,7 @@ y1280x720, color efectivo/fondo rasterizado documentados, enlaces conservados,
 sin regresion del hero ni desborde. Prueba siguiente PROPUESTA, aun no creada.
 
 ```comprobar
-archivo: src/app/simulador/page.tsx
-usa: SimulatorHubPage en src/app/simulador/page.tsx
+archivo: src/app/simulador-de-presupuesto/page.tsx
+usa: SimuladorContent en src/app/simulador-de-presupuesto/page.tsx
 prueba: tests/e2e/simulador-hub-contraste-real.spec.ts
 ```

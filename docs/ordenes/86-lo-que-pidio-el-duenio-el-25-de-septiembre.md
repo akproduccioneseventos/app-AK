@@ -175,11 +175,13 @@ no-usa: Karaoke en src/components/public/InteractiveTechShowcase.tsx
 usa: sendGoogleGmailMessage en src/app/actions/scheduled-messages.ts
 archivo: src/lib/social-media/google-business-resenas.ts
 usa: caricatura en src/app/actions/touchpix-ai.ts
-usa: firmaDigitalConstancia en src/app/(app)/fiestas/nueva/gestion-documental/contrato-servicio/page.tsx
+usa: firmaDigitalConstancia en src/components/panels/doc--contrato-servicio.tsx
 usa: armarResumenParaElContador en src/app/(app)/empresa/contabilidad/reportes/page.tsx
 usa: pasarCobrosPendientesAlPresupuesto en src/app/(app)/invoices/page.tsx
 # Bloque 5
-usa: obtenerPropuestaEquipoAction en src/app/(app)/fiestas/nueva/personal/page.tsx
+usa: obtenerPropuestaEquipoAction en src/components/fiestas/panels/personal.tsx
 # Bloque 9
 usa: pasarCobrosPendientesAlPresupuesto en src/app/(app)/invoices/page.tsx
+# Bloque 7
+usa: firmaDigitalConstancia en src/app/portal/[fiestaId]/contrato/page.tsx
 ```

@@ -65,6 +65,6 @@ Jest de permisos del bloque 1 (sin sesión y con personal sin permiso de noche);
 ```comprobar
 usa: requireEventPermission en src/app/actions/fiesta/screen-mode.actions.ts
 usa: requireEventPermission en src/app/actions/games.actions.ts
-archivo: src/app/evento/totem/[fiestaId]/page.tsx
+archivo: src/app/evento/totem/[fiestaId]/[totemId]/page.tsx
 prueba: src/__tests__/las-pantallas-de-la-noche-piden-permiso.test.ts
 ```

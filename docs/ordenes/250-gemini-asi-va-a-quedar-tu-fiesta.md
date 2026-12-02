@@ -105,7 +105,7 @@ usa: hayPresupuestoParaIA en src/app/actions/fiesta/decoracion.actions.ts
 usa: registrarConsumoIA en src/app/actions/fiesta/decoracion.actions.ts
 usa: verifyPortalSession en src/app/actions/fiesta/decoracion.actions.ts
 usa: captureRef en src/components/salon-3d/Salon3DClienteView.tsx
-usa: Así va a quedar tu fiesta en src/app/(app)/fiestas/nueva/decoracion/page.tsx
+usa: Así va a quedar tu fiesta en src/components/fiestas/panels/decoracion.tsx
 usa: Así va a quedar tu fiesta en src/components/salon-3d/Salon3DClienteView.tsx
 prueba: src/__tests__/asi-va-a-quedar-tu-fiesta.test.ts
 prueba: tests/e2e/asi-va-a-quedar-tu-fiesta.spec.ts

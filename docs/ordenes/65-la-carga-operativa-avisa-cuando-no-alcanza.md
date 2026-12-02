@@ -54,7 +54,7 @@ Que el equipo se agregue desde el catálogo sí lo revisa (línea ~537). Es sól
    en el comentario de arriba del archivo.
 
 ```comprobar
-archivo: src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
-usa: checkAssetConflicts en src/app/(app)/fiestas/nueva/carga-operativa/page.tsx
+archivo: src/components/fiestas/panels/carga-operativa.tsx
+usa: checkAssetConflicts en src/components/fiestas/panels/carga-operativa.tsx
 prueba: tests/e2e/la-carga-operativa-avisa-cuando-no-alcanza.spec.ts
 ```

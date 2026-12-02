@@ -105,7 +105,7 @@ Corré `npx tsc --noEmit` y `npx jest --silent` con cero errores, y pegá las ú
 archivo: src/app/evento/control-pantalla/[fiestaId]/page.tsx
 usa: nextScreenItem en src/app/evento/control-pantalla/[fiestaId]/page.tsx
 usa: updateLedMessage en src/app/evento/control-pantalla/[fiestaId]/page.tsx
-usa: control-pantalla en src/app/(app)/fiestas/nueva/muro-social/page.tsx
+usa: control-pantalla en src/components/fiestas/panels/muro-social.tsx
 usa: actualizarFiesta en src/app/actions/fiesta/screen-mode.actions.ts
 usa: actualizarFiesta en src/app/actions/fiesta/portal.actions.ts
 usa: progresoAnimacion en src/app/evento/plataforma-360/[fiestaId]/page.tsx
@@ -115,4 +115,6 @@ prueba: tests/e2e/control-de-pantalla-desde-el-celular.spec.ts
 prueba: src/__tests__/dos-operadores-no-se-pisan-la-pantalla.test.ts
 prueba: src/__tests__/la-fotocabina-boomerang-espera-las-fotos.test.ts
 prueba: src/__tests__/el-marco-se-anima.test.ts
+# Bloque 4
+prueba: src/__tests__/trivia-en-vivo-y-misiones-con-puntos.test.ts
 ```

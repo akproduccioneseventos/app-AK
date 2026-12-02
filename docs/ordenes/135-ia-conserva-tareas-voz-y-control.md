@@ -129,7 +129,7 @@ archivo: src/lib/asistente/reproductor-voz.ts
 usa: reproducirVozReal en src/components/multiagent/multiagent-widget.tsx
 prueba: docs/evidencias/86-voz-detener.test.ts
 archivo: src/app/actions/agentes-autonomos.ts
-usa: ejecutarAgenteManual en src/app/(app)/settings/agentes-autonomos/page.tsx
+usa: ejecutarAgenteManual en src/components/settings/panels/agentes-autonomos.tsx
 prueba: docs/evidencias/86-ia-rutas.test.ts
 archivo: src/lib/agentes/motor-agentes.ts
 usa: ejecutarAgentesAutonomos en src/app/api/cron/asistente-proactivo/route.ts

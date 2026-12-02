@@ -99,6 +99,8 @@ function RecursosMultiEventoContent() {
       ]);
       const upcomingFiestas = fs.filter(f => {
         if (esFiestaDemo(f) || esFiestaSuspendida(f)) return false;
+        const estado = String(f.estado || '').toLowerCase();
+        if (estado.includes('suspendid')) return false;
         const fecha = f.configuracion?.fechaEvento;
         if (!fecha) return false;
         return new Date(fecha) >= new Date(Date.now() - 30 * 24 * 60 * 60 * 1000); // last 30 days + future

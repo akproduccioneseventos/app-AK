@@ -14,8 +14,7 @@ decir "terminé": `docs/ANTES-DE-ENTREGAR.md`.
   Llama por REST a `client.decisions.create` (api_version `v1beta`, modelo `gemini-decision-1`), porque la versión
   instalada de `@genkit-ai/google-genai` (1.20.0) puede no traerla: **mirá primero si la trae** y, si no, usá `fetch` a
   la dirección de la documentación. Clave: `GEMINI_API_KEY` (la misma que ya usa la app).
-- **Antes de llamar**, `reservarConsumoIA` (`src/lib/ai/consumo-servidor.ts:133`) con una función nueva
-  `'decisiones'` en `FuncionConCosto` (`src/lib/ai/consumo.ts:14`). Si no hay cupo, si falta la clave o si la respuesta
+- **Antes de llamar**, `reservarConsumoIA`. Si no hay cupo, si falta la clave o si la respuesta
   tarda más de 3 segundos, **`decidir` devuelve `null`** y cada bloque sigue como hoy: **nunca se aprueba ni se rechaza
   algo porque la IA no contestó**.
 - Interruptor en Ajustes de IA: "Decisiones rápidas", prendido, y se puede apagar.
@@ -68,7 +67,7 @@ decir "terminé": `docs/ANTES-DE-ENTREGAR.md`.
 
 ```comprobar
 archivo: src/lib/ai/decisiones.ts
-usa: reservarConsumoIA en src/lib/ai/decisiones.ts
+usa: reservarConsumoIA en src/ai/cerebro.ts
 usa: decidir en src/app/actions/social-gallery.ts
 usa: calidad en src/lib/album/armar-album.ts
 usa: revisionIA en src/app/actions/fiesta/portal.actions.ts

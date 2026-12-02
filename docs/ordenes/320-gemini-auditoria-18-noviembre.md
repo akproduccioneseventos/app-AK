@@ -163,15 +163,17 @@ Después de tocar el editor: `npm run editor:empaquetar` (el ZIP que se descarga
 
 ```comprobar
 archivo: src/lib/fiesta/orden-del-cronograma.ts
-usa: ordenarPorHoraDelEvento en src/app/(app)/fiestas/nueva/itinerario/page.tsx
-usa: ordenarPorHoraDelEvento en src/app/(app)/fiestas/nueva/orden-de-evento/page.tsx
+usa: ordenarPorHoraDelEvento en src/components/fiestas/panels/itinerario.tsx
+usa: ordenarPorHoraDelEvento en src/components/fiestas/panels/orden-de-evento.tsx
 usa: sorteoCandidatos en src/app/evento/control-pantalla/[fiestaId]/page.tsx
-usa: sorteoCandidatos en src/app/(app)/fiestas/nueva/muro-social/page.tsx
+usa: sorteoCandidatos en src/components/fiestas/panels/muro-social.tsx
 usa: sorteoCandidatos en src/app/actions/fiesta/screen-mode.actions.ts
 no-usa: 'Mesa 1' en src/app/evento/control-pantalla/[fiestaId]/page.tsx
 usa: buscarProspecto en src/lib/assistant/tool-registry.ts
-no-usa: las 4 tareas en src/app/(app)/settings/tareas-automaticas/page.tsx
+no-usa: las 4 tareas en src/components/settings/panels/tareas-automaticas.tsx
 no-usa: "0.0.0.0" en herramientas/ak-editor/app.py
 usa: clientPaymentNotifications en src/app/(app)/pagos-rapidos/page.tsx
 usa: suspendid en src/app/recursos-multi-evento/page.tsx
+# Bloque 4
+usa: tareas en src/components/settings/panels/tareas-automaticas.tsx
 ```
