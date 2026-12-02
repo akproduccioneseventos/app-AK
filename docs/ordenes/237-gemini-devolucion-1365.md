@@ -99,4 +99,6 @@ prueba: tests/e2e/la-ia-arma-la-web-del-evento.spec.ts
 prueba: tests/e2e/la-ia-trabaja-sola.spec.ts
 prueba: tests/e2e/la-quinceaniera-elige-su-web.spec.ts
 prueba: tests/e2e/el-centro-de-control.spec.ts
+# Bloque 4
+archivo: scripts/las-formas-que-mienten.mjs
 ```

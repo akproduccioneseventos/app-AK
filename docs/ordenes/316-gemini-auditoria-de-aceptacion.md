@@ -46,4 +46,6 @@ propósito, con contrato firmado). **Cola local contada como envío:** sólo el 
 ```comprobar
 usa: Math.floor(Number(e.target.value) en src/app/simulador-de-presupuesto/page.tsx
 usa: annualAdjustmentApplies: false en src/app/simulador-de-presupuesto/page.tsx
+# Bloque 1
+usa: getGuestPartySize en src/lib/fiesta/guest-counts.ts
 ```

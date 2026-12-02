@@ -53,6 +53,8 @@ vez de 1). Seguí la orden 269 tal cual.
 no-usa: AK_DECORATION_SDK_QA en src/lib/firebase/server.ts
 no-usa: overflow-x: hidden; en src/app/globals.css
 usa: finally en src/lib/decoracion/catalog-service.ts
-usa: setAjustesPublicarSolo en src/app/(app)/settings/page.tsx
+usa: setAjustesPublicarSolo en src/app/actions/presencia-digital.ts
 prueba: src/__tests__/publicar-solo-espera-12-horas.test.ts
+# Bloque 2
+usa: permiso en src/lib/presencia-digital/publicador.ts
 ```

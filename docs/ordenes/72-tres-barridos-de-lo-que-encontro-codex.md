@@ -97,6 +97,8 @@ fotos, mensajes y equipos sí son tuyos.
 archivo: src/lib/compras/unidades.ts
 usa: consolidarCompras( en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/las-claves-de-agrupacion-no-mienten.test.ts
+# Bloque 1
+usa: setIsLoading en src/components/fiestas/panels/regalos.tsx
 ```
 
 ---

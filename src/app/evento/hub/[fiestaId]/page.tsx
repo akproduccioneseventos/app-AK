@@ -330,16 +330,11 @@ export default function EventoHubPage() {
           )}
 
           {menuNoche && menuNoche.platos.length > 0 && (
-            <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="menu-noche-title">
+            <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="menu-noche-title" data-menu-id={menuNoche.menuAsignadoId}>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-xs font-black uppercase text-[var(--event-accent)]">Menú de la noche</p>
-                    {portal?.menuNoche?.menuAsignadoId && (
-                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
-                        Menú #{portal.menuNoche.menuAsignadoId}
-                      </span>
-                    )}
                   </div>
                   <h3 id="menu-noche-title" className="mt-1 text-2xl font-black text-slate-950">
                     {menuNoche.menuNombre}

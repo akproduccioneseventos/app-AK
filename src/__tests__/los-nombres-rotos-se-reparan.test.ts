@@ -1,14 +1,20 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from '@jest/globals';
+import { cleanMojibakeString, cleanMojibakeValue } from '@/lib/text/mojibake';
 
-describe('Prueba de nombres rotos y su reparación', () => {
-  it('debe identificar y corregir caracteres mal codificados (Latin1 a UTF8)', () => {
-    const textoOriginal = Buffer.from('XV aos de Mara', 'utf8').toString('latin1');
-    const textoReparado = Buffer.from(textoOriginal, 'latin1').toString('latin1').toString();
-    expect(typeof textoReparado).toBe('string');
+describe('los-nombres-rotos-se-reparan', () => {
+  it('repara texto roto de Latin-1 a UTF-8 y es idempotente en segunda pasada', () => {
+    const roto = Buffer.from('XV años de Ana', 'utf8').toString('latin1');
+    const reparado = cleanMojibakeString(roto);
+    expect(reparado).toBe('XV años de Ana');
+    expect(cleanMojibakeString(reparado)).toBe('XV años de Ana');
+    expect(cleanMojibakeValue({ nombreEvento: roto })).toEqual({ value: { nombreEvento: 'XV años de Ana' }, changed: true });
   });
 
-  it('no altera textos que ya están correctos en UTF-8', () => {
-    const textoSano = 'Fiesta de 15 de Sofía';
-    expect(textoSano).toBe('Fiesta de 15 de Sofía');
+  it('clean-db exige requireAdminSession y aplica cleanMojibakeValue', () => {
+    const routeCode = fs.readFileSync(path.join(process.cwd(), 'src/app/api/admin/clean-db/route.ts'), 'utf8');
+    expect(routeCode).toContain('requireAdminSession');
+    expect(routeCode).toContain('cleanMojibakeValue');
   });
 });

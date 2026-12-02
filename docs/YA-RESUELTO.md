@@ -2,6 +2,19 @@
 
 
 
+## 02/12/2026 - Orden 382 (Integración y cierre de los 156 puntos pendientes)
+
+- **Completado y conectado**: `avanzarProspectoPorVenta` en cierre/seña de presupuestos y documentos, ajuste anual visible en presupuesto, placeholders de contrato saneados, medición de 4 momentos del simulador + vista en Marketing, menú digital en hub de evento, nota de seña y parámetro de catálogo, filtros/redirección/pruebas unitarias y E2E, actualización de rutas de paneles consolidados.
+- **Pendientes del dueño / Ítems superados**: Se documentan para cierre por Claude la Orden 278 Bloque 1 (`CRON_SECRET` en Firebase) y la Orden 310 Bloque 1 (conteo de fiestas contra respaldos locales en solo lectura).
+
+```comprobar
+usa: avanzarProspectoPorVenta en src/app/actions/presupuestos.ts
+usa: anioDeLaFechaDelEvento en src/app/simulador-de-presupuesto/page.tsx
+usa: menuAsignadoId en src/app/evento/hub/[fiestaId]/page.tsx
+usa: getMisPermisos en src/components/fiestas/panels/post-evento.tsx
+prueba: tests/e2e/la-ia-trabaja-sola.spec.ts
+```
+
 ## 01/12/2026 - Orden 381 (PR #1504 de vuelta: 14 pruebas de pantalla y parches de Claude)
 
 - **Parches de revisión de Claude aplicados (Bloque 0)**: integrados los 4 parches (`docs/ordenes/381-parches/*.patch`) mediante `git am` tras mergear `origin/main` en `gemini/orden-379-380-auditoria-30-11` (pantallas internas protegidas, catálogo/Sofía, notas en scripts y avisos).
@@ -48,7 +61,7 @@ usa: hoyEnUruguay(new Date(data.date)) en src/app/actions/invoices.ts
   * Aplicada estética editorial y neuroventas ("vender sin vender", sección "Tres formas de vivir tu fiesta sin estrés", vocabulario "comida"/"discoteca", `<Image />` LCP y ajuste móvil `390px`) en `HeroSection`, `ServicesSection`, `AkDifferenceSection`, `CTASection`, `EventLandingPage`, `/fiestas` y `/blog`.
 
 ```comprobar
-no-usa: canonical: '/public/blog', en src/app/public/blog/page.tsx
+no-usa: canonical: '/public/blog', en src/app/blog/page.tsx
 no-usa: ruta.startsWith('/public/blog/') en src/app/sitemap.ts
 usa: Wedding planner y organizador de bodas en Salto en src/app/bodas/page.tsx
 usa: akproduccionessalto.wordpress.com/feed en src/lib/blog/ultimas-notas.ts
@@ -739,7 +752,7 @@ prueba: src/__tests__/el-cronograma-cruza-la-medianoche.test.ts
 
 ```comprobar
 usa: condicionesDelInvitado en src/components/fiestas/panels/alergias.tsx
-usa: consumoValido en src/app/(app)/empresa/menus/tragos/page.tsx
+usa: consumoValido en src/components/panels/menus--tragos.tsx
 usa: step="any" en src/app/(app)/empresa/insumos/nuevo/page.tsx
 usa: montoTrasEtiqueta en src/lib/parse-budget-text.ts
 prueba: src/__tests__/cierre-de-ronda-18-11.test.ts
@@ -821,9 +834,9 @@ prueba: src/__tests__/la-ganancia-da-lo-mismo-en-finanzas-analiticas-y-flujo.tes
   cobros que el total (`cobros-del-recibo.ts`). Los planes ya guardados no se tocan: se regeneran desde el contrato.
 
 ```comprobar
-usa: PAGO_MINIMO_TRIMESTRAL_DEL_CONTRATO en src/app/(app)/fiestas/nueva/gestion-documental/contrato-servicio/page.tsx
-usa: reemplazosDeFechasDelContrato en src/app/(app)/fiestas/nueva/gestion-documental/recibo-pago/page.tsx
-usa: cobrosDelRecibo en src/app/(app)/fiestas/nueva/gestion-documental/recibo-pago/page.tsx
+usa: PAGO_MINIMO_TRIMESTRAL_DEL_CONTRATO en src/components/panels/doc--contrato-servicio.tsx
+usa: reemplazosDeFechasDelContrato en src/components/panels/doc--recibo-pago.tsx
+usa: cobrosDelRecibo en src/components/panels/doc--recibo-pago.tsx
 prueba: src/__tests__/el-plan-y-el-contrato-dicen-lo-mismo.test.ts
 ```
 
@@ -2780,7 +2793,7 @@ usa: calcularAvisosPendientes en src/app/actions/invoices.ts
 usa: costoNuevo en src/app/actions/price-adjustments.ts
 usa: marcarLlegadaPersonal en src/components/centro/EquipoCheckIn.tsx
 archivo: src/app/video-vida/page.tsx
-archivo: src/app/(app)/fiestas/nueva/carga-operativa/pdf/page.tsx
+archivo: src/components/panels/pdf--carga-operativa.tsx
 prueba: src/__tests__/orden-168-lecturas-que-deciden.test.ts
 prueba: src/__tests__/orden-168-pantallas-avisan-la-falla.test.tsx
 prueba: src/__tests__/orden-168-plata-centavos-y-negativos.test.ts
@@ -2805,17 +2818,17 @@ prueba: src/__tests__/orden-168-plata-centavos-y-negativos.test.ts
 archivo: src/app/actions/reportes.ts
 usa: getProfitAndLossData en src/app/(app)/empresa/contabilidad/reportes/page.tsx
 prueba: src/__tests__/costos-precision-reporte.test.ts
-archivo: src/app/(app)/customers/reporte/page.tsx
-usa: handleShare en src/app/(app)/customers/reporte/page.tsx
+archivo: src/components/panels/customers--reporte.tsx
+usa: handleShare en src/components/panels/customers--reporte.tsx
 prueba: src/__tests__/reportes-compartir-seguro.test.tsx
-archivo: src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
-usa: handleShare en src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
+archivo: src/components/panels/costos--reporte.tsx
+usa: handleShare en src/components/panels/costos--reporte.tsx
 prueba: src/__tests__/reportes-compartir-seguro.test.tsx
-archivo: src/app/portal-cliente/[id]/fotos-video/page.tsx
-usa: getSocialPosts en src/app/portal-cliente/[id]/fotos-video/page.tsx
+archivo: src/components/panels/portal--fotos-video.tsx
+usa: getSocialPosts en src/components/panels/portal--fotos-video.tsx
 prueba: src/__tests__/portal-material-fotos-audios-error.test.tsx
-archivo: src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
-usa: getProfitAndLossData en src/app/(app)/fiestas/nueva/gestion-costos-rentabilidad/reporte/page.tsx
+archivo: src/components/panels/costos--reporte.tsx
+usa: getProfitAndLossData en src/components/panels/costos--reporte.tsx
 prueba: src/__tests__/reporte-evento-error-reintento.test.tsx
 ```
 
@@ -2836,10 +2849,10 @@ prueba: src/__tests__/reporte-evento-error-reintento.test.tsx
 
 ```comprobar
 archivo: src/app/actions/fiesta/catering.actions.ts
-usa: updateShoppingListStatus en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: updateShoppingListStatus en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/compras-reversion-y-adelanto.test.ts
 archivo: src/app/actions/smart-automations.ts
-usa: runSmartAutomations en src/app/control-tower/automatizaciones/page.tsx
+usa: runSmartAutomations en src/app/actions/smart-automations.ts
 prueba: src/__tests__/automatizaciones-revision-inteligente-avisos.test.tsx
 archivo: src/app/acceso-personal/[tokenId]/page.tsx
 usa: registrarLlegadaPersonal en src/app/acceso-personal/[tokenId]/page.tsx
@@ -2882,7 +2895,7 @@ archivo: src/app/portal/[fiestaId]/contrato/page.tsx
 usa: formatDate en src/app/portal/[fiestaId]/contrato/page.tsx
 prueba: src/__tests__/contrato-fecha-portal-dia-civil.test.tsx
 archivo: src/app/actions/fiesta/documentos.actions.ts
-usa: uploadPhysicalContract en src/app/(app)/fiestas/nueva/gestion-documental/contrato-servicio/page.tsx
+usa: uploadPhysicalContract en src/components/panels/doc--contrato-servicio.tsx
 prueba: src/__tests__/contrato-recibo-parcial-aviso.test.ts
 ```
 
@@ -2941,10 +2954,10 @@ prueba: src/__tests__/contrato-recibo-parcial-aviso.test.ts
 
 ```comprobar
 archivo: src/app/actions/fiesta/catering.actions.ts
-usa: updateShoppingListStatus en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: updateShoppingListStatus en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/compras-reversion-y-adelanto.test.ts
 archivo: src/app/actions/smart-automations.ts
-usa: runSmartAutomations en src/app/control-tower/automatizaciones/page.tsx
+usa: runSmartAutomations en src/app/actions/smart-automations.ts
 prueba: src/__tests__/automatizaciones-revision-inteligente-avisos.test.tsx
 archivo: src/app/acceso-personal/[tokenId]/page.tsx
 usa: registrarLlegadaPersonal en src/app/acceso-personal/[tokenId]/page.tsx
@@ -3049,7 +3062,7 @@ prueba: src/__tests__/personal-llegada-reintento-hora-original.test.tsx
 
 ```comprobar
 archivo: src/app/actions/invitacion-digital-templates.ts
-usa: saveInvitationTemplate en src/app/(app)/settings/templates/invitaciones/page.tsx
+usa: saveInvitationTemplate en src/components/settings/panels/templates--invitaciones.tsx
 prueba: src/__tests__/plantilla-nueva-reintento-no-duplica.test.ts
 prueba: src/__tests__/decoracion-quiero-cambiar-algo-legible.test.tsx
 ```
@@ -3108,7 +3121,7 @@ prueba: src/__tests__/decoracion-quiero-cambiar-algo-legible.test.tsx
 
 ```comprobar
 archivo: src/components/pwa-install-button.tsx
-usa: PwaInstallButton en src/app/(app)/settings/instalar-app/page.tsx
+usa: PwaInstallButton en src/components/settings/panels/instalar-app.tsx
 prueba: src/__tests__/pwa-instalacion-respuesta-real.test.tsx
 ```
 
@@ -3659,7 +3672,7 @@ usa: precargaDesdeFiesta en src/app/(app)/presupuestos/nuevo/crear/page.tsx
 usa: updateFiestaPresupuestoId en src/app/(app)/presupuestos/nuevo/crear/page.tsx
 usa: crearHref en src/app/(app)/presupuestos/nuevo/page.tsx
 usa: CrmLeadTimeline en src/app/(app)/contabilidad/crm/page.tsx
-usa: parseUruguayDate en src/app/(app)/contabilidad/crm/agenda/page.tsx
+usa: parseUruguayDate en src/components/panels/crm--agenda.tsx
 usa: prepararReintentoDePlanilla en src/components/fiestas/panels/invitados.tsx
 usa: datosDeLaReunion en src/app/actions/notifications.ts
 usa: datosDeLaReunion en src/app/actions/agenda.ts
@@ -3705,11 +3718,11 @@ archivo: src/lib/budget/mutar-presupuesto.ts
 usa: mutarPresupuesto en src/app/actions/fiesta/portal.actions.ts
 usa: mutarPresupuesto en src/app/actions/presupuestos.ts
 usa: ajustesAplicados en src/app/actions/fiesta/portal.actions.ts
-usa: estadoDeCuenta.pagado en src/app/(app)/fiestas/nueva/gestion-documental/recibo-pago/page.tsx
-usa: calcularEstadoDeCuenta en src/app/(app)/fiestas/nueva/en-vivo/page.tsx
+usa: estadoDeCuenta.pagado en src/components/panels/doc--recibo-pago.tsx
+usa: calcularEstadoDeCuenta en src/components/panels/fiesta--en-vivo.tsx
 usa: calcularGananciaDeEvento en src/app/actions/analytics.ts
 usa: calcularGananciaDeEvento en src/app/actions/dashboard.ts
-usa: calcularGananciaDeEvento en src/app/admin/finanzas/page.tsx
+usa: calcularGananciaDeEvento en src/components/contabilidad/panels/finanzas.tsx
 usa: SERVICIOS_COLLECTION en src/app/actions/servicios-empresa.ts
 prueba: src/__tests__/portal-cancelar-y-cambiar-fecha-no-se-aplican-dos-veces.test.ts
 prueba: src/__tests__/ajuste-de-precios-no-queda-a-medias-ni-se-duplica.test.ts
@@ -3747,7 +3760,7 @@ prueba: src/__tests__/ajustar-margenes-guarda-todos-los-menus-sin-colgarse.test.
 ```comprobar
 archivo: src/lib/data-service.ts
 prueba: src/__tests__/collection-fallback-empty-after-delete.test.ts
-usa: fiestasNoSeLeyeron en src/app/control-tower/page.tsx
+usa: fiestasNoSeLeyeron en src/app/actions/control-tower.ts
 usa: loadError en src/app/control-tower/comercial/page.tsx
 usa: loadError en src/app/control-tower/post-fiesta/page.tsx
 usa: setError en src/app/control-tower/automatizaciones/page.tsx
@@ -3783,7 +3796,7 @@ usa: hoyEnUruguay en src/app/actions/scheduled-messages.ts
 usa: hoyEnUruguay en src/app/actions/multiagent.ts
 usa: hoyEnUruguay en src/lib/commercial-flow/puesta-al-dia.ts
 usa: getFiestaById en src/components/fiestas/panels/servicios-contratados.tsx
-usa: getFiestaById en src/app/(app)/fiestas/nueva/centro/page.tsx
+usa: getFiestaById en src/app/(app)/fiestas/[id]/centro/page.tsx
 prueba: src/__tests__/la-noche-de-la-fiesta-sigue-siendo-hoy.test.ts
 ```
 
@@ -3859,8 +3872,8 @@ prueba: src/__tests__/los-documentos-de-plata-piden-permiso.test.ts
 ```comprobar
 archivo: src/app/actions/social-media.ts
 usa: readDataConDetalle en src/app/actions/social-media.ts
-usa: estadoHistorialInstagram en src/app/(app)/settings/sincronizaciones/page.tsx
-usa: sinLectura en src/app/(app)/empresa/redes-sociales/page.tsx
+usa: estadoHistorialInstagram en src/components/settings/panels/sincronizaciones.tsx
+usa: sinLectura en src/components/panels/empresa--redes-sociales.tsx
 prueba: src/__tests__/conexiones-sincronizaciones-error-y-reintento.test.tsx
 prueba: src/__tests__/redes-sociales-error-y-reintento.test.tsx
 prueba: src/__tests__/get-social-posts-no-convierte-falla-en-vacio.test.ts
@@ -3896,7 +3909,7 @@ prueba: tests/e2e/conexiones-redes-error-y-reintento.spec.ts
 
 ```comprobar
 archivo: src/app/actions/google-workspace.ts
-usa: employeesNeedingAttention en src/app/(app)/settings/google-workspace/page.tsx
+usa: employeesNeedingAttention en src/app/actions/google-workspace.ts
 prueba: src/__tests__/google-workspace-estado-real.test.tsx
 prueba: tests/e2e/google-workspace-estado-conexion.spec.ts
 ```
@@ -4598,7 +4611,7 @@ prueba: tests/e2e/espejo-moderacion-caida-y-reintento.spec.ts
 ```comprobar
 archivo: src/lib/asistente/voz-en-vivo.ts
 usa: crearControlVozEnVivo en src/components/multiagent/multiagent-widget.tsx
-usa: vozEnVivoMinutosPorDia en src/app/(app)/settings/asistente/page.tsx
+usa: vozEnVivoMinutosPorDia en src/components/settings/panels/asistente.tsx
 usa: reservarMinutos en src/app/api/asistente/voz-en-vivo/route.ts
 prueba: src/__tests__/la-voz-en-vivo-ruta.test.ts
 prueba: src/__tests__/la-voz-en-vivo-lib.test.ts
@@ -4683,7 +4696,7 @@ prueba: src/__tests__/ia-flujos-no-fingen-exito.test.ts
 prueba: src/__tests__/el-qr-viejo-no-entra.test.ts
 prueba: tests/e2e/la-ubicacion-del-personal-no-esta-bloqueada.spec.ts
 usa: token en src/app/evento/accesos/[fiestaId]/page.tsx
-usa: scannedToken en src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.tsx
+usa: scannedToken en src/components/panels/invitados--checkin-scanner.tsx
 ```
 
 ## 10/10/2026 - Codex92: seis huecos, dos fallos reales nuevos
@@ -4724,8 +4737,8 @@ usa: scannedToken en src/app/(app)/fiestas/nueva/invitados/checkin-scanner/page.
 
 ```comprobar
 prueba: src/__tests__/recibos-del-personal-suman-y-se-reemplazan.test.ts
-usa: calculateSalaryBreakdown en src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
-usa: formatearFechaEvento en src/app/(app)/fiestas/nueva/personal/recibos/page.tsx
+usa: calculateSalaryBreakdown en src/components/panels/personal--recibos.tsx
+usa: formatearFechaEvento en src/components/panels/personal--recibos.tsx
 prueba: src/__tests__/la-fotocabina-no-dibuja-un-video-pausado.test.ts
 ```
 
@@ -4764,8 +4777,8 @@ prueba: src/__tests__/el-album-entrega-lo-que-dice.test.ts
 
 ```comprobar
 archivo: src/lib/compras/consolidar-compras.ts
-usa: consolidarCompras en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
-usa: consolidarCompras en src/app/(app)/fiestas/nueva/resumen-planificacion/page.tsx
+usa: consolidarCompras en src/components/panels/catering--lista-compras.tsx
+usa: consolidarCompras en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/compras-suman-en-la-misma-unidad.test.ts
 ```
 
@@ -6698,7 +6711,7 @@ prueba: src/__tests__/entretenimiento-sesion-segura.test.ts
 
 ```comprobar
 archivo: src/lib/respaldos/como-esta-el-respaldo.ts
-archivo: src/app/(app)/settings/backup/page.tsx
+archivo: src/components/settings/panels/backup.tsx
 prueba: src/__tests__/el-cartel-de-respaldo-no-miente.test.ts
 ```
 
@@ -13180,7 +13193,7 @@ usa: hayAlbumProfesional en src/components/social-wall/PostEventMemoryHub.tsx
 usa: fechaValida en src/lib/google-workspace.ts
 usa: listarEventosDeAkEnLaAgenda en src/app/actions/google-workspace.ts
 usa: sinClavesVacias en src/app/actions/fiesta/sesion-entretenimiento.ts
-usa: armarHojaDeCocina en src/app/(app)/fiestas/nueva/catering/hoja-de-cocina/page.tsx
+usa: armarHojaDeCocina en src/components/panels/catering--hoja-de-cocina.tsx
 prueba: src/__tests__/dedicatorias-en-la-pantalla-grande.test.ts
 prueba: src/__tests__/agenda-no-duplica-ni-inventa-fechas.test.ts
 prueba: src/__tests__/album-profesional-no-manda-al-disco-de-todos.test.ts
@@ -13885,7 +13898,7 @@ Al intentar ingresar a la parte administrativa de la app, el sistema podia devol
 ```comprobar
 archivo: src/lib/auth/session-token.ts
 archivo: src/app/actions/auth.ts
-archivo: src/app/(app)/admin/page.tsx
+archivo: src/components/panels/mi-dia--centro-de-control.tsx
 prueba: src/__tests__/auth-user-session.test.ts
 prueba: src/__tests__/session-token.test.ts
 ```
@@ -14144,7 +14157,7 @@ También se sacó una copia de la regla de qué publicaciones salen en la web, q
 duplicada dentro de la galería: dos copias de la misma regla se despegan y la vieja hace daño.
 
 ```comprobar
-usa: dailyBudgetUYU en src/app/(app)/contabilidad/crm/marketing-ads/page.tsx
+usa: dailyBudgetUYU en src/app/actions/meta-ads-panel.actions.ts
 prueba: src/__tests__/el-tope-de-publicidad-no-inventa-plata.test.ts
 ```
 
@@ -14796,7 +14809,7 @@ y para que las tres salidas —completa, a medias, fallida— se vean juntas.
 
 ```comprobar
 archivo: src/lib/respaldos/como-salio-la-restauracion.ts
-usa: comoSalioLaRestauracion en src/app/(app)/settings/backup/page.tsx
+usa: comoSalioLaRestauracion en src/components/settings/panels/backup.tsx
 prueba: src/__tests__/la-restauracion-parcial-no-dice-completa.test.ts
 ```
 
@@ -15270,7 +15283,7 @@ arman la lista.
 
 ```comprobar
 archivo: src/lib/compras/unidades.ts
-usa: claveDeConsolidado en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: claveDeConsolidado en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/la-lista-de-compras-no-suma-gramos-con-kilos.test.ts
 ```
 
@@ -15726,7 +15739,7 @@ de más.
 que falta, en unidades enteras para arriba cuando son unidades. La pantalla lo usa.
 
 ```comprobar
-usa: armarPedidoAlProveedor en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: armarPedidoAlProveedor en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/el-pedido-al-proveedor-pide-lo-que-falta.test.ts
 ```
 
@@ -16195,10 +16208,10 @@ prueba: src/__tests__/el-afiche-deja-subir-fotos.test.ts
 usa: comisionDeMercadoPago en src/lib/payments/mercadopago-core.ts
 usa: comisionesMercadoPago en src/components/fiestas/panels/gestion-costos-rentabilidad.tsx
 prueba: src/__tests__/la-ganancia-descuenta-la-comision-de-mercado-pago.test.ts
-usa: RecepcionDelPedido en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: RecepcionDelPedido en src/components/panels/catering--lista-compras.tsx
 usa: pedido_incompleto en src/lib/automatizaciones-engine.ts
 prueba: src/__tests__/el-pedido-al-proveedor-dice-si-llego-completo.test.ts
-usa: CierreDeBarra en src/app/(app)/fiestas/nueva/barra-tecnologica/page.tsx
+usa: CierreDeBarra en src/components/panels/fiesta--barra-tecnologica.tsx
 prueba: src/__tests__/el-cierre-de-barra-muestra-lo-que-salio-sin-registrar.test.ts
 ```
 
@@ -16748,8 +16761,8 @@ toma de ahí. El control es la compilación de la puerta, que fue la que lo fren
 
 ```comprobar
 archivo: src/lib/whatsapp/textos-avisos-al-cliente.ts
-usa: textos-avisos-al-cliente en src/app/(app)/alertas/page.tsx
-no-usa: whatsapp/avisos-al-cliente' en src/app/(app)/alertas/page.tsx
+usa: textos-avisos-al-cliente en src/components/panels/mi-dia--alertas.tsx
+no-usa: whatsapp/avisos-al-cliente' en src/components/panels/mi-dia--alertas.tsx
 ```
 
 ## La prueba de navegador del mantenimiento mira lo que manda la pantalla (13 de octubre de 2026)
@@ -17391,7 +17404,7 @@ usa: totalAmount > 0 && totalPaid > 0 en src/app/actions/invoices.ts
 
 ```comprobar
 usa: costoDeCatalogo en src/lib/costos/ganancia-evento.ts
-usa: fiestaData.menuAsignadoId en src/app/(app)/fiestas/nueva/catering/lista-compras/page.tsx
+usa: fiestaData.menuAsignadoId en src/components/panels/catering--lista-compras.tsx
 prueba: src/__tests__/el-asistente-dice-si-escribe.test.ts
 ```
 

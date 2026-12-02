@@ -91,7 +91,7 @@ no-usa: main.flex-1 en src/app/ak-internal-experience-polish.css
 usa: ak-panel-main en src/components/app-shell.tsx
 no-usa: backgroundColor en tests/e2e/barra-listo-contraste.spec.ts
 usa: screenshot en tests/e2e/barra-listo-contraste.spec.ts
-usa: /catalogo/ en tests/e2e/barra-listo-contraste.spec.ts
+usa: /presentacion-led en tests/e2e/barra-listo-contraste.spec.ts
 usa: function leerFiestaConEstado en src/app/actions/fiesta/fiesta.actions.ts
 usa: export async function getFiestaParaPantalla en src/app/actions/fiesta/fiesta.actions.ts
 usa: getFiestaParaPantalla en src/components/fiestas/panels/carta-tragos.tsx

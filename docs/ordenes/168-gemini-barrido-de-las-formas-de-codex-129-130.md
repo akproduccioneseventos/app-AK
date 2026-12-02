@@ -102,4 +102,6 @@ archivo: src/components/panels/pdf--carga-operativa.tsx
 prueba: src/__tests__/orden-168-lecturas-que-deciden.test.ts
 prueba: src/__tests__/orden-168-pantallas-avisan-la-falla.test.tsx
 prueba: src/__tests__/orden-168-plata-centavos-y-negativos.test.ts
+# Bloque 3
+usa: fiestaId en src/components/fiestas/panels/configuracion.tsx
 ```

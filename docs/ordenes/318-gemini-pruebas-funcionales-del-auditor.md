@@ -108,4 +108,6 @@ prueba: src/__tests__/la-hora-del-evento-no-se-inventa.test.ts
 prueba: tests/e2e/modificar-confirmacion-trae-lo-respondido.spec.ts
 prueba: src/__tests__/crear-presupuesto-desde-prospecto-trae-el-telefono.test.ts
 archivo: docs/evidencias/permiso-firma-de-archivos.md
+# Bloque 5
+usa: Agenda en src/components/panels/crm--agenda.tsx
 ```

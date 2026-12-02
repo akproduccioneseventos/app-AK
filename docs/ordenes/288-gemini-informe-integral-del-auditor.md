@@ -150,4 +150,12 @@ prueba: herramientas/ak-editor/pruebas/test_wfolio_no_dice_subido_sin_ver.py
 prueba: src/__tests__/el-editor-que-se-baja-es-el-de-ahora.test.ts
 prueba: src/__tests__/el-panel-no-cuenta-fiestas-dos-veces.test.ts
 prueba: tests/e2e/cuatro-pantallas-entran-en-el-celular.spec.ts
+# Bloque 2
+usa: marketing en src/components/panels/empresa--marketing.tsx
+# Bloque 3
+usa: galeria en src/app/(app)/empresa/galeria/page.tsx
+# Bloque 4
+usa: ak-editor en scripts/empaquetar-ak-editor.mjs
+# Bloque 5
+usa: error en src/components/settings/panels/tareas-automaticas.tsx
 ```

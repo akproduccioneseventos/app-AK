@@ -3,6 +3,7 @@
 import type { Presupuesto, ItemPresupuestado, PagoCliente, EstadoPago, PresupuestoSource } from '@/types/presupuesto';
 import { buscarGemeloCargadoAMano, esEspejoDeFactura } from '@/lib/budget/pago-duplicado';
 import { readDataConDetalle, readData, writeData, mutateDataItem } from '@/lib/data-service';
+import { avanzarProspectoPorVenta } from '@/lib/crm/avanzar-por-venta';
 // Nota: este archivo NO debe llamar a `saveInvoice` ni a `addPaymentToInvoice`.
 // Esas dos esperan el turno del candado de facturas, y a su vez llaman de vuelta
 // a los presupuestos: si el llamado va en ese sentido, la operacion se queda
@@ -35,6 +36,7 @@ import { AsyncMutex } from '@/lib/mutex';
 import { mutarPresupuesto } from '@/lib/budget/mutar-presupuesto';
 import { prepararSolicitudGuardado, crearPresupuestoSolicitado, confirmarSeguimientoSolicitud } from '@/lib/budget/solicitud-guardado';
 
+import { sumarMomentoSimulador } from '@/lib/marketing/medicion-simulador';
 import { requireAppSession, requirePermiso } from '@/lib/auth/require-session';
 const presupuestosMutex = new AsyncMutex();
 const fiestasDesdePresupuestoMutex = new AsyncMutex();
@@ -709,6 +711,22 @@ async function guardarPresupuestoSinTurno(
     }
 
     await syncLinkedFiesta(updated);
+
+    if (updated.estado === 'Aceptado' && oldBudget.estado !== 'Aceptado') {
+      await sumarMomentoSimulador('venta').catch(() => undefined);
+    }
+
+    if (updated.estado === 'Aceptado' && updated.leadId) {
+      try {
+        await avanzarProspectoPorVenta(updated.leadId, {
+          getStages: getCrmStages,
+          mutateLead: (id, fn) =>
+            mutateDataItem('crm-leads.json', 'crm_leads', id, (actual) => fn(actual) ?? actual),
+        });
+      } catch (err) {
+        console.warn('avanzarProspectoPorVenta:', err);
+      }
+    }
 
     return { success: true, id: updated.id, presupuesto: updated, ...(avisoCrm ? { avisoCrm } : {}) };
   }

@@ -160,6 +160,12 @@ arma `buildLearningFaqs` (`src/app/actions/meeting-intelligence.ts:320`), campo
 archivo: src/app/actions/meeting-intelligence.ts
 usa: buildLearningFaqs en src/app/actions/meeting-intelligence.ts
 prueba: src/__tests__/las-reuniones-no-pisan-lo-del-equipo.test.ts
+# Bloque 1
+usa: fecha en src/components/fiestas/panels/carteleria.tsx
+# Bloque 3
+usa: tableCount en src/components/fiestas/panels/numeros-mesa.tsx
+# Bloque 4
+usa: linkEntrega en src/components/fiestas/panels/fotografia.tsx
 ```
 
 ---

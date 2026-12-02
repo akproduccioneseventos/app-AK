@@ -115,4 +115,6 @@ prueba: tests/e2e/control-de-pantalla-desde-el-celular.spec.ts
 prueba: src/__tests__/dos-operadores-no-se-pisan-la-pantalla.test.ts
 prueba: src/__tests__/la-fotocabina-boomerang-espera-las-fotos.test.ts
 prueba: src/__tests__/el-marco-se-anima.test.ts
+# Bloque 4
+prueba: src/__tests__/trivia-en-vivo-y-misiones-con-puntos.test.ts
 ```

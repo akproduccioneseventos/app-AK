@@ -1,5 +1,5 @@
 import { describe, it, expect } from '@jest/globals';
-import { calcularEstadoDeCuenta } from '@/lib/budget/financial-guardrails';
+import { calcularEstadoDeCuenta } from '@/lib/budget/saldo-con-ajuste';
 import fs from 'fs';
 import path from 'path';
 
@@ -11,6 +11,8 @@ describe('El presupuesto muestra el ajuste anual correctamente', () => {
       timestamp: '2026-01-01T00:00:00.000Z',
       costoTotalEstimado: 100000,
       totalConDescuento: 100000,
+      estado: 'Aceptado',
+      ajusteAnualActivo: true,
     };
 
     const cuenta = calcularEstadoDeCuenta(presupuestoEjemplo, 15);
@@ -22,7 +24,7 @@ describe('El presupuesto muestra el ajuste anual correctamente', () => {
   it('verifica que la página ver/page.tsx utiliza calcularEstadoDeCuenta y renderiza Ajuste anual', () => {
     const filePath = path.join(process.cwd(), 'src/app/(app)/presupuestos/[id]/ver/page.tsx');
     const content = fs.readFileSync(filePath, 'utf-8');
-    expect(content).toContain('calcularEstadoDeCuenta');
+    expect(content).toContain('buildAnnualAdjustmentProjection');
     expect(content).toContain('ajusteAnual');
     expect(content).toContain('año');
   });

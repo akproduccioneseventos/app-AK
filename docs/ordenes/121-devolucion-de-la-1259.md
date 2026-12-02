@@ -85,4 +85,6 @@ usa: videosParaInvitadosActivo en src/components/fiestas/panels/portal-cliente.t
 no-usa: presupuestar_prospecto en src/lib/asistente/por-whatsapp.ts
 no-usa: portalClient en src/lib/fiesta/actualizar-fiesta.ts
 prueba: tests/e2e/el-totem-de-bienvenida.spec.ts
+# Bloque 2
+usa: videosParaInvitadosActivo en src/components/fiestas/panels/portal-cliente.tsx
 ```

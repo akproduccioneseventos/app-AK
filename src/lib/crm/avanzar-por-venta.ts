@@ -32,9 +32,8 @@ export async function avanzarProspectoPorVenta(
 
     const updated = await deps.mutateLead(leadId, (actual) => {
       if (!actual) return null;
-      // Normalizar la propiedad de etapa que use el modelo actual (stageId o currentStageId)
-      const currentStageId = actual.stageId || (actual as unknown as { currentStageId?: string }).currentStageId;
-      
+      const currentStageId = (actual as unknown as { currentStageId?: string }).currentStageId || (actual as unknown as { stageId?: string }).stageId;
+
       if (currentStageId && ganadoras.has(currentStageId)) {
         return null; // Ya está en etapa ganadora, idempotente
       }
@@ -45,7 +44,6 @@ export async function avanzarProspectoPorVenta(
       const updatedAt = new Date().toISOString();
       return {
         ...actual,
-        stageId: targetStageId,
         currentStageId: targetStageId,
         updatedAt,
       };

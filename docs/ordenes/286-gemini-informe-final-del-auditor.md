@@ -106,9 +106,11 @@ no-usa: T00:00:00Z en src/app/portal/page.tsx
 no-usa: href="/fiestas/nueva/decoracion"> en src/components/panels/pdf--decoracion.tsx
 usa: aria-label en src/app/evento/en-vivo/[fiestaId]/invitados/page.tsx
 archivo: src/components/ui/imagen-con-respaldo.tsx
-usa: ImagenConRespaldo en src/app/portal/[fiestaId]/moodboard/page.tsx
+usa: ImagenConRespaldo en src/app/portal/[fiestaId]/moodboard/moodboard-client.tsx
 prueba: src/__tests__/el-control-del-respaldo-mira-si-anda.test.ts
 prueba: src/__tests__/el-respaldo-que-falla-avisa.test.ts
 prueba: src/__tests__/la-fecha-del-evento-no-se-corre.test.ts
 prueba: tests/e2e/votaciones-se-leen.spec.ts
+# Bloque 4
+usa: fiestaId en src/components/panels/pdf--decoracion.tsx
 ```

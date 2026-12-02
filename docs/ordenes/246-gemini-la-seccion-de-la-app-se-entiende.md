@@ -81,4 +81,6 @@ no-usa: al día siguiente en src/components/landing/LaAppDeTuFiestaSection.tsx
 usa: defaultCartaTragosData en src/components/landing/LaAppDeTuFiestaSection.tsx
 usa: Coordinar una entrevista gratuita en src/components/landing/LaAppDeTuFiestaSection.tsx
 prueba: tests/e2e/la-seccion-de-la-app-se-entiende.spec.ts
+# Bloque 2
+usa: trago en src/components/panels/fiesta--barra-tecnologica.tsx
 ```

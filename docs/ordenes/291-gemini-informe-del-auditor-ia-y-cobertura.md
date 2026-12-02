@@ -92,4 +92,8 @@ prueba: src/__tests__/sofia-no-inventa-los-paquetes.test.ts
 prueba: src/__tests__/la-ia-que-cae-al-respaldo-avisa.test.ts
 prueba: src/__tests__/el-auditor-prueba-la-ia-sin-guardar.test.ts
 prueba: src/__tests__/el-blog-no-dice-que-corrio-sin-nota.test.ts
+# Bloque 4
+usa: blog en src/app/actions/blog.ts
+# Bloque 5
+usa: encargado en src/lib/multiagent/encargado.ts
 ```

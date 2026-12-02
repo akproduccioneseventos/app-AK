@@ -182,4 +182,6 @@ usa: pasarCobrosPendientesAlPresupuesto en src/app/(app)/invoices/page.tsx
 usa: obtenerPropuestaEquipoAction en src/components/fiestas/panels/personal.tsx
 # Bloque 9
 usa: pasarCobrosPendientesAlPresupuesto en src/app/(app)/invoices/page.tsx
+# Bloque 7
+usa: firmaDigitalConstancia en src/app/portal/[fiestaId]/contrato/page.tsx
 ```

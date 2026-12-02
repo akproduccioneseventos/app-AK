@@ -119,6 +119,8 @@ pantalla del layout **es una pieza que no ve nadie**. Van las dos mitades o no v
 archivo: src/components/salon-3d/SalonScene.tsx
 usa: barra en src/components/panels/invitados--layout.tsx
 prueba: src/__tests__/la-vista-3d-pone-cada-mueble-en-su-lugar.test.ts
+# Bloque 2
+usa: SalonScene en src/components/fiestas/panels/decoracion.tsx
 ```
 
 ---

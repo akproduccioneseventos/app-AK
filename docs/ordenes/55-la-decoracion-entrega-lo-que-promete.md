@@ -146,6 +146,8 @@ usa: generarVisualizacionSalonAi en src/components/fiestas/panels/decoracion.tsx
 usa: fotosGeneradasAi en src/components/fiestas/panels/decoracion.tsx
 usa: notaDecoracionParaElCliente en src/components/fiestas/panels/decoracion.tsx
 prueba: tests/e2e/la-decoracion-se-baja-y-se-genera.spec.ts
+# Bloque 3
+usa: notaDecoracionParaElCliente en src/components/fiestas/panels/decoracion.tsx
 ```
 
 ---

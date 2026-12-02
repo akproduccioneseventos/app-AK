@@ -74,4 +74,8 @@ usa: últimos 12 meses en src/components/panels/analytics.tsx
 prueba: src/__tests__/el-centro-de-alertas-cuenta-lo-del-panel.test.ts
 prueba: tests/e2e/el-tablero-dice-que-cuenta.spec.ts
 archivo: docs/evidencias/cuentas-del-auditor.md
+# Bloque 1
+usa: alertas en src/components/panels/mi-dia--alertas.tsx
+# Bloque 2
+usa: Fiestas en src/components/panels/analytics.tsx
 ```

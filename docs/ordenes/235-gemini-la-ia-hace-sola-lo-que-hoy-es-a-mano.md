@@ -131,7 +131,7 @@ datos del salón elegido: `direccion`, `googleMapsUrl`, `estacionamiento` y `acc
 
 ## Bloque 11 — Alergias contra el menú
 
-En `src/app/(app)/fiestas/nueva/alergias/page.tsx`, se cruzan las restricciones de los invitados
+En `src/components/fiestas/panels/alergias.tsx`, se cruzan las restricciones de los invitados
 (`src/types/invitado.ts`) con los platos del menú asignado:
 
 - Se avisa en pantalla qué platos chocan y con cuántas personas.
@@ -207,11 +207,24 @@ usa: analyzeEventPlan en src/components/fiestas/panels/reuniones.tsx
 # Bloque 9
 usa: generateAiPostEventMaterial en src/lib/agentes/motor-agentes.ts
 usa: estacionamiento en src/components/panels/fiesta--logistica.tsx
-usa: menu en src/app/(app)/fiestas/nueva/alergias/page.tsx
+# Bloque 11
+usa: menu en src/components/fiestas/panels/alergias.tsx
 usa: suggestPalette en src/components/fiestas/panels/decoracion.tsx
 no-usa: consola en src/components/panels/invitados--layout.tsx
 usa: getConversacionesAsistenteCliente en src/app/(app)/fiestas/nueva/page.tsx
 prueba: src/__tests__/la-ia-trabaja-sola-235.test.ts
 prueba: tests/e2e/la-ia-trabaja-sola.spec.ts
+# Bloque 6
+usa: generateDjProfileAction en src/components/fiestas/panels/musica.tsx
+# Bloque 7
+usa: feedback en src/app/actions/feedback.ts
+# Bloque 10
+usa: googleMapsUrl en src/components/panels/fiesta--logistica.tsx
+# Bloque 12
+usa: suggestPalette en src/components/fiestas/panels/decoracion.tsx
+# Bloque 13
+usa: Auto-Acomodar en src/components/panels/invitados--layout.tsx
+# Bloque 8
+usa: getMeetingMasterTemplate en src/components/fiestas/panels/reuniones.tsx
 ```
 

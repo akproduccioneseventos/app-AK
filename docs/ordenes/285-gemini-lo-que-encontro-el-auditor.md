@@ -213,4 +213,12 @@ usa: grid-cols-2 sm:grid-cols-3 en src/components/panels/mi-dia--centro-de-contr
 usa: hoyEnUruguay en src/app/(app)/fiestas/nueva/page.tsx
 usa: hoyEnUruguay en src/app/invitacion/[fiestaId]/invitacion-publica-client.tsx
 prueba: src/__tests__/el-titulo-hereda-el-color-de-su-tarjeta.test.tsx
+# Bloque 5
+usa: saveInvitationTemplate en src/components/settings/panels/templates--invitaciones.tsx
+# Bloque 10
+usa: error en src/app/invitacion/[fiestaId]/page.tsx
+# Bloque 7
+prueba: src/__tests__/el-portal-no-anuncia-el-gran-dia-despues.test.ts
+# Bloque 8
+usa: VALID_LIVE_TABS en src/components/panels/fiesta--en-vivo.tsx
 ```

@@ -20,6 +20,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { MedicionSimuladorCard } from '@/components/marketing/medicion-simulador-card';
 
 export const metadata: Metadata = {
   title: 'Marketing y Difusión - AK Producciones',
@@ -133,6 +134,9 @@ export default function MarketingHubPage() {
           </p>
         </div>
       </div>
+
+      {/* Métricas del Simulador */}
+      <MedicionSimuladorCard />
 
       {/* Grid de herramientas */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

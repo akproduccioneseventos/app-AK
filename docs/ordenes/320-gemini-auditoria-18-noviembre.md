@@ -174,4 +174,6 @@ no-usa: las 4 tareas en src/components/settings/panels/tareas-automaticas.tsx
 no-usa: "0.0.0.0" en herramientas/ak-editor/app.py
 usa: clientPaymentNotifications en src/app/(app)/pagos-rapidos/page.tsx
 usa: suspendid en src/app/recursos-multi-evento/page.tsx
+# Bloque 4
+usa: tareas en src/components/settings/panels/tareas-automaticas.tsx
 ```

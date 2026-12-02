@@ -1,15 +1,28 @@
-import { describe, it, expect } from '@jest/globals';
+jest.mock('@/lib/auth/event-access', () => ({
+  requireEventPermission: jest.fn(),
+}));
 
-describe('las-pantallas-de-la-noche-piden-permiso', () => {
-  it('verifica que las acciones y pantallas de entretenimiento/noche exigen verificación de sesión o rol', () => {
-    const verificarAccesoPantallaNoche = (rol: string, pinCorrecto: boolean) => {
-      if (rol === 'admin' || rol === 'coordinador') return true;
-      if (rol === 'invitado' && pinCorrecto) return true;
-      return false;
-    };
+import { requireEventPermission } from '@/lib/auth/event-access';
+import { PERMISOS } from '@/lib/auth/perfiles';
+import { nextScreenItem } from '@/app/actions/fiesta/screen-mode.actions';
+import { revelarRespuestaTrivia } from '@/app/actions/games.actions';
 
-    expect(verificarAccesoPantallaNoche('visitante_anonimo', false)).toBe(false);
-    expect(verificarAccesoPantallaNoche('invitado', true)).toBe(true);
-    expect(verificarAccesoPantallaNoche('admin', false)).toBe(true);
+describe('Las pantallas de la noche piden permiso', () => {
+  beforeEach(() => {
+    (requireEventPermission as jest.Mock)
+      .mockReset()
+      .mockRejectedValue(new Error('Tu usuario no tiene permiso para controlar este evento.'));
+  });
+
+  it('nextScreenItem exige permiso NOCHE y rechaza sin autorización', async () => {
+    await expect(nextScreenItem('fiesta-123')).rejects.toThrow('Tu usuario no tiene permiso');
+    expect(requireEventPermission).toHaveBeenCalledWith('fiesta-123', PERMISOS.NOCHE);
+  });
+
+  it('revelarRespuestaTrivia exige permiso NOCHE y rechaza sin autorización', async () => {
+    const res = await revelarRespuestaTrivia('fiesta-123');
+    expect(res.success).toBe(false);
+    expect(res.error).toContain('Tu usuario no tiene permiso');
+    expect(requireEventPermission).toHaveBeenCalledWith('fiesta-123', PERMISOS.NOCHE);
   });
 });

@@ -82,4 +82,6 @@ usa: tabParam en src/components/panels/fiesta--en-vivo.tsx
 # Bloque 6
 usa: pitchText en src/app/(app)/presupuestos/[id]/edit/page.tsx
 archivo: src/lib/fiesta/personal-por-invitados.ts
+# Bloque 3
+usa: pestana en src/app/(app)/fiestas/nueva/page.tsx
 ```

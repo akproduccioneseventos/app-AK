@@ -80,8 +80,10 @@ Con `getMisPermisos()` del bloque 1:
 
 ```comprobar
 archivo: src/app/actions/sesion.ts
+# Bloque 4
+usa: getMisPermisos en src/components/fiestas/panels/post-evento.tsx
 usa: getMisPermisos en src/components/main-nav.tsx
-usa: permiso: PERMISOS.CONTABILIDAD en src/components/main-nav.tsx
+usa: permiso: PERMISOS.CONTABILIDAD en src/lib/navegacion/mapa.ts
 usa: 'bogue' en src/app/evento/galeria/[fiestaId]/page.tsx
 no-usa: alert('Enlace copiado al portapapeles') en src/app/evento/galeria/[fiestaId]/page.tsx
 prueba: src/__tests__/el-menu-muestra-solo-lo-que-se-puede-usar.test.tsx
@@ -89,5 +91,5 @@ prueba: src/__tests__/la-galeria-filtra-vogue.test.tsx
 usa: filtrarPorEstacion en src/app/evento/album/[fiestaId]/page.tsx
 usa: filtrarPorEstacion en src/app/evento/galeria/[fiestaId]/page.tsx
 usa: 'bogue' en src/components/kiosk/kiosk-setup.tsx
-usa: getMisPermisos en src/app/(app)/empresa/page.tsx
+usa: getMisPermisos en src/app/(app)/contabilidad/crm/page.tsx
 ```

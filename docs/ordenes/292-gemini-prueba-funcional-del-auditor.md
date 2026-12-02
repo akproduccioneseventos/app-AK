@@ -101,4 +101,12 @@ prueba: src/__tests__/volver-a-ninguna-saca-la-celiaquia.test.ts
 prueba: src/__tests__/el-buzon-solo-acepta-fotos.test.ts
 prueba: src/__tests__/el-kiosco-encuentra-la-fiesta-sin-sesion.test.ts
 prueba: herramientas/ak-editor/pruebas/test_video_de_vida_con_musica.py
+# Bloque 3
+usa: crm en src/app/(app)/contabilidad/crm/page.tsx
+# Bloque 4
+usa: leadId en src/app/actions/presupuestos.ts
+# Bloque 6
+prueba: src/__tests__/el-buzon-solo-acepta-fotos.test.ts
+# Bloque 7
+usa: fiesta en src/app/evento/inicio/page.tsx
 ```

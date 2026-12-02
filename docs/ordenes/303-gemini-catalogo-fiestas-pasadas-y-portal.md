@@ -60,4 +60,6 @@ usa: elPortalPideSesion en src/app/portal/mesas/page.tsx
 prueba: src/__tests__/el-portal-del-cliente-pide-sesion.test.ts
 no-usa: Cliente ${idx + 1} en src/app/presentacion-led/page.tsx
 prueba: tests/e2e/el-portal-y-los-recuerdos-piden-al-cliente.spec.ts
+# Bloque 4
+usa: Catálogo en src/app/catalogo/page.tsx
 ```

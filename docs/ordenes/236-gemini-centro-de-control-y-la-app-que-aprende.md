@@ -160,4 +160,6 @@ usa: reglas-de-la-ia en src/lib/agentes/motor-agentes.ts
 usa: aprenderDeLoAprobado en src/ai/flows/armar-web-del-evento-flow.ts
 prueba: src/__tests__/el-centro-de-control-manda.test.ts
 prueba: tests/e2e/el-centro-de-control.spec.ts
+# Bloque 1
+usa: CentroDeControlPage en src/components/panels/mi-dia--centro-de-control.tsx
 ```

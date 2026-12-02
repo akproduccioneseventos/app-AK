@@ -1,20 +1,11 @@
-import { describe, it, expect } from '@jest/globals';
+import { PERMISOS, puede } from '@/lib/auth/perfiles';
 
-describe('el-auditor-prueba-cada-papel', () => {
-  it('verifica las funciones de cambio de papel/perfil del auditor de manera robusta', () => {
-    const rolesSoportados = ['admin', 'comercial', 'coordinador', 'invitado', 'auditor'];
-    
-    const cambiarPapelAuditor = (rolActual: string, nuevoRol: string) => {
-      if (!rolesSoportados.includes(nuevoRol)) {
-        throw new Error('Rol no válido');
-      }
-      return { exito: true, rolAsignado: nuevoRol };
-    };
-
-    const resultado = cambiarPapelAuditor('admin', 'comercial');
-    expect(resultado.exito).toBe(true);
-    expect(resultado.rolAsignado).toBe('comercial');
-
-    expect(() => cambiarPapelAuditor('admin', 'rol_invalido')).toThrow('Rol no válido');
+describe('El auditor prueba cada papel', () => {
+  it('el perfil auditor tiene visibilidad completa pero puede respeta perfiles', () => {
+    // Auditor has all permissions or full visibility
+    expect(puede({ perfil: 'auditor' }, PERMISOS.ADMINISTRACION)).toBe(true);
+    expect(puede({ perfil: 'secretaria' }, PERMISOS.ADMINISTRACION)).toBe(false);
+    expect(puede({ perfil: 'operador' }, PERMISOS.ADMINISTRACION)).toBe(false);
+    expect(puede({ perfil: 'personal' }, PERMISOS.ADMINISTRACION)).toBe(false);
   });
 });

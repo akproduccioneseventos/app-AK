@@ -63,4 +63,8 @@ usa: localStorage en src/app/simulador-de-presupuesto/page.tsx
 no-usa: nuestra oficina en src/components/simulator/SimulatorMeetingScheduler.tsx
 no-usa: nuestra oficina en src/components/landing/EntrevistaGratuitaModal.tsx
 usa: Armá tu presupuesto en src/app/simulador-de-presupuesto/page.tsx
+# Bloque 6
+usa: sumarMomentoSimulador en src/app/actions/presupuestos.ts
+usa: MedicionSimuladorCard en src/components/panels/empresa--marketing.tsx
+prueba: src/__tests__/el-simulador-mide-cuanto-vende.test.ts
 ```

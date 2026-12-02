@@ -67,4 +67,8 @@ Hecho por Claude el 17/11:
 usa: finally en src/app/evento/social/[fiestaId]/page.tsx
 no-usa: inv_1 en src/app/(app)/auditoria/page.tsx
 usa: Reintentar en src/app/presentacion-led/page.tsx
+# Bloque 2
+prueba: src/__tests__/el-buzon-solo-acepta-fotos.test.ts
+# Bloque 3
+usa: rsvp en src/app/invitacion/[fiestaId]/rsvp/page.tsx
 ```

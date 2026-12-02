@@ -23,7 +23,7 @@ viva antes de contratar.
 - **Configurador de la reunión**: `src/app/(app)/empresa/configurador-reunion/page.tsx`. Se tocan los
   servicios y el total se recalcula en vivo (`calculateSimulatorPricing` ~l.216, panel "Resumen
   financiero en vivo" ~l.616-647) y "Generar presupuesto formal" lo guarda (`savePresupuesto` ~l.266).
-  Ya muestra el salón en 3D (~l.385-431).
+  Ya muestra el salón en 3D (~l.385-431). En cuanto a la calidad de fotos y el muro social, se centraliza en `src/lib/album/elegir-las-mejores.ts` (la IA ordena el álbum por calidad, pero el muro en vivo no rechaza fotos oscuras o movidas de invitados).
 - **Presentación LED**: `src/app/presentacion-led/` (diapositivas por tipo de fiesta en
   `lib/contenido-por-tipo.ts`).
 - **Demo de tecnología**: `src/app/marketing/demo-tecnologia/page.tsx` crea una fiesta de prueba

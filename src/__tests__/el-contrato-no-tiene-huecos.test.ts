@@ -9,7 +9,7 @@ describe('El contrato no tiene huecos gramaticales ni faltantes', () => {
 
   it('reemplaza correctamente las etiquetas de hora, número y hitos sin dejar "el al"', () => {
     const template = 'Cláusula de inicio: {{HITO_30}}. Fecha saldo: {{FECHA_SALDO_TOTAL}}. Hora: {{EVENTO_HORA}}. Número: {{NUMERO_DOCUMENTO}}.';
-    
+
     const resFutura = generarTextoContratoServicios({
       fiesta: {
         configuracion: {
@@ -36,7 +36,7 @@ describe('El contrato no tiene huecos gramaticales ni faltantes', () => {
       presupuesto: { numero: 5 } as any,
     });
 
-    expect(resSinFecha).toContain('21:00' === '' ? 'A confirmar' : 'A confirmar');
+    expect(resSinFecha).toContain('A confirmar');
     expect(resSinFecha).not.toContain('el al');
     expect(resSinFecha).not.toContain('{{');
   });

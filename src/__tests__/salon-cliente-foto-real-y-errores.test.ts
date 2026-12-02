@@ -1,21 +1,41 @@
-import { describe, it, expect } from '@jest/globals';
+import fs from 'fs';
+import path from 'path';
+import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 
-describe('salon-cliente-foto-real-y-errores', () => {
-  it('verifica el manejo de errores y carga de foto real del salón', () => {
-    const procesarFotoSalon = (urlFoto: string | null) => {
-      if (!urlFoto || urlFoto.trim() === '') {
-        return { valido: false, error: 'URL de foto requerida', fallback: '/images/default-salon.jpg' };
-      }
-      return { valido: true, error: null, url: urlFoto };
-    };
+const verifyPortalSessionMock = jest.fn<(...args: any[]) => Promise<boolean>>();
+const generateGeminiImageMock = jest.fn();
 
-    const resultadoInvalido = procesarFotoSalon(null);
-    expect(resultadoInvalido.valido).toBe(false);
-    expect(resultadoInvalido.error).toBe('URL de foto requerida');
-    expect(resultadoInvalido.fallback).toBeDefined();
+jest.mock('@/lib/security/portal-session', () => ({
+  verifyPortalSession: (...args: any[]) => verifyPortalSessionMock(...args),
+}));
 
-    const resultadoValido = procesarFotoSalon('/images/decoracion-boda-mesa-01.jpeg');
-    expect(resultadoValido.valido).toBe(true);
-    expect(resultadoValido.url).toContain('decoracion-boda-mesa-01.jpeg');
+jest.mock('@/lib/ai/gemini-image', () => ({
+  generateGeminiImage: (...args: any[]) => generateGeminiImageMock(...args),
+}));
+
+import { generarFotoDelSalonDesdeElPortal } from '@/app/actions/fiesta/decoracion.actions';
+
+describe('Salon cliente foto real y errores', () => {
+  beforeEach(() => {
+    verifyPortalSessionMock.mockReset();
+    generateGeminiImageMock.mockReset();
+  });
+
+  it('devuelve error ante captura vacía o sin sesión sin llamar a Gemini', async () => {
+    verifyPortalSessionMock.mockResolvedValue(true);
+    const res = await generarFotoDelSalonDesdeElPortal('fiesta-123', '');
+    expect(res.success).toBe(false);
+    expect(res.error).toBeTruthy();
+    expect(generateGeminiImageMock).not.toHaveBeenCalled();
+
+    verifyPortalSessionMock.mockResolvedValue(false);
+    const resNoAuth = await generarFotoDelSalonDesdeElPortal('fiesta-123', 'data:image/png;base64,iVBORw0KGgo=');
+    expect(resNoAuth.success).toBe(false);
+    expect(generateGeminiImageMock).not.toHaveBeenCalled();
+  });
+
+  it('Salon3DClienteView invoca generarFotoDelSalonDesdeElPortal', () => {
+    const view = fs.readFileSync(path.join(process.cwd(), 'src/components/salon-3d/Salon3DClienteView.tsx'), 'utf8');
+    expect(view).toContain('generarFotoDelSalonDesdeElPortal');
   });
 });

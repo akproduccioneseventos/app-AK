@@ -182,5 +182,5 @@ prueba: src/__tests__/el-asistente-se-anticipa.test.ts
 usa: api.open-meteo.com en src/lib/asistente/clima-de-las-fiestas.ts
 archivo: src/lib/asistente/fechas-comerciales.ts
 usa: gmail.readonly en src/lib/google-workspace.ts
-usa: MultiAgentWidget en src/app/(app)/asistente/page.tsx
+usa: MultiAgentWidget en src/app/(app)/asistente/asistente-client.tsx
 ```

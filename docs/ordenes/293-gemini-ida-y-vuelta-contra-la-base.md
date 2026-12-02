@@ -55,4 +55,6 @@ prueba: tests/firebase/ida-y-vuelta-plata.test.ts
 no-usa: price-adjustments.ts:revertPriceAdjustment en docs/ida-y-vuelta-pendientes.json
 no-usa: fiesta/catering.actions.ts:updateMenuAsignado en docs/ida-y-vuelta-pendientes.json
 no-usa: presupuestos.ts:resetAllPresupuestos en docs/ida-y-vuelta-pendientes.json
+# Bloque 3
+prueba: src/__tests__/lo-que-guarda-se-prueba-contra-la-base.test.ts
 ```

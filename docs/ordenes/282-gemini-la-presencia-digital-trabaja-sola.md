@@ -105,4 +105,6 @@ prueba: src/__tests__/la-presencia-contesta-todo.test.ts
 prueba: src/__tests__/lo-negativo-se-oculta-y-avisa.test.ts
 prueba: src/__tests__/publicar-solo-espera-12-horas.test.ts
 usa: hideCommentOnMeta en src/lib/social-media/comments-backfill.ts
+# Bloque 4
+usa: publicar en src/lib/presencia-digital/publicador.ts
 ```
