@@ -22,6 +22,8 @@ prueba: tests/e2e/layout-baseline.spec.ts
 
 ## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
 
+- **2/12/2026:** la prueba de la trivia en el celular tenía la fiesta fija el 1/11 y al mes la pantalla pasaba al modo "después de la fiesta": ahora usa el día de hoy en Uruguay. Y la prueba del tope diario de respuestas solas armaba el día con la hora de Greenwich (de noche ya era mañana): ahora usa `hoyEnUruguay`.
+
 - **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.
 - **La seña se anotaba siempre con la fecha de hoy**, aunque se eligiera otra en el formulario. Ahora usa el día elegido, en hora de Uruguay.
 
