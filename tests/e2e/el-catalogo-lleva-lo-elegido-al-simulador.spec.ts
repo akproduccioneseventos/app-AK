@@ -1,19 +1,17 @@
 import { test, expect } from '@playwright/test';
 
+// Orden 277: el botón del catálogo lleva al simulador con el paquete elegido.
+// (Revisión 1510: la versión anterior sólo hacía clic "si existía" el enlace, y en el celular
+// esperaba a que el simulador cargara entero: no comprobaba nada y se colgaba.)
 test.describe('El catálogo lleva lo elegido al simulador (Orden 277)', () => {
-  test('Abre /catalogo y verifica el CTA hacia el simulador sin errores', async ({ page }) => {
+  test('el botón del catálogo se ve y lleva al simulador con el paquete', async ({ page }) => {
     await page.goto('/catalogo');
-    await expect(page).toHaveURL(/\/catalogo/);
-
-    // Verificar que la página carga correctamente y no está cortada
-    const bodyText = await page.textContent('body');
-    expect(bodyText).toBeTruthy();
-
-    // Buscar enlace o botón hacia el simulador de presupuesto
-    const simuladorLink = page.locator('a[href*="simulador"], button:has-text("Simulador"), a:has-text("Simulador")').first();
-    if (await simuladorLink.count() > 0) {
-      await simuladorLink.click();
-      await expect(page).toHaveURL(/\/simulador/);
-    }
+    const enlace = page.locator('a[href="/simulador-de-presupuesto?paquete=completo"]').first();
+    await expect(enlace).toBeVisible();
+    await enlace.scrollIntoViewIfNeeded();
+    await Promise.all([
+      page.waitForURL(/\/simulador-de-presupuesto\?paquete=completo/, { waitUntil: 'commit' }),
+      enlace.click(),
+    ]);
   });
 });
