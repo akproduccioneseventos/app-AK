@@ -10,18 +10,18 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
 
 **Actualizado el 2/12/2026.** El dueño no te va a pasar mensajes: lo que tenés que hacer está acá, y nada más.
 
-- **Ya publicado (no lo rehagas):** todo hasta la orden 381. Tu propuesta 1504 (378 B8, 379, 380, auditoría y 381) se
-  publicó el 2/12 como la 1507, con arreglos de Claude.
-- **Tu propuesta 1505 (AK Editor v2.1):** abierta, la revisa Claude. No la toques salvo que vuelva como orden.
-- **AHORA, UNA sola propuesta: orden 382 (`docs/ordenes/382-gemini-terminar-todo-lo-que-falta.md`).** Son las 156
-  órdenes que quedaron a medias (427 renglones, con la lista completa adentro). Rama nueva `gemini/orden-382` desde la
-  principal recién actualizada. Arrancá por plata, cobros, comida y permisos; después lo que ve el cliente; después el resto.
+- **Ya publicado (no lo rehagas):** todo hasta la orden 382. Tu propuesta 1510 (orden 382) se publicó el 2/12 como la
+  1511, con arreglos de Claude (los prospectos se guardaban en una colección que el CRM no lee).
+- **AHORA, UNA sola propuesta: orden 383 (`docs/ordenes/383-gemini-informe-del-auditor-2-12-web-y-app.md`).** El informe
+  del auditor externo del 2/12: una nota por tema en el blog, títulos y descripciones para Google, datos estructurados,
+  años contados solos, alertas sin fiestas de prueba ni pasadas, y lecturas que fallan sin mostrarse como "cero" (con su
+  barrido de 38 lugares). Rama nueva `gemini/orden-383` desde la principal recién actualizada.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
 - **Cada orden nueva que escriba Claude aparece en esta lista**: hacela en la misma propuesta.
 
-## HISTORIA VIEJA (YA PUBLICADA, NO ES TRABAJO DE HOY: no hagas nada de lo que sigue salvo que la orden 382 lo nombre)
+## HISTORIA VIEJA (YA PUBLICADA, NO ES TRABAJO DE HOY: no hagas nada de lo que sigue salvo que la orden 383 lo nombre)
 - **PRIMERO: orden 322 (`docs/ordenes/322-gemini-terminar-la-1443.md`).** Tu 1443 **todavía no se publicó**: 39 pruebas de
   pantallas fallan. Seguí en la rama `claude/juntar-1443` (tiene tu entrega y los arreglos de Claude) y hacé que pasen
   todas. Claude devolvió cinco pantallas que borraste y se usan (Entrar, decoración y moodboard del portal, simulador y

@@ -33,6 +33,14 @@ prueba: tests/e2e/celular-y-tablet-sin-cortes.spec.ts
 prueba: tests/e2e/layout-baseline.spec.ts
 ```
 
+## 2/12/2026 - Informe del auditor externo (web y app): falsos positivos y lo que va a Gemini
+
+- **Falsos positivos, no se vuelven a plantear:** pocas fiestas en /eventos, gráficos contables "sin datos" y cédulas en
+  blanco en Empleados (A6, A8, A9): son los datos, por empezar 2027 de cero y la orden 311. "+8 años" contra la
+  fundación 2019 (W7): manda la decisión del dueño del 25/11, inicio 8/8/2018. No hay `/public/blog` en el código (A5):
+  son propuestas guardadas de antes.
+- Todo lo demás va en la orden 383 (preguntas 258 a 260). `www` y Search Console los hace el dueño.
+
 ## 2/12/2026 - Revisión de la entrega 1510 (orden 382)
 
 - **El prospecto se guardaba donde el CRM no mira:** al cerrar una venta (1510) y al pasar a una persona en el asistente de
