@@ -7,10 +7,47 @@ Calcula estimación de tiempo para dejarlo procesando de noche.
 
 from __future__ import annotations
 
+import glob
 import os
+import shutil
 import subprocess
 import tempfile
 from typing import Any, Callable, Dict, List, Optional
+
+
+def resolver_binario_ffmpeg(nombre: str = "ffmpeg") -> Optional[str]:
+    """Busca el ejecutable de ffmpeg/ffprobe en PATH o rutas estándar de Windows."""
+    ruta = shutil.which(nombre)
+    if ruta:
+        return ruta
+
+    exe_nombre = nombre if nombre.lower().endswith(".exe") else f"{nombre}.exe"
+    candidatos: List[str] = []
+
+    local_appdata = os.environ.get("LOCALAPPDATA", "")
+    if local_appdata:
+        patron_winget = os.path.join(
+            local_appdata,
+            "Microsoft",
+            "WinGet",
+            "Packages",
+            "Gyan.FFmpeg*",
+            "**",
+            "bin",
+            exe_nombre,
+        )
+        candidatos.extend(sorted(glob.glob(patron_winget, recursive=True)))
+
+    candidatos.extend([
+        f"C:\\ffmpeg\\bin\\{exe_nombre}",
+        f"C:\\Program Files\\ffmpeg\\bin\\{exe_nombre}",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", exe_nombre),
+    ])
+
+    for cand in candidatos:
+        if cand and os.path.isfile(cand):
+            return cand
+    return None
 
 
 def estimar_tiempo_render_segundos(duracion_video_segundos: float) -> float:
@@ -41,6 +78,10 @@ def renderizar_corte_individual(
     boomerang: bool = False,
 ) -> bool:
     """Corta y recodifica un segmento individual con filtros de color, slow motion y boomerang si aplica."""
+    ffmpeg_bin = resolver_binario_ffmpeg("ffmpeg")
+    if not ffmpeg_bin:
+        return False
+
     filtros_v = []
 
     # 1. Color automático suave (Orden 298 - Bloque 4)
@@ -54,7 +95,7 @@ def renderizar_corte_individual(
     aplicar_slow_motion = not aplicar_boomerang and (tipo in ("pose", "pose_firmas") or bloque in ("previa", "baile"))
 
     cmd = [
-        "ffmpeg",
+        ffmpeg_bin,
         "-y",
         "-ss", str(segundo_inicio),
         "-t", str(duracion),
@@ -80,11 +121,14 @@ def renderizar_corte_individual(
         "-b:a", "192k",
         ruta_salida,
     ])
-    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    except FileNotFoundError:
+        return False
     if res.returncode != 0:
         # Fallback a corte estándar si los filtros fallan por códec o dimensiones
         cmd_fallback = [
-            "ffmpeg",
+            ffmpeg_bin,
             "-y",
             "-ss", str(segundo_inicio),
             "-t", str(duracion),
@@ -96,14 +140,20 @@ def renderizar_corte_individual(
             "-b:a", "192k",
             ruta_salida,
         ]
-        res_fb = subprocess.run(cmd_fallback, capture_output=True, text=True, check=False)
-        return res_fb.returncode == 0
+        try:
+            res_fb = subprocess.run(cmd_fallback, capture_output=True, text=True, check=False)
+            return res_fb.returncode == 0
+        except FileNotFoundError:
+            return False
     return True
-
 
 
 def concatenar_videos(lista_rutas: List[str], ruta_salida_final: str) -> bool:
     """Concatena una lista de videos recodificados sin recodificar (copy)."""
+    ffmpeg_bin = resolver_binario_ffmpeg("ffmpeg")
+    if not ffmpeg_bin:
+        return False
+
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         for r in lista_rutas:
             ruta_unix = os.path.abspath(r).replace("\\", "/")
@@ -113,7 +163,7 @@ def concatenar_videos(lista_rutas: List[str], ruta_salida_final: str) -> bool:
 
     try:
         cmd = [
-            "ffmpeg",
+            ffmpeg_bin,
             "-y",
             "-f", "concat",
             "-safe", "0",
@@ -123,6 +173,8 @@ def concatenar_videos(lista_rutas: List[str], ruta_salida_final: str) -> bool:
         ]
         res = subprocess.run(cmd, capture_output=True, text=True, check=False)
         return res.returncode == 0
+    except FileNotFoundError:
+        return False
     finally:
         if os.path.exists(lista_txt):
             os.remove(lista_txt)
@@ -136,6 +188,10 @@ def exportar_video_ffmpeg(
 ) -> bool:
     """Procesa y une todos los cortes en un MP4 final, mezclando música de fondo si se provee."""
     if not cortes:
+        return False
+
+    ffmpeg_bin = resolver_binario_ffmpeg("ffmpeg")
+    if not ffmpeg_bin:
         return False
 
     carpeta_salida = os.path.dirname(ruta_destino_mp4)
@@ -185,7 +241,7 @@ def exportar_video_ffmpeg(
             if ruta_musica and os.path.exists(ruta_musica):
                 # Mezcla con amix atenuando música o ambiente
                 cmd_musica = [
-                    "ffmpeg",
+                    ffmpeg_bin,
                     "-y",
                     "-i", ruta_concat,
                     "-i", ruta_musica,
@@ -199,11 +255,14 @@ def exportar_video_ffmpeg(
                     "-shortest",
                     ruta_destino_mp4,
                 ]
-                res_m = subprocess.run(cmd_musica, capture_output=True, text=True, check=False)
-                if res_m.returncode != 0:
+                try:
+                    res_m = subprocess.run(cmd_musica, capture_output=True, text=True, check=False)
+                    mix_ok = res_m.returncode == 0
+                except FileNotFoundError:
+                    mix_ok = False
+                if not mix_ok:
                     # Si falla amix (por falta de audio en origen), copiar el concat directo
                     if os.path.exists(ruta_concat) and ruta_concat != ruta_destino_mp4:
-                        import shutil
                         shutil.copy2(ruta_concat, ruta_destino_mp4)
             return True
 
@@ -217,9 +276,12 @@ LIMITE_VIDEO_WFOLIO_BYTES = 500 * 1024 * 1024  # 500 MB
 
 def _obtener_duracion_video_segundos(ruta_video: str, default_segundos: float = 30.0) -> float:
     """Consulta la duración de un video usando ffprobe con fallback seguro."""
+    ffprobe_bin = resolver_binario_ffmpeg("ffprobe")
+    if not ffprobe_bin:
+        return default_segundos
     try:
         cmd = [
-            "ffprobe",
+            ffprobe_bin,
             "-v", "error",
             "-show_entries", "format=duration",
             "-of", "default=noprint_wrappers=1:nokey=1",
@@ -230,6 +292,8 @@ def _obtener_duracion_video_segundos(ruta_video: str, default_segundos: float = 
             dur = float(res.stdout.strip())
             if dur > 0:
                 return dur
+    except FileNotFoundError:
+        return default_segundos
     except Exception:
         pass
     return default_segundos
@@ -268,6 +332,17 @@ def comprimir_video_para_wfolio(
             "wfolio_compatible": True,
         }
 
+    ffmpeg_bin = resolver_binario_ffmpeg("ffmpeg")
+    if not dry_run and ejecutador_ffmpeg is None and not ffmpeg_bin:
+        return {
+            "exito": False,
+            "comprimido": False,
+            "ruta": ruta_video,
+            "tamano_original_bytes": tamano_original,
+            "error": "Falta FFmpeg: no se encontró el ejecutable ffmpeg en el sistema.",
+            "wfolio_compatible": False,
+        }
+
     if ruta_salida is None:
         stem, _ = os.path.splitext(ruta_video)
         ruta_salida = f"{stem}_wfolio.mp4"
@@ -283,7 +358,7 @@ def comprimir_video_para_wfolio(
     video_kbps = max(350, min(18_000, (bitrate_total_bps - audio_bps) // 1000))
 
     cmd = [
-        "ffmpeg",
+        ffmpeg_bin or "ffmpeg",
         "-y",
         "-i", ruta_video,
         "-c:v", "libx264",
@@ -312,8 +387,18 @@ def comprimir_video_para_wfolio(
     if ejecutador_ffmpeg is not None:
         ok = bool(ejecutador_ffmpeg(cmd, ruta_video, ruta_salida))
     else:
-        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        ok = res.returncode == 0
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            ok = res.returncode == 0
+        except FileNotFoundError:
+            return {
+                "exito": False,
+                "comprimido": False,
+                "ruta": ruta_video,
+                "tamano_original_bytes": tamano_original,
+                "error": "Falta FFmpeg: no se encontró el ejecutable ffmpeg en el sistema.",
+                "wfolio_compatible": False,
+            }
 
     if not ok or not os.path.exists(ruta_salida):
         return {
