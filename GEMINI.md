@@ -8,96 +8,20 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
 
 ## TU TRABAJO DE HOY (lo actualiza Claude; leelo primero, siempre)
 
-**Actualizado el 25/11/2026.** El dueño no te va a pasar mensajes: lo que tenés que hacer está acá.
+**Actualizado el 2/12/2026.** El dueño no te va a pasar mensajes: lo que tenés que hacer está acá, y nada más.
 
-- **Ya entregadas:** 343, 344 y 345 (tus propuestas 1472 y 1473). Claude las está revisando y juntando: no las rehagas.
-- **Entregada (26/11): tu propuesta 1475 (órdenes 346 a 376).** Claude la revisó y le sumó arreglos; falta sólo la orden 377.
-- **AHORA, UNA sola propuesta con todas estas órdenes, rama nueva `gemini/orden-346` desde la principal recién actualizada:**
-  1. **Orden 346 (`docs/ordenes/346-gemini-los-rojos-del-robot.md`):** las doce pantallas que el robot marca en rojo
-     (guardados que no vuelven al recargar, lecturas fallidas sin aviso, enlaces con la fiesta vacía). Cada una que
-     arreglás, sacás su línea de `docs/robot-excepciones.json`.
-  2. **Orden 347 (`docs/ordenes/347-gemini-las-paginas-por-tipo-de-fiesta.md`):** las páginas por tipo de fiesta
-     (bodas primero): "un solo contacto, toda tu fiesta", preguntas frecuentes para Google, reseñas del mismo tipo,
-     nada inventado en bodas, las páginas nuevas de empresas e infantiles, la portada `/fiestas` y los enlaces desde
-     la portada (hoy nadie las enlaza).
-  3. **Orden 348 (`docs/ordenes/348-gemini-cada-servicio-con-sus-fotos-y-la-ia-en-la-reunion.md`):** cada servicio con
-     su álbum de fotos (presentación LED y simulador), la IA que clasifica sola las fotos que entran, y "Pedile a la IA"
-     en la reunión para agregar o sacar servicios con la voz (nunca guarda ni cierra el presupuesto).
-  4. **Orden 349 (`docs/ordenes/349-gemini-auditoria-externa-25-11.md`):** lo que encontró la auditoría externa del 25/11
-     (sin lo de plata, que es de Claude): pruebas y cifras inventadas en la LED, textos, alertas y botones sin nombre.
-  5. **Orden 350 (`docs/ordenes/350-gemini-tutoriales-en-video.md`):** botón "¿Cómo funciona?" con un video de YouTube
-     (que carga el dueño en Ajustes) en TODA pantalla que ve gente de afuera: prospecto, cliente, invitado, proveedor, personal
-     y las estaciones del salón (unas 48).
-  6. **Orden 355 (`docs/ordenes/355-gemini-auditoria-4-del-25-11.md`):** la cuarta auditoría externa del 25/11: títulos con
-     el nombre dos veces, páginas por tipo de fiesta repetidas para Google, ceros mientras carga, citas pasadas que no se
-     cierran, "oficina" que no existe, textos fijos del perfil y **la tarea que borra sola los registros "PRUEBA"** (bloque 10, el dueño dijo que sí).
-  7. **Orden 356 (`docs/ordenes/356-gemini-robot-vuelta-1-sena-barra-y-listas.md`):** primera vuelta del robot: la seña
-     con un solo importe (el de Ajustes), la barra que no pierde pedidos, y el blog y las plantillas que no se borran si
-     falla una lectura. Toca plata: Claude la revisa línea por línea.
-  8. **Orden 357 (`docs/ordenes/357-gemini-robot-vuelta-2-cocina-personal-y-tareas.md`):** segunda vuelta del robot: la
-     cocina cuenta a los niños igual que el costo, el total cobrado del personal es sólo lo pagado, los recibos se leen donde
-     se guardan y las tareas con fallas no dicen "al día".
-  9. **Orden 358 (`docs/ordenes/358-gemini-robot-vuelta-3-toda-la-ia-por-el-cerebro.md`):** 20 archivos que llaman a la
-     IA sin pasar por el cerebro (sin tope ni registro): pasarlos a `pedirTexto` y que el control lo vea.
-  10. **Orden 359 (`docs/ordenes/359-gemini-robot-vuelta-4-video-de-vida-invitados-e-itinerario.md`):** el Video de Vida no
-      da por terminado lo que empezó, los invitados no se pisan ni devuelven la fiesta entera, el tilde del cronograma en vivo
-      no se pierde y la fiesta de hoy no sale como pasada.
-  11. **Orden 360 (`docs/ordenes/360-gemini-robot-vuelta-5-confirmacion-fotocabina-y-resumen.md`):** confirmar sin enlace no
-      le borra la restricción de comida a quien ya estaba, el tope de confirmaciones, el aviso de la fotocabina que hereda el
-      siguiente invitado y "resumen visto" que no miraba si se guardó.
-  12. **Orden 361 (`docs/ordenes/361-gemini-robot-vuelta-6-simulador-redes-y-documentos-sin-turno.md`):** el simulador avisa
-      si no guardó, redes vuelve a mirar el permiso de la foto al publicar y siete documentos pasan a tener turno.
-  13. **Orden 362 (`docs/ordenes/362-gemini-robot-vuelta-7-asistente-y-agentes.md`):** el asistente pide un sí de verdad
-      antes de agendar, las propuestas de plata no las ve cualquiera y los agentes no dicen "al día" sin haber leído.
-  14. **Orden 363 (`docs/ordenes/363-gemini-robot-vuelta-8-personal-y-contrato.md`):** guardar el Personal no borra las
-      llegadas, el contrato engancha el recibo de seña que ya existe y la firma ya hecha no dice "registrada".
-  15. **Orden 364 (`docs/ordenes/364-gemini-robot-vuelta-9-cuotas-cocina-y-bebidas.md`):** una cuota cobrada se ve cobrada
-      en todos lados, el celíaco vegetariano llega a la cocina y las bebidas no se multiplican por los invitados.
-  16. **Orden 365 (`docs/ordenes/365-gemini-robot-vuelta-10-despachador-y-barra.md`):** sin clave, el despachador no manda
-      mensajes ni borra, y la barra no confunde a dos invitados con el mismo nombre.
-  17. **Orden 366 (`docs/ordenes/366-gemini-robot-vuelta-11-sofia-y-avisos-de-impresion.md`):** Sofía no congela precios ni
-      dice "seña del 30%", y un fallo de impresión no se anuncia como foto perdida.
-  18. **Orden 367 (`docs/ordenes/367-gemini-robot-vuelta-12-seis-especialistas.md`):** listas que se pisan, las cuentas de la
-      ganancia, quién ve el parte y las caras, avisos que no salieron, tareas corridas que fallaron y fechas de Uruguay.
-  19. **Orden 368 (`docs/ordenes/368-gemini-robot-vuelta-13-seis-especialistas.md`):** "oculto" sólo si Meta lo ocultó, carteles que
-      festejan lo que no pasó, la ficha del empleado, los documentos de la fiesta y las cuentas de comida.
-  20. **Orden 369 (`docs/ordenes/369-gemini-robot-vuelta-14-seis-especialistas.md`):** lo que el cliente ve al cancelar, carteles de
-      "listo" sin guardar, el freno del simulador, el calendario del invitado, los menús y los recordatorios de cuota a ciegas.
-  21. **Orden 370 (`docs/ordenes/370-gemini-robot-vuelta-15-seis-especialistas.md`):** la consulta del cliente fuera del chat de
-      invitados, Entretenimiento sin borrar fotos, el personal que sigue a los invitados y fechas de Uruguay.
-  22. **Orden 371 (`docs/ordenes/371-gemini-robot-vuelta-16-seis-especialistas.md`):** estaciones de otra fiesta, costos del
-      operador, IA por el tope, avisos que se repiten y fechas que se corren.
-  23. **Orden 372 (`docs/ordenes/372-gemini-robot-vuelta-17-seis-especialistas.md`):** documentos de plata, "conectado" y "al día"
-      de verdad, el asistente sin pisar listas, la fecha de la fiesta como día y Poner al día con el ajuste.
-  24. **Orden 373 (`docs/ordenes/373-gemini-robot-vuelta-18-seis-especialistas.md`):** tokens que no viajan al navegador, el proveedor
-      una sola vez, la seña que no se paga dos veces, la voz del cliente por el tope y las marcas de las tareas.
-  25. **Orden 374 (`docs/ordenes/374-gemini-robot-vuelta-19-seis-especialistas.md`):** no borrar a ciegas (personal y
-      proveedores), la llegada del personal, Sincronizado del tótem, respuestas públicas con números, "No publicar" que no se
-      pisa y la lista de compras con docenas.
-  26. **Orden 375 (`docs/ordenes/375-gemini-robot-vuelta-20-seis-especialistas.md`):** el extra del portal cuesta lo mismo,
-      cancelación y cambio de fecha sin ajustes dobles, la decoración que no se pisa, Auto-Acomodar que guarda, la llegada sin
-      ubicación, un recordatorio por cliente, el blog con permiso, el chat que no dice "anoté" y el calendario de redes.
-  27. **Orden 376 (`docs/ordenes/376-gemini-robot-vuelta-21-seis-especialistas.md`):** el mail de la reunión con botón, el
-      asistente con permisos, listas del portal de a un renglón, agentes de la noche, el resumen de la mañana, la IA por el tope,
-      fechas de la noche en plata y el cierre de barra con lo sin alcohol.
-  28. **Orden 377 (`docs/ordenes/377-gemini-dos-guardados-que-no-quedan.md`), PRIMERO Y SOLA:** arrancá de la rama
-      `claude/app-debug-stabilize-m70e6z`; arreglá los dos guardados y corré la puerta entera hasta verde.
-  29. **Orden 378 (`docs/ordenes/378-gemini-la-web-y-el-blog-del-27-11.md`), junto con la 377:** el blog en `/blog`,
-      sitemap, logo, "wedding planner y organizador de bodas", datos para Google, portadas de AK y últimas notas.
-  30. **Orden 379 (`docs/ordenes/379-gemini-bodas-28-11-y-ajuste-378.md`), AHORA:** sacá los feeds de Blogger/WordPress
-      (sólo enlaces) y arreglá /bodas según el informe del 28/11.
-  31. **Orden 380 (`docs/ordenes/380-gemini-seo-28-11.md`), junto con la 379:** robots.txt, 404 de verdad, indexación de
-      /bodas y /quinceaneras, y velocidad en el celular.
-  32. **Orden 381 (`docs/ordenes/381-gemini-la-1504-vuelve-con-14-pantallas-rotas.md`), AHORA Y PRIMERO (30/11):** tu
-      propuesta 1504 vuelve. Seguí en tu rama `gemini/orden-379-380-auditoria-30-11`, aplicá los parches de Claude
-      (`git am docs/ordenes/381-parches/*.patch`) y poné en verde las 14 pruebas de pantalla que nombra la orden.
-  - **Y de ahora en más, cada orden nueva que salga del robot (351 en adelante) aparece en esta lista: hacela en la
-    misma propuesta.**
-  - Si una se traba, entregá las otras en la misma propuesta y avisá cuál faltó y por qué.
+- **Ya publicado (no lo rehagas):** todo hasta la orden 381. Tu propuesta 1504 (378 B8, 379, 380, auditoría y 381) se
+  publicó el 2/12 como la 1507, con arreglos de Claude.
+- **Tu propuesta 1505 (AK Editor v2.1):** abierta, la revisa Claude. No la toques salvo que vuelva como orden.
+- **AHORA, UNA sola propuesta: orden 382 (`docs/ordenes/382-gemini-terminar-todo-lo-que-falta.md`).** Son las 156
+  órdenes que quedaron a medias (427 renglones, con la lista completa adentro). Rama nueva `gemini/orden-382` desde la
+  principal recién actualizada. Arrancá por plata, cobros, comida y permisos; después lo que ve el cliente; después el resto.
+  - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
+- **Cada orden nueva que escriba Claude aparece en esta lista**: hacela en la misma propuesta.
 
-- **Lo de abajo es historia** (ya publicado): sirve sólo si una orden lo nombra.
+## HISTORIA VIEJA (YA PUBLICADA, NO ES TRABAJO DE HOY: no hagas nada de lo que sigue salvo que la orden 382 lo nombre)
 - **PRIMERO: orden 322 (`docs/ordenes/322-gemini-terminar-la-1443.md`).** Tu 1443 **todavía no se publicó**: 39 pruebas de
   pantallas fallan. Seguí en la rama `claude/juntar-1443` (tiene tu entrega y los arreglos de Claude) y hacé que pasen
   todas. Claude devolvió cinco pantallas que borraste y se usan (Entrar, decoración y moodboard del portal, simulador y
