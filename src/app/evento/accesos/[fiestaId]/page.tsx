@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { AuthGuard } from '@/components/auth-guard';
 
 type ScanResult =
   | { status: 'idle' }
@@ -363,14 +364,16 @@ function AccessControlContent() {
 
 export default function AccesosPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="ak-live-stage flex min-h-screen items-center justify-center">
-          <Loader2 className="w-10 h-10 animate-spin text-white" />
-        </div>
-      }
-    >
-      <AccessControlContent />
-    </Suspense>
+    <AuthGuard>
+      <Suspense
+        fallback={
+          <div className="ak-live-stage flex min-h-screen items-center justify-center">
+            <Loader2 className="w-10 h-10 animate-spin text-white" />
+          </div>
+        }
+      >
+        <AccessControlContent />
+      </Suspense>
+    </AuthGuard>
   );
 }

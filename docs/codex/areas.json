@@ -187,6 +187,9 @@
         "src/app/page.tsx",
         "src/components/landing",
         "src/app/public",
+        "src/app/blog",
+        "src/app/api/suscribirse/route.ts",
+        "src/app/api/suscribirse/baja/route.ts",
         "src/app/simulador-de-presupuesto",
         "src/app/simulador-ak",
         "src/components/public-footer.tsx",
@@ -222,7 +225,14 @@
         "src/app/api/v1",
         "src/components/panels/empresa--resenas-google.tsx",
         "src/app/enlaces/page.tsx",
-        "src/app/api/enlaces/clic/route.ts"
+        "src/app/api/enlaces/clic/route.ts",
+        "src/app/fotocabina-salto",
+        "src/app/plataforma-360-salto",
+        "src/app/dj-e-iluminacion-salto",
+        "src/app/barra-de-tragos-salto",
+        "src/app/catering-salto",
+        "src/app/decoracion-salto",
+        "src/app/salon-de-fiestas-salto"
       ],
       "estado": "con-hallazgos",
       "ultimaRevision": {

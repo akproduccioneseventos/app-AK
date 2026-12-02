@@ -250,25 +250,21 @@ async function correrMarketingAutomation(options?: {
       // Lo que se paga pasa por el contador. Antes generaba sin mirar el tope
       // mensual: era la unica funcion de inteligencia artificial que gastaba sin
       // aparecer en ningun lado.
-      const { hayPresupuestoParaIA, registrarConsumoIA } = await import('@/lib/ai/consumo-servidor');
+      const { hayPresupuestoParaIA } = await import('@/lib/ai/consumo-servidor');
 
       if (!(await hayPresupuestoParaIA())) {
         seoError = 'se llegó al tope de gasto del mes';
       } else {
         try {
           blogResult = await generateBlogPostAndSocialDraft();
-          await registrarConsumoIA('nota-del-blog');
           nextState.lastSeoRunAt = now.toISOString();
         } catch (err: any) {
-          await registrarConsumoIA('nota-del-blog').catch(() => null);
           const esPromesa = err?.message && /promesas? no permitidas?|promesa/i.test(err.message);
           if (esPromesa) {
             try {
               blogResult = await generateBlogPostAndSocialDraft({ offset: 1 });
-              await registrarConsumoIA('nota-del-blog').catch(() => null);
               nextState.lastSeoRunAt = now.toISOString();
             } catch (err2: any) {
-              await registrarConsumoIA('nota-del-blog').catch(() => null);
               seoError = 'la IA escribió una promesa prohibida';
             }
           } else {

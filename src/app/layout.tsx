@@ -13,7 +13,7 @@ import { DeploymentRecovery } from '@/components/deployment-recovery';
 import { GoogleAnalytics } from '@/components/google-analytics';
 import { MetaPixel } from '@/components/meta-pixel';
 import { getSearchConsoleVerification } from '@/lib/google-search-console';
-import { AsistenteVirtual } from '@/components/public/AsistenteVirtual';
+import { AsistenteVirtualLazy } from '@/components/public/AsistenteVirtualLazy';
 import { LocalBusinessSchema } from '@/components/public/LocalBusinessSchema';
 import localFont from 'next/font/local';
 
@@ -143,7 +143,7 @@ export default function RootLayout({
         </Suspense>
         <DeploymentRecovery />
         {children}
-        <AsistenteVirtual />
+        <AsistenteVirtualLazy />
         <Toaster />
       </body>
     </html>

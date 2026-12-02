@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Printer as PrinterIcon, Share2, AlertTriangle, Loader2, Edit, CheckCircle2, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { hoyEnUruguay } from '@/lib/utils';
 import type { FiestaEnPlanificacion } from '@/types/fiesta';
 import type { Customer } from '@/types/customer';
 import type { Presupuesto } from '@/types/presupuesto';
@@ -52,7 +53,7 @@ const formatDate = (dateString?: string) => {
   }
 };
 
-const today = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const today = hoyEnUruguay();
 const CANCELLATION_PENALTY_RATE = 0.3;
 const CANCELLATION_PENALTY_PERCENT_LABEL = `${Math.round(CANCELLATION_PENALTY_RATE * 100)}%`;
 
@@ -122,7 +123,7 @@ function CancelacionContratoContent({ fiestaId }: { fiestaId: string | null }) {
       setCliente(clienteData);
       setPresupuesto(presupuestoData);
       const presupuestoTotalDraft = presupuestoData?.totalConDescuento ?? presupuestoData?.costoTotalEstimado ?? 0;
-      const multaDraft = presupuestoTotalDraft * CANCELLATION_PENALTY_RATE;
+      const multaDraft = Math.round(presupuestoTotalDraft * CANCELLATION_PENALTY_RATE);
       setContractText(buildCancelacionText({
         companyName: companyData.companyName,
         clienteNombre: clienteData?.name || clienteData?.companyName || '________________________',
@@ -168,7 +169,7 @@ function CancelacionContratoContent({ fiestaId }: { fiestaId: string | null }) {
 
       const presupuestoTotal = presupuestoData?.totalConDescuento ?? presupuestoData?.costoTotalEstimado ?? 0;
       const cancelacionTemplate = templates.find(t => t.type === 'cancelacion') || templates[0];
-      const multa = presupuestoTotal * CANCELLATION_PENALTY_RATE;
+      const multa = Math.round(presupuestoTotal * CANCELLATION_PENALTY_RATE);
       let generated = cancelacionTemplate?.template || buildCancelacionText({
         companyName: companyData.companyName,
         clienteNombre: clienteData?.name || clienteData?.companyName || '________________________',

@@ -79,7 +79,14 @@ export default function EditCustomerPage() {
 
         setPartyDate(loadedCustomer.partyDate ? new Date(loadedCustomer.partyDate) : undefined);
         setPartyTime(loadedCustomer.partyTime || '');
-        setPartyType(loadedCustomer.partyType || '');
+        const loadedType = loadedCustomer.partyType || '';
+        if (loadedType && !ALL_TIPOS_EVENTO.includes(loadedType as any)) {
+          setPartyType('Otro');
+          setCustomPartyType(loadedType);
+        } else {
+          setPartyType(loadedType);
+          setCustomPartyType('');
+        }
         setGuestCount(loadedCustomer.guestCount?.toString() || '');
         setPartyForWhom(loadedCustomer.partyForWhom || '');
         setVenueName(loadedCustomer.venueName || '');

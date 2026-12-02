@@ -3,10 +3,14 @@ import JSZip from 'jszip';
 import { requirePermiso } from '@/lib/auth/require-session';
 import { PERMISOS } from '@/lib/auth/perfiles';
 import { fotosPromocionalesDeFiesta, tienePermisoPromocional } from '@/lib/asistente/comercial-borrador';
+import { validarFiestaIdSeguro } from '@/lib/security/safe-fiesta-file';
 import { getFiestaById } from '@/app/actions/fiesta-actual';
 import { construirEstiloJson } from '@/lib/video-vida/estilo-video';
 
 const MAX_TOTAL_SIZE = 100 * 1024 * 1024; // 100MB
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB per file
+const FETCH_TIMEOUT_MS = 15_000;
+
 const ALLOWED_DOMAINS = [
   'firebasestorage.googleapis.com',
   'storage.googleapis.com',
@@ -14,13 +18,21 @@ const ALLOWED_DOMAINS = [
 ];
 
 function isUrlAllowed(urlStr: string): boolean {
+  if (urlStr.startsWith('data:')) return true;
   try {
     const url = new URL(urlStr);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
     const hostname = url.hostname;
     if (process.env.NODE_ENV === 'development' && (hostname === 'localhost' || hostname === '127.0.0.1')) {
       return true;
     }
-    return ALLOWED_DOMAINS.includes(hostname) || hostname.endsWith('.googleusercontent.com');
+    return (
+      hostname === 'firebasestorage.googleapis.com' ||
+      hostname === 'storage.googleapis.com' ||
+      hostname.endsWith('.firebasestorage.app') ||
+      hostname.endsWith('.storage.googleapis.com') ||
+      hostname.endsWith('.googleusercontent.com')
+    );
   } catch {
     return false;
   }
@@ -62,13 +74,14 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
   }
 
   const params = await props.params;
-  const { fiestaId: id } = params;
+  const { fiestaId } = params;
 
-  if (!id) {
-    return NextResponse.json({ error: 'El ID de la fiesta es obligatorio.' }, { status: 400 });
+  const safeFiestaId = validarFiestaIdSeguro(fiestaId);
+  if (!safeFiestaId) {
+    return NextResponse.json({ error: 'El ID de la fiesta es obligatorio o no es válido.' }, { status: 400 });
   }
 
-  const permitido = await tienePermisoPromocional(id);
+  const permitido = await tienePermisoPromocional(safeFiestaId);
   if (!permitido) {
     return NextResponse.json(
       { error: 'Esta fiesta no tiene permiso para usar las fotos en redes' },
@@ -77,11 +90,18 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
   }
 
   try {
-    const fotos = await fotosPromocionalesDeFiesta(id);
-    const fiesta = await getFiestaById(id).catch(() => null);
+    const fiesta = await getFiestaById(safeFiestaId).catch(() => null);
+    const fotos = await fotosPromocionalesDeFiesta(safeFiestaId);
+    if (!fotos || fotos.length === 0) {
+      return NextResponse.json({ error: 'No hay fotos promocionales para esta fiesta.' }, { status: 404 });
+    }
 
     const zip = new JSZip();
+    zip.file('estilo.json', JSON.stringify(construirEstiloJson(fiesta ?? undefined), null, 2));
     let totalSize = 0;
+    let limitExceeded = false;
+    let incluidas = 0;
+    const faltan: string[] = [];
     const usados = new Map<string, number>();
 
     const nombreSinRepetir = (carpeta: string, nombre: string) => {
@@ -93,65 +113,111 @@ export async function GET(request: Request, props: { params: Promise<{ fiestaId:
       return punto > 0 ? `${nombre.slice(0, punto)}-${veces}${nombre.slice(punto)}` : `${nombre}-${veces}`;
     };
 
-    for (const foto of fotos) {
-      const carpeta = mapearEstacionCarpeta(foto.sourceModule);
-      const nombreBase = nombreDe(foto.url, foto.id, foto.mediaType);
-      const nombreFinal = nombreSinRepetir(carpeta, nombreBase);
-
-      let fileContent: Buffer | null = null;
-      try {
-        if (foto.url.startsWith('data:')) {
-          const parts = foto.url.split(',');
-          if (parts[1]) {
-            fileContent = Buffer.from(parts[1], 'base64');
-          }
-        } else if (foto.url.startsWith('http://') || foto.url.startsWith('https://')) {
-          if (!isUrlAllowed(foto.url)) {
-            console.warn(`[SSRF Guard] URL no permitida: ${foto.url}`);
-            continue;
-          }
-          const res = await fetch(foto.url);
-          if (res.ok) {
-            fileContent = Buffer.from(await res.arrayBuffer());
-          }
-        } else {
-          const fs = await import('fs/promises');
-          const path = await import('path');
-          const base = path.resolve(process.cwd());
-          const ruta = path.resolve(base, foto.url);
-          if (ruta.startsWith(base + path.sep)) {
-            fileContent = await fs.readFile(ruta);
-          }
-        }
-      } catch (err) {
-        console.warn(`[Material Redes] Error al descargar foto ${foto.id}:`, err);
+    for (let i = 0; i < fotos.length; i++) {
+      const foto = fotos[i];
+      const url = foto.url;
+      if (!url || !isUrlAllowed(url)) {
+        faltan.push(`Foto ${i + 1}: URL no permitida o vacía`);
         continue;
       }
 
-      if (fileContent) {
-        totalSize += fileContent.length;
-        if (totalSize > MAX_TOTAL_SIZE) {
-          zip.file('AVISO_LIMITE.txt', 'Se alcanzó el límite máximo de 100MB de descarga de material.');
-          break;
+      const carpeta = mapearEstacionCarpeta(foto.sourceModule);
+      const nombreBase = nombreDe(url, `foto-${i + 1}`, foto.mediaType);
+      const nombreFinal = nombreSinRepetir(carpeta, nombreBase);
+
+      try {
+        if (url.startsWith('data:')) {
+          const parts = url.split(',');
+          if (parts.length < 2) continue;
+          const mimeMatch = parts[0].match(/:(.*?);/);
+          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const buffer = Buffer.from(parts[1], 'base64');
+
+          if (buffer.byteLength > MAX_FILE_SIZE) {
+            faltan.push(`${nombreFinal}: Excede 25MB`);
+            continue;
+          }
+          if (totalSize + buffer.byteLength > MAX_TOTAL_SIZE) {
+            limitExceeded = true;
+            break;
+          }
+
+          totalSize += buffer.byteLength;
+          zip.folder(carpeta)?.file(nombreFinal, buffer);
+          incluidas++;
+        } else {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+          let res: Response;
+          try {
+            res = await fetch(url, {
+              signal: controller.signal,
+              redirect: 'error',
+            });
+          } finally {
+            clearTimeout(timeoutId);
+          }
+
+          if (!res.ok) {
+            faltan.push(`${nombreFinal}: Error ${res.status} al descargar`);
+            continue;
+          }
+
+          const contentLengthHeader = res.headers?.get?.('content-length');
+          if (contentLengthHeader) {
+            const len = parseInt(contentLengthHeader, 10);
+            if (!isNaN(len) && len > MAX_FILE_SIZE) {
+              faltan.push(`${nombreFinal}: Excede 25MB`);
+              continue;
+            }
+          }
+
+          const arrayBuffer = await res.arrayBuffer();
+          if (arrayBuffer.byteLength > MAX_FILE_SIZE) {
+            faltan.push(`${nombreFinal}: Excede 25MB`);
+            continue;
+          }
+
+          if (totalSize + arrayBuffer.byteLength > MAX_TOTAL_SIZE) {
+            limitExceeded = true;
+            break;
+          }
+
+          totalSize += arrayBuffer.byteLength;
+          zip.folder(carpeta)?.file(nombreFinal, arrayBuffer);
+          incluidas++;
         }
-        zip.file(`${carpeta}/${nombreFinal}`, fileContent);
+      } catch (err: any) {
+        faltan.push(`${nombreFinal}: ${err?.name === 'AbortError' ? 'Tiempo agotado' : 'Error de red'}`);
       }
     }
 
-    const estilo = construirEstiloJson(fiesta);
-    zip.file('estilo.json', JSON.stringify(estilo, null, 2));
+    if (incluidas === 0) {
+      return NextResponse.json({
+        error: 'No se pudo descargar ningún archivo de material para redes.',
+        detalles: faltan
+      }, { status: 502 });
+    }
+
+    if (faltan.length > 0 || limitExceeded) {
+      const reporte = [
+        `Archivos incluidos en el ZIP de redes: ${incluidas}`,
+        limitExceeded ? 'Aviso: Se alcanzó el límite de tamaño total permitido (100MB).' : '',
+        faltan.length > 0 ? `Archivos omitidos o con advertencia (${faltan.length}):` : '',
+        ...faltan.map(f => `- ${f}`)
+      ].filter(Boolean).join('\n');
+      zip.file('ATENCION-FALTAN-ARCHIVOS.txt', reporte);
+    }
 
     const zipBuffer = await zip.generateAsync({ type: 'nodebuffer' });
-    const zipFilename = `material-redes-${id}.zip`;
-
     const headers = new Headers();
     headers.set('Content-Type', 'application/zip');
-    headers.set('Content-Disposition', `attachment; filename="${zipFilename}"`);
-    headers.set('X-Fotos-Incluidas', String(fotos.length));
+    headers.set('Content-Disposition', `attachment; filename="material-redes-${safeFiestaId}.zip"`);
+    headers.set('X-Fotos-Incluidas', String(incluidas));
 
-    return new NextResponse(zipBuffer as any, { status: 200, headers });
-  } catch (error: any) {
-    console.error(`[Material Redes] Error al generar material para redes de fiesta ${id}:`, error);
-    return NextResponse.json({ error: 'Error al generar material para redes.', details: error.message }, { status: 500 });
+    return new NextResponse(new Uint8Array(zipBuffer), { status: 200, headers });
+  } catch (err: any) {
+    return NextResponse.json({ error: err?.message || 'Error al generar el archivo ZIP de material para redes.' }, { status: 500 });
   }
 }

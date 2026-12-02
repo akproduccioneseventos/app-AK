@@ -111,7 +111,17 @@ function PhotoUploadRow({ id, label, currentUrl, onUploaded }: PhotoUploadRowPro
   );
 }
 
-export default function PresentacionLedConfiguracionPage() {
+import { AuthGuard } from '@/components/auth-guard';
+
+export default function PresentacionLedConfiguracionPageWrapped() {
+  return (
+    <AuthGuard>
+      <PresentacionLedConfiguracionPage />
+    </AuthGuard>
+  );
+}
+
+function PresentacionLedConfiguracionPage() {
   const { toast } = useToast();
   const [servicios, setServicios] = useState<ServicioEmpresa[]>([]);
   const [menus, setMenus] = useState<FullMenu[]>([]);
@@ -126,9 +136,12 @@ export default function PresentacionLedConfiguracionPage() {
   const [uploadingPlanPagos, setUploadingPlanPagos] = useState(false);
   const planPagosRef = useRef<HTMLInputElement>(null);
 
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   useEffect(() => {
     async function load() {
       try {
+        setErrorMsg(null);
         const [srvs, mnss, cfg] = await Promise.all([
           getServiciosEmpresa(),
           getMenus().catch(() => [] as FullMenu[]),
@@ -140,6 +153,8 @@ export default function PresentacionLedConfiguracionPage() {
         setFotosServicios(cfg.ledFotosServicios || {});
         setFotosMenuItems(cfg.ledFotosMenuItems || {});
         setPlanPagosUrl(cfg.planPagosImagenUrl || '');
+      } catch (err: any) {
+        setErrorMsg(err?.message || 'Error al cargar la configuración');
       } finally {
         setLoading(false);
       }
@@ -204,6 +219,20 @@ export default function PresentacionLedConfiguracionPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-zinc-950 rounded-2xl">
         <Loader2 className="h-12 w-12 text-indigo-400 animate-spin" />
+      </div>
+    );
+  }
+
+  if (errorMsg) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-zinc-950 text-white p-6 rounded-2xl">
+        <div className="max-w-md w-full bg-zinc-900 border border-zinc-800 p-6 rounded-xl space-y-4">
+          <h2 className="text-red-400 font-bold text-lg">Error al cargar</h2>
+          <p className="text-zinc-300 text-sm">{errorMsg}</p>
+          <Button onClick={() => window.location.reload()} className="w-full bg-indigo-600 hover:bg-indigo-500">
+            Reintentar
+          </Button>
+        </div>
       </div>
     );
   }

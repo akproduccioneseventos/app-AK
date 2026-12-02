@@ -561,11 +561,8 @@ export default function FotocabinaPage() {
 
     try {
       if (typeof MediaRecorder === 'undefined' || !canvasStream) {
-        const fakeBlob = new Blob(['video-stub'], { type: 'video/webm' });
-        const url = URL.createObjectURL(fakeBlob);
-        setVideoRecuerdoUrl(url);
-        setVideoBlob(fakeBlob);
-        return { blob: fakeBlob, url, duracionToma: duracionTomaSec, duracionVideo: targetDurationSec };
+        setErrorMsg('Tu navegador no soporta la grabación de video recuerdo en este dispositivo. Se conservará la foto real.');
+        return null;
       }
 
       const mediaRecorder = new MediaRecorder(canvasStream, { mimeType, videoBitsPerSecond: 2500000 });
@@ -1446,15 +1443,17 @@ export default function FotocabinaPage() {
       {flash && <div className="absolute inset-0 bg-white z-50 animate-pulse" />}
 
       {/* HEADER */}
-      <div className="absolute top-0 left-0 right-0 z-20 p-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
-        <button type="button" onClick={() => router.back()} aria-label="Volver" title="Volver" className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 backdrop-blur-md transition hover:bg-white/20">
-          <ArrowLeft className="w-6 h-6" />
-        </button>
-        <div className="text-center drop-shadow-md">
-          <h1 className="text-sm font-black uppercase tracking-widest text-amber-400">Fotocabina AK</h1>
-          {fiesta && <p className="text-xs font-semibold text-zinc-300">{fiesta.eventName}</p>}
+      <div className="absolute top-0 left-0 right-0 z-20 p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-gradient-to-b from-black/80 to-transparent">
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={() => router.back()} aria-label="Volver" title="Volver" className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 backdrop-blur-md transition hover:bg-white/20">
+            <ArrowLeft className="w-6 h-6" />
+          </button>
+          <div className="text-left drop-shadow-md">
+            <h1 className="text-sm font-black uppercase tracking-widest text-amber-400">Fotocabina AK</h1>
+            {fiesta && <p className="text-xs font-semibold text-zinc-300">{fiesta.eventName}</p>}
+          </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
           {localStatus === 'idle' && !capturedImage && !errorMsg && fiesta && (
             <>
               <button

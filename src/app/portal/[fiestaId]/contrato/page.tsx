@@ -19,7 +19,7 @@ import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { hoyEnUruguay, cn } from '@/lib/utils';
 import NextImage from 'next/image';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
 

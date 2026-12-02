@@ -18,6 +18,7 @@ import { triggerWhatsAppAutomation } from '@/lib/whatsapp-automation-engine';
 import { getScheduledMessages } from '@/app/actions/scheduled-messages';
 import { invoiceMoneyTolerance, roundInvoiceMoney } from '@/lib/invoice-money';
 import { requirePermiso } from '@/lib/auth/require-session';
+import { hoyEnUruguay } from '@/lib/utils';
 import { leerFacturasSinGuardia } from '@/lib/invoices/leer-facturas';
 import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { cobrosDeFacturaSinPasarAlPresupuesto, referenciaDelCobro } from '@/lib/commercial-flow/cobros-sin-pasar-al-presupuesto';
@@ -446,7 +447,8 @@ export async function registerBookingDeposit(data: {
     const fiesta = await readData<any>(`fiestas/${data.fiestaId}.json`, null);
     if (!fiesta) throw new Error('Fiesta no encontrada.');
 
-    const paymentDay = new Date(data.date).toISOString().slice(0, 10);
+    // El día que eligió quien anota la seña, en hora de Uruguay (no siempre hoy).
+    const paymentDay = hoyEnUruguay(new Date(data.date));
     const paymentReference = [
       'Seña registrada',
       data.fiestaId,

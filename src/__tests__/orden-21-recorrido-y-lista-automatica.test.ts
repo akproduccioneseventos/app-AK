@@ -17,7 +17,8 @@ describe('Orden 21: Recorrido de Pantallas y Lista Automática', () => {
     expect(routes.length).toBeGreaterThan(100);
     // 186: orden 327: página de enlaces de la biografía (/enlaces).
     // 155: orden 331: consolidación de simulador, planificador (28 -> 5) y estaciones (151 pantallas reales).
-    expect(routes.length).toBeLessThanOrEqual(155);
+    // 163: orden 380 bloque 5: 7 páginas de servicio en Salto + página propia /catalogo.
+    expect(routes.length).toBeLessThanOrEqual(163);
     expect(routes.every((r: any) => typeof r.testUrl === 'string' && r.testUrl.startsWith('/'))).toBe(true);
     expect(routes.every((r: any) => typeof r.moduleName === 'string' && r.moduleName.length > 0)).toBe(true);
   });
@@ -51,7 +52,7 @@ describe('Orden 21: Recorrido de Pantallas y Lista Automática', () => {
     expect(metricas.totalPantallas).toBeGreaterThan(100);
     // 186: orden 327: página de enlaces de la biografía (/enlaces).
     // 155: orden 331: consolidación de simulador, planificador (28 -> 5) y estaciones (151 pantallas reales).
-    expect(metricas.totalPantallas).toBeLessThanOrEqual(155);
+    expect(metricas.totalPantallas).toBeLessThanOrEqual(163);
     expect(metricas.totalModulos).toBe(16);
     expect(metricas.totalAuditadasNivel4Mas).toBeGreaterThanOrEqual(5);
     expect(metricas.porcentaje).toBeGreaterThanOrEqual(1);

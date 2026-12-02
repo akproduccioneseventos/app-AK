@@ -29,6 +29,7 @@ import {
 import { usePantallaPrendida } from '@/hooks/use-pantalla-prendida';
 import { formatearFechaEvento } from '@/lib/fechas/formato-fecha-evento';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { AuthGuard } from '@/components/auth-guard';
 
 const REFRESH_INTERVAL_MS = 3000;
 
@@ -37,6 +38,14 @@ function isVideoPost(post: SocialGalleryPost) {
 }
 
 export default function PrintStationPage() {
+  return (
+    <AuthGuard>
+      <PrintStationContent />
+    </AuthGuard>
+  );
+}
+
+function PrintStationContent() {
   usePantallaPrendida();
   const params = useParams();
   const router = useRouter();
@@ -194,14 +203,17 @@ export default function PrintStationPage() {
       return next;
     });
     if (mobileId) {
-      await updateMobilePrintStatus(fiestaId, mobileId, 'printed').catch(() => undefined);
+      const res = await updateMobilePrintStatus(fiestaId, mobileId, 'printed').catch(() => ({ success: false, error: 'Error de red' }));
+      if (!res.success) {
+        toast({ title: 'No se pudo actualizar en el servidor', description: (res as any).error || 'Sincronización pendiente.', variant: 'destructive' });
+      }
       setMobileQueue((prev) =>
         prev.map((m) => (m.id === mobileId ? { ...m, status: 'printed' } : m)),
       );
     }
     setPendingMobileRequestId(null);
     setPendingPrintConfirmation(null);
-    toast({ title: 'Impresion confirmada', description: `Foto de ${post.authorName} completada.` });
+    toast({ title: 'Impresión confirmada', description: `Foto de ${post.authorName} completada.` });
   };
 
   const retryPrint = () => {
@@ -351,7 +363,7 @@ export default function PrintStationPage() {
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
               <span>
                 Sin conexión a internet · No se están recibiendo fotos nuevas
-                {disconnectedSince ? ` (desde las ${disconnectedSince.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})` : ''}
+                {disconnectedSince ? ` (desde las ${disconnectedSince.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })})` : ''}
               </span>
             </div>
             <Button
@@ -399,9 +411,9 @@ export default function PrintStationPage() {
             <Button
               className="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold rounded-2xl gap-2 shadow-lg shadow-amber-950/20"
               onClick={() => {
-                const next = posts.find(p => !printedIds.has(p.id));
+                const next = posts.find(p => !printedIds.has(p.id) && puedeImprimir(p, impresos, maxImpresiones));
                 if (next) handlePrint(next);
-                else toast({ title: 'No hay fotos pendientes en la cola.' });
+                else toast({ title: 'No hay fotos disponibles para imprimir (límite alcanzado o sin fotos).' });
               }}
               disabled={isPrinting || pendingCount === 0}
             >

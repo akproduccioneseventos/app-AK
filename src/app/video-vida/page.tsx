@@ -28,7 +28,7 @@ export default async function VideoVidaHubPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_58%,#ffffff_100%)] px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_58%,#ffffff_100%)] px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8">
         <div className="overflow-hidden rounded-[2rem] border border-red-100 bg-white shadow-2xl shadow-slate-950/10">
           <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">

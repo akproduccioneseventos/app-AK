@@ -276,12 +276,12 @@ export function MiniQuiosco({ fiestaId, guest, guestAccessToken, canShareToSocia
                         setSelectedDrink(drink);
                         setSelectedVersion(defaultVersionForDrink(drink));
                       }}
-                      disabled={Boolean(activeOrder) || isAgotado}
+                      disabled={(Boolean(activeOrder) && !drinkToChange) || isAgotado}
                       data-testid="boton-pedir-trago"
                       className="mt-4 min-h-12 w-full rounded-xl text-base font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
                       style={!isAgotado ? { backgroundColor: accentColor } : undefined}
                     >
-                      {isAgotado ? 'Agotado' : 'Pedir'}
+                      {isAgotado ? 'Agotado' : drinkToChange ? 'Elegir para cambiar' : 'Pedir'}
                     </Button>
                   </div>
                 </article>

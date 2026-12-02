@@ -12,6 +12,18 @@ export const dynamic = 'force-dynamic';
 
 const ARCHIVO_MENSAJES = 'social-mensajes-directos.json';
 
+function safeIsoTimestamp(raw: any): string {
+  try {
+    if (!raw) return new Date().toISOString();
+    const parsed = typeof raw === 'number' ? raw * 1000 : raw;
+    const date = new Date(parsed);
+    if (Number.isNaN(date.getTime())) return new Date().toISOString();
+    return date.toISOString();
+  } catch {
+    return new Date().toISOString();
+  }
+}
+
 async function conTimeout<T>(promesa: Promise<T>, ms = 8000): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -196,9 +208,10 @@ export async function POST(request: NextRequest) {
         ...(senderName ? { senderName } : {}),
         recipientId: recipientId || 'ak_page',
         texto: texto || '',
-        timestamp: msg.timestamp ? new Date(msg.timestamp).toISOString() : new Date().toISOString(),
+        timestamp: safeIsoTimestamp(msg.timestamp),
         contestado: false,
-      });
+        crmSynced: false,
+      } as any);
     }
 
     const changes = entry.changes || [];
@@ -222,11 +235,10 @@ export async function POST(request: NextRequest) {
         authorId,
         authorName,
         texto,
-        fecha: value.created_time
-          ? new Date(typeof value.created_time === 'number' ? value.created_time * 1000 : value.created_time).toISOString()
-          : new Date().toISOString(),
+        fecha: safeIsoTimestamp(value.created_time),
         postId: value.post_id || value.media?.id,
-      });
+        crmSynced: false,
+      } as any);
     }
   }
 
@@ -360,14 +372,14 @@ export async function POST(request: NextRequest) {
                 await mutateGenericJsonArray<MetaMensajeDirecto>(ARCHIVO_MENSAJES, (guardados) => {
                   let cambio = false;
                   const next = guardados.map((m) => {
-                    if (m.mid === dm.mid && !m.contestado) {
+                    if (m.mid === dm.mid) {
                       cambio = true;
-                      return { ...m, contestado: true, contestadoPor: 'solo' as const };
+                      return { ...m, contestado: true, contestadoPor: 'solo' as const, crmSynced: true };
                     }
                     return m;
                   });
                   return cambio ? next : null;
-                }).catch((e) => console.warn('[Meta webhook] No se pudo marcar DM contestado:', e));
+                }).catch((e) => console.warn('[Meta webhook] No se pudo marcar DM contestado y crmSynced:', e));
               } else if (sendRes) {
                 console.warn('[Meta webhook] Meta API devolvió error al enviar DM:', sendRes.status);
               }
@@ -481,6 +493,18 @@ export async function POST(request: NextRequest) {
           canal: canalComentario,
         }), 8000).catch((e) => console.warn('[Meta webhook] Paso secundario sin completar:', e));
         crmActualizados++;
+
+        await mutateGenericJsonArray<any>('social-comments.json', (guardados) => {
+          let cambio = false;
+          const next = guardados.map((item: any) => {
+            if (item?.id === c.id || item?.networkCommentId === c.networkCommentId) {
+              cambio = true;
+              return { ...item, crmSynced: true, contestado: true };
+            }
+            return item;
+          });
+          return cambio ? next : null;
+        }).catch((e) => console.warn('[Meta webhook] No se pudo marcar comentario crmSynced:', e));
       } catch (err) {
         console.warn('[Meta Webhook] No se pudo guardar comentario en el CRM:', err);
       }

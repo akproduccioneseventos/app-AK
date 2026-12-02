@@ -9,6 +9,7 @@ import {
 import { getEventoEnVivoData } from '@/app/actions/evento-en-vivo';
 import type { EventoEnVivoData, FotoEnVivo, MensajeEnVivo, VotacionEnVivo, PlaylistItem, SocialScreenConfig } from '@/types/fiesta';
 import { Instagram, Facebook, MessageCircle, QrCode } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { ReconnectingIndicator } from '@/components/entretenimiento/ReconnectingIndicator';
 
 const REFRESH_INTERVAL = 20_000;
@@ -174,7 +175,7 @@ function RedesSocialesSlide({ config }: { config: SocialScreenConfig }) {
         {showQR && qrUrl && (
           <div className="flex flex-col items-center gap-3 mt-8">
             <div className="p-4 bg-white rounded-2xl shadow-xl">
-              <QrCode className="w-32 h-32 text-gray-900" />
+              {qrUrl ? <QRCodeSVG value={qrUrl} size={140} includeMargin /> : <QrCode className="w-32 h-32 text-gray-900" />}
             </div>
             <p className={`text-sm ${template === 'minimal' ? 'text-gray-600' : 'text-white/70'}`}>Escaneá el código QR</p>
           </div>
@@ -234,9 +235,8 @@ export default function PantallaPage() {
         }
         setPlaylistMode(false);
       }
-      // Only build legacy slides when not in playlist mode
-      setSlides(buildSlides(eventoData));
       setData(eventoData);
+      setSlides(buildSlides(eventoData));
     } catch (error: any) {
       console.error("Error fetching live display data:", error);
       setIsReconnecting(true);

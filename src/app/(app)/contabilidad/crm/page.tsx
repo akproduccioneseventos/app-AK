@@ -500,7 +500,7 @@ function CrmPageInner() {
                 </AlertDialogContent>
               </AlertDialog>
             )}
-            <Button asChild variant="outline" className="w-full h-11"><Link href="/empresa/contabilidad" className="flex-1 sm:flex-none"><ArrowLeft className="w-4 h-4 mr-2" />Volver</Link></Button>
+            <Button asChild variant="outline" className="w-full sm:w-auto h-11"><Link href="/empresa/contabilidad" className="flex-1 sm:flex-none"><ArrowLeft className="w-4 h-4 mr-2" />Volver</Link></Button>
           </div>
         </div>
 

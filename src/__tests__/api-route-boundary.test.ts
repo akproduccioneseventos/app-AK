@@ -25,6 +25,10 @@ const PUBLIC_ROUTES = new Set([
   // Contador público de clics de /enlaces (enlace de la biografía en redes).
   // No expone datos internos: sólo registra el clic del botón tocado y redirige.
   'enlaces/clic/route.ts',
+  // Suscripción pública a novedades del blog (exige casilla de consentimiento y rate limit)
+  // y baja mediante token aleatorio (no expone correos de terceros).
+  'suscribirse/route.ts',
+  'suscribirse/baja/route.ts',
 ]);
 
 function listRoutes(directory: string): string[] {
@@ -55,7 +59,7 @@ describe('API route authentication boundary', () => {
       // lugar: exige la clave si esta configurada, y si no lo esta deja pasar
       // unicamente las tareas que se pueden repetir sin hacer dano, con freno. La
       // que le escribe al cliente por WhatsApp no pasa nunca sin clave.
-      return !/requireAppSession|requirePermiso|hasAppSession|verifySession|esDelEquipoDeLaFiesta|usuarioDelEquipo|CRON_SECRET|abrirPuertaDeLaTarea|LOOKER_STUDIO_TOKEN|MARKETING_API_SECRET_KEY|getFiestaForPortalSession/.test(
+      return !/requireAppSession|requirePermiso|hasAppSession|verifySession|esDelEquipoDeLaFiesta|usuarioDelEquipo|CRON_SECRET|abrirPuertaDeLaTarea|LOOKER_STUDIO_TOKEN|MARKETING_API_SECRET_KEY|getFiestaForPortalSession|requireAdminSession/.test(
         read(route),
       );
     });

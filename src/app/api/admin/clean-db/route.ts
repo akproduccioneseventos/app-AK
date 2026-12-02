@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { dbAdmin } from '@/lib/firebase/server';
-import { verifySession } from '@/lib/auth/session-token';
-import { esAdministrador } from '@/lib/auth/perfiles';
+import { requireAdminSession } from '@/lib/auth/require-session';
 import { cleanMojibakeValue } from '@/lib/text/mojibake';
 import { clavesIguales } from '@/lib/security/claves-iguales';
 
@@ -24,8 +23,8 @@ async function isAuthorized(request: Request) {
     return true;
   }
 
-  const session = await verifySession();
-  return session.success && esAdministrador(session.user);
+  const session = await requireAdminSession();
+  return session.ok;
 }
 
 export async function GET(request: Request) {
@@ -33,8 +32,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  // El auditor prueba todo menos los borrados masivos (17/11/2026).
-  await (await import('@/lib/auth/solo-lectura')).exigirQueNoBorreTodo();
   return handleCleanDb(request);
 }
 
@@ -70,6 +67,8 @@ async function handleCleanDb(request: Request) {
   let totalModified = 0;
 
   try {
+    await (await import('@/lib/auth/solo-lectura')).exigirQueNoBorreTodo();
+
     for (const colName of COLLECTIONS_TO_CLEAN) {
       report[colName] = { scanned: 0, modified: [] };
       const colRef = dbAdmin.collection(colName);
@@ -105,9 +104,10 @@ async function handleCleanDb(request: Request) {
       report,
     });
   } catch (error: any) {
+    const isAuditorBlock = error?.message?.includes('Acceso de auditor');
     return NextResponse.json({
       success: false,
       error: error.message || 'Error occurred during cleanup',
-    }, { status: 500 });
+    }, { status: isAuditorBlock ? 403 : 500 });
   }
 }

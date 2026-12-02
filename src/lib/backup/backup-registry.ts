@@ -84,6 +84,7 @@ export const BACKUP_COLLECTIONS: BackupCollection[] = [
   { file: 'landing-settings.json', defaultValue: {} },
   { file: 'marketing-templates.json', defaultValue: [] },
   { file: 'marketing-checklist.json', defaultValue: [] },
+  { file: 'suscriptores-blog.json', defaultValue: [] },
   { file: 'salones.json', defaultValue: [] },
   { file: 'promos.json', defaultValue: [] },
   { file: 'proveedor-portal.json', defaultValue: {} },

@@ -63,6 +63,11 @@ export function GuestbookMessageDialog({
     }
   }, [open, previewUrl]);
 
+  useEffect(() => () => {
+    stopTracks();
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
+
   const startRecording = async () => {
     setError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);

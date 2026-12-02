@@ -395,7 +395,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="flex min-h-screen w-full max-w-full min-w-0 flex-col overflow-x-hidden">
           <header data-app-shell-header className="sticky top-0 z-10 flex min-h-16 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/92 px-4 py-2 shadow-sm backdrop-blur-xl md:px-6 print:hidden">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <SidebarTrigger className="md:hidden text-slate-500 hover:text-primary transition-colors" />
+              <SidebarTrigger className="md:hidden text-slate-500 hover:text-primary transition-colors h-10 w-10 flex items-center justify-center rounded-lg" />
               {PageIcon && (
                 <div className="p-1.5 rounded-lg bg-primary/10 shrink-0">
                   <PageIcon className="h-4 w-4 text-primary" />
@@ -427,12 +427,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <Avatar className="h-9 w-9 ring-2 ring-red-100">
                       {logoUrl === undefined ? (
                         <Skeleton className="h-9 w-9 rounded-full" />
-                      ) : logoUrl ? (
-                        <AvatarImage src={logoUrl} alt="Logo de la Empresa" />
                       ) : (
-                        <AvatarFallback className="bg-slate-950 text-white font-black text-xs">
-                          AK
-                        </AvatarFallback>
+                        <>
+                          {logoUrl ? <AvatarImage src={logoUrl} alt="Logo de la Empresa" /> : null}
+                          <AvatarFallback className="bg-slate-950 text-white font-black text-xs">
+                            AK
+                          </AvatarFallback>
+                        </>
                       )}
                     </Avatar>
                   </Button>

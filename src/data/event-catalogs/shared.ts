@@ -109,7 +109,6 @@ export const sharedPaymentMethods: PaymentMethod[] = [
   { id: 'transferencia', name: 'Transferencia bancaria', icon: '🏦', description: 'BROU, Itaú, Santander y más' },
   { id: 'mercadopago', name: 'Mercado Pago', icon: '📲', description: 'QR o link de pago' },
   { id: 'tarjeta', name: 'Tarjetas de crédito / débito', icon: '💳', description: 'Visa, Mastercard, OCA' },
-  { id: 'cuotas', name: 'Cuotas sin interés', icon: '🗓️', description: 'Hasta 6 cuotas según el monto' },
 ];
 
 export const sharedWhyUs: WhyUsItem[] = [
@@ -117,7 +116,7 @@ export const sharedWhyUs: WhyUsItem[] = [
     id: 'experiencia',
     icon: '🏆',
     title: `+${aniosDeAK()} años de experiencia`,
-    description: 'Hemos organizado cientos de eventos, desde íntimas celebraciones familiares hasta grandes fiestas de 500 personas.',
+    description: 'Hemos organizado cientos de eventos, desde íntimas celebraciones familiares hasta grandes celebraciones en Salto.',
   },
   {
     id: 'equipo',
@@ -233,7 +232,7 @@ export const sharedPromotion: PromotionData = {
       id: 'album',
       icon: '📷',
       title: 'Álbum digital de fotos',
-      description: 'Galería privada en línea con todas las fotos del evento, lista en 7 días.',
+      description: 'Galería privada en línea con todas las fotos del evento.',
     },
     {
       id: 'coordinacion',

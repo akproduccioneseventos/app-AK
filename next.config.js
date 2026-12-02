@@ -84,6 +84,15 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/media/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           // Evita que el sitio sea embebido en iframes (clickjacking)
@@ -159,8 +168,33 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/blog',
-        destination: '/public/blog',
+        source: '/public/bodas',
+        destination: '/bodas',
+        permanent: true,
+      },
+      {
+        source: '/public/xv-anos',
+        destination: '/quinceaneras',
+        permanent: true,
+      },
+      {
+        source: '/public/cumpleanos',
+        destination: '/cumpleanos',
+        permanent: true,
+      },
+      {
+        source: '/public/fiestas',
+        destination: '/fiestas',
+        permanent: true,
+      },
+      {
+        source: '/public/corporativos',
+        destination: '/fiestas-empresariales',
+        permanent: true,
+      },
+      {
+        source: '/public/aniversarios',
+        destination: '/fiestas',
         permanent: true,
       },
       // Los tableros viejos de la fiesta van directo a su centro desde el servidor, sin cargar la pantalla del equipo
@@ -172,8 +206,13 @@ const nextConfig = {
         permanent: false,
       })),
       {
-        source: '/blog/:slug',
-        destination: '/public/blog/:slug',
+        source: '/public/blog',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/public/blog/:slug',
+        destination: '/blog/:slug',
         permanent: true,
       },
       {
@@ -385,7 +424,7 @@ const nextConfig = {
       { source: '/multiagente/fiestas', destination: '/asistente?tab=equipo&agente=fiestas', permanent: false },
       { source: '/comparativa-ganancias', destination: '/empresa/contabilidad/reportes?tab=comparativa', permanent: false },
       { source: '/admin/finanzas', destination: '/empresa/contabilidad/reportes?tab=tablero', permanent: false },
-      { source: '/catalogo', destination: '/presentacion-led', permanent: false },
+      // { source: '/catalogo', destination: '/presentacion-led', permanent: false },
       { source: '/catalogo/:tipo', destination: '/presentacion-led', permanent: false },
       { source: '/galeria-led', destination: '/presentacion-led', permanent: false },
       { source: '/presentacion-led/portafolio', destination: '/presentacion-led', permanent: false },

@@ -176,7 +176,7 @@ export default function PortalClienteMensajesPage() {
                           </>
                         )}
                         <span className="text-slate-500 text-[10px] ml-1">
-                          {new Date(m.fecha).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} hs
+                          {new Date(m.fecha).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })} hs
                         </span>
                       </div>
                       <div

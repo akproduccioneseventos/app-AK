@@ -32,13 +32,17 @@ export const PAGINAS_PARA_GOOGLE = [
   '/catalogo',
   '/experiencia-ak',
   '/simulador-de-presupuesto',
-  '/simulador-ak',
   '/privacidad',
-  '/public/fiestas',
-  '/public/corporativos',
-  '/public/aniversarios',
-  '/public/blog',
-  ...blogPosts.map((post) => `/public/blog/${post.slug}` as const),
+  '/blog',
+  ...blogPosts.map((post) => `/blog/${post.slug}` as const),
+  // Nuevas 7 páginas de Salto agregadas (Orden 379/380)
+  '/fotocabina-salto',
+  '/plataforma-360-salto',
+  '/dj-e-iluminacion-salto',
+  '/barra-de-tragos-salto',
+  '/catering-salto',
+  '/decoracion-salto',
+  '/salon-de-fiestas-salto',
 ] as const;
 
 /**
@@ -76,18 +80,20 @@ const PRIORIDAD: Record<string, number> = {
   '/club-uruguay': 0.8,
   '/simulador-de-presupuesto': 0.8,
   '/experiencia-ak': 0.7,
-  '/public/bodas': 0.7,
-  '/public/xv-anos': 0.7,
-  '/public/fiestas': 0.7,
-  '/public/cumpleanos': 0.7,
-  '/public/corporativos': 0.7,
-  '/public/aniversarios': 0.7,
-  '/public/blog': 0.7,
+  // 7 páginas de Salto con prioridad 0.85
+  '/fotocabina-salto': 0.85,
+  '/plataforma-360-salto': 0.85,
+  '/dj-e-iluminacion-salto': 0.85,
+  '/barra-de-tragos-salto': 0.85,
+  '/catering-salto': 0.85,
+  '/decoracion-salto': 0.85,
+  '/salon-de-fiestas-salto': 0.85,
+  '/blog': 0.7,
   // Tiene que existir y que Google la vea, pero no compite con las que venden.
   '/privacidad': 0.3,
 };
 
 export function prioridadDePagina(ruta: string): number {
-  if (ruta.startsWith('/public/blog/')) return 0.6;
+  if (ruta.startsWith('/blog/')) return 0.6;
   return PRIORIDAD[ruta] ?? 0.5;
 }

@@ -21,7 +21,8 @@ describe('Orden 321: La app no pasa de 180 pantallas', () => {
     // que la 1443 había borrado y eran funciones que usa el cliente. La meta de achicar sigue: la próxima vuelta las junta.
     // 186: orden 327: página de enlaces de la biografía (/enlaces).
     // 155: orden 331: consolidación de simulador, planificador (28 -> 5) y estaciones (151 pantallas reales).
-    expect(total).toBeLessThanOrEqual(155);
+    // 163: orden 380 bloque 5: 7 páginas de servicio en Salto + página propia /catalogo.
+    expect(total).toBeLessThanOrEqual(163);
   });
 
   it('usa redirects en next.config.js y no usa /mas en mapa.ts', () => {

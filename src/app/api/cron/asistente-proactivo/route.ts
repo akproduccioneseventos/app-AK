@@ -163,6 +163,7 @@ export async function GET(request: Request) {
     fallos.push(`Error detectando errores humanos: ${err.message}`);
   }
 
+  let skippedManana = false;
   // 3. PARTE DE LA MAÑANA (Una vez al día)
   try {
     if (horaUy >= 7 && horaUy <= 11) {
@@ -184,6 +185,7 @@ export async function GET(request: Request) {
             fallos.push(`Resumen matutino: ${entrega.motivo}`);
           }
         } else {
+          skippedManana = true;
           fallos.push('Resumen matutino: requiere aprobación; no existe un borrador de envío para este WhatsApp y quedó sin enviar.');
         }
         if (parte && parte.totalPendientes > 0) {

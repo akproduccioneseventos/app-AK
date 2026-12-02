@@ -1,38 +1,41 @@
 import Link from 'next/link';
-import { Home, Calculator, MessageCircle, Sparkles } from 'lucide-react';
+import { Home, Calculator, MessageCircle, Sparkles, Heart, Crown } from 'lucide-react';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 
 /**
  * LA PAGINA DE "NO ENCONTRADO"
  *
- * Antes era un callejon sin salida: decia 404 y ofrecia volver al inicio. El que
- * llega aca casi siempre venia de Google o de un enlace viejo, y **si lo unico
- * que puede hacer es volver al inicio, se va.**
- *
- * Ahora ofrece las tres puertas que sirven de verdad: armar el presupuesto,
- * mirar lo que hacemos, o escribir por WhatsApp. Una pagina de error tambien
- * vende.
+ * Ofrece las puertas principales: simular presupuesto, bodas, quinceañeras, fiestas, inicio y WhatsApp.
  */
 
-// El numero sale de la unica fuente que hay. Escribirlo a mano aca fue un error
-// que se detecto antes de subir: un numero inventado en una pagina publica manda
-// al cliente a la nada.
 const WHATSAPP =
   `https://wa.me/${AK_WHATSAPP_NUMBER}?text=` +
-  encodeURIComponent('Hola AK Producciones! Entre a la web y queria consultarles.');
+  encodeURIComponent('Hola AK Producciones! Entré a la web y quería consultarles.');
 
 const SALIDAS = [
   {
     href: '/simulador-de-presupuesto',
     icono: Calculator,
-    titulo: 'Armar mi presupuesto',
+    titulo: 'Simular mi presupuesto',
     detalle: 'En un minuto y sin compromiso',
   },
   {
-    href: '/catalogo',
+    href: '/bodas',
+    icono: Heart,
+    titulo: 'Bodas',
+    detalle: 'Organización integral para tu casamiento',
+  },
+  {
+    href: '/quinceaneras',
+    icono: Crown,
+    titulo: 'Quinceañeras',
+    detalle: 'Fiestas de 15 inolvidables en Salto',
+  },
+  {
+    href: '/fiestas',
     icono: Sparkles,
-    titulo: 'Ver lo que hacemos',
-    detalle: 'Fiestas, decoracion y entretenimiento',
+    titulo: 'Tipos de fiestas',
+    detalle: 'Casamientos, 15, empresariales e infantiles',
   },
   {
     href: '/',

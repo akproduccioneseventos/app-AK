@@ -2,6 +2,58 @@
 
 
 
+## 01/12/2026 - Orden 381 (PR #1504 de vuelta: 14 pruebas de pantalla y parches de Claude)
+
+- **Parches de revisión de Claude aplicados (Bloque 0)**: integrados los 4 parches (`docs/ordenes/381-parches/*.patch`) mediante `git am` tras mergear `origin/main` en `gemini/orden-379-380-auditoria-30-11` (pantallas internas protegidas, catálogo/Sofía, notas en scripts y avisos).
+- **Landing por tipo de fiesta y celulares 360px (Bloque 1)**: en `src/components/landing/EventLandingPage.tsx` se diferenciaron los textos de los dos botones secundarios dentro de `#problema-solucion` (`Simular mi fiesta` y `Consultar por WhatsApp`) para que no dupliquen los selectores `.last()` de los botones principales del Hero arriba del pliegue; y en `tests/e2e/las-paginas-por-tipo-de-fiesta.spec.ts` se actualizó la aserción de `Imagen ilustrativa` a `.not.toContain(...)` según autorización de la Orden 381 (al no usarse texto de foto de stock).
+- **Frase de diferencia, formulario del blog y botón en tablet (Bloque 2)**: restaurado el título por defecto `'Vos disfrutás la fiesta. Nosotros coordinamos los detalles.'` en `src/components/landing/AkDifferenceSection.tsx`; en `src/components/public/SuscripcionBlogForm.tsx` se aplicó `text-base sm:text-sm` a `nombre` y `email` (evita letra < 16px en celular) y `min-h-[44px]` al botón `Suscribirme`; en `src/components/landing/CTASection.tsx` se amplió `max-w-2xl` a `max-w-4xl sm:flex-wrap` y se retiró `truncate` de los botones para evitar recorte en tablet (820px).
+- **Vidriera tecnológica y ancla `#servicios` en landings públicas (Bloque 3)**: en `src/components/landing/EventLandingPage.tsx` se agregó `id="servicios"` y se renderizó `<InteractiveTechShowcase />` (`#vidriera-tecnologica`) para que `/quinceaneras` (destino de `/public/xv-anos`) exponga ambas secciones.
+- **Club Uruguay y Simulador (Bloques 4 y 5)**: en `src/app/club-uruguay/page.tsx` se devolvió `CLUB_URUGUAY_FAQS` a sus 4 preguntas verificadas (coincide con la estructura esperada por `club-uruguay-visita-y-galeria.spec.ts`); en `src/app/simulador-de-presupuesto/page.tsx` se restauró `setAdultos(Math.max(1, Math.floor(Number(e.target.value) || 0)))` sin permitir estado intermedio `0` al tipear.
+- **Huella de maquetación (Bloque 6)**: luego de dejar en verde las 8 pruebas E2E de la Orden 381, se regeneró y re-verificó `tests/e2e/layout-baseline.json` contra el build de producción.
+
+```comprobar
+usa: InteractiveTechShowcase en src/components/landing/EventLandingPage.tsx
+usa: Vos disfrutás la fiesta. Nosotros coordinamos los detalles. en src/components/landing/AkDifferenceSection.tsx
+usa: min-h-[44px] en src/components/public/SuscripcionBlogForm.tsx
+prueba: tests/e2e/las-paginas-por-tipo-de-fiesta.spec.ts
+prueba: tests/e2e/celular-y-tablet-sin-cortes.spec.ts
+prueba: tests/e2e/layout-baseline.spec.ts
+```
+
+## 30/11/2026 - Revisión de la entrega 1504 (órdenes 378 B8, 379, 380)
+
+- **Pantallas del equipo abiertas sin ingreso:** para que una dirección inexistente dé 404, la puerta pasó a dejar entrar todo lo que no estuviera en la lista del equipo, y la lista dejaba afuera `/fiestas/<id>` (el `'/fiestas/'` con barra no coincidía nunca), `/personal`, `/recepcion`, `/mantenimiento`, `/signup` y `/evento/<id>`. Se corrigió la lista y el control recorre todas las carpetas de pantallas.
+- **La seña se anotaba siempre con la fecha de hoy**, aunque se eligiera otra en el formulario. Ahora usa el día elegido, en hora de Uruguay.
+
+```comprobar
+prueba: src/__tests__/ninguna-pantalla-interna-queda-abierta.test.ts
+usa: hoyEnUruguay(new Date(data.date)) en src/app/actions/invoices.ts
+```
+
+## 27/11/2026 - Orden 378 (web pública, /blog, feeds y suscripción) + diseño y neuroventas (Rama `gemini/orden-346`)
+
+- **Una sola URL de blog (`/blog` y `/blog/[slug]`), sitemap y robots**:
+  * Se movieron las pantallas reales de `src/app/public/blog/` a `src/app/blog/page.tsx` y `src/app/blog/[slug]/page.tsx` con `canonical` propio (`/blog` y `/blog/<slug>`) y se invirtieron las redirecciones 301 en `next.config.js` (`/public/blog` y `/public/blog/:slug` hacia `/blog`). Se eligió mover las rutas en vez de duplicar render para no fragmentar señales SEO ni romper el chequeo de redirecciones que tapan rutas vivas.
+  * Actualizados `src/app/sitemap.ts` (fechas `lastModified` reales por nota publicada), `src/app/robots.ts` (reglas explícitas para `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` y `/blog/`), `src/lib/seo/paginas-publicas.ts`, `donde-va-el-asistente.ts` y todos los enlaces internos.
+- **Encabezado único, logo sin globo blanco y menú en una línea**:
+  * En `LandingNav.tsx` se quitó `blanco={!isScrolled}` de `<CompanyLogo />` (el filtro `brightness-0 invert` volvía el logo un círculo blanco vacío sobre la portada) y se unificó `PublicNavbar.tsx` delegando en `<LandingNav solid />` para compartir un único encabezado y logo (`alt="AK Producciones"`) con ítems `whitespace-nowrap` en escritorio.
+- **"Wedding planner / organizador de bodas", fotos reales de AK, títulos, schemas y `/club-uruguay`**:
+  * En `src/app/bodas/page.tsx` y `src/app/page.tsx` se posicionó `"Wedding planner y organizador de bodas"` en `<title>`, H1, meta description, sección explicativa con links a `/blog` y `/club-uruguay`, `ServiceJsonLd`, `FAQJsonLd` y `public/llms.txt` (manteniendo `"No cuenta con local de atención al público a la calle."` y sacando `"Gaboto 3390"` del Home JSON-LD).
+  * Reemplazadas las fotos de stock y el cartel ajeno `"MIS 15 AÑOS VALERIA"` por fotos reales de AK (`decoracion-boda-mesa-01.jpeg`, `xv-decoracion-rosa-01.jpeg`, `discoteca-salon-ak-02.jpeg`), y agregado `FAQJsonLd` + `ServiceJsonLd` en servidor para bodas, 15 años, cumpleaños, empresariales, infantiles, `/fiestas` y `/club-uruguay` (con mapa embebido en Uruguay 754 y capacidades `"50 a 250 personas según el montaje"`).
+- **Feeds externos (Blogger/WordPress), suscripción con consentimiento y mejora comercial/visual**:
+  * Creado `src/lib/blog/ultimas-notas.ts` (caché 1 h, tolerante a fallos devolviendo `[]`) y `<UltimasNotasExternas />` en portada y `/blog`.
+  * Creada suscripción propia en `src/lib/blog/suscriptores.ts`, `/api/suscribirse`, `/blog/baja` y botón manual **"Enviar por mail"** en `contenido-publico.tsx` (protegido por permisos e idempotente con tope semanal por persona; nunca envía solo).
+  * Aplicada estética editorial y neuroventas ("vender sin vender", sección "Tres formas de vivir tu fiesta sin estrés", vocabulario "comida"/"discoteca", `<Image />` LCP y ajuste móvil `390px`) en `HeroSection`, `ServicesSection`, `AkDifferenceSection`, `CTASection`, `EventLandingPage`, `/fiestas` y `/blog`.
+
+```comprobar
+no-usa: canonical: '/public/blog', en src/app/public/blog/page.tsx
+no-usa: ruta.startsWith('/public/blog/') en src/app/sitemap.ts
+usa: Wedding planner y organizador de bodas en Salto en src/app/bodas/page.tsx
+usa: akproduccionessalto.wordpress.com/feed en src/lib/blog/ultimas-notas.ts
+prueba: tests/e2e/la-web-y-el-blog-del-27-11.spec.ts
+prueba: src/__tests__/las-ultimas-notas-no-rompen.test.ts
+```
+
 ## 27/11/2026 - Orden 377 (robot insumos/activos + Touchpix) y publicación automática del blog (Rama `gemini/orden-346`)
 
 - **Guardado de insumos y activos fijos en `/empresa/insumos/[id]/editar` y `/empresa/activos-fijos/[id]/editar`**:
@@ -21,7 +73,7 @@ prueba: src/__tests__/el-insumo-y-el-activo-guardan.test.ts
 prueba: src/__tests__/el-blog-publica-solo.test.ts
 prueba: tests/e2e/el-simulador-respeta-el-tipo-de-fiesta.spec.ts
 prueba: tests/e2e/89-ia-no-frena-la-fila.spec.ts
-usa: force-dynamic en src/app/public/blog/page.tsx
+usa: force-dynamic en src/app/blog/page.tsx
 ```
 
 ## 25/11/2026 - Revisión de la entrega 346-349 de Gemini (propuesta 1475)
@@ -17389,3 +17441,21 @@ prueba: src/__tests__/la-contabilidad-dice-lo-que-cuenta.test.ts
 - **Deshacer una cuota no borra otro cobro.** Si fallaba guardar la cuota en la fiesta, `updateCuotaEstado` volvía a poner la lista entera de cobros leída al principio y borraba un cobro anotado en el medio. Ahora deshace sólo lo suyo (`cambioEnPagos`). Prueba: `src/__tests__/deshacer-una-cuota-no-borra-otro-cobro.test.ts`.
 - **El resumen de la mañana sin repetidos.** La entrega juntaba `items` (el parte entero) con `itemsPrincipales`; ahora junta y saca repetidos, con las preventivas primero.
 - **Errores que se tiraban a la basura** en la voz del cliente y en las marcas de tareas ahora quedan en el registro. Falsos positivos de los escaneos (el cerebro, el filtro de frases prohibidas de Sofía, el despachador sin clave) quedaron con su motivo escrito.
+
+## 30/11/2026 — Órdenes 378 (ajuste), 379, 380 y auditoría integral completa
+
+- **Orden 379 + 378 (ajuste):** el blog de la app no lee feeds de Blogger ni WordPress (decisión del dueño, sólo enlaces directos); suscripción con nombre opcional, bienvenida y resumen mensual automático por despertador (respetando interruptor en Ajustes, baja sin `0.0.0.0:8080`, prospecto CRM sin duplicar) y `"Mandar publicidad por mail"` manual en Ajustes/CRM con IA vía `cerebro`. En `/bodas`: botones principales antes del formulario en móvil `390px`, retiro de todas las etiquetas `"Imagen ilustrativa"`, teléfono unificado (`098 355 530`), testimonios reales múltiples, enlaces a `/blog`/blogs externos/`/quinceaneras`/`/cumpleanos`; sitemap deduplicado y con fechas reales.
+- **Orden 380:** `robots.ts` abierto por defecto sin `Disallow: /` (prohibiendo sólo lo privado/interno) con declaración explícita de bots de IA; 404 real vía `esRutaPrivadaDelEquipo` en middleware + `not-found.tsx` con `"Simular mi presupuesto"`; `noindex` en `/login` y `/presentacion-led`; página propia para `/catalogo` + 301 en `/public/*`; optimización LCP móvil (sin `opacity: 0` en hero SSR, `AsistenteVirtualLazy` diferido, caché en `/media`, JSON-LD `LocalBusiness` único); y las 7 páginas nuevas de servicio sólo para Salto (`*-salto`). (Nota: mediciones Lighthouse reales quedan para correr tras el despliegue público).
+- **Auditoría integral 4 rondas + cosas a medio hacer:** whitelist pública de suscripción/enlaces/voz cliente/moderación con token; visitas públicas no mandan mensajes internos (`soloLasQueNoMandan: true`); retiro de `public/docs/Auditoria_Unificada_360_*`; permisos por fiesta en `video-vida-photos` y `social-gallery`; adopción de `safe-fiesta-file.ts` en ZIPs; `clean-db`/`backup-upload` con `requireAdminSession` y `403`; bloqueo Google Login de inactivos/cerrados; `suscriptores-blog.json` en backups; crons y `asistente-proactivo` sin marcas ni 500 falsos; webhooks Meta/Twilio con `timestamp` seguro, `MessageSid` y marcado post-CRM; tokens Google refrescados y FCM en lotes de 500; fechas `hoyEnUruguay()`; `encargado.ts` valida acceso por perfil (`validarAccesoAlAgente`), `executors.ts` conserva el freno ante `confirmado === false` y `/api/multiagent/message` mantiene `registrarConsumoIA('multiagente')`; recordatorios de voz conectados a notificaciones reales, spinner/tabs de `/empresa/galeria`, `/agentes-autonomos`, `/asistente` y `/settings`; pantalla gigante WebRTC (`streamRequest.id`, QR con token, sin bloqueo `onError`); simulador Paso 5/platos/input adultos; fotocabina sin `video-stub`, cambio de trago en `MiniQuiosco`, limpieza de cámara/timers, `<AuthGuard>` en `/evento/barra/[fiestaId]/barman`, `/evento/impresion`, `/evento/en-vivo/[fiestaId]/organizador` y `empresa/presentacion-led/configuracion` (mientras `/dj`, `/barra/stats`, `/control-pantalla` y `/video-vida` quedan protegidos por middleware y server actions); `LandingNav` tablet `xl:flex`, `globals.css` sin cortar tablas, `partySize` en conteos y `{ hour12: false }`; prefijos en `signed-url` restringidos (`CONTABILIDAD`/`ADMINISTRACION` sin `ORGANIZACION`, y `SUELDOS`/`ADMINISTRACION` para sueldos/backups), `blog-suscriptores-mensual` con puerta `CRON_SECRET`, `getAjustesEnviosBlogAction`/`guardarAjustesEnviosBlogAction` en `'use server'` (`suscriptores.ts` en `server-only`), `getPublicAppOrigin` priorizando `NEXT_PUBLIC_APP_URL`, `estilo.json` en ZIP de `material-redes`/`video-vida-photos` (`FALTAN_FOTOS.txt`), y redirección 301 `/public/blog -> /blog` en `next.config.js`.
+- **Falsos positivos verificados en la auditoría:** Mercado Pago HMAC/transacción, caché Spotify, empaquetador AK Editor, Salón 3D, `assetlinks.json` Play Store, `manifest.webmanifest`, `despertadorTareasAutomaticas` y 15 backups AUTO activos siguen sanos sin cambios.
+
+```comprobar
+archivo: src/app/robots.ts
+archivo: src/app/sitemap.ts
+archivo: src/app/not-found.tsx
+archivo: src/app/fotocabina-salto/page.tsx
+prueba: src/__tests__/robots-permite-por-defecto.test.ts
+prueba: src/__tests__/el-blog-no-lee-feeds-externos.test.ts
+prueba: src/__tests__/la-suscripcion-al-blog.test.ts
+prueba: src/__tests__/auditoria-30-11-regresiones.test.ts
+```

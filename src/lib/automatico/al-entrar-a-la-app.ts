@@ -42,6 +42,7 @@ const CADA_CUANTO = {
   metricas: 24 * 60 * 60 * 1000,
   posteos: 15 * 60 * 1000,
   blog: 48 * 60 * 60 * 1000,
+  blog_mensual: 24 * 60 * 60 * 1000,
   recordatorios: 24 * 60 * 60 * 1000,
   posicionamiento: 24 * 60 * 60 * 1000,
   fiestas_vigilante: 24 * 60 * 60 * 1000,
@@ -62,6 +63,7 @@ const MAPA_CRON_IDS: Record<NombreDeTarea, string> = {
   metricas: 'metricas-de-redes',
   posteos: 'publicar-programados',
   blog: 'generate-blog-post',
+  blog_mensual: 'blog-suscriptores-mensual',
   recordatorios: 'recordatorios-de-pago',
   posicionamiento: 'posicionamiento-diario',
   fiestas_vigilante: 'fiesta-proxima-revision',
@@ -109,7 +111,7 @@ function enHorarioRecordatoriosUruguay(ahora: Date): boolean {
 
 /**
  * Corre las partes de una tarea juntas y dice la verdad sobre cómo salieron (Codex, auditoría 66,
- * AUTO02). Antes cada parte tragaba su error (`.catch(() => null)`) y la tarea quedaba anotada como
+ * AUTO02). Antes cada parte tragaba su error (`.catch(() => null)`) y la tarea quedada anotada como
  * corrida con las cuatro partes caídas; el reintento se postergaba 24 horas. Ahora corren todas,
  * y si alguna tiró o contestó `success: false`, la tarea entera se anota como fallida con cuáles.
  */
@@ -244,7 +246,7 @@ export async function ponerAlDiaAlEntrar(
               if (diffMs > 4 * 24 * 60 * 60 * 1000) {
                 const diasSinNota = Math.floor(diffMs / (24 * 60 * 60 * 1000));
                 const { createNotification } = await import('@/lib/notifications/create-notification');
-                // no-mira-el-resultado: aviso secundario al dueño si pasan días sin publicar en el blog
+                // no-mira-el-resultado: es un aviso informativo; si no sale, vuelve a intentarse la próxima vez.
                 await createNotification({
                   titulo: 'Blog sin publicaciones recientes',
                   mensaje: `Hace ${diasSinNota} días que no se publica una nueva nota en el blog.`,
@@ -292,11 +294,16 @@ export async function ponerAlDiaAlEntrar(
         },
       },
       {
+        nombre: 'blog_mensual',
+        correr: async () => {
+          const { enviarResumenMensualBlogASuscriptores } = await import('@/lib/blog/suscriptores');
+          return enviarResumenMensualBlogASuscriptores();
+        },
+      },
+      {
         nombre: 'recordatorios',
         correr: async () => {
-          // 1. Deja los avisos de cuota vencida en la bandeja de salida. No manda nada.
           const { ejecutarEscaneoDeRecordatorios } = await import('@/app/actions/invoices');
-          // 2. Revisa agenda de reuniones para avisar al equipo (1 hora antes / hoy)
           const { checkAndCreateReunionReminders } = await import('@/app/actions/notifications');
           const { WHATSAPP_AUTOMATION_INTERNAL_TOKEN } = await import('@/lib/whatsapp/internal-token');
           return todasSalieron({
@@ -422,6 +429,7 @@ export async function ponerAlDiaAlEntrar(
       'avisos_cliente',
       'recordatorio_invitados',
       'recordar_invitacion',
+      'blog_mensual',
       'empezar_2027',
       'limpiar_pruebas',
     ]);
@@ -484,8 +492,6 @@ export async function ponerAlDiaAlEntrar(
         resultado.corrio.push(tarea.nombre);
         await marcarCorrida(MAPA_CRON_IDS[tarea.nombre], ahora, origen);
       } catch (error: any) {
-        // El fallo se anota aparte: no cuenta como corrida buena ni posterga un día el
-        // reintento. Se frena una hora para no reintentar en cada petición.
         const mensaje = error?.message || 'No se pudo completar la tarea.';
         ultimoFallo[tarea.nombre] = { fecha: ahora.toISOString(), error: mensaje };
         resultado.fallaron.push({ tarea: tarea.nombre, error: mensaje });
@@ -526,4 +532,3 @@ export async function ponerAlDiaAlEntrar(
     await liberarLock(lockAdquirido);
   }
 }
-

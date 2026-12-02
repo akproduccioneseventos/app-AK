@@ -340,7 +340,7 @@ export default function BackupPage() {
             Date.now() - new Date(backupStatus.lastSuccessfulBackup).getTime() <= 24 * 60 * 60 * 1000
           );
           const fechaUltimaBuenaFmt = backupStatus?.lastSuccessfulBackup
-            ? `${new Date(backupStatus.lastSuccessfulBackup).toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' })} a las ${new Date(backupStatus.lastSuccessfulBackup).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })} hs`
+            ? `${new Date(backupStatus.lastSuccessfulBackup).toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' })} a las ${new Date(backupStatus.lastSuccessfulBackup).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })} hs`
             : latestPoint ? latestPoint.displayDate : 'Sin respaldos buenos aún';
 
           return (
@@ -401,7 +401,7 @@ export default function BackupPage() {
                   <p className="text-xs text-muted-foreground">Último respaldo bueno</p>
                   <p className="text-sm font-semibold text-slate-800">
                     {backupStatus?.lastSuccessfulBackup
-                      ? `${new Date(backupStatus.lastSuccessfulBackup).toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' })} a las ${new Date(backupStatus.lastSuccessfulBackup).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })} hs`
+                      ? `${new Date(backupStatus.lastSuccessfulBackup).toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' })} a las ${new Date(backupStatus.lastSuccessfulBackup).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false })} hs`
                       : latestPoint ? latestPoint.displayDate : 'Sin respaldos buenos aún'}
                   </p>
                 </div>

@@ -84,6 +84,7 @@ export function InstagramSyncStrip({ handle, profileUrl, items, isApiConnected }
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {visibleItems.map((item, index) => {
+            if (!item.imageUrl?.trim()) return null;
             const card = (
               <motion.article
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}

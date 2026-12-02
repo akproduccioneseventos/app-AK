@@ -889,6 +889,9 @@ export async function loginWithGoogleIdToken(idToken: string): Promise<{ success
       ? storedUserSnapshot.docs[0]
       : null;
     const storedUser = storedUserDoc?.data();
+    if (storedUser && (storedUser.activo === false || Boolean(storedUser.cerradoEl))) {
+      return { success: false, error: 'Esta cuenta se encuentra inactiva o cerrada. Contactá al administrador.' };
+    }
     const allowedEmails = parseAllowedGoogleEmails(
       process.env.AUTH_ALLOWED_EMAILS || process.env.NEXT_PUBLIC_AUTH_ALLOWED_EMAILS
     );

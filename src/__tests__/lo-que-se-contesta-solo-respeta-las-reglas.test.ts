@@ -18,6 +18,7 @@ jest.mock('@/lib/data-service', () => ({
 }));
 
 import { evaluarRespuestaAutomatica } from '@/lib/mensajes/bandeja-unica';
+import { hoyEnUruguay } from '@/lib/utils';
 
 describe('Lo que se contesta solo respeta las reglas', () => {
   beforeEach(() => {
@@ -104,7 +105,7 @@ describe('Lo que se contesta solo respeta las reglas', () => {
   });
 
   it('el cuarto mensaje del día de la misma persona no sale', async () => {
-    const hoyStr = new Date().toISOString().split('T')[0];
+    const hoyStr = hoyEnUruguay(); // el código cuenta el día en Uruguay, no en Greenwich
     mockTopesStore = {
       'user_pesado': { fecha: hoyStr, count: 3 }, // Ya consumió 3 respuestas hoy
     };

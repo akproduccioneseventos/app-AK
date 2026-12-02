@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Sofía, tu asistente para cotizar la fiesta',
   description:
     'Contale a Sofía cómo imaginás tu fiesta y armá el presupuesto con servicios reales de AK Producciones, con el precio vigente y el valor por persona.',
+  alternates: { canonical: '/simulador-de-presupuesto' },
   openGraph: {
     title: 'Sofía, tu asistente para cotizar la fiesta',
     description:

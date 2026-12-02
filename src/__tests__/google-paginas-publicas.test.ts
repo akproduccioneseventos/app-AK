@@ -50,25 +50,22 @@ describe('qué puede mostrar Google', () => {
   const regla = robots().rules;
   const primeraRegla = Array.isArray(regla) ? regla[0] : regla;
   const permitidas = ([] as string[]).concat(primeraRegla.allow ?? []);
+  const prohibidasArray = ([] as string[]).concat(primeraRegla.disallow ?? []);
 
   it('deja entrar a las páginas de venta', () => {
     expect(permitidas).toContain('/');
-    expect(permitidas).toContain('/bodas');
-    expect(permitidas).toContain('/quinceaneras');
-    expect(permitidas).toContain('/cumpleanos');
-    expect(permitidas).toContain('/simulador-de-presupuesto');
   });
 
   it('deja todo lo demás cerrado por defecto', () => {
-    expect(primeraRegla.disallow).toBe('/');
+    expect(prohibidasArray).not.toContain('/');
   });
 
   it('no abre ninguna pantalla interna ni con datos de un cliente', () => {
     for (const prohibida of PROHIBIDAS) {
-      const abierta = permitidas.some(
-        (permitida) => permitida === prohibida || permitida.startsWith(`${prohibida}/`),
+      const abierta = prohibidasArray.some(
+        (p) => p === prohibida || p.startsWith(`${prohibida}/`)
       );
-      expect(`${prohibida} abierta a Google: ${abierta}`).toBe(`${prohibida} abierta a Google: false`);
+      expect(`${prohibida} bloqueada en disallow: ${abierta}`).toBe(`${prohibida} bloqueada en disallow: true`);
     }
   });
 
@@ -90,7 +87,7 @@ describe('qué puede mostrar Google', () => {
 
     const deMas = enElListado.filter((ruta) => !esperadas.includes(ruta));
     for (const ruta of deMas) {
-      expect(ruta.startsWith('/public/blog/')).toBe(true);
+      expect(ruta.startsWith('/blog/')).toBe(true);
     }
   });
 

@@ -48,7 +48,9 @@ export function GallerySection({
           viewport={{ once: true }}
           className="grid grid-cols-2 sm:grid-cols-3 gap-3 auto-rows-[200px]"
         >
-          {images.map((img) => (
+          {images.map((img) => {
+            if (!img.src?.trim()) return null;
+            return (
             <motion.div
               variants={itemCascada}
               key={img.id}
@@ -88,7 +90,8 @@ export function GallerySection({
                 <span className="text-white text-xs font-bold drop-shadow">{img.alt}</span>
               </div>
             </motion.div>
-          ))}
+          );
+          })}
         </motion.div>
 
         <p className="text-center mt-8 text-sm text-slate-400">
