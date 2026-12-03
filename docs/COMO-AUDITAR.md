@@ -2325,3 +2325,13 @@ secretaria (o el cliente desde su portal) podía cambiar la ganancia de la fiest
 
 Robot, vuelta 24, 3/12/2026: la copia de cuotas pagadas al presupuesto tragaba el error de cada una y marcaba la tarea
 como hecha: esa cuota no se copiaba nunca más.
+
+### 269. Una cantidad que se suma en una unidad, ¿se redondea con un escalón medido en otra?
+
+Robot, vuelta 25, 3/12/2026: la lista de compras sumaba en docenas y redondeaba con el escalón de 12 unidades sueltas:
+pedía 12 docenas de huevos en vez de 2.
+
+### 270. Un guardado público, ¿pisa un campo que el formulario no le mostró a la persona?
+
+Robot, vuelta 25, 3/12/2026: al confirmar con su enlace, el invitado borraba sin saberlo la marca de celíaco que había
+puesto el organizador, porque el formulario no la mostraba y el servidor la recalculaba.

@@ -467,6 +467,8 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   265: 'Que un interruptor llegue a todos los canales es un comportamiento: lo cubre src/__tests__/el-bot-respeta-mostrar-precios.test.ts (orden 385).',
   266: 'Que un panel mande sólo lo que cambió es un comportamiento: lo cubre src/__tests__/guardar-entretenimiento-no-pisa.test.ts (orden 385).',
   267: 'Que un costo se recalcule en el servidor es un comportamiento: lo cubre src/__tests__/el-costo-de-la-decoracion-sale-del-catalogo.test.ts (orden 386).',
+  269: 'Que el escalón de redondeo esté en la unidad de la suma es una cuenta: lo cubre src/__tests__/la-docena-se-redondea-en-docenas.test.ts (orden 387).',
+  270: 'Que un guardado público no pise lo que el formulario no mostró es un comportamiento: lo cubre src/__tests__/confirmar-no-borra-el-celiaco.test.ts (orden 387).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',

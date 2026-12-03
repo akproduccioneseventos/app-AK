@@ -1201,6 +1201,64 @@
       ],
       "promesas": "sin hallazgos nuevos",
       "orden": "386"
+    },
+    {
+      "fecha": "2026-12-03T02:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "lo cobrado en la tabla del plan no llega al presupuesto",
+        "reintento de cuota con otro monto",
+        "la docena se redondea en unidades",
+        "confirmar con el enlace borra el celíaco",
+        "Poner al día dice al día con errores",
+        "marcar todas leídas con una falla",
+        "botón Volver al menú del buzón de 24 px"
+      ],
+      "descartados": [
+        "dos avisos de pago iguales en 10 min: diseño (Codex 188-190)",
+        "mensajes en vivo y pedidos listos públicos: a propósito"
+      ],
+      "permisos": "sin hallazgos nuevos",
+      "orden": "387"
     }
   ]
 }
