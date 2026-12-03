@@ -2544,3 +2544,15 @@ Robot, vuelta 42, 3/12/2026: el resumen de la madrugada mostraba títulos de pro
 ### 319. Un dato que no se pudo traer, ¿se guarda como cero en un historial?
 
 Robot, vuelta 42, 3/12/2026: si Meta fallaba, el gasto del día quedaba en $0 para siempre.
+
+### 320. Una cuenta de plata, ¿lee campos que el tipo de verdad tiene?
+
+Robot, vuelta 43, 3/12/2026: las cuotas vencidas leían `monto` y `montoPagado`, que el plan de pagos no tiene: nunca aparecía ninguna.
+
+### 321. Al borrar, ¿se borra el archivo antes de que se guarde el registro?
+
+Robot, vuelta 43, 3/12/2026: si fallaba el guardado, la publicación quedaba con la foto rota.
+
+### 322. Un agente, ¿mira lo que su descripción dice que mira?
+
+Robot, vuelta 43, 3/12/2026: el Operador de la Noche prometía vigilar las estaciones y sólo miraba cronograma, personal y barra.

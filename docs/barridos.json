@@ -1276,6 +1276,18 @@
     "319": {
       "fecha": "2026-12-03",
       "resultado": "metricas-historicas.ts. El resto lo lista Gemini en la orden 404."
+    },
+    "320": {
+      "fecha": "2026-12-03",
+      "resultado": "contexto-negocio.ts. El resto lo lista Gemini en la orden 405."
+    },
+    "321": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts y social-gallery.ts. El resto lo lista Gemini en la orden 405."
+    },
+    "322": {
+      "fecha": "2026-12-03",
+      "resultado": "tipos.ts (vigilante_noche). El resto lo lista Gemini en la orden 405."
     }
   },
   "hallazgos": {
@@ -1922,6 +1934,10 @@
     "orden-404": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 42: preguntas 317 a 319, casos nuevos de la 264 y la 58. Todo en la orden 404."
+    },
+    "orden-405": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 43: preguntas 320 a 322, caso nuevo de la 280, y corrección de la orden 404. Todo en la orden 405."
     }
   }
 }

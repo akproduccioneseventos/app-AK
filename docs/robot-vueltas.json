@@ -2276,6 +2276,67 @@
         "promesas (fiesta, portal)"
       ],
       "orden": "404"
+    },
+    {
+      "fecha": "2026-12-03T20:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cuotas vencidas con campos que no existen",
+        "archivo borrado antes que el registro (redes y moderación)",
+        "caras sin borrar con éxito",
+        "operador de la noche promete estaciones",
+        "Deshacer de recepción chico"
+      ],
+      "descartados": [
+        "blog sin clave: cadencia de 48 h",
+        "sorteo por nombre: dudoso",
+        "cada 15 min del operador: sin medir"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)",
+        "promesas (invitado, web)"
+      ],
+      "error_propio": "la orden 404 tomó como buena la regla de cuotasVencidas sin mirar los campos del tipo; corregido",
+      "orden": "405"
     }
   ]
 }
