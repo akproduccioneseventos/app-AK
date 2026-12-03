@@ -2600,3 +2600,15 @@ Robot, vuelta 45, 3/12/2026: con la lista del personal sin leer, el alta creaba 
 ### 333. Un tope diario, ¿se lee con `readData` y se escribe sin turno?
 
 Robot, vuelta 45, 3/12/2026: el tope de 20 búsquedas web se abría con una lectura fallida y dos a la vez pasaban las dos.
+
+### 334. Un cobro que entra por un camino, ¿se descuenta de lo que lo lleva por otro?
+
+Robot, vuelta 46, 3/12/2026: el pago aprobado del portal no marcaba la cuota, y marcarla después cobraba dos veces.
+
+### 335. Un texto armado con datos que pudieron no leerse, ¿cae en los datos de ejemplo?
+
+Robot, vuelta 46, 3/12/2026: la limpieza de 2027 armaba contratos con "RUT Ejemplo" si no podía leer la empresa.
+
+### 336. Un recorte para afuera, ¿saca los costos que viven adentro de otro campo?
+
+Robot, vuelta 46, 3/12/2026: la fiesta que sale para afuera llevaba el costo de cada bebida y el presupuesto de decoración.

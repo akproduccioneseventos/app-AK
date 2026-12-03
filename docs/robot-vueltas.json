@@ -2434,6 +2434,68 @@
         "permisos (comida, permisos)"
       ],
       "orden": "407"
+    },
+    {
+      "fecha": "2026-12-03T23:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "pago del portal sin marcar la cuota (cobro doble)",
+        "limpieza 2027 con datos de ejemplo de la empresa",
+        "costos de bebidas, repostería y decoración para afuera",
+        "botones chicos en estaciones",
+        "nombre \"24/7\" de una tarea"
+      ],
+      "descartados": [
+        "aviso al cliente perdido por corte: dudoso, repetido de la vuelta 44",
+        "limpieza de pruebas con lectura previa: hay respaldo",
+        "\"24 horas si se configura el temporizador\": es condicional y cierto",
+        "dieta por persona del acompañante: mejora, no error",
+        "fotos del Video de Vida sin guarda: usadas por la página pública",
+        "clave del portal la cambia el operador de la fiesta: decisión de permisos"
+      ],
+      "sin_hallazgos": [
+        "guardados (automáticos, plata)"
+      ],
+      "orden": "408"
     }
   ]
 }
