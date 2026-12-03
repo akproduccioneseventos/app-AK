@@ -50,10 +50,9 @@ test('Orden 384 B5: cuando el trago pasa a "listo", el quiosco muestra el aviso 
     guardarFiesta(fiesta);
 
     // En la próxima consulta (cada 5 s), aparece el aviso visible en pantalla
-    await expect(
-      page.getByRole('alert').filter({ hasText: 'está listo' }),
-    ).toBeVisible({ timeout: 25_000 });
-    await expect(page.getByText('¡Tu Daiquiri de durazno está listo! Retiralo en la barra')).toBeVisible();
+    const alerta = page.getByRole('alert').filter({ hasText: 'está listo' });
+    await expect(alerta).toBeVisible({ timeout: 25_000 });
+    await expect(alerta).toContainText('¡Tu Daiquiri de durazno está listo! Retiralo en la barra');
   } finally {
     borrarFiesta(fiesta.id);
   }
