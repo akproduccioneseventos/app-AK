@@ -657,6 +657,27 @@ const FORMAS = [
     comoSeArregla: 'Si tiene @, es un correo.',
   },
   {
+    pregunta: 317,
+    nombre: 'Una cuota vencida contada entera y en hora de Greenwich',
+    porque: 'El chat del asistente decía la cuota entera y vencida desde la noche anterior (robot, vuelta 42, 3/12/2026).',
+    buscar: /const due = c\.fechaVencimiento \? new Date\(c\.fechaVencimiento\) : null;/g,
+    comoSeArregla: 'Usar la función compartida de cuotas vencidas.',
+  },
+  {
+    pregunta: 318,
+    nombre: 'Un resumen con títulos que la lista esconde',
+    porque: 'El resumen de la madrugada mostraba títulos de plata (robot, vuelta 42, 3/12/2026).',
+    buscar: /detalles: resultadoPersistencia\.agregadas\.map\(\(p\) => p\.titulo\)/g,
+    comoSeArregla: 'Filtrar los títulos con la misma regla que la lista.',
+  },
+  {
+    pregunta: 319,
+    nombre: 'Un dato que falta guardado como cero',
+    porque: 'El gasto de Meta quedaba en $0 si fallaba (robot, vuelta 42, 3/12/2026).',
+    buscar: /adSpend = params\.adsSummary\?\.totalSpend \|\| 0/g,
+    comoSeArregla: 'Guardar null y avisar.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

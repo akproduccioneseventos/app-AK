@@ -2215,6 +2215,67 @@
         "fechas (personal, automáticos)"
       ],
       "orden": "403"
+    },
+    {
+      "fecha": "2026-12-03T19:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cuota vencida entera y en Greenwich en el asistente",
+        "fechas del contrato impreso un día antes",
+        "resumen con títulos de plata",
+        "invitado duplicado desde el portal",
+        "gasto de Meta en $0"
+      ],
+      "descartados": [
+        "PublicPortalView: sin uso (orden 399)",
+        "Te avisaremos cuando esté listo: orden 384",
+        "revisión diaria sin IA: orden 194",
+        "conversaciones del cliente: decisión",
+        "confirmar por nombre pisa el estado: decisión del dueño"
+      ],
+      "sin_hallazgos": [
+        "promesas (fiesta, portal)"
+      ],
+      "orden": "404"
     }
   ]
 }
