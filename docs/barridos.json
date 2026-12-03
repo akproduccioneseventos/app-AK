@@ -1124,6 +1124,14 @@
     "281": {
       "fecha": "2026-12-03",
       "resultado": "leer-planilla.ts (restricción). El resto de src/lib y src/app/actions lo lista Gemini en la orden 393."
+    },
+    "282": {
+      "fecha": "2026-12-03",
+      "resultado": "tareas-automaticas (Ejecutar ahora y Poner al día). El resto de los paneles lo barre Gemini en la orden 394."
+    },
+    "283": {
+      "fecha": "2026-12-03",
+      "resultado": "recortar-para-afuera.ts (dieta y celiaquía). El resto de las acciones sin sesión lo lista Gemini en la orden 394."
     }
   },
   "hallazgos": {
@@ -1726,6 +1734,10 @@
     "orden-393": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 31: pregunta 281, casos nuevos de la 264 y la 271. Todo en la orden 393."
+    },
+    "orden-394": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 32: preguntas 282 y 283, caso nuevo de la 271 (restaurar con fusión). Todo en la orden 394."
     }
   }
 }

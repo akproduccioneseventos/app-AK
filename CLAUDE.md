@@ -690,6 +690,10 @@ armado: buscar también la parte fija (`landing-`).**
 días sin poder publicarse y nadie lo vio. **El build es control obligatorio**, no
 un extra.
 
+**Y otra vez el 3 de diciembre de 2026 (orden 393):** escribí que `condicionesDelInvitado` "ya sabe contar" el texto de
+alergias sin abrirla; no lo lee. Lo agarró un especialista del robot y se corrigió en la orden 394. **Antes de escribir en una
+orden que una función ya hace algo, abrirla.**
+
 ### 7. Escribir la comprobación pidiendo el ingrediente y no el resultado
 
 **Pasó el 2 de septiembre de 2026 y dejó pasar una entrega vacía.** La orden 30 pedía que las

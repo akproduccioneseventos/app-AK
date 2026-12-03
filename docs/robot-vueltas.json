@@ -1621,6 +1621,62 @@
         "chicos y adultos en el mismo grupo: falta decisión"
       ],
       "orden": "393"
+    },
+    {
+      "fecha": "2026-12-03T09:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "Ejecutar ahora sólo para 4 de 12 tareas",
+        "Poner al día sólo 3 tareas",
+        "restaurar con fusión borra lo que no estaba",
+        "dieta y celiaquía de todos para afuera",
+        "alergia escrita que no cuenta para la cocina",
+        "botones chicos en Espejo y Vogue"
+      ],
+      "error_propio": "la orden 393 decía que condicionesDelInvitado leía el texto de alergias; corregido",
+      "sin_hallazgos": [
+        "automáticos (contrato, comida)"
+      ],
+      "orden": "394"
     }
   ]
 }

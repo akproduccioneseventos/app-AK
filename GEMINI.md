@@ -36,6 +36,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     trago, el aviso de publicar, los avisos al dueño con tope, y dos chicos.
   - **En la misma propuesta: orden 393 (`docs/ordenes/393-gemini-robot-vuelta-31.md`)**: el celíaco con tilde en la
     planilla (primero), recordatorios sin reglas, ajustes del asistente y la cuenta regresiva de la promo.
+  - **En la misma propuesta: orden 394 (`docs/ordenes/394-gemini-robot-vuelta-32.md`)**: todas las tareas se pueden
+    correr, restaurar sin borrar, salud de los invitados, alergias escritas que cuentan, botones de estaciones.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
