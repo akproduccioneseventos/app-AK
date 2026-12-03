@@ -11,7 +11,7 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 import { MapPin, Clock, Gift, CreditCard, Copy, Check, Calendar, Heart, Users, ChevronDown, MessageCircle, Camera, Shirt, Loader2, Instagram, Facebook, Volume2, VolumeX, Music, X, ChevronLeft, ChevronRight, Sparkles, HelpCircle, Hotel, CheckCircle2, UtensilsCrossed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { cn, hoyEnUruguay } from '@/lib/utils';
+import { cn, hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 import { SplashScreen } from '@/components/invitacion/SplashScreen';
 import { buildGoogleCalendarUrl } from '@/lib/calendar-links';
 import { formatEventDate, parseEventDate, parseEventDateTimeUruguay, parseEventHourParts } from '@/lib/public-experience/event-date';
@@ -213,7 +213,7 @@ function Countdown({
     const targetDate =
       parseEventDateTimeUruguay(fechaEvento, horaEvento) ??
       parseEventDate(fechaEvento, horaEvento);
-    const target = targetDate?.getTime() ?? new Date(fechaEvento).getTime();
+    const target = targetDate?.getTime() ?? parseUruguayDate(fechaEvento).getTime();
     let timeoutId: ReturnType<typeof setTimeout>;
 
     const update = () => {

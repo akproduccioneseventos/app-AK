@@ -8,8 +8,15 @@ jest.mock('@/lib/ai/consumo-servidor', () => ({
   registrarConsumoIA: (...args: any[]) => mockRegistrarConsumoIA(...args),
 }));
 
+import { marcarLecturaFallida } from '@/lib/marca-de-lectura';
+
+let mockPresupuestosLectura: any = [];
+
 jest.mock('@/lib/data-service', () => ({
-  readData: jest.fn(async (_file: string, fallback: any) => fallback),
+  readData: jest.fn(async (file: string, fallback: any) => {
+    if (file === 'presupuestos.json') return mockPresupuestosLectura;
+    return fallback;
+  }),
   writeData: jest.fn(async () => {}),
 }));
 
@@ -37,6 +44,16 @@ describe('Los dots de AK respetan las cuatro reglas', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockHayPresupuesto = true;
+    mockPresupuestosLectura = [
+      {
+        id: 'p_1',
+        estado: 'Aceptado',
+        clienteNombre: 'Cliente Prueba',
+        tipoEvento: 'Boda',
+        costoTotalEstimado: 240000,
+        pagosCliente: [],
+      },
+    ];
     mockConfiguraciones = [
       {
         id: 'cobrador',
@@ -117,5 +134,18 @@ describe('Los dots de AK respetan las cuatro reglas', () => {
     expect(resOperador.success).toBe(true);
     expect(resOperador.respuesta).toContain('eso no lo tengo para tu perfil');
     expect(resOperador.respuesta).not.toMatch(/\$|\d+/);
+  });
+
+  it('cuando falla la lectura de presupuestos, contesta "No pude leer los cobros" en vez de inventar que está al día', async () => {
+    mockPresupuestosLectura = marcarLecturaFallida([]);
+
+    const res = await consultarAsistenteAK({
+      pregunta: '¿cuánto saldo se debe de cobros?',
+      usuario: { role: 'dueno' },
+    });
+
+    expect(res.success).toBe(true);
+    expect(res.respuesta).toContain('No pude leer los cobros');
+    expect(res.respuesta).not.toContain('al día');
   });
 });

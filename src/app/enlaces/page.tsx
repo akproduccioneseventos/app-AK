@@ -2,14 +2,18 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BajaLaApp } from '@/components/BajaLaApp';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 const SITE_URL = 'https://akproducciones.uy';
+const TITULO_ENLACES = recortarTituloSeo('AK Producciones en Salto | Enlaces, Presupuesto y Contacto', 60, { sinSufijo: true });
+const DESCRIPCION_ENLACES = recortarDescripcionSeo(
+  'Armá tu presupuesto de fiesta al instante, mirá nuestras celebraciones en Salto y escribinos directo por WhatsApp.',
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { absolute: 'AK Producciones en Salto | Enlaces, Presupuesto y Contacto' },
-  description:
-    'Armá tu presupuesto de fiesta al instante, mirá nuestras celebraciones en Salto y escribinos directo por WhatsApp.',
+  title: { absolute: TITULO_ENLACES },
+  description: DESCRIPCION_ENLACES,
   alternates: { canonical: '/enlaces' },
   openGraph: {
     title: 'AK Producciones en Salto | Enlaces, Presupuesto y Contacto',

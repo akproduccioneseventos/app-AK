@@ -1,6 +1,8 @@
 import { createHash } from 'crypto';
 import { AsyncMutex } from '@/lib/mutex';
 import { mutateDataItem, readData, writeData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
+import type { ArmadoRapidoConfig } from '@/types/armado-rapido';
 import { buildWhatsAppLink, normalizeUruguayPhone } from '@/lib/commercial/contact';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import type { AsistenteSettings } from '@/lib/asistente/avisar-al-duenio';
@@ -356,18 +358,23 @@ export async function verificarLeadPidePersona(canal: CanalProspecto, remitenteI
   }
 }
 
-async function armarContextoRealParaPregunta(): Promise<{ texto: string; fallback: string }> {
+async function armarContextoRealParaPregunta(): Promise<{
+  texto: string;
+  fallback: string;
+  mostrarPrecios: boolean;
+}> {
   try {
     const [config, servicios, salones] = await Promise.all([
-      getArmadoRapidoConfig().catch(() => ({ paquetes: [], menus: [], clubUruguayConfig: null as any })),
+      getArmadoRapidoConfig().catch(() => null),
       getServiciosEmpresaPublicos().catch(() => []),
       getSalonesPublicos().catch(() => []),
     ]);
 
-    const paquetes = (config.paquetes || []).map((p) => `- Paquete ${p.nombre}${p.descripcion ? `: ${p.descripcion}` : ''}`).join('\n');
-    const menus = (config.menus || []).map((m) => `- Menú ${m.nombre}${m.descripcion ? `: ${m.descripcion}` : ''}`).join('\n');
-    const clubInfo = config.clubUruguayConfig?.activo
-      ? `- Club Uruguay: ${config.clubUruguayConfig.prestaciones?.join(', ') || 'Salón céntrico en Salto'}${config.clubUruguayConfig.precio ? ` (precio de lista salón: $${Number(config.clubUruguayConfig.precio).toLocaleString('es-UY')} UYU)` : ''}`
+    const mostrarPrecios = Boolean(config) && (config as ArmadoRapidoConfig).mostrarPrecios !== false;
+    const paquetes = (config?.paquetes || []).map((p) => `- Paquete ${p.nombre}${p.descripcion ? `: ${p.descripcion}` : ''}`).join('\n');
+    const menus = (config?.menus || []).map((m) => `- Menú ${m.nombre}${m.descripcion ? `: ${m.descripcion}` : ''}`).join('\n');
+    const clubInfo = config?.clubUruguayConfig?.activo
+      ? `- Club Uruguay: ${config.clubUruguayConfig.prestaciones?.join(', ') || 'Salón céntrico en Salto'}${mostrarPrecios && config.clubUruguayConfig.precio ? ` (precio de lista salón: $${Number(config.clubUruguayConfig.precio).toLocaleString('es-UY')} UYU)` : ''}`
       : '';
     const salonesTxt = (Array.isArray(salones) ? salones : [])
       .slice(0, 10)
@@ -378,11 +385,15 @@ async function armarContextoRealParaPregunta(): Promise<{ texto: string; fallbac
       .slice(0, 20)
       .map((s) => {
         const precio = Number(s.precioVenta || s.precioBase || s.precioPorPersona || 0);
-        const precioInfo = precio > 0 ? ` — Precio de lista: $${precio.toLocaleString('es-UY')} UYU${s.calculationMethod === 'porPersona' ? ' por persona' : ''}` : '';
+        const precioInfo =
+          mostrarPrecios && precio > 0
+            ? ` — Precio de lista: $${precio.toLocaleString('es-UY')} UYU${s.calculationMethod === 'porPersona' ? ' por persona' : ''}`
+            : '';
         return `- ${s.nombre} (${s.categoria})${precioInfo}`;
       })
       .join('\n');
-    const faqTxt = PREGUNTAS_FRECUENTES_DEL_CONTRATO.map((f) => `P: ${f.pregunta}\nR: ${f.respuesta}`).join('\n\n');
+    const faqRaw = PREGUNTAS_FRECUENTES_DEL_CONTRATO.map((f) => `P: ${f.pregunta}\nR: ${f.respuesta}`).join('\n\n');
+    const faqTxt = mostrarPrecios ? faqRaw : faqRaw.replace(/\$\s*[\d.,]+/g, 'el valor del presupuesto');
 
     const contexto = [
       paquetes ? `PAQUETES:\n${paquetes}` : '',
@@ -399,11 +410,15 @@ async function armarContextoRealParaPregunta(): Promise<{ texto: string; fallbac
     const nombresSalones = (Array.isArray(salones) ? salones : []).slice(0, 4).map((s) => s.nombre).join(', ');
     const fallback = `En AK Producciones organizamos fiestas integrales en Salto${nombresServicios ? ` (incluyendo ${nombresServicios})` : ''}${nombresSalones ? ` y trabajamos con salones como ${nombresSalones}` : ''}. Contame fecha, tipo de fiesta e invitados para pasarte el simulador con el presupuesto al instante.`;
 
-    return { texto: contexto, fallback };
+    return { texto: contexto, fallback, mostrarPrecios };
   } catch {
+    const faqFallback = PREGUNTAS_FRECUENTES_DEL_CONTRATO.map((f) => `P: ${f.pregunta}\nR: ${f.respuesta}`)
+      .join('\n\n')
+      .replace(/\$\s*[\d.,]+/g, 'el valor del presupuesto');
     return {
-      texto: PREGUNTAS_FRECUENTES_DEL_CONTRATO.map((f) => `P: ${f.pregunta}\nR: ${f.respuesta}`).join('\n\n'),
+      texto: faqFallback,
       fallback: 'En AK Producciones organizamos bodas, 15 años, cumpleaños y eventos en Salto con servicios integrales. Contame qué fecha y cuántos invitados pensás para armarte el presupuesto en el simulador.',
+      mostrarPrecios: false,
     };
   }
 }
@@ -413,8 +428,12 @@ async function responderPreguntaConCatalogo(params: {
   historial: Array<{ role: 'user' | 'assistant'; text: string }>;
   datos: DatosPresupuestoProspecto;
 }): Promise<{ respuesta: string; noSabe?: boolean }> {
-  const { texto: contexto, fallback } = await armarContextoRealParaPregunta();
+  const { texto: contexto, fallback, mostrarPrecios } = await armarContextoRealParaPregunta();
   const enlaceSimulador = enlaceAlSimuladorDelProspecto(params.datos);
+
+  const reglaPrecios = mostrarPrecios
+    ? `2. NUNCA inventes rangos de precios (como "entre $X y $Y"), NUNCA hagas descuentos ni prometas precios especiales. Si preguntan por presupuesto total, dales el enlace al simulador (${enlaceSimulador}) o citá únicamente un precio de lista exacto del catálogo si preguntaron por ese ítem puntual.`
+    : `2. NUNCA des precios individuales ni totales ni menciones importes en pesos, NUNCA inventes rangos de precios, NUNCA hagas descuentos ni prometas precios especiales. Si preguntan por precios o presupuesto, deciles que los precios se ven en el presupuesto (${enlaceSimulador}) y en la reunión con el equipo.`;
 
   const systemPrompt = `Sos el asistente virtual de AK Producciones (Salto, Uruguay). Hablás en español rioplatense ("vos", amable, directo y corto).
 
@@ -430,7 +449,7 @@ DATOS QUE YA CONTÓ EL PROSPECTO:
 
 REGLAS INQUEBRANTABLES:
 1. Respondé SOLO usando los datos reales de arriba. Si no está en el catálogo o requiere evaluación humana, respondé exactamente "[PASAR_A_PERSONA]".
-2. NUNCA inventes rangos de precios (como "entre $X y $Y"), NUNCA hagas descuentos ni prometas precios especiales. Si preguntan por presupuesto total, dales el enlace al simulador (${enlaceSimulador}) o citá únicamente un precio de lista exacto del catálogo si preguntaron por ese ítem puntual.
+${reglaPrecios}
 3. NUNCA reserves fechas, tomes señas, aceptes presupuestos, cobres ni cambies precios.
 4. NUNCA prometas plazos ni uses la palabra "garantía", "garantizar", "24/7" ni "congelar".
 5. No inventes fechas libres (la disponibilidad la verifica el sistema por separado).`;
@@ -455,7 +474,12 @@ REGLAS INQUEBRANTABLES:
   if (raw.includes('[PASAR_A_PERSONA]')) {
     return { respuesta: '', noSabe: true };
   }
-  return { respuesta: sanitizarRespuestaProspecto(raw) };
+  const sanitizada = sanitizarRespuestaProspecto(raw);
+  return {
+    respuesta: mostrarPrecios
+      ? sanitizada
+      : sanitizada.replace(/\$\s*[\d.,]+/g, 'el presupuesto'),
+  };
 }
 
 export async function devolverCharlaAlAsistentePorClave(
@@ -499,11 +523,23 @@ export async function verificarEsContactoPersonalONotaBaja(
       settingsPrevia !== undefined
         ? Promise.resolve(settingsPrevia)
         : import('@/lib/asistente/avisar-al-duenio').then((m) => m.getAsistenteSettings()).catch(() => null),
-      readData<{ numerosPersonales?: string[] }>('whatsapp-config.json', {}).catch(() => null),
-      readData<CrmLead[]>('crm-leads.json', []).catch(() => []),
-      readData<Array<{ phone?: string; telefono?: string }>>('empleados.json', []).catch(() => []),
-      readData<Array<string | { telefono?: string; phone?: string }>>('whatsapp-numeros-personales.json', []).catch(() => []),
+      readData<{ numerosPersonales?: string[] }>('whatsapp-config.json', {}),
+      readData<CrmLead[]>('crm-leads.json', []),
+      readData<Array<{ phone?: string; telefono?: string }>>('empleados.json', []),
+      readData<Array<string | { telefono?: string; phone?: string }>>('whatsapp-numeros-personales.json', []),
     ]);
+
+    if (
+      esLecturaFallida(waConfig) ||
+      esLecturaFallida(leads) ||
+      esLecturaFallida(empleados) ||
+      esLecturaFallida(numerosPersonales)
+    ) {
+      return {
+        bloquear: true,
+        motivo: 'No se pudieron leer las listas de contactos personales o equipo; se bloquea respuesta automática.',
+      };
+    }
 
     const matchPhone = (val?: string | null) => Boolean(val) && mismosTelefonos(val, phone);
 

@@ -7,23 +7,10 @@ import {
 import { getBlogPosts } from '@/app/actions/blog';
 import { blogPosts as staticBlogPosts } from '@/data/blog-posts';
 import { hoyEnUruguay } from '@/lib/utils';
+import { esNotaPublicableEnSitemap, notaPrincipalDelTema } from '@/lib/blog/nota-principal';
+import type { BlogPost } from '@/types/blog';
 
 export const dynamic = 'force-dynamic';
-
-function esNotaPublicableEnSitemap(
-  nota: { status?: string; publishedAt?: string },
-  hoy: string,
-): boolean {
-  const estado = String(nota.status || 'published').trim().toLowerCase();
-  if (estado === 'draft' || estado === 'borrador' || estado === 'archived' || estado === 'archivado') {
-    return false;
-  }
-  const fecha = String(nota.publishedAt || '').slice(0, 10);
-  if (estado === 'scheduled' && (!fecha || fecha > hoy)) {
-    return false;
-  }
-  return !fecha || fecha <= hoy;
-}
 
 /**
  * El listado de páginas que se le entrega a Google con fechas reales y estables.
@@ -31,40 +18,44 @@ function esNotaPublicableEnSitemap(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const hoy = hoyEnUruguay();
 
-  // Mapa de fechas reales por página según Orden 379 B3
+  // Mapa de fechas reales por página según Orden 379 B3 y Orden 383
   const FECHA_POR_PAGINA: Record<string, string> = {
-    '/': '2026-11-30T00:00:00.000Z',
-    '/bodas': '2026-11-30T00:00:00.000Z',
-    '/catalogo': '2026-11-30T00:00:00.000Z',
-    '/enlaces': '2026-11-30T00:00:00.000Z',
-    '/fotocabina-salto': '2026-11-30T00:00:00.000Z',
-    '/plataforma-360-salto': '2026-11-30T00:00:00.000Z',
-    '/dj-e-iluminacion-salto': '2026-11-30T00:00:00.000Z',
-    '/barra-de-tragos-salto': '2026-11-30T00:00:00.000Z',
-    '/catering-salto': '2026-11-30T00:00:00.000Z',
-    '/decoracion-salto': '2026-11-30T00:00:00.000Z',
-    '/salon-de-fiestas-salto': '2026-11-30T00:00:00.000Z',
+    '/': '2026-12-02T00:00:00.000Z',
+    '/bodas': '2026-12-02T00:00:00.000Z',
+    '/catalogo': '2026-12-02T00:00:00.000Z',
+    '/enlaces': '2026-12-02T00:00:00.000Z',
+    '/fotocabina-salto': '2026-12-02T00:00:00.000Z',
+    '/plataforma-360-salto': '2026-12-02T00:00:00.000Z',
+    '/dj-e-iluminacion-salto': '2026-12-02T00:00:00.000Z',
+    '/barra-de-tragos-salto': '2026-12-02T00:00:00.000Z',
+    '/catering-salto': '2026-12-02T00:00:00.000Z',
+    '/decoracion-salto': '2026-12-02T00:00:00.000Z',
+    '/salon-de-fiestas-salto': '2026-12-02T00:00:00.000Z',
 
-    '/quinceaneras': '2026-11-27T00:00:00.000Z',
-    '/cumpleanos': '2026-11-27T00:00:00.000Z',
-    '/club-uruguay': '2026-11-27T00:00:00.000Z',
-    '/fiestas': '2026-11-27T00:00:00.000Z',
+    '/quinceaneras': '2026-12-02T00:00:00.000Z',
+    '/cumpleanos': '2026-12-02T00:00:00.000Z',
+    '/club-uruguay': '2026-12-02T00:00:00.000Z',
+    '/fiestas': '2026-12-02T00:00:00.000Z',
 
-    '/fiestas-empresariales': '2026-11-25T00:00:00.000Z',
-    '/fiestas-infantiles': '2026-11-25T00:00:00.000Z',
+    '/fiestas-empresariales': '2026-12-02T00:00:00.000Z',
+    '/fiestas-infantiles': '2026-12-02T00:00:00.000Z',
 
-    '/privacidad': '2026-10-15T00:00:00.000Z',
-    '/experiencia-ak': '2026-10-15T00:00:00.000Z',
-    '/simulador-de-presupuesto': '2026-10-15T00:00:00.000Z',
+    '/privacidad': '2026-12-02T00:00:00.000Z',
+    '/experiencia-ak': '2026-12-02T00:00:00.000Z',
+    '/simulador-de-presupuesto': '2026-12-02T00:00:00.000Z',
   };
 
   const FECHA_SITIO_ESTABLE = new Date('2026-08-26T00:00:00.000Z');
 
-  // Mapa de fechas reales para notas del blog
+  // Mapa de fechas reales para notas del blog y unificación de notas publicables
   const fechasBlog = new Map<string, Date>();
+  const notasPorSlug = new Map<string, BlogPost>();
+
   for (const post of staticBlogPosts) {
-    const fechaRaw = (post as any).updatedAt || post.publishedAt || (post as any).createdAt;
-    if (post.slug && fechaRaw && esNotaPublicableEnSitemap(post, hoy)) {
+    if (!post?.slug || !esNotaPublicableEnSitemap(post, hoy)) continue;
+    notasPorSlug.set(post.slug, post);
+    const fechaRaw = (post as { updatedAt?: string }).updatedAt || post.publishedAt || (post as { createdAt?: string }).createdAt;
+    if (fechaRaw) {
       const fecha = new Date(fechaRaw);
       if (!Number.isNaN(fecha.getTime())) {
         fechasBlog.set(post.slug, fecha);
@@ -74,15 +65,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const notasDeLaBase = await getBlogPosts().catch(() => []);
   const slugsNoPublicables = new Set<string>();
-  const notasPublicadas = [];
   for (const nota of notasDeLaBase) {
     if (!nota?.slug) continue;
     if (!esNotaPublicableEnSitemap(nota, hoy)) {
       slugsNoPublicables.add(nota.slug);
+      notasPorSlug.delete(nota.slug);
       continue;
     }
-    notasPublicadas.push(nota);
-    const fechaRaw = (nota as any).updatedAt || nota.publishedAt || (nota as any).createdAt;
+    notasPorSlug.set(nota.slug, nota);
+    const fechaRaw = (nota as { updatedAt?: string }).updatedAt || nota.publishedAt || (nota as { createdAt?: string }).createdAt;
     if (fechaRaw) {
       const fecha = new Date(fechaRaw);
       if (!Number.isNaN(fecha.getTime())) {
@@ -94,42 +85,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paginasBase = PAGINAS_PARA_GOOGLE.filter((ruta) => {
     if (!ruta.startsWith('/blog/')) return true;
     const slug = ruta.replace('/blog/', '');
-    return !slugsNoPublicables.has(slug);
-  });
+    return !slugsNoPublicables.has(slug) && notasPorSlug.has(slug);
+  }).filter((ruta) => !ruta.startsWith('/blog/'));
 
-  const rutasDeNotas = notasPublicadas.map((nota) => `/blog/${nota.slug}`);
-  let rutas = Array.from(new Set<string>([...paginasBase, ...rutasDeNotas]));
-
-  // Deduplicación de slugs casi idénticos de tendencias (Orden 379 B3 b)
-  // Dejando una sola URL canónica (la más reciente o la limpia si hay variantes)
-  const tendenciasMap = new Map<string, string>(); // base -> slug completo
-  const rutasFiltradas: string[] = [];
-
-  for (const ruta of rutas) {
-    if (ruta.includes('tendencias-mundiales')) {
-      // Normalizar quitando sufijos de fecha o variantes para agrupar
-      // e.g. tendencias-mundiales-bodas-quince-adaptadas-...
-      const partes = ruta.split('-');
-      // Tomar una clave base representativa
-      const baseKey = partes.slice(0, 4).join('-');
-      if (!tendenciasMap.has(baseKey)) {
-        tendenciasMap.set(baseKey, ruta);
-        rutasFiltradas.push(ruta);
-      } else {
-        // Conservar la más reciente o con fecha más alta si aplica
-        const existente = tendenciasMap.get(baseKey)!;
-        if (ruta.length > existente.length) {
-          // reemplazar con la más específica o reciente
-          const index = rutasFiltradas.indexOf(existente);
-          if (index !== -1) rutasFiltradas[index] = ruta;
-          tendenciasMap.set(baseKey, ruta);
-        }
-      }
-    } else {
-      rutasFiltradas.push(ruta);
+  const notasPublicables = Array.from(notasPorSlug.values());
+  const rutasDeNotasPrincipales = new Set<string>();
+  for (const nota of notasPublicables) {
+    const principal = notaPrincipalDelTema(notasPublicables, nota.slug, hoy);
+    if (principal) {
+      rutasDeNotasPrincipales.add(`/blog/${principal.slug}`);
     }
   }
-  rutas = rutasFiltradas;
+
+  const rutas = Array.from(new Set<string>([...paginasBase, ...rutasDeNotasPrincipales]));
 
   let fechaMasRecienteBlog: Date | null = null;
   for (const ruta of rutas) {

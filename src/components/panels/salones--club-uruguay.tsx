@@ -81,22 +81,36 @@ import type { Salon, SalonPago, SalonMetodoPago } from '@/types/salon';
 import { SALON_METODOS_PAGO } from '@/types/salon';
 import { getFiestas } from '@/app/actions/fiesta-actual';
 import { getSalones, addSalonPago, deleteSalonPago, saveSalon } from '@/app/actions/salones';
-import { hoyEnUruguay } from '@/lib/utils';
+import { hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 import { isClubUruguay } from '@/lib/club-uruguay';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
+function diaEventoUruguay(fecha?: string): string | null {
+  if (!fecha) return null;
+  const trimmed = fecha.trim();
+  const dateOnly = trimmed.match(/^(\d{4}-\d{2}-\d{2})$/);
+  if (dateOnly) return dateOnly[1];
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return hoyEnUruguay(parseUruguayDate(trimmed));
+}
+
 function formatDate(dateStr?: string): string {
   if (!dateStr) return '—';
-  try {
-    const d = new Date(dateStr);
-    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).toLocaleDateString(
-      'es-UY',
-      { day: '2-digit', month: '2-digit', year: 'numeric' }
-    );
-  } catch {
-    return dateStr;
+  const trimmed = dateStr.trim();
+  const dateOnly = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnly) {
+    return `${dateOnly[3]}/${dateOnly[2]}/${dateOnly[1]}`;
   }
+  const d = new Date(trimmed);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString('es-UY', {
+    timeZone: 'America/Montevideo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
 }
 
 const formatCurrency = (n?: number) =>
@@ -150,9 +164,11 @@ function buildWhatsAppText(
   pagos: SalonPago[],
   salonNombre: string
 ): string {
-  const proximas = fiestas.filter(
-    (f) => f.configuracion.fechaEvento && new Date(f.configuracion.fechaEvento) >= new Date()
-  );
+  const hoy = hoyEnUruguay();
+  const proximas = fiestas.filter((f) => {
+    const dia = diaEventoUruguay(f.configuracion.fechaEvento);
+    return Boolean(dia && dia >= hoy);
+  });
   const totalPagos = pagos.reduce((s, p) => s + p.monto, 0);
 
   const lines: string[] = [
@@ -198,7 +214,7 @@ function NewPagoDialog({ open, onOpenChange, onSave, fiestas }: NewPagoDialogPro
     comprobanteFile: File | null;
     comprobantePreview: string | null;
   }>({
-    fecha: new Date().toISOString().split('T')[0],
+    fecha: hoyEnUruguay(),
     monto: '',
     metodoPago: 'Transferencia',
     referencia: '',
@@ -479,17 +495,21 @@ export default function ClubUruguayPage() {
   }, [fetchData]);
 
   const proximas = useMemo(() => {
-    const today = new Date();
+    const hoy = hoyEnUruguay();
     return fiestas
-      .filter((f) => f.configuracion.fechaEvento && new Date(f.configuracion.fechaEvento) >= today)
-      .sort((a, b) => new Date(a.configuracion.fechaEvento!).getTime() - new Date(b.configuracion.fechaEvento!).getTime());
+      .filter((f) => {
+        const dia = diaEventoUruguay(f.configuracion.fechaEvento);
+        return Boolean(dia && dia >= hoy);
+      })
+      .sort((a, b) => parseUruguayDate(a.configuracion.fechaEvento!).getTime() - parseUruguayDate(b.configuracion.fechaEvento!).getTime());
   }, [fiestas]);
 
   const realizadas = useMemo(() => {
-    const today = new Date();
+    const hoy = hoyEnUruguay();
     return fiestas.filter((f) => {
-      if (!f.configuracion.fechaEvento) return true;
-      return new Date(f.configuracion.fechaEvento) < today;
+      const dia = diaEventoUruguay(f.configuracion.fechaEvento);
+      if (!dia) return true;
+      return dia < hoy;
     });
   }, [fiestas]);
 
@@ -931,10 +951,10 @@ export default function ClubUruguayPage() {
                   {fiestas
                     .sort((a, b) => {
                       const dateA = a.configuracion.fechaEvento
-                        ? new Date(a.configuracion.fechaEvento).getTime()
+                        ? parseUruguayDate(a.configuracion.fechaEvento).getTime()
                         : 0;
                       const dateB = b.configuracion.fechaEvento
-                        ? new Date(b.configuracion.fechaEvento).getTime()
+                        ? parseUruguayDate(b.configuracion.fechaEvento).getTime()
                         : 0;
                       return dateB - dateA;
                     })

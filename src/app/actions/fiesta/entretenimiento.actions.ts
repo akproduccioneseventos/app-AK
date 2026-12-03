@@ -203,11 +203,20 @@ export async function getPermisoDelAfiche(fiestaId: string) {
   }
 }
 
+function quitarCamposIndefinidos(obj: Record<string, any> | undefined | null): Record<string, any> {
+  if (!obj || typeof obj !== 'object') return {};
+  const clean: Record<string, any> = {};
+  for (const [key, value] of Object.entries(obj)) {
+    if (value !== undefined) clean[key] = value;
+  }
+  return clean;
+}
+
 export async function saveEntretenimientoFiesta(fiestaId: string, entretenimiento: any) {
   try {
     await requireEventPermission(fiestaId, [PERMISOS.NOCHE, PERMISOS.ORGANIZACION]);
 
-    const nextEntertainment = normalizeEntertainmentData(entretenimiento);
+    const nextEntertainment = normalizeEntertainmentData(quitarCamposIndefinidos(entretenimiento));
     let savedEntertainment: any = nextEntertainment;
     const result = await actualizarFiesta(fiestaId, (actual) => {
       const actualEntertainment = getStoredEntertainment(actual) || {};
@@ -225,12 +234,13 @@ export async function saveEntretenimientoFiesta(fiestaId: string, entretenimient
           mergedModules[modId] = modActual;
           continue;
         }
+        const camposRecibidos = quitarCamposIndefinidos(modNext);
         const mediaActual = Array.isArray(modActual?.media)
           ? modActual.media
           : (Array.isArray(modNext?.media) ? modNext.media : []);
         mergedModules[modId] = {
           ...(modActual || {}),
-          ...modNext,
+          ...camposRecibidos,
           media: mediaActual,
         };
       }

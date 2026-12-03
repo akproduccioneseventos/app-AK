@@ -21,17 +21,43 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   }
 }
 export async function saveBlogPost(
-  post: BlogPost
+  post: BlogPost,
+  slugAnterior?: string,
 ): Promise<{ success: boolean; error?: string }> {
   await requirePermisoAlguno(PERMISOS.ADMINISTRACION, PERMISOS.CRM);
   try {
-    const postNormalizado: BlogPost = {
-      ...post,
-      publishedAt: post.publishedAt || hoyEnUruguay(),
-    };
+    const slugAnteriorLimpio = slugAnterior?.trim();
     await mutateGenericJsonArray<BlogPost>(BLOG_FILE, (posts) => {
       const lista = [...(Array.isArray(posts) ? posts : [])];
-      const idx = lista.findIndex((p) => p.slug === postNormalizado.slug);
+      const idxPorNuevo = lista.findIndex((p) => p.slug === post.slug);
+      const idxPorAnterior =
+        slugAnteriorLimpio && slugAnteriorLimpio !== post.slug
+          ? lista.findIndex((p) => p.slug === slugAnteriorLimpio)
+          : -1;
+      const idx = idxPorAnterior >= 0 ? idxPorAnterior : idxPorNuevo;
+      const anterior = idx >= 0 ? lista[idx] : undefined;
+
+      const acumulados = new Set<string>([
+        ...(anterior?.slugsAnteriores || []),
+        ...(post.slugsAnteriores || []),
+      ]);
+      if (slugAnteriorLimpio && slugAnteriorLimpio !== post.slug) {
+        acumulados.add(slugAnteriorLimpio);
+      }
+      if (anterior?.slug && anterior.slug !== post.slug) {
+        acumulados.add(anterior.slug);
+      }
+      acumulados.delete(post.slug);
+
+      const postNormalizado: BlogPost = {
+        ...post,
+        publishedAt: post.publishedAt || anterior?.publishedAt || hoyEnUruguay(),
+        ...(acumulados.size > 0 ? { slugsAnteriores: Array.from(acumulados) } : {}),
+      };
+      if (acumulados.size === 0) {
+        delete postNormalizado.slugsAnteriores;
+      }
+
       if (idx >= 0) {
         lista[idx] = postNormalizado;
       } else {

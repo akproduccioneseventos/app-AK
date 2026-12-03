@@ -40,6 +40,155 @@ const AJUSTES_RESPUESTAS_FILE = 'marketing-respuestas-comentarios.json';
 
 export const PALABRAS_CLAVE_POR_DEFECTO = ['FECHA', 'PRECIO', 'INFO', 'PRESUPUESTO'] as const;
 const SIETE_DIAS_MS = 7 * 24 * 60 * 60 * 1000;
+const RESERVA_ENVIO_MS = 10 * 60 * 1000;
+
+type SocialCommentConReserva = SocialComment & {
+  privadoReservadoAt?: string;
+  respuestaReservadaAt?: string;
+};
+
+function reservaVigente(fechaIso: string | undefined, ahoraMs: number): boolean {
+  if (!fechaIso) return false;
+  const ms = new Date(fechaIso).getTime();
+  return !Number.isNaN(ms) && ahoraMs - ms < RESERVA_ENVIO_MS;
+}
+
+async function reservarPrivadoMeta(
+  comentario: SocialComment,
+  ahora: Date,
+): Promise<boolean> {
+  const ahoraMs = ahora.getTime();
+  const ahoraIso = ahora.toISOString();
+  let reservado = false;
+  const guardado = await mutarComentarios((lista) => {
+    reservado = false;
+    const actual = lista.find((c) => c.id === comentario.id) as SocialCommentConReserva | undefined;
+    if (actual) {
+      if (actual.isDeleted || actual.isAutoHidden) return null;
+      if (actual.privadoEnviadoAt || reservaVigente(actual.privadoReservadoAt, ahoraMs)) {
+        return null;
+      }
+      reservado = true;
+      return lista.map((c) =>
+        c.id === comentario.id
+          ? ({ ...c, privadoReservadoAt: ahoraIso } as SocialComment)
+          : c,
+      );
+    }
+    reservado = true;
+    return [
+      ...lista,
+      { ...(comentario as SocialCommentConReserva), privadoReservadoAt: ahoraIso } as SocialComment,
+    ];
+  });
+  return Boolean(guardado && reservado);
+}
+
+async function confirmarPrivadoMeta(
+  commentId: string,
+  palabraClave: string,
+  enviadoAt: string,
+): Promise<void> {
+  await mutarComentarios((lista) => {
+    const actual = lista.find((c) => c.id === commentId);
+    if (!actual) return null;
+    return lista.map((c) => {
+      if (c.id !== commentId) return c;
+      const actualizado: SocialCommentConReserva = {
+        ...c,
+        privadoEnviadoAt: enviadoAt,
+        palabraClave,
+      };
+      delete actualizado.privadoReservadoAt;
+      return actualizado;
+    });
+  });
+}
+
+async function liberarReservaPrivadoMeta(commentId: string): Promise<void> {
+  await mutarComentarios((lista) => {
+    const actual = lista.find((c) => c.id === commentId) as SocialCommentConReserva | undefined;
+    if (!actual?.privadoReservadoAt) return null;
+    return lista.map((c) => {
+      if (c.id !== commentId) return c;
+      const actualizado: SocialCommentConReserva = { ...c };
+      delete actualizado.privadoReservadoAt;
+      return actualizado;
+    });
+  });
+}
+
+async function reservarRespuestaPublica(
+  comentario: SocialComment,
+  ahora: Date,
+): Promise<boolean> {
+  const ahoraMs = ahora.getTime();
+  const ahoraIso = ahora.toISOString();
+  let reservado = false;
+  const guardado = await mutarComentarios((lista) => {
+    reservado = false;
+    const actual = lista.find((c) => c.id === comentario.id) as SocialCommentConReserva | undefined;
+    if (actual) {
+      if (actual.isDeleted || actual.isAutoHidden) return null;
+      if (
+        actual.respuestaAutomatica ||
+        actual.respondidoAt ||
+        reservaVigente(actual.respuestaReservadaAt, ahoraMs)
+      ) {
+        return null;
+      }
+      reservado = true;
+      return lista.map((c) =>
+        c.id === comentario.id
+          ? ({ ...c, respuestaReservadaAt: ahoraIso } as SocialComment)
+          : c,
+      );
+    }
+    reservado = true;
+    return [
+      ...lista,
+      { ...(comentario as SocialCommentConReserva), respuestaReservadaAt: ahoraIso } as SocialComment,
+    ];
+  });
+  return Boolean(guardado && reservado);
+}
+
+async function confirmarRespuestaPublica(
+  commentId: string,
+  respuestaTexto: string,
+  enviadoAt: string,
+): Promise<void> {
+  await mutarComentarios((lista) => {
+    const actual = lista.find((c) => c.id === commentId);
+    if (!actual) return null;
+    return lista.map((c) => {
+      if (c.id !== commentId) return c;
+      const actualizado: SocialCommentConReserva = {
+        ...c,
+        respuestaAutomatica: {
+          texto: respuestaTexto,
+          at: enviadoAt,
+        },
+        respondidoAt: enviadoAt,
+      };
+      delete actualizado.respuestaReservadaAt;
+      return actualizado;
+    });
+  });
+}
+
+async function liberarReservaRespuestaPublica(commentId: string): Promise<void> {
+  await mutarComentarios((lista) => {
+    const actual = lista.find((c) => c.id === commentId) as SocialCommentConReserva | undefined;
+    if (!actual?.respuestaReservadaAt) return null;
+    return lista.map((c) => {
+      if (c.id !== commentId) return c;
+      const actualizado: SocialCommentConReserva = { ...c };
+      delete actualizado.respuestaReservadaAt;
+      return actualizado;
+    });
+  });
+}
 
 export interface AjustesRespuestasComentarios {
   activo?: boolean;
@@ -426,6 +575,11 @@ export async function responderComentarioSiAplica(
   if (!respuestaTexto) return false;
   respuestaTexto = sanitizarTextoRespuesta(respuestaTexto);
 
+  const ahora = new Date();
+  const nowIso = ahora.toISOString();
+  const reservadoPublico = await reservarRespuestaPublica(comentario, ahora);
+  if (!reservadoPublico) return false;
+
   let publicadoOk = false;
   if (comentario.network === 'Facebook' || comentario.network === 'Instagram') {
     publicadoOk = await postReplyToMetaComment(
@@ -450,7 +604,7 @@ export async function responderComentarioSiAplica(
   }
 
   if (publicadoOk) {
-    const nowIso = new Date().toISOString();
+    await confirmarRespuestaPublica(comentario.id, respuestaTexto, nowIso);
     comentario.respuestaAutomatica = {
       texto: respuestaTexto,
       at: nowIso,
@@ -459,6 +613,7 @@ export async function responderComentarioSiAplica(
     return true;
   }
 
+  await liberarReservaRespuestaPublica(comentario.id);
   return false;
 }
 
@@ -1171,15 +1326,21 @@ export async function procesarComentarioRedes(
         textoRespuesta = sanitizarTextoRespuesta(textoRespuesta);
 
         if (creds.accessToken && creds.accountLocationId) {
-          const pub = await replyToGoogleBusinessReview({
-            accessToken: creds.accessToken,
-            accountLocationId: creds.accountLocationId,
-            reviewId: inc.networkCommentId,
-            comment: textoRespuesta,
-          });
-          if (pub.success) {
-            inc.respuestaAutomatica = { texto: textoRespuesta, at: nowIso };
-            inc.respondidoAt = nowIso;
+          const reservadoGoogle = await reservarRespuestaPublica(inc, ahora);
+          if (reservadoGoogle) {
+            const pub = await replyToGoogleBusinessReview({
+              accessToken: creds.accessToken,
+              accountLocationId: creds.accountLocationId,
+              reviewId: inc.networkCommentId,
+              comment: textoRespuesta,
+            });
+            if (pub.success) {
+              await confirmarRespuestaPublica(inc.id, textoRespuesta, nowIso);
+              inc.respuestaAutomatica = { texto: textoRespuesta, at: nowIso };
+              inc.respondidoAt = nowIso;
+            } else {
+              await liberarReservaRespuestaPublica(inc.id);
+            }
           }
         }
       }
@@ -1253,31 +1414,43 @@ export async function procesarComentarioRedes(
     const dentroDeSieteDias = Number.isNaN(creadoMs) || (ahoraMs - creadoMs <= SIETE_DIAS_MS);
 
     if (!inc.privadoEnviadoAt && dentroDeSieteDias && tokenMeta && pageIdMeta) {
-      const textoPrivado = armarMensajePrivadoPalabraClave(inc);
-      const privadoOk = await sendPrivateReplyToMetaComment({
-        pageId: pageIdMeta,
-        commentId: inc.networkCommentId,
-        message: textoPrivado,
-        accessToken: tokenMeta,
-      });
+      const reservadoPrivado = await reservarPrivadoMeta(inc, ahora);
+      if (reservadoPrivado) {
+        const textoPrivado = armarMensajePrivadoPalabraClave(inc);
+        const privadoOk = await sendPrivateReplyToMetaComment({
+          pageId: pageIdMeta,
+          commentId: inc.networkCommentId,
+          message: textoPrivado,
+          accessToken: tokenMeta,
+        });
 
-      if (privadoOk) {
-        inc.privadoEnviadoAt = nowIso;
-        inc.palabraClave = palabraClave;
+        if (privadoOk) {
+          await confirmarPrivadoMeta(inc.id, palabraClave, nowIso);
+          inc.privadoEnviadoAt = nowIso;
+          inc.palabraClave = palabraClave;
 
-        // Respuesta pública corta sin precios ni fechas
-        if (!inc.respuestaAutomatica && ajustes.activo && ajustes.porRed?.[inc.network]?.comentarios !== false) {
-          const respuestaPublica = '¡Te escribimos por privado! 💬';
-          const pubOk = await postReplyToMetaComment(
-            inc.networkCommentId,
-            inc.network,
-            respuestaPublica,
-            tokenMeta,
-          );
-          if (pubOk) {
-            inc.respuestaAutomatica = { texto: respuestaPublica, at: nowIso };
-            inc.respondidoAt = nowIso;
+          // Respuesta pública corta sin precios ni fechas
+          if (!inc.respuestaAutomatica && ajustes.activo && ajustes.porRed?.[inc.network]?.comentarios !== false) {
+            const reservadoPublico = await reservarRespuestaPublica(inc, ahora);
+            if (reservadoPublico) {
+              const respuestaPublica = '¡Te escribimos por privado! 💬';
+              const pubOk = await postReplyToMetaComment(
+                inc.networkCommentId,
+                inc.network,
+                respuestaPublica,
+                tokenMeta,
+              );
+              if (pubOk) {
+                await confirmarRespuestaPublica(inc.id, respuestaPublica, nowIso);
+                inc.respuestaAutomatica = { texto: respuestaPublica, at: nowIso };
+                inc.respondidoAt = nowIso;
+              } else {
+                await liberarReservaRespuestaPublica(inc.id);
+              }
+            }
           }
+        } else {
+          await liberarReservaPrivadoMeta(inc.id);
         }
       }
     }

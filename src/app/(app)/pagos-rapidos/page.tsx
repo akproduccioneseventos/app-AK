@@ -16,7 +16,7 @@ import { Separator } from '@/components/ui/separator';
 import {
   ArrowLeft, Loader2, CreditCard, Banknote, Smartphone, FileCheck2,
   CheckCircle2, Clock, XCircle, MessageCircle, ChevronDown, ChevronUp,
-  Receipt, Search, AlertTriangle, ImageIcon, Send,
+  Receipt, Search, AlertTriangle, ImageIcon, Send, RefreshCw,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Presupuesto, PagoCliente, MetodoPago } from '@/types/presupuesto';
@@ -304,6 +304,7 @@ function PagosRapidosContent() {
     notificacion: ClientPaymentNotification;
   }>>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -330,45 +331,75 @@ function PagosRapidosContent() {
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
+    setLoadError(null);
     try {
-      const [allPresupuestos, socialConnections, companyInfo, pendientes, templateSettings, todasLasFiestas] = await Promise.all([
+      const [
+        presupuestosRes,
+        socialRes,
+        companyRes,
+        pendientesRes,
+        templateRes,
+        fiestasRes,
+      ] = await Promise.allSettled([
         getPresupuestos(),
         getSocialConnectionsPublicas(),
         getCompanyInfo(),
         getPresupuestosWithPendingPayments(),
         getInvoiceTemplateSettings(),
-        getAllFiestas().catch(() => []),
+        getAllFiestas(),
       ]);
 
-      const activeStates = ['Aceptado', 'Facturado'];
-      setPresupuestos(
-        allPresupuestos
-          // Un presupuesto archivado es un borrado blando: no va en la lista de
-          // cobros aunque su estado siga siendo Aceptado o Facturado.
-          .filter(p => activeStates.includes(p.estado) && !p.archived)
-          .sort((a, b) => a.clienteNombre.localeCompare(b.clienteNombre))
-      );
-      setPendingPresupuestos(pendientes);
-      const avisosPendientes = (todasLasFiestas || []).flatMap((fiesta) =>
-        (fiesta.clientPaymentNotifications || [])
-          .filter((n) => !n.estado || n.estado === 'pendiente')
-          .map((notificacion) => ({
-            fiestaId: fiesta.id,
-            fiestaNombre: fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento',
-            notificacion,
-          })),
-      );
-      setPendingAvisosCliente(avisosPendientes);
+      const falloPresupuestos = presupuestosRes.status === 'rejected' || !Array.isArray(presupuestosRes.value);
+      const falloPendientes = pendientesRes.status === 'rejected' || !Array.isArray(pendientesRes.value);
+      const falloFiestas = fiestasRes.status === 'rejected' || !Array.isArray(fiestasRes.value);
 
-      const wp = socialConnections.find(c => c.platform === 'WhatsApp' && c.isConnected);
-      if (wp?.phoneNumber) setWhatsappNumber(wp.phoneNumber);
-      setCompanyName(companyInfo?.companyName || 'AK Producciones');
-      setCompanyTaxId(companyInfo?.companyTaxId || '');
-      setCompanyAddress(companyInfo?.companyAddress || '');
-      setCompanyContact(companyInfo?.companyContact || '');
-      setLogoUrl(templateSettings.logoUrl || null);
-    } catch (e) {
-      toast({ title: 'Error', description: 'No se pudieron cargar los datos.', variant: 'destructive' });
+      if (falloPresupuestos || falloPendientes || falloFiestas) {
+        setLoadError('No se pudieron leer los cobros. Probá de nuevo.');
+        toast({ title: 'Error', description: 'No se pudieron leer los cobros. Probá de nuevo.', variant: 'destructive' });
+      }
+
+      if (!falloPresupuestos) {
+        const activeStates = ['Aceptado', 'Facturado'];
+        setPresupuestos(
+          presupuestosRes.value
+            // Un presupuesto archivado es un borrado blando: no va en la lista de
+            // cobros aunque su estado siga siendo Aceptado o Facturado.
+            .filter(p => activeStates.includes(p.estado) && !p.archived)
+            .sort((a, b) => a.clienteNombre.localeCompare(b.clienteNombre))
+        );
+      }
+      if (!falloPendientes) {
+        setPendingPresupuestos(pendientesRes.value);
+      }
+      if (!falloFiestas) {
+        const avisosPendientes = fiestasRes.value.flatMap((fiesta) =>
+          (fiesta.clientPaymentNotifications || [])
+            .filter((n) => !n.estado || n.estado === 'pendiente')
+            .map((notificacion) => ({
+              fiestaId: fiesta.id,
+              fiestaNombre: fiesta.configuracion?.nombreEvento || fiesta.configuracion?.nombreAgasajado || 'Evento',
+              notificacion,
+            })),
+        );
+        setPendingAvisosCliente(avisosPendientes);
+      }
+
+      if (socialRes.status === 'fulfilled' && Array.isArray(socialRes.value)) {
+        const wp = socialRes.value.find(c => c.platform === 'WhatsApp' && c.isConnected);
+        if (wp?.phoneNumber) setWhatsappNumber(wp.phoneNumber);
+      }
+      if (companyRes.status === 'fulfilled' && companyRes.value) {
+        setCompanyName(companyRes.value.companyName || 'AK Producciones');
+        setCompanyTaxId(companyRes.value.companyTaxId || '');
+        setCompanyAddress(companyRes.value.companyAddress || '');
+        setCompanyContact(companyRes.value.companyContact || '');
+      }
+      if (templateRes.status === 'fulfilled' && templateRes.value) {
+        setLogoUrl(templateRes.value.logoUrl || null);
+      }
+    } catch {
+      setLoadError('No se pudieron leer los cobros. Probá de nuevo.');
+      toast({ title: 'Error', description: 'No se pudieron leer los cobros. Probá de nuevo.', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
@@ -549,6 +580,19 @@ function PagosRapidosContent() {
         </div>
       </header>
 
+      {loadError && (
+        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-red-900">
+            <AlertTriangle className="w-5 h-5 shrink-0 text-red-600" />
+            <p className="text-sm font-bold">{loadError}</p>
+          </div>
+          <Button size="sm" variant="outline" onClick={fetchData} className="gap-2 border-red-300 text-red-800 hover:bg-red-100 rounded-xl">
+            <RefreshCw className="w-4 h-4" />
+            Reintentar
+          </Button>
+        </div>
+      )}
+
       {/* ── Tab: Registrar Pago ──────────────────────────────────── */}
       {activeTab === 'registrar' && (
         <div className="space-y-4">
@@ -565,11 +609,17 @@ function PagosRapidosContent() {
 
           {/* Client list */}
           {filteredPresupuestos.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              <CreditCard className="w-10 h-10 mx-auto mb-3 opacity-30" />
-              <p className="text-sm font-bold">No hay presupuestos activos</p>
-              <p className="text-xs mt-1">Los presupuestos con estado Aceptado o Facturado aparecerán aquí.</p>
-            </div>
+            loadError ? null : (
+              <div className="text-center py-12 text-muted-foreground">
+                <CreditCard className="w-10 h-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm font-bold">No hay cobros pendientes</p>
+                <p className="text-xs mt-1">
+                  {searchTerm
+                    ? 'No hay presupuestos activos que coincidan con tu búsqueda.'
+                    : 'Los presupuestos con estado Aceptado o Facturado aparecerán aquí.'}
+                </p>
+              </div>
+            )
           ) : (
             <div className="space-y-3">
               {filteredPresupuestos.map(p => {
@@ -777,11 +827,13 @@ function PagosRapidosContent() {
       {activeTab === 'pendientes' && (
         <div className="space-y-4">
           {pendingPaymentsCount === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              <CheckCircle2 className="w-10 h-10 mx-auto mb-3 text-emerald-300" />
-              <p className="text-sm font-bold">No hay pagos pendientes</p>
-              <p className="text-xs mt-1">Todos los pagos están confirmados.</p>
-            </div>
+            loadError ? null : (
+              <div className="text-center py-12 text-muted-foreground">
+                <CheckCircle2 className="w-10 h-10 mx-auto mb-3 text-emerald-300" />
+                <p className="text-sm font-bold">No hay cobros pendientes</p>
+                <p className="text-xs mt-1">Todos los pagos están confirmados.</p>
+              </div>
+            )
           ) : (
             <div className="space-y-3">
               {pendingPresupuestos.map(p => {

@@ -10,6 +10,9 @@ import { uploadToStorage } from '@/lib/firebase/storage';
 import { fotoDeLaNota } from '@/lib/blog/foto-de-la-nota';
 import { DATOS_DE_AK_PARA_EL_BLOG, textoQuePromete, corregirPromesasDelBlog } from '@/lib/blog/sin-promesas';
 import { marcarFallo } from '@/lib/automatico/tareas-automaticas';
+import { claveDeTema, esNotaPublicableEnSitemap } from '@/lib/blog/nota-principal';
+import { recortarDescripcionSeo } from '@/lib/seo/recortar';
+import { blogPosts as staticBlogPosts } from '@/data/blog-posts';
 import type { BlogPost } from '@/types/blog';
 import type { SocialPost } from '@/types/social-media';
 
@@ -62,10 +65,28 @@ function normalizeTopic(value: string) {
 function topicIsRepresented(topic: string, post: BlogPost) {
   const topicKey = normalizeTopic(topic);
   if (post.topicKey === topicKey) return true;
+  if (claveDeTema(topic) && claveDeTema(post.slug) === claveDeTema(topic)) return true;
 
   const topicTerms = topicKey.split('-').filter((term) => term.length >= 6);
   const postText = normalizeTopic(`${post.title} ${post.excerpt}`);
   return topicTerms.filter((term) => postText.includes(term)).length >= 2;
+}
+
+function buscarNotaDelMismoTema(
+  existingPosts: BlogPost[],
+  slug: string,
+  hoy: string,
+): BlogPost | undefined {
+  const clave = claveDeTema(slug);
+  if (!clave) return undefined;
+  const baseEstatica = Array.isArray(staticBlogPosts) ? staticBlogPosts : [];
+  const todas = [...baseEstatica, ...existingPosts];
+  return todas.find(
+    (nota) =>
+      Boolean(nota?.slug) &&
+      esNotaPublicableEnSitemap(nota, hoy) &&
+      claveDeTema(nota.slug) === clave,
+  );
 }
 
 function selectUnusedTopic(posts: BlogPost[], daySeed: number, extraOffset = 0) {
@@ -241,6 +262,22 @@ Regla: Usá sólo lo que dicen estas notas y estos datos. Si algo no está, no l
   }
 
   const slug = safeSlug(generated.slug || generated.title);
+  const fechaUy = options?.fecha ? hoyEnUruguay(options.fecha) : hoyEnUruguay();
+  const notaExistente = buscarNotaDelMismoTema(existingPosts, slug, fechaUy);
+  if (notaExistente) {
+    console.warn('[blog-ai-generator] ya existe una nota de ese tema:', {
+      slug,
+      existente: notaExistente.slug,
+    });
+    return {
+      skipped: true as const,
+      reason: 'ya existe una nota de ese tema',
+      existingSlug: notaExistente.slug,
+      blogPost: undefined,
+      socialPost: undefined,
+    };
+  }
+
   const image = await createBlogImage({
     slug,
     title: generated.title,
@@ -252,11 +289,11 @@ Regla: Usá sólo lo que dicen estas notas y estos datos. Si algo no está, no l
   const post: BlogPost = {
     slug,
     title: generated.title,
-    excerpt: generated.excerpt,
+    excerpt: recortarDescripcionSeo(generated.excerpt),
     category: generated.category,
     readTime: generated.readTime,
     // Fecha de Uruguay: con la de Greenwich, una nota de la noche salía con la fecha de mañana.
-    publishedAt: options?.fecha ? hoyEnUruguay(options.fecha) : hoyEnUruguay(),
+    publishedAt: fechaUy,
     accent: generated.accent,
     icon: generated.icon,
     takeaway: generated.takeaway,
@@ -356,6 +393,22 @@ ${DATOS_DE_AK_PARA_EL_BLOG}`;
   }
 
   const slug = safeSlug(generated.slug || generated.title);
+  const fechaUy = options?.fecha ? hoyEnUruguay(options.fecha) : hoyEnUruguay();
+  const notaExistente = buscarNotaDelMismoTema(existingPosts, slug, fechaUy);
+  if (notaExistente) {
+    console.warn('[blog-ai-generator] ya existe una nota de ese tema:', {
+      slug,
+      existente: notaExistente.slug,
+    });
+    return {
+      skipped: true as const,
+      reason: 'ya existe una nota de ese tema',
+      existingSlug: notaExistente.slug,
+      blogPost: undefined,
+      socialPost: undefined,
+    };
+  }
+
   const image = await createBlogImage({
     slug,
     title: generated.title,
@@ -364,14 +417,13 @@ ${DATOS_DE_AK_PARA_EL_BLOG}`;
     alt: generated.imageAlt,
   });
 
-  const fechaUy = options?.fecha ? hoyEnUruguay(options.fecha) : hoyEnUruguay();
   const mesUy = fechaUy.slice(0, 7);
   const topicKey = `${normalizeTopic(generated.title || 'tendencias')}-${mesUy}`;
 
   const rawPost: BlogPost = {
     slug,
     title: generated.title,
-    excerpt: generated.excerpt,
+    excerpt: recortarDescripcionSeo(generated.excerpt),
     category: generated.category,
     readTime: generated.readTime,
     publishedAt: fechaUy,

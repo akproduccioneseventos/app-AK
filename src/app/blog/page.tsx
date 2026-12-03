@@ -17,13 +17,19 @@ import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import { notasDelBlogParaMostrar } from '@/lib/blog/notas-para-mostrar';
 import { hoyEnUruguay } from '@/lib/utils';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 export const dynamic = 'force-dynamic';
 
+const TITULO_BLOG = recortarTituloSeo('Consejos para organizar fiestas');
+const DESCRIPCION_BLOG = recortarDescripcionSeo(
+  'Guías prácticas para organizar fiestas de 15, bodas, comida gourmet, discoteca y presupuestos en Salto, Uruguay.',
+);
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://akproducciones.uy'),
-  title: 'Consejos para organizar fiestas',
-  description: 'Guías prácticas para organizar fiestas de 15, bodas, comida gourmet, discoteca y presupuestos en Salto, Uruguay.',
+  title: TITULO_BLOG,
+  description: DESCRIPCION_BLOG,
   alternates: {
     canonical: '/blog',
   },

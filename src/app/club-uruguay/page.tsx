@@ -30,6 +30,7 @@ import { AK_WHATSAPP_NUMBER, AK_WHATSAPP_PARA_MOSTRAR } from '@/lib/public-conta
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
 import { ServiceJsonLd } from '@/components/seo/ServiceJsonLd';
 import { FAQJsonLd } from '@/components/seo/FAQJsonLd';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 import {
   ClubUruguayClosingActions,
   ClubUruguayHeroActions,
@@ -38,9 +39,10 @@ import {
 } from '@/components/club-uruguay/ClubUruguayInteractive';
 
 export const metadata: Metadata = {
-  title: 'Club Uruguay Salto · Salón de Fiestas',
-  description:
+  title: recortarTituloSeo('Club Uruguay Salto · Salón de Fiestas'),
+  description: recortarDescripcionSeo(
     'Conocé el salón Club Uruguay en Uruguay 754, Salto. Opciones informadas para 50 y 250 personas, montajes reales y organización integral con AK Producciones.',
+  ),
   alternates: {
     canonical: 'https://akproducciones.uy/club-uruguay',
   },

@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { readData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { decidir } from '@/lib/ai/decisiones';
 import { extractWhatsAppRefCode, normalizeUruguayPhone } from '@/lib/commercial/contact';
 import { leerFiestasCrudas } from '@/lib/fiesta/leer-fiestas';
@@ -79,11 +80,12 @@ function hasActiveAdConversation(
 
 async function estaHabilitadoLlevarAlCrm(): Promise<boolean> {
   const [config, settings] = await Promise.all([
-    readData<Partial<WhatsAppConfig>>(WHATSAPP_CONFIG_FILE, {}).catch(() => ({} as Partial<WhatsAppConfig>)),
-    readData<{ llevarWhatsAppProspectosAlCrm?: boolean }>(WHATSAPP_SETTINGS_FILE, {}).catch(
-      () => ({} as { llevarWhatsAppProspectosAlCrm?: boolean }),
-    ),
+    readData<Partial<WhatsAppConfig>>(WHATSAPP_CONFIG_FILE, {}),
+    readData<{ llevarWhatsAppProspectosAlCrm?: boolean }>(WHATSAPP_SETTINGS_FILE, {}),
   ]);
+  if (esLecturaFallida(config) || esLecturaFallida(settings)) {
+    return false;
+  }
   if (config?.llevarWhatsAppProspectosAlCrm !== undefined) {
     return Boolean(config.llevarWhatsAppProspectosAlCrm);
   }
@@ -92,9 +94,12 @@ async function estaHabilitadoLlevarAlCrm(): Promise<boolean> {
 
 async function estaEnNumerosPersonales(telefono: string): Promise<boolean> {
   const [config, extraNumbers] = await Promise.all([
-    readData<Partial<WhatsAppConfig>>(WHATSAPP_CONFIG_FILE, {}).catch(() => ({} as Partial<WhatsAppConfig>)),
-    readData<string[]>(PERSONAL_NUMBERS_FILE, []).catch(() => [] as string[]),
+    readData<Partial<WhatsAppConfig>>(WHATSAPP_CONFIG_FILE, {}),
+    readData<string[]>(PERSONAL_NUMBERS_FILE, []),
   ]);
+  if (esLecturaFallida(config) || esLecturaFallida(extraNumbers)) {
+    return true;
+  }
   const lista = [
     ...(Array.isArray(config?.numerosPersonales) ? config.numerosPersonales : []),
     ...(Array.isArray(extraNumbers) ? extraNumbers : []),
@@ -104,10 +109,13 @@ async function estaEnNumerosPersonales(telefono: string): Promise<boolean> {
 
 async function esClienteConFiesta(telefono: string): Promise<boolean> {
   const [customers, presupuestos, fiestas] = await Promise.all([
-    readData<Customer[]>(CUSTOMERS_FILE, []).catch(() => []),
-    readData<Presupuesto[]>(PRESUPUESTOS_FILE, []).catch(() => []),
-    leerFiestasCrudas(true).catch(() => []),
+    readData<Customer[]>(CUSTOMERS_FILE, []),
+    readData<Presupuesto[]>(PRESUPUESTOS_FILE, []),
+    leerFiestasCrudas(true).catch(() => null),
   ]);
+  if (esLecturaFallida(customers) || esLecturaFallida(presupuestos) || fiestas === null) {
+    return true;
+  }
 
   const customerIdsConTelefono = new Set<string>();
   for (const c of Array.isArray(customers) ? customers : []) {
@@ -138,17 +146,24 @@ async function esClienteConFiesta(telefono: string): Promise<boolean> {
 
 async function estaEnContactosConocidos(telefono: string): Promise<boolean> {
   const [empleados, proveedores, asistenteSettings, conocidos, googleContacts] = await Promise.all([
-    readData<Empleado[]>(EMPLEADOS_FILE, []).catch(() => []),
-    readData<Proveedor[]>(PROVEEDORES_FILE, []).catch(() => []),
-    readData<{ numerosEquipo?: Array<{ telefono?: string }> }>(ASISTENTE_SETTINGS_FILE, {}).catch(
-      () => ({} as { numerosEquipo?: Array<{ telefono?: string }> }),
-    ),
-    readData<Array<string | { phone?: string; telefono?: string }>>(KNOWN_CONTACTS_FILE, []).catch(() => []),
+    readData<Empleado[]>(EMPLEADOS_FILE, []),
+    readData<Proveedor[]>(PROVEEDORES_FILE, []),
+    readData<{ numerosEquipo?: Array<{ telefono?: string }> }>(ASISTENTE_SETTINGS_FILE, {}),
+    readData<Array<string | { phone?: string; telefono?: string }>>(KNOWN_CONTACTS_FILE, []),
     readData<Array<{ phone?: string; telefono?: string; phoneNumbers?: Array<{ value?: string }> }>>(
       GOOGLE_CONTACTS_FILE,
       [],
-    ).catch(() => []),
+    ),
   ]);
+  if (
+    esLecturaFallida(empleados) ||
+    esLecturaFallida(proveedores) ||
+    esLecturaFallida(asistenteSettings) ||
+    esLecturaFallida(conocidos) ||
+    esLecturaFallida(googleContacts)
+  ) {
+    return true;
+  }
 
   const phones: Array<string | undefined> = [
     ...(Array.isArray(empleados) ? empleados.map((e) => e?.telefono) : []),
@@ -205,7 +220,10 @@ export async function evaluarProspectoDeWhatsApp(params: {
     return { esProspecto: false, motivo: null, rechazadoPor: 'cliente_con_fiesta' };
   }
 
-  const leads = await readData<CrmLead[]>(CRM_LEADS_FILE, []).catch(() => []);
+  const leads = await readData<CrmLead[]>(CRM_LEADS_FILE, []);
+  if (esLecturaFallida(leads)) {
+    return { esProspecto: false, motivo: null, rechazadoPor: 'sin_puerta' };
+  }
   const leadsCoincidentes = sortLeadsMostRecentFirst(
     (Array.isArray(leads) ? leads : []).filter((l) => l?.phone && samePhone(l.phone, telefono)),
   );
@@ -214,8 +232,9 @@ export async function evaluarProspectoDeWhatsApp(params: {
   const adRecord = await readData<{ conversaciones?: Array<{ telefono?: string; desde?: string }> }>(
     AD_CONVERSATIONS_FILE,
     {},
-  ).catch(() => ({} as { conversaciones?: Array<{ telefono?: string; desde?: string }> }));
-  if (esOrigenDePublicidad(referencia) || hasActiveAdConversation(adRecord?.conversaciones, telefono, ahora)) {
+  );
+  const adRecordValido = esLecturaFallida(adRecord) ? {} : adRecord;
+  if (esOrigenDePublicidad(referencia) || hasActiveAdConversation(adRecordValido?.conversaciones, telefono, ahora)) {
     return {
       esProspecto: true,
       motivo: 'anuncio',

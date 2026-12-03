@@ -54,6 +54,7 @@ function estadoHistorialInstagram(h?: Historial): {
 export default function SincronizacionesPage() {
   const [conexiones, setConexiones] = useState<ResumenConexion[] | null>(null);
   const [errorLectura, setErrorLectura] = useState(false);
+  const [lecturaIncompleta, setLecturaIncompleta] = useState(false);
   const [loading, setLoading] = useState(true);
   const [filtro, setFiltro] = useState<'todas' | 'conectada' | 'falta-configurarla' | 'no-se-usa'>('todas');
   const [probandoInstagram, setProbandoInstagram] = useState(false);
@@ -89,6 +90,12 @@ export default function SincronizacionesPage() {
         });
         const actualizadas = await getEstadoConexiones();
         setConexiones(actualizadas);
+        setLecturaIncompleta(
+          Boolean(
+            (actualizadas as any)?.lecturaIncompleta ||
+            actualizadas.some((c) => Boolean(c.lecturaIncompleta)),
+          ),
+        );
       } else {
         setResultadoInstagram({
           probado: true,
@@ -139,6 +146,12 @@ export default function SincronizacionesPage() {
       setLoading(true);
       const data = await getEstadoConexiones();
       setConexiones(data);
+      setLecturaIncompleta(
+        Boolean(
+          (data as any)?.lecturaIncompleta ||
+          data.some((c) => Boolean(c.lecturaIncompleta)),
+        ),
+      );
       setErrorLectura(false);
     } catch (err) {
       console.error('Error al cargar conexiones:', err);
@@ -180,7 +193,9 @@ export default function SincronizacionesPage() {
               <h1 className="text-2xl font-bold text-slate-900 tracking-tight">¿Qué está conectado?</h1>
             </div>
             <p className="text-sm text-slate-500 mt-0.5">
-              Estado real y transparente de las {lista.length} integraciones y plataformas externas.
+              {lecturaIncompleta
+                ? 'No se pudo leer el estado de las conexiones. Probá de nuevo.'
+                : `Estado real y transparente de las ${lista.length} integraciones y plataformas externas.`}
             </p>
           </div>
         </div>
@@ -220,6 +235,15 @@ export default function SincronizacionesPage() {
       {errorLectura && !sinDatos && (
         <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-sm font-semibold text-amber-900">No se pudo actualizar; lo que ves puede estar desactualizado.</p>
+          <Button size="sm" variant="outline" onClick={cargarDatos} disabled={loading} className="gap-2 border-amber-400 text-amber-900 hover:bg-amber-100">
+            <RefreshCw className="h-4 w-4" />
+            Reintentar
+          </Button>
+        </div>
+      )}
+      {lecturaIncompleta && !errorLectura && (
+        <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-amber-900">No se pudo leer el estado de las conexiones. Probá de nuevo.</p>
           <Button size="sm" variant="outline" onClick={cargarDatos} disabled={loading} className="gap-2 border-amber-400 text-amber-900 hover:bg-amber-100">
             <RefreshCw className="h-4 w-4" />
             Reintentar

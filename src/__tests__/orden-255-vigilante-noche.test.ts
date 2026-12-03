@@ -2,7 +2,7 @@
 
 const mockData: Record<string, unknown> = {};
 const mockReadData = jest.fn(async (file: string, fallback: unknown) => mockData[file] ?? fallback);
-const mockReadDataConDetalle = jest.fn(async () => ({ valor: [], huboFalla: false }));
+const mockReadDataConDetalle = jest.fn(async (file: string, fallback: unknown) => ({ valor: mockData[file] ?? fallback, huboFalla: false }));
 const mockWriteData = jest.fn(async () => undefined);
 const mockEjecutarAgentes = jest.fn(async () => [] as any[]);
 const mockAgregarPropuestas = jest.fn(async (nuevas: any[]) => ({
@@ -99,7 +99,7 @@ describe('Orden 255, bloque 8: vigilante nocturno', () => {
       agregadas: nuevas.map((propuesta, index) => ({ ...propuesta, id: `propuesta-${index}` })),
       ignoradas: 0,
     }));
-    mockReadDataConDetalle.mockResolvedValue({ valor: [], huboFalla: false });
+    mockReadDataConDetalle.mockImplementation(async (file: string, fallback: unknown) => ({ valor: mockData[file] ?? fallback, huboFalla: false }));
   });
 
   afterEach(() => jest.useRealTimers());

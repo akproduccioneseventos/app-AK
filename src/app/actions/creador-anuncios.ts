@@ -78,9 +78,9 @@ export async function generarNuevoAnuncio(params: {
     // Cargar en paralelo métricas de Meta, fotos reales, testimonios y servicios del catálogo
     const [metaMetrics, catalogoFotos, testimonials, servicios] = await Promise.all([
       loadMetaCommercialMetrics().catch(() => null),
-      readData<any[]>('catalogo-fotos.json', []).catch(() => []),
-      readData<any[]>('testimonials.json', []).catch(() => []),
-      readData<any[]>('servicios-empresa.json', []).catch(() => []),
+      readData<any[]>('catalogo-fotos.json', []),
+      readData<any[]>('testimonials.json', []),
+      readData<any[]>('servicios-empresa.json', []),
     ]);
 
     const metaSummary = metaMetrics ? await getMetaAdsSummary(metaMetrics).catch(() => null) : null;

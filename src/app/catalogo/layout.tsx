@@ -1,19 +1,23 @@
 ﻿import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { AkRedPremiumSurface } from '@/components/brand/ak-red-premium-surface';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
+
+const TITULO_CATALOGO = recortarTituloSeo('Catálogo de fiestas y servicios en Salto');
+const DESCRIPCION_CATALOGO = recortarDescripcionSeo(
+  'Mirá todo lo que incluye tu fiesta en Salto: comida, discoteca, iluminación, fotografía, decoración y salones, con precios claros y opciones a medida.',
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://akproducciones.uy'),
-  title: 'Catálogo de fiestas y servicios en Salto',
-  description:
-    'Mirá todo lo que incluye tu fiesta en Salto: comida, discoteca, iluminación, fotografía, decoración y salones, con precios claros y opciones a medida.',
+  title: TITULO_CATALOGO,
+  description: DESCRIPCION_CATALOGO,
   alternates: {
     canonical: '/catalogo',
   },
   openGraph: {
-    title: 'Catálogo de fiestas y servicios en Salto | AK Producciones Eventos',
-    description:
-      'Mirá todo lo que incluye tu fiesta en Salto: comida, discoteca, iluminación, fotografía, decoración y salones.',
+    title: `${TITULO_CATALOGO} | AK Producciones Eventos`,
+    description: DESCRIPCION_CATALOGO,
     type: 'website',
     url: 'https://akproducciones.uy/catalogo',
     siteName: 'AK Producciones Eventos',

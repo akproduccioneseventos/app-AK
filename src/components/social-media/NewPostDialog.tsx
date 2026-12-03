@@ -296,6 +296,10 @@ export function NewPostDialog({
         const fallos: Array<{ platform: SocialPlatform; reason: string }> = [...faltantesMedia];
 
         try {
+            const debePublicarAhora = status === 'Publicado' && postToEdit?.status !== 'Publicado';
+            const statusParaGuardar: PostStatus = debePublicarAhora ? 'Programado' : status;
+            const fechaParaGuardar = debePublicarAhora ? new Date().toISOString() : aIsoUruguay(publishDate);
+
             for (const plat of elegibles) {
                 const version = adaptedVersions[plat];
                 const rawText = version?.text || text;
@@ -315,7 +319,7 @@ export function NewPostDialog({
                     formData.append('eventId', eventId);
                     formData.append('eventName', allEvents.find(ev => ev.id === eventId)?.configuracion.nombreEvento || 'Evento');
                 }
-                formData.append('publishDate', aIsoUruguay(publishDate));
+                formData.append('publishDate', fechaParaGuardar);
                 formData.append('text', cleanText);
                 if (finalLink) formData.append('link', finalLink);
                 if (mediaFile) {
@@ -325,7 +329,7 @@ export function NewPostDialog({
                      if (activePost.mediaType) formData.append('existingMediaType', activePost.mediaType);
                 }
 
-                formData.append('status', status);
+                formData.append('status', statusParaGuardar);
                 if (crossPlatformGroupId) formData.append('crossPlatformGroupId', crossPlatformGroupId);
 
                 if (promotionCost) formData.append('promotionCost', promotionCost);
@@ -337,7 +341,7 @@ export function NewPostDialog({
                     continue;
                 }
 
-                if (status === 'Publicado' && result.post?.id) {
+                if (debePublicarAhora && result.post?.id) {
                     const pubRes = await publicarPosteoAhoraAction(result.post.id);
                     if (!pubRes.success) {
                         fallos.push({ platform: plat, reason: pubRes.error || 'Error al publicar' });

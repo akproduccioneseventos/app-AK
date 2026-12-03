@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { checkFirestoreConnection } from '@/lib/firebase/firestore';
-import { readData } from '@/lib/data-service';
+import { readData, type RegistroLecturaLenta } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 
 const startTime = Date.now();
 
@@ -13,9 +14,28 @@ export async function GET() {
   }
 
   const puedeLeerWorkspace = firebaseOk || process.env.AK_USE_LOCAL_JSON_ONLY === 'true';
-  const googleWs = puedeLeerWorkspace
-    ? await readData<any>('google-workspace.json', {}).catch(() => ({}))
-    : {};
+  let googleWs: any = {};
+  let lecturasLentas: RegistroLecturaLenta[] = [];
+  let lecturaIncompleta = false;
+
+  if (puedeLeerWorkspace) {
+    const [wsLeido, lentasLeidas] = await Promise.all([
+      readData<any>('google-workspace.json', {}),
+      readData<RegistroLecturaLenta[]>('lecturas-lentas.json', []),
+    ]);
+    if (esLecturaFallida(wsLeido)) {
+      lecturaIncompleta = true;
+    } else {
+      googleWs = wsLeido || {};
+    }
+    if (esLecturaFallida(lentasLeidas)) {
+      lecturaIncompleta = true;
+    } else if (Array.isArray(lentasLeidas)) {
+      lecturasLentas = [...lentasLeidas]
+        .sort((a, b) => String(b?.hora || '').localeCompare(String(a?.hora || '')))
+        .slice(0, 20);
+    }
+  }
   const geminiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
   const geminiOk = typeof geminiKey === 'string' && geminiKey.length > 0 && geminiKey !== 'dummy';
   const googleWorkspaceCredencialesDeLaApp = Boolean(
@@ -52,6 +72,8 @@ export async function GET() {
       instagram: instagramOk,
       mercadoPago: mercadoPagoOk,
     },
+    lecturasLentas,
+    ...(lecturaIncompleta ? { lecturaIncompleta: true } : {}),
     environment: process.env.NODE_ENV ?? 'unknown',
     uptime: Math.floor((Date.now() - startTime) / 1000),
   });

@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 const SITE_URL = 'https://akproducciones.uy';
 
@@ -38,17 +39,18 @@ export function createEventLandingMetadata({
 }: EventLandingSeoInput): Metadata {
   const path = CANONICAL_BY_SLUG[slug] || `/${slug}`;
   const url = new URL(path, SITE_URL).toString();
-  const cleanTitle = title.replace(/\s*\|\s*AK Producciones(?:\s+Eventos)?$/i, '').trim();
+  const cleanTitle = recortarTituloSeo(title);
+  const cleanDescription = recortarDescripcionSeo(description);
   const ogTitle = `${cleanTitle} | AK Producciones`;
 
   return {
     metadataBase: new URL(SITE_URL),
     title: cleanTitle,
-    description,
+    description: cleanDescription,
     alternates: { canonical: path },
     openGraph: {
       title: ogTitle,
-      description,
+      description: cleanDescription,
       type: 'website',
       url,
       siteName: 'AK Producciones Eventos',

@@ -736,6 +736,50 @@ function StatusBadge({ status }: { status: StationStatus }) {
   );
 }
 
+function clonarEntretenimiento<T>(val: T): T {
+  return JSON.parse(JSON.stringify(val));
+}
+
+export function calcularDiferenciaEntretenimiento(
+  actual: EntertainmentData,
+  base: EntertainmentData | null,
+): Record<string, any> {
+  if (!base) return actual;
+  const cambios: Record<string, any> = {};
+  for (const key of ['eventName', 'eventHashtag', 'galleryUrl'] as const) {
+    if (actual[key] !== base[key]) {
+      cambios[key] = actual[key];
+    }
+  }
+  const modulosCambiados: Record<string, Partial<EntertainmentStation>> = {};
+  const moduleIds = Object.keys(actual.modules) as StationId[];
+  for (const modId of moduleIds) {
+    const modActual = actual.modules[modId];
+    const modInicial = base.modules?.[modId];
+    if (!modInicial) {
+      modulosCambiados[modId] = modActual;
+      continue;
+    }
+    const diffMod: Record<string, any> = {};
+    const keys = new Set([...Object.keys(modActual), ...Object.keys(modInicial)]);
+    for (const key of keys) {
+      if (key === 'media') continue;
+      const valActual = (modActual as Record<string, any>)[key];
+      const valInicial = (modInicial as Record<string, any>)[key];
+      if (JSON.stringify(valActual) !== JSON.stringify(valInicial)) {
+        diffMod[key] = valActual;
+      }
+    }
+    if (Object.keys(diffMod).length > 0) {
+      modulosCambiados[modId] = diffMod as Partial<EntertainmentStation>;
+    }
+  }
+  if (Object.keys(modulosCambiados).length > 0) {
+    cambios.modules = modulosCambiados;
+  }
+  return cambios;
+}
+
 function EntretenimientoContent() {
   const searchParams = useSearchParams();
   const fiestaId = searchParams.get('fiestaId');
@@ -743,6 +787,7 @@ function EntretenimientoContent() {
   const [origin, setOrigin] = useState('');
   const [fiesta, setFiesta] = useState<FiestaEnPlanificacion | null>(null);
   const [data, setData] = useState<EntertainmentData | null>(null);
+  const inicial = useRef<EntertainmentData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [uploadingStation, setUploadingStation] = useState<StationId | null>(null);
@@ -810,7 +855,9 @@ function EntretenimientoContent() {
       return;
     }
     setFiesta(res.fiesta);
-    setData(mergeEntertainmentData(res.data, res.fiesta, origin));
+    const copiada = mergeEntertainmentData(res.data, res.fiesta, origin);
+    setData(copiada);
+    inicial.current = clonarEntretenimiento(copiada);
     setIsConfirmingCopia(false);
     setIsCopiarDialogOpen(false);
     toast({
@@ -847,7 +894,9 @@ function EntretenimientoContent() {
         return;
       }
       setFiesta(result.fiesta);
-      setData(mergeEntertainmentData(result.data, result.fiesta, window.location.origin));
+      const cargada = mergeEntertainmentData(result.data, result.fiesta, window.location.origin);
+      setData(cargada);
+      inicial.current = clonarEntretenimiento(cargada);
       setIsLoading(false);
 
       // Cargar mensajes de buzon para capsula de tiempo
@@ -932,13 +981,16 @@ function EntretenimientoContent() {
   const saveNow = useCallback(async () => {
     if (!fiestaId || !data) return;
     setIsSaving(true);
-    const result = await saveEntretenimientoFiesta(fiestaId, data);
+    const cambios = calcularDiferenciaEntretenimiento(data, inicial.current);
+    const result = await saveEntretenimientoFiesta(fiestaId, cambios);
     setIsSaving(false);
     if (!result.success) {
       toast({ title: 'No se pudo guardar', description: result.error, variant: 'destructive' });
       return;
     }
-    setData(mergeEntertainmentData(result.data, fiesta, origin));
+    const guardada = mergeEntertainmentData(result.data, fiesta, origin || window.location.origin);
+    setData(guardada);
+    inicial.current = clonarEntretenimiento(guardada);
   }, [data, fiesta, fiestaId, origin, toast]);
 
   const uploadMedia = useCallback(async (file: File, stationId: StationId) => {
@@ -961,7 +1013,9 @@ function EntretenimientoContent() {
       return;
     }
 
-    setData(mergeEntertainmentData(result.data, fiesta, origin));
+    const actualizada = mergeEntertainmentData(result.data, fiesta, origin || window.location.origin);
+    setData(actualizada);
+    inicial.current = clonarEntretenimiento(actualizada);
   }, [fiesta, fiestaId, origin, toast]);
 
   // Audio Welcome Controls for Cápsula del Tiempo

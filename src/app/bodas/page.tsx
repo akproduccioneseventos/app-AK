@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { EventLandingPage } from '@/components/landing/EventLandingPage';
 import { createEventLandingMetadata } from '@/lib/seo/event-landing';
+import { recortarDescripcionSeo } from '@/lib/seo/recortar';
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd';
 import { ServiceJsonLd } from '@/components/seo/ServiceJsonLd';
 import { FAQJsonLd } from '@/components/seo/FAQJsonLd';
@@ -45,8 +46,9 @@ export const metadata: Metadata = {
   ...createEventLandingMetadata({
     slug: 'bodas',
     title: 'Wedding planner y organizador de bodas en Salto',
-    description:
+    description: recortarDescripcionSeo(
       'Wedding planner y organizador de bodas en Salto, Uruguay. Organizamos tu casamiento de principio a fin: salón, ambientación, música, iluminación y coordinación del día. Presupuesto sin compromiso.',
+    ),
     image: '/media/catalogo-servicios/decoracion-boda-mesa-01.jpeg',
     imageAlt: 'Mesa decorada para boda organizada por AK Producciones en Salto',
   }),

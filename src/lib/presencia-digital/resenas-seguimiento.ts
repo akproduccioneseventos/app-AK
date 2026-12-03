@@ -4,6 +4,7 @@ import { getFiestas, getFiestaById, saveFiesta } from '@/app/actions/fiesta/fies
 import { getPresupuestos } from '@/app/actions/presupuestos';
 import { buildAkWhatsAppUrl } from '@/lib/public-contact';
 import { readData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { diasHastaEnUruguay } from '@/lib/utils';
 import type { FeedbackSubmission } from '@/types/feedback';
 
@@ -37,10 +38,14 @@ export interface ResenasSeguimientoResumen {
  */
 export async function getFiestasSeguimientoResenas(): Promise<ResenasSeguimientoResumen> {
   const [allFiestas, allPresupuestos, allFeedback] = await Promise.all([
-    getFiestas(true).catch(() => []),
-    getPresupuestos().catch(() => []),
-    readData<FeedbackSubmission[]>('feedback.json', []).catch(() => []),
+    getFiestas(true),
+    getPresupuestos(),
+    readData<FeedbackSubmission[]>('feedback.json', []),
   ]);
+
+  if (esLecturaFallida(allFeedback)) {
+    throw new Error('No se pudieron leer las encuestas de satisfacción.');
+  }
 
   const presupuestosMap = new Map(allPresupuestos.map((p) => [p.id, p]));
   const feedbacksMap = new Map<string, FeedbackSubmission[]>();

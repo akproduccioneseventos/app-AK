@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageSquare, Timer } from 'lucide-react';
 import { PublicNavbar } from '@/components/public/PublicNavbar';
 import { PublicFooter } from '@/components/public-footer';
@@ -15,6 +15,12 @@ import { CompartirArticulo } from '@/components/public/CompartirArticulo';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import { ArticleJsonLd } from '@/components/seo/ArticleJsonLd';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { notaPrincipalDelTema } from '@/lib/blog/nota-principal';
+import { corregirPromesasDelBlog } from '@/lib/blog/sin-promesas';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
+import { hoyEnUruguay } from '@/lib/utils';
+import type { BlogPost } from '@/types/blog';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,35 +36,73 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-function recortarTituloSeo(titulo: string, max = 42): string {
-  const limpio = titulo.trim();
-  if (limpio.length <= max) return limpio;
-  const recorte = limpio.slice(0, max - 1);
-  const ultimoEspacio = recorte.lastIndexOf(' ');
-  return `${(ultimoEspacio > 18 ? recorte.slice(0, ultimoEspacio) : recorte).trim()}…`;
+async function resolverNotaYRedireccion(slug: string): Promise<{
+  post: BlogPost | null;
+  redirigirA?: string;
+}> {
+  const hoy = hoyEnUruguay();
+  const postsFromDb = await getBlogPosts().catch(() => []);
+  const porSlug = new Map<string, BlogPost>();
+  for (const nota of corregirPromesasDelBlog(defaultBlogPosts)) {
+    if (nota?.slug) porSlug.set(nota.slug, nota);
+  }
+  for (const nota of postsFromDb) {
+    if (nota?.slug) porSlug.set(nota.slug, nota);
+  }
+  const todasLasNotas = Array.from(porSlug.values());
+
+  let post = porSlug.get(slug) || null;
+  if (!post) {
+    const porGetSlug = await getBlogPostBySlug(slug).catch(() => null);
+    if (porGetSlug) {
+      post = porGetSlug;
+      if (!porSlug.has(porGetSlug.slug)) todasLasNotas.push(porGetSlug);
+    }
+  }
+
+  if (!post) {
+    const porAnterior = todasLasNotas.find(
+      (n) => Array.isArray(n.slugsAnteriores) && n.slugsAnteriores.includes(slug),
+    );
+    if (porAnterior) {
+      const principal = notaPrincipalDelTema(todasLasNotas, porAnterior.slug, hoy);
+      return {
+        post: porAnterior,
+        redirigirA: principal ? principal.slug : porAnterior.slug,
+      };
+    }
+    return { post: null };
+  }
+
+  const principal = notaPrincipalDelTema(todasLasNotas, post.slug, hoy);
+  if (principal && principal.slug !== post.slug) {
+    return { post, redirigirA: principal.slug };
+  }
+
+  return { post };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  let post = await getBlogPostBySlug(slug);
-  if (!post) {
-    post = defaultBlogPosts.find((p) => p.slug === slug) || null;
-  }
+  const { post, redirigirA } = await resolverNotaYRedireccion(slug);
   if (!post) return { title: 'Blog AK Producciones' };
 
+  const slugCanonico = redirigirA || post.slug;
+  const tituloSeo = recortarTituloSeo(post.title);
+  const descripcionSeo = recortarDescripcionSeo(post.excerpt);
   const image = getBlogPostImage(post);
-  const url = `https://akproducciones.uy/blog/${slug}`;
+  const url = `https://akproducciones.uy/blog/${slugCanonico}`;
 
   return {
     metadataBase: new URL('https://akproducciones.uy'),
-    title: recortarTituloSeo(post.title, 42),
-    description: post.excerpt,
+    title: tituloSeo,
+    description: descripcionSeo,
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical: `/blog/${slugCanonico}`,
     },
     openGraph: {
-      title: `${post.title} | Blog AK Producciones Eventos`,
-      description: post.excerpt,
+      title: `${tituloSeo} | Blog AK Producciones Eventos`,
+      description: descripcionSeo,
       url,
       siteName: 'AK Producciones Eventos',
       locale: 'es_UY',
@@ -68,8 +112,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | Blog AK Producciones Eventos`,
-      description: post.excerpt,
+      title: `${tituloSeo} | Blog AK Producciones Eventos`,
+      description: descripcionSeo,
       images: [image],
     },
   };
@@ -77,12 +121,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  let post = await getBlogPostBySlug(slug);
-  if (!post) {
-    post = defaultBlogPosts.find(p => p.slug === slug) || null;
-  }
+  const { post, redirigirA } = await resolverNotaYRedireccion(slug);
 
   if (!post) notFound();
+  if (redirigirA) {
+    permanentRedirect(`/blog/${redirigirA}`);
+  }
 
   const Icon = getBlogIcon(post.icon);
 
@@ -103,9 +147,18 @@ export default async function BlogPostPage({ params }: Props) {
       <ArticleJsonLd
         url={`https://akproducciones.uy/blog/${post.slug}`}
         title={post.title}
-        description={post.excerpt}
+        description={recortarDescripcionSeo(post.excerpt)}
         image={getBlogPostImage(post)}
         datePublished={post.publishedAt || '2026-08-20T00:00:00.000Z'}
+        dateModified={(post as { updatedAt?: string }).updatedAt || post.publishedAt}
+        authorName="AK Producciones"
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Inicio', url: '/' },
+          { name: 'Blog', url: '/blog' },
+          { name: post.title, url: `/blog/${post.slug}` },
+        ]}
       />
       <PublicNavbar whatsappNumber={WHATSAPP_NUMBER} whatsappMessage={whatsappMessage} />
 

@@ -745,6 +745,21 @@ async function findBarOrder(fiesta: FiestaEnPlanificacion, orderId: string) {
   return getStoredBarData(fiesta).orders?.find((order) => order.id === orderId) || null;
 }
 
+async function rebuscarPedidoYaGuardado(fiestaId: string, orderId: string): Promise<BarDrinkOrder | null> {
+  const db = await getDb();
+  if (db) {
+    try {
+      const snapshot = await db.collection(BAR_ORDERS_COLLECTION).doc(orderId).get();
+      if (snapshot.exists) return snapshot.data() as BarDrinkOrder;
+    } catch {
+      // Si falla la relectura en Firestore, probamos en el respaldo de la fiesta.
+    }
+  }
+  const fiestaFresca = await getFiestaById(fiestaId, LECTURA_COMPLETA).catch(() => null);
+  if (!fiestaFresca) return null;
+  return getStoredBarData(fiestaFresca).orders?.find((order) => order.id === orderId) || null;
+}
+
 export async function getPublicBarraTecnologicaDashboard(
   fiestaId: string,
 ): Promise<{ success: boolean; data?: PublicBarTechnologyDashboard; error?: string }> {
@@ -922,6 +937,15 @@ export async function createBarDrinkOrder(input: CreateBarDrinkOrderInput): Prom
     }
 
     if (!hechoEnUnaOperacion) {
+      const yaEstaba = await rebuscarPedidoYaGuardado(input.fiestaId, order.id);
+      if (yaEstaba) {
+        logger.warn('[barra-tecnologica] el pedido ya estaba guardado, no se descuenta de nuevo');
+        if (yaEstaba.fiestaId !== input.fiestaId || !esElMismoQuePidio(yaEstaba, invitado)) {
+          return { success: false, error: 'Pedido invalido.' };
+        }
+        return { success: true, order: yaEstaba };
+      }
+
       order.stockMovements = version
         ? await descontarStock(drink, { exigirCompleto: true, version })
         : await descontarStock(drink, { exigirCompleto: true });
@@ -1091,6 +1115,13 @@ export async function createBarmanManualOrder(input: CreateBarDrinkOrderInput): 
       }
 
       if (!hechoEnUnaOperacion) {
+        const yaEstaba = await rebuscarPedidoYaGuardado(input.fiestaId, order.id);
+        if (yaEstaba) {
+          logger.warn('[barra-tecnologica] el pedido ya estaba guardado, no se descuenta de nuevo');
+          if (yaEstaba.fiestaId !== input.fiestaId) return { success: false, error: 'Pedido invalido.' };
+          return { success: true, order: yaEstaba };
+        }
+
         order.stockMovements = await descontarStock(drink, { version });
 
         let errorAlGuardar: string | null = null;
@@ -1324,29 +1355,61 @@ async function updateBarDrinkOrderStatusInternal(
       }
     }
 
-    const fiesta = await getFiestaById(fiestaId, LECTURA_COMPLETA);
-    if (!fiesta) throw new Error('Fiesta no encontrada.');
-    const stored = getStoredBarData(fiesta);
-    const currentOrder = (stored.orders || []).find((order) => order.id === orderId);
-    if (!currentOrder) return { success: false, error: 'Pedido no encontrado.' };
-    if (currentOrder.fiestaId !== fiestaId) return { success: false, error: 'El pedido no pertenece a esta fiesta.' };
-    if (!isValidBarOrderTransition(currentOrder.status, status)) {
-      return { success: false, error: 'Ese cambio de estado no corresponde al paso actual del pedido.' };
-    }
-    const shouldReplenishStock = status === 'cancelado'
-      && currentOrder.status !== 'cancelado'
-      && !currentOrder.stockRestoredAt
-      && Boolean(currentOrder.stockMovements?.length);
-    if (shouldReplenishStock) await reponerStock(currentOrder.stockMovements || []);
-    const stockRestoredAt = shouldReplenishStock ? updatedAt : currentOrder.stockRestoredAt;
-    const orders = (stored.orders || []).map((order) => (
-      order.id === orderId ? { ...order, status, updatedAt, stockRestoredAt } : order
-    ));
-    const respaldo = await saveFallbackOrders(fiestaId, (actuales) => actuales.map((order) => (
-      order.id === orderId ? { ...order, status, updatedAt, stockRestoredAt } : order
-    )));
+    let debeReponer = false;
+    let movimientosAReponer: BarStockMovement[] = [];
+    let updatedOrder: BarDrinkOrder | undefined;
+    let errorDeValidacion: string | null = null;
+
+    const respaldo = await saveFallbackOrders(fiestaId, (actuales) => {
+      debeReponer = false;
+      movimientosAReponer = [];
+      updatedOrder = undefined;
+      errorDeValidacion = null;
+
+      const currentOrder = actuales.find((order) => order.id === orderId);
+      if (!currentOrder) {
+        errorDeValidacion = 'Pedido no encontrado.';
+        return actuales;
+      }
+      if (currentOrder.fiestaId !== fiestaId) {
+        errorDeValidacion = 'El pedido no pertenece a esta fiesta.';
+        return actuales;
+      }
+      if (!isValidBarOrderTransition(currentOrder.status, status)) {
+        errorDeValidacion = 'Ese cambio de estado no corresponde al paso actual del pedido.';
+        return actuales;
+      }
+
+      const shouldReplenishStock = status === 'cancelado'
+        && currentOrder.status !== 'cancelado'
+        && !currentOrder.stockRestoredAt
+        && Boolean(currentOrder.stockMovements?.length);
+      if (shouldReplenishStock) {
+        debeReponer = true;
+        movimientosAReponer = currentOrder.stockMovements || [];
+      }
+      const stockRestoredAt = shouldReplenishStock ? updatedAt : currentOrder.stockRestoredAt;
+      updatedOrder = {
+        ...currentOrder,
+        status,
+        updatedAt,
+        ...(stockRestoredAt !== undefined ? { stockRestoredAt } : {}),
+      };
+      return actuales.map((order) => (order.id === orderId ? updatedOrder! : order));
+    });
     if (!respaldo.success) return { success: false, error: respaldo.error || 'No se pudo actualizar el pedido.' };
-    const updatedOrder = orders.find((order) => order.id === orderId);
+    if (errorDeValidacion) return { success: false, error: errorDeValidacion };
+
+    if (debeReponer) {
+      try {
+        await reponerStock(movimientosAReponer);
+      } catch (errorAlReponer) {
+        logger.error('[barra-tecnologica] no se pudieron reponer las botellas al cancelar el pedido:', errorAlReponer);
+        await anotarDevolucionPendiente(orderId, movimientosAReponer).catch((errorAlAnotar) => {
+          logger.error('[barra-tecnologica] tampoco se pudo anotar la devolucion pendiente:', errorAlAnotar);
+        });
+      }
+    }
 
     return { success: true, order: updatedOrder };
   } catch (error: any) {

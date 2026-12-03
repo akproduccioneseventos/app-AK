@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NOMBRE_DE_LA_EMPRESA, tituloQueSirve } from '@/lib/seo/titulo-de-la-portada';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 import { cache, Suspense } from "react";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { HeroSection } from "@/components/landing/HeroSection";
@@ -289,14 +290,15 @@ export async function generateMetadata(): Promise<Metadata> {
     seoTitleLimpio === defaultLandingSettings.seo.title ||
     tituloQueSirve(seoTitleLimpio) === NOMBRE_DE_LA_EMPRESA;
   const titleString = esTituloDefault
-    ? DEFAULT_SEO_TITLE
-    : `${tituloQueSirve(seoTitleLimpio)} | Organización Integral de Eventos en Salto`;
-  const title = esTituloDefault ? { absolute: DEFAULT_SEO_TITLE } : titleString;
+    ? recortarTituloSeo(DEFAULT_SEO_TITLE, 60, { sinSufijo: true })
+    : recortarTituloSeo(`${tituloQueSirve(seoTitleLimpio)} | Organización Integral de Eventos en Salto`);
+  const title = esTituloDefault ? { absolute: titleString } : titleString;
   const seoDescLimpia = settings.seo.description?.trim() || "";
-  const description =
+  const description = recortarDescripcionSeo(
     !seoDescLimpia || seoDescLimpia === defaultLandingSettings.seo.description
       ? DEFAULT_SEO_DESCRIPTION
-      : seoDescLimpia;
+      : seoDescLimpia,
+  );
   const ogImage = settings.seo.ogImageUrl || DEFAULT_OG_IMAGE;
   return {
     metadataBase: new URL(SITE_URL),

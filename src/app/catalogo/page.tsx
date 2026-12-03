@@ -5,14 +5,17 @@ import { LandingNav } from '@/components/landing/LandingNav';
 import { PublicFooter } from '@/components/public-footer';
 import { buildAkWhatsAppUrl } from '@/lib/public-contact';
 import { DEFAULT_BOOKING_DEPOSIT_AMOUNT } from '@/lib/budget/formal-budget';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 const SENIA = DEFAULT_BOOKING_DEPOSIT_AMOUNT;
 
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Catálogo de Servicios para Fiestas en Salto',
-  description: 'Descubrí todos los servicios de AK Producciones en Salto: salón Club Uruguay, catering, DJ, iluminación, barra de tragos, fotocabina y plataforma 360.',
+  title: recortarTituloSeo('Catálogo de Servicios para Fiestas en Salto'),
+  description: recortarDescripcionSeo(
+    'Descubrí todos los servicios de AK Producciones en Salto: salón Club Uruguay, catering, DJ, iluminación, barra de tragos, fotocabina y plataforma 360.',
+  ),
   alternates: {
     canonical: 'https://akproducciones.uy/catalogo',
   },

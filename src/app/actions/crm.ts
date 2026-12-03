@@ -6,6 +6,7 @@ import { idDelIntento } from '@/lib/intento-en-servidor';
 import type { CrmLead, CrmStage, NewCrmLeadData, CrmTimelineItem } from '@/types/crm';
 import { leerFiestasCrudas } from '@/lib/fiesta/leer-fiestas';
 import { readData, writeData, createDataItem, mutateDataItem, deleteDataItem } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { saveCustomer, getCustomers } from '@/app/actions/customers';
 import { addPagoToPresupuesto, getPresupuestoById, updatePresupuesto } from '@/app/actions/presupuestos';
 import { saveFiesta, syncFiestaFromBudget, getFiestas } from '@/app/actions/fiesta/fiesta.actions';
@@ -153,7 +154,7 @@ export async function getCrmLeads(page?: number, limit = 50): Promise<CrmLead[]>
     try {
       const [fiestas, presupuestos] = await Promise.all([
         leerFiestasCrudas(true),
-        readData<Presupuesto[]>('presupuestos.json', []).catch(() => []),
+        readData<Presupuesto[]>('presupuestos.json', []),
       ]);
       const budgetById = new Map(presupuestos.map((p) => [p.id, p]));
       const latestContractByPresupuesto = new Map<string, { tipo?: string; fecha?: string; plantillaId?: string }>();
@@ -1080,8 +1081,11 @@ export async function getCrmBoardData(): Promise<{
         const [stages, leads, presupuestos] = await Promise.all([
             getCrmStages(),
             getCrmLeads(),
-            readData<any[]>('presupuestos.json', []).catch(() => []),
+            readData<any[]>('presupuestos.json', []),
         ]);
+        if (esLecturaFallida(presupuestos)) {
+            return { success: false, error: 'No se pudieron leer los presupuestos del tablero.' };
+        }
         const ganadoras = idsDeEtapaGanadora(stages);
         const perdedoras = idsDeEtapaPerdida(stages);
         const terminadas = new Set([...ganadoras, ...perdedoras]);
@@ -1355,7 +1359,7 @@ export async function getAtraccionFiestasReport(
     const [allLeads, allFiestas, stages] = await Promise.all([
       readData<CrmLead[]>(LEADS_FILE, []),
       getFiestas(true).catch(() => []),
-      readData<CrmStage[]>(STAGES_FILE, DEFAULT_CRM_STAGES).catch(() => DEFAULT_CRM_STAGES),
+      readData<CrmStage[]>(STAGES_FILE, DEFAULT_CRM_STAGES),
     ]);
 
     const winningStages = idsDeEtapaGanadora(stages || DEFAULT_CRM_STAGES);

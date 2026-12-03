@@ -152,7 +152,8 @@ export async function getDashboardKpiData() {
       activeFiestas
         .filter(f => {
           const fecha = f.configuracion?.fechaEvento || (f as any).fecha;
-          return fecha && new Date(fecha) >= now;
+          const dia = fecha ? diaCalendario(fecha) : null;
+          return Boolean(dia && dia >= hoyStr);
         })
         .map(f => f.configuracion?.clienteId || (f as any).clienteId)
         .filter(Boolean)
@@ -160,11 +161,13 @@ export async function getDashboardKpiData() {
     const clientesActivos = activeCustomerIds.size;
     const fiestasPasadas = activeFiestas.filter(f => {
       const fecha = f.configuracion?.fechaEvento || (f as any).fecha;
-      return fecha && new Date(fecha) < now;
+      const dia = fecha ? diaCalendario(fecha) : null;
+      return Boolean(dia && dia < hoyStr);
     }).length;
     const fiestasFuturas = activeFiestas.filter(f => {
       const fecha = f.configuracion?.fechaEvento || (f as any).fecha;
-      return fecha && new Date(fecha) >= today;
+      const dia = fecha ? diaCalendario(fecha) : null;
+      return Boolean(dia && dia >= hoyStr);
     }).length;
 
     const alerts: GlobalAlert[] = [];
@@ -207,7 +210,7 @@ export async function getDashboardKpiData() {
       presupuestosData.forEach(pres => {
         if (!isFirmBudgetStatus(pres.estado)) return;
         const summary = getBudgetPaymentSummary(pres, { includeAnnualAdjustment: true });
-        if (summary.balance > 0 && pres.eventoFecha && new Date(pres.eventoFecha) <= addDays(today, 7)) {
+        if (summary.balance > 0 && pres.eventoFecha && parseUruguayDate(diaCalendario(pres.eventoFecha) || pres.eventoFecha) <= addDays(today, 7)) {
           alerts.push({
             id: `budget_balance_${pres.id}`,
             type: 'payment',
@@ -261,7 +264,7 @@ export async function getDashboardKpiData() {
       const monthName = getMonthKey(date);
       const monthKey = format(date, 'yyyy-MM');
       const ledgerMonth = ledgerMonthsMap.get(monthKey);
-      
+
       monthlyData.push({
         month: monthName,
         ventas: ledgerMonth ? ledgerMonth.ventas : 0,
@@ -288,8 +291,14 @@ export async function getDashboardKpiData() {
         lecturaIncompleta: Object.values(sourceStatus).some((available) => !available),
         proximoEvento: (() => {
           const futuras = activeFiestas
-            .filter(f => f.configuracion.fechaEvento && new Date(f.configuracion.fechaEvento) >= today)
-            .sort((a, b) => new Date(a.configuracion.fechaEvento!).getTime() - new Date(b.configuracion.fechaEvento!).getTime());
+            .filter(f => {
+              const dia = f.configuracion.fechaEvento ? diaCalendario(f.configuracion.fechaEvento) : null;
+              return Boolean(dia && dia >= hoyStr);
+            })
+            .sort((a, b) =>
+              parseUruguayDate(diaCalendario(a.configuracion.fechaEvento!) || a.configuracion.fechaEvento!).getTime() -
+              parseUruguayDate(diaCalendario(b.configuracion.fechaEvento!) || b.configuracion.fechaEvento!).getTime()
+            );
           if (futuras.length === 0) return null;
           const next = futuras[0];
           return {
