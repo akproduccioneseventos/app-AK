@@ -386,7 +386,8 @@ describe('Orden 336 — Sección G: IA, tope de gasto, permisos y asistentes', (
     expect(generateWithGeminiFallback).not.toHaveBeenCalled();
     expect(registrarConsumoIA).not.toHaveBeenCalled();
     expect(out.modoRespaldo).toBe(true);
-  });
+    // Importa el flujo entero de los agentes: con la tanda completa corriendo tarda más de 5 s (falló así dos veces el 3/12).
+  }, 30_000);
 
   it('operador sin PERMISOS.CONTABILIDAD no ve totales en leer_presupuesto ni en contexto del asistente', async () => {
     // 1. Encargado (leer_presupuesto)

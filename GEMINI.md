@@ -28,6 +28,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     prospecto, cupones, plantillas que se pisan, clima, la fiesta de muestra y permisos por WhatsApp.
   - **En la misma propuesta: orden 389 (`docs/ordenes/389-gemini-robot-vuelta-27.md`)**: guardar la fiesta con la
     lectura caída, sueldo por rol, cola de impresión, el enlace del recordatorio y el sin alcohol de la barra.
+  - **En la misma propuesta: orden 390 (`docs/ordenes/390-gemini-robot-vuelta-28.md`)**: vencimiento de cuotas,
+    sueldo del rol, recontacto automático, teléfonos del equipo, notas del cliente, portal y recepción.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
