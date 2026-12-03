@@ -1561,6 +1561,66 @@
         "permisos (plata, contrato)"
       ],
       "orden": "392"
+    },
+    {
+      "fecha": "2026-12-03T08:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "celíaco con tilde entra sin restricción",
+        "una sola restricción por invitado",
+        "recordatorios sin reglas figuran al día",
+        "ajustes del asistente pisados con lectura fallida",
+        "áreas del asistente que nadie lee",
+        "registro de acciones del asistente fuera del turno",
+        "cuenta regresiva de la promo un día antes"
+      ],
+      "repetidos": [
+        "fechas por defecto de la promoción (orden 384)"
+      ],
+      "descartados": [
+        "posteos sin clave: orden 278",
+        "chicos y adultos en el mismo grupo: falta decisión"
+      ],
+      "orden": "393"
     }
   ]
 }

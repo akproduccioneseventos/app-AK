@@ -1120,6 +1120,10 @@
     "280": {
       "fecha": "2026-12-03",
       "resultado": "barman/page.tsx (cierre de barra). El resto de src/app/evento y src/components lo lista Gemini en la orden 392."
+    },
+    "281": {
+      "fecha": "2026-12-03",
+      "resultado": "leer-planilla.ts (restricción). El resto de src/lib y src/app/actions lo lista Gemini en la orden 393."
     }
   },
   "hallazgos": {
@@ -1718,6 +1722,10 @@
     "orden-392": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 30: pregunta 280, casos nuevos de la 247 y la 258. Todo en la orden 392."
+    },
+    "orden-393": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 31: pregunta 281, casos nuevos de la 264 y la 271. Todo en la orden 393."
     }
   }
 }
