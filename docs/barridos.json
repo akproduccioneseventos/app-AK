@@ -1072,6 +1072,14 @@
     "268": {
       "fecha": "2026-12-03",
       "resultado": "Escaneo automático: un caso, sincronizar-cuotas-pagos.ts. Orden 386, bloque 2."
+    },
+    "269": {
+      "fecha": "2026-12-03",
+      "resultado": "consolidar-compras.ts (docena y media docena). El resto de compras, catering e insumos lo lista Gemini en la orden 387."
+    },
+    "270": {
+      "fecha": "2026-12-03",
+      "resultado": "invitados.actions.ts (isCeliac con el enlace). El resto de las acciones públicas lo barre Gemini en la orden 387."
     }
   },
   "hallazgos": {
@@ -1646,6 +1654,10 @@
     "orden-386": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 24: preguntas 267 y 268 barridas (268 con escaneo); 258 y 266 sumaron casos. Todo en la orden 386."
+    },
+    "orden-387": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 25: preguntas 269 y 270, más casos nuevos de la 237 y de la forma de la orden 369. Todo en la orden 387."
     }
   }
 }

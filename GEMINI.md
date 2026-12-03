@@ -22,6 +22,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     publicar al crear, barra sin base, Entretenimiento que pisa, precios del asistente de WhatsApp.
   - **En la misma propuesta: orden 386 (`docs/ordenes/386-gemini-robot-vuelta-24.md`)**: costo de decoración del
     catálogo, cuotas que no se copian, tope de avisos, costos de bebidas, plazo de cancelación.
+  - **En la misma propuesta: orden 387 (`docs/ordenes/387-gemini-robot-vuelta-25.md`)**: cobros de la tabla del plan,
+    la docena en la lista de compras, la marca de celíaco, y tres carteles.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
