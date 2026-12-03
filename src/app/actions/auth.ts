@@ -353,8 +353,9 @@ export async function loginUser(
         ).catch(() => null);
 
         if (snap && !snap.empty) {
-          const existingData = snap.docs[0].data() || {};
-          bootstrapUserId = snap.docs[0].id;
+          const existingDoc = snap.docs[0];
+          const existingData = typeof existingDoc.data === 'function' ? existingDoc.data() || {} : {};
+          bootstrapUserId = existingDoc.id;
           if (existingData.perfil !== 'auditor' && esPerfilValido(existingData.perfil)) {
             bootstrapPerfil = existingData.perfil;
           }

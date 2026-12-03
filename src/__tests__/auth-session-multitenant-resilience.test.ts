@@ -35,6 +35,10 @@ jest.mock('@/lib/auth/session-token', () => {
   };
 });
 
+jest.mock('@/app/actions/notifications', () => ({
+  createNotification: jest.fn(() => Promise.resolve({ success: true })),
+}));
+
 import {
   createSignedSessionToken,
   verifySignedSessionToken,
