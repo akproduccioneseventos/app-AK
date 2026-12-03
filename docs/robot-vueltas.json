@@ -1085,7 +1085,8 @@
         "trago listo sin aviso"
       ],
       "orden": "384",
-      "nota": "El dueño pidió que no gaste: la vuelta de cada hora quedó apagada."
+      "nota": "El dueño pidió que no gaste: la vuelta de cada hora quedó apagada.",
+      "robot_todo": "163 pantallas: 0 rojos reales (3 ya anotados como entorno o falso rojo)"
     }
   ]
 }
