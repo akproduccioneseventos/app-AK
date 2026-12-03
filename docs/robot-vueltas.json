@@ -1502,6 +1502,65 @@
         "fechas (comida, permisos)"
       ],
       "orden": "391"
+    },
+    {
+      "fecha": "2026-12-03T07:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cierre de barra con conteo precargado",
+        "cambio de trago cancela uno en preparación",
+        "publicación con éxito falso",
+        "éxito parcial sin decir qué falló",
+        "push al dueño sin tope",
+        "push fallado contado y corrida verde",
+        "generador de contenido con lectura fallida",
+        "pago sugerido un día corrido",
+        "botón de audio de 28 px"
+      ],
+      "sin_hallazgos": [
+        "plata (contrato, comida)",
+        "permisos (plata, contrato)"
+      ],
+      "orden": "392"
     }
   ]
 }
