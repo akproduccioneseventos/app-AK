@@ -1220,6 +1220,14 @@
     "305": {
       "fecha": "2026-12-03",
       "resultado": "motor-agentes.ts (Meta). El resto lo lista Gemini en la orden 399."
+    },
+    "306": {
+      "fecha": "2026-12-03",
+      "resultado": "personal.tsx (cocina y mozos). El resto lo lista Gemini en la orden 400."
+    },
+    "307": {
+      "fecha": "2026-12-03",
+      "resultado": "que-puede-hacer-solo.ts y por-whatsapp.ts. El resto lo lista Gemini en la orden 400."
     }
   },
   "hallazgos": {
@@ -1846,6 +1854,10 @@
     "orden-399": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 37: preguntas 302 a 305, casos nuevos de la 295 y la 270. Todo en la orden 399."
+    },
+    "orden-400": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 38: preguntas 306 y 307, casos nuevos de la 258, 270 y 253. Todo en la orden 400."
     }
   }
 }

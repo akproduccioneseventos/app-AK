@@ -2488,3 +2488,11 @@ Robot, vuelta 37, 3/12/2026: reintentar un cambio de trago devolvía el pedido c
 ### 305. Un error de conexión, ¿se informa como "no configurado" o "no encontrado"?
 
 Robot, vuelta 37, 3/12/2026: Meta con el permiso vencido figuraba "no configurado" y la tarea quedaba al día.
+
+### 306. Un pedido que se arma recorriendo los ítems, ¿se agrega una vez por cada ítem que lo menciona?
+
+Robot, vuelta 38, 3/12/2026: con "Mozo de cocina" y "Chef" en el presupuesto, el panel de personal pedía la cocina dos veces.
+
+### 307. Una promesa de "deshacer" o "recuperar", ¿tiene quién lo haga?
+
+Robot, vuelta 38, 3/12/2026: el asistente prometía deshacer una acción durante 24 horas y no había forma de deshacerla.

@@ -1981,6 +1981,64 @@
         "resumen de la mañana en modo preguntar: no es el modo por defecto"
       ],
       "orden": "399"
+    },
+    {
+      "fecha": "2026-12-03T15:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cocina y mozos pedidos dos veces",
+        "autoguardado del personal borra al sumado",
+        "cobrador repite recordatorios",
+        "blog forzado con lectura fallida",
+        "promesa de deshacer sin función",
+        "fecha del blog en Greenwich"
+      ],
+      "descartados": [
+        "mozo de cocina como cocina: es la regla del dueño",
+        "prospectos de WhatsApp: la marca de lectura los protege",
+        "24/7 en la bandeja del dueño: no lo ve un cliente",
+        "revocación con base lenta y proveedores para el operador: decisiones de permisos"
+      ],
+      "orden": "400"
     }
   ]
 }
