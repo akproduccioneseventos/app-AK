@@ -1259,6 +1259,69 @@
       ],
       "permisos": "sin hallazgos nuevos",
       "orden": "387"
+    },
+    {
+      "fecha": "2026-12-03T03:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "salón Club con 15% proyectado al prospecto",
+        "uso de cupón con el descuento viejo",
+        "plantillas de contrato pisadas con lectura fallida",
+        "cláusulas pisadas con lectura fallida",
+        "pronóstico del día anterior",
+        "fiesta de muestra con clave fija",
+        "muestra del auditor anotada como corrida",
+        "agenda por WhatsApp según el nombre del rol"
+      ],
+      "repetidos": [
+        "cuotas sin copiar (orden 386)"
+      ],
+      "descartados": [
+        "cambiar la respuesta por nombre: decisión del dueño 22/9",
+        "suscripción sin doble confirmación: decisión 27/11",
+        "cartel de datos faltantes antes de imprimir: aviso, no promesa"
+      ],
+      "promesas": "sin hallazgos nuevos",
+      "orden": "388"
     }
   ]
 }

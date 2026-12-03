@@ -387,7 +387,7 @@ const FORMAS = [
     pregunta: 264,
     nombre: 'La fecha del evento leída con new Date, que cae el día anterior a la noche',
     porque: 'La tarea de montaje del día de la fiesta salía con la fecha de la víspera y vencida desde las 21:00 (robot, vuelta 23, 3/12/2026).',
-    buscar: /new Date\((?:fechaEvento\w*|[a-zA-Z.?]*\.fechaEvento)\)/g,
+    buscar: /new Date\((?:fechaEvento\w*|[a-zA-Z.?]*\.fechaEvento|fecha|fechaStr)\)/g,
     comoSeArregla: 'Leer la fecha del evento con parseUruguayDate y comparar contra hoyEnUruguay.',
   },
   {
@@ -396,6 +396,13 @@ const FORMAS = [
     porque: 'La copia de cuotas pagadas tragaba cada error y marcaba la tarea hecha: la cuota no se copiaba nunca más (robot, vuelta 24, 3/12/2026).',
     buscar: /\.catch\(\(\) => (?:null|\{\})\);\s*\n\s*\}\s*\n\s*(?:\n\s*)?await writeData\(/g,
     comoSeArregla: 'Contar las fallas y no escribir la marca si hubo alguna; la próxima corrida reintenta.',
+  },
+  {
+    pregunta: 272,
+    nombre: 'Un permiso decidido por el nombre del rol escrito en un texto',
+    porque: 'El asistente por WhatsApp daba la agenda a quien tuviera "ventas" en el nombre del rol, sin mirar el permiso (robot, vuelta 26, 3/12/2026).',
+    buscar: /\/[^/\n]*(?:secret|coordin|administr|ventas)[^/\n]*\/\.test\(/g,
+    comoSeArregla: 'Decidir con puede(usuario, PERMISOS.X), no con el texto del rol.',
   },
   {
     pregunta: 202,
@@ -469,6 +476,7 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   267: 'Que un costo se recalcule en el servidor es un comportamiento: lo cubre src/__tests__/el-costo-de-la-decoracion-sale-del-catalogo.test.ts (orden 386).',
   269: 'Que el escalón de redondeo esté en la unidad de la suma es una cuenta: lo cubre src/__tests__/la-docena-se-redondea-en-docenas.test.ts (orden 387).',
   270: 'Que un guardado público no pise lo que el formulario no mostró es un comportamiento: lo cubre src/__tests__/confirmar-no-borra-el-celiaco.test.ts (orden 387).',
+  271: 'Que una lectura fallida no se guarde encima es un comportamiento: lo cubre src/__tests__/las-plantillas-no-se-pisan.test.ts (orden 388).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',
