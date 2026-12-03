@@ -1252,6 +1252,18 @@
     "313": {
       "fecha": "2026-12-03",
       "resultado": "presencia-digital.ts / metricas-historicas.ts. El resto lo lista Gemini en la orden 402."
+    },
+    "314": {
+      "fecha": "2026-12-03",
+      "resultado": "fiesta.actions.ts (duplicateFiesta). El resto lo lista Gemini en la orden 403."
+    },
+    "315": {
+      "fecha": "2026-12-03",
+      "resultado": "feature-flags. El resto lo lista Gemini en la orden 403."
+    },
+    "316": {
+      "fecha": "2026-12-03",
+      "resultado": "recordatorio-invitados.ts. El resto lo lista Gemini en la orden 403."
     }
   },
   "hallazgos": {
@@ -1890,6 +1902,10 @@
     "orden-402": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 40: preguntas 311 a 313, casos nuevos de la 283 y la 258. Todo en la orden 402."
+    },
+    "orden-403": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 41: preguntas 314 a 316, casos nuevos de la 295. Todo en la orden 403."
     }
   }
 }
