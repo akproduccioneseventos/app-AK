@@ -2580,3 +2580,23 @@ Robot, vuelta 44, 3/12/2026: "Ensalada de maní" no avisaba a un alérgico a fru
 ### 328. Un resultado con `motivos`, ¿lo mira la tarea antes de marcarse corrida?
 
 Robot, vuelta 44, 3/12/2026: el aviso de la noche por WhatsApp no salía y la tarea quedaba en verde.
+
+### 329. Una pantalla de plata, ¿muestra un cálculo de respaldo mientras carga, o si falla, el dato oficial?
+
+Robot, vuelta 45, 3/12/2026: la liquidación de una fiesta suspendida mostraba la penalidad sin ajuste y cobrado $0 si fallaba la lectura del presupuesto.
+
+### 330. Una acción sin pantalla que la llame, ¿devuelve plata con sólo sesión?
+
+Robot, vuelta 45, 3/12/2026: `obtenerFiestasParaRevisarAction` devolvía lo cobrado de todas las fiestas a cualquiera con sesión.
+
+### 331. Una tarea que lee con `readData`, ¿devuelve `ok: true` con la lista vacía de una lectura fallida?
+
+Robot, vuelta 45, 3/12/2026: los posteos programados no salían y el panel decía "al día".
+
+### 332. Un control de "ya existe", ¿mira una lista que pudo no leerse?
+
+Robot, vuelta 45, 3/12/2026: con la lista del personal sin leer, el alta creaba una segunda "Ana Pérez".
+
+### 333. Un tope diario, ¿se lee con `readData` y se escribe sin turno?
+
+Robot, vuelta 45, 3/12/2026: el tope de 20 búsquedas web se abría con una lectura fallida y dos a la vez pasaban las dos.

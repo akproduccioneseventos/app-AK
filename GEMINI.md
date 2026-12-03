@@ -62,6 +62,9 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     campos reales (primero; corrige la 404), borrar sin fotos rotas, el operador de la noche y recepción.
   - **En la misma propuesta: orden 406 (`docs/ordenes/406-gemini-robot-vuelta-44.md`)**: "Mandar" de la bandeja que no
     dice "enviada" (primero), Llamar en impresión, Mi día, el enlace del presupuesto, las alergias y el aviso de la noche.
+  - **En la misma propuesta: orden 407 (`docs/ordenes/407-gemini-robot-vuelta-45.md`)**: la liquidación de una fiesta
+    suspendida (primero), revisar fiestas con permiso, posteos programados, altas repetidas, búsqueda web, dos carteles y
+    las fechas sugeridas del simulador.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

@@ -2372,6 +2372,68 @@
       ],
       "sin_hallazgos": [],
       "orden": "406"
+    },
+    {
+      "fecha": "2026-12-03T22:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "liquidación de suspendida con números de respaldo",
+        "revisar fiestas devuelve cobrado con sólo sesión",
+        "posteos programados al día sin leer",
+        "alta de empleado repetida con lista sin leer",
+        "búsqueda web: tope y texto",
+        "aprendizaje guardado y 24/7 en el asistente",
+        "fechas sugeridas del simulador chicas"
+      ],
+      "descartados": [
+        "tareas sin clave: configuración pendiente del dueño (orden 278)",
+        "despertador marcado sin clave: depende de la configuración",
+        "métricas del día sin candado en el panel: dudoso",
+        "registro de conversaciones del cliente: impacto bajo"
+      ],
+      "sin_hallazgos": [
+        "permisos (comida, permisos)"
+      ],
+      "orden": "407"
     }
   ]
 }
