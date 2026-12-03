@@ -1240,6 +1240,18 @@
     "310": {
       "fecha": "2026-12-03",
       "resultado": "empezar-2027.ts. El resto lo lista Gemini en la orden 401."
+    },
+    "311": {
+      "fecha": "2026-12-03",
+      "resultado": "tareas-automaticas.ts. El resto lo lista Gemini en la orden 402."
+    },
+    "312": {
+      "fecha": "2026-12-03",
+      "resultado": "documentos.actions.ts. El resto lo lista Gemini en la orden 402."
+    },
+    "313": {
+      "fecha": "2026-12-03",
+      "resultado": "presencia-digital.ts / metricas-historicas.ts. El resto lo lista Gemini en la orden 402."
     }
   },
   "hallazgos": {
@@ -1874,6 +1886,10 @@
     "orden-401": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 39: preguntas 308 a 310, caso nuevo de la 307. Todo en la orden 401."
+    },
+    "orden-402": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 40: preguntas 311 a 313, casos nuevos de la 283 y la 258. Todo en la orden 402."
     }
   }
 }

@@ -2097,6 +2097,66 @@
         "permisos (fiesta, portal)"
       ],
       "orden": "401"
+    },
+    {
+      "fecha": "2026-12-03T17:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tareas disparadas por lectura fallida",
+        "automatización de marketing con estado fallido",
+        "seña pendiente que no se borra",
+        "confirmar por nombre devuelve teléfono y alergias",
+        "costo por fiesta con período mezclado"
+      ],
+      "descartados": [
+        "módulos contratados en la lectura pública: sin plata ni personas",
+        "recordatorio a invitados sin clave: sólo prepara",
+        "moneda de Meta: se trabaja en pesos"
+      ],
+      "sin_hallazgos": [
+        "promesas (plata, contrato)",
+        "fechas (barra, asistente)"
+      ],
+      "orden": "402"
     }
   ]
 }

@@ -615,6 +615,27 @@ const FORMAS = [
     comoSeArregla: 'Con un tope de tiempo, marcar interrumpida y avisar.',
   },
   {
+    pregunta: 311,
+    nombre: 'Un catch sobre readData que no ve la lectura fallida',
+    porque: 'Las tareas figuraban nunca corridas con la base lenta y se volvían a disparar (robot, vuelta 40, 3/12/2026).',
+    buscar: /readData<[^>]+>\([^)]*\)\.catch\(\(\) =>/g,
+    comoSeArregla: 'Mirar esLecturaFallida en vez del catch.',
+  },
+  {
+    pregunta: 312,
+    nombre: 'Un campo borrado con delete que la mezcla no ve',
+    porque: 'Recibo de seña pendiente no se borraba al guardar (robot, vuelta 40, 3/12/2026).',
+    buscar: /delete updatedFiesta\.\w+;/g,
+    comoSeArregla: 'Mandar el campo en null y que el guardado lo borre.',
+  },
+  {
+    pregunta: 313,
+    nombre: 'Un período dividido por un total de siempre',
+    porque: 'El costo por fiesta mezclaba 30 días de gasto con todas las fiestas (robot, vuelta 40, 3/12/2026).',
+    buscar: /calculateCommercialAdsRoi\(\{\s*adsSummary,\s*leads,\s*budgets,/g,
+    comoSeArregla: 'Contar sólo lo del mismo período.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
