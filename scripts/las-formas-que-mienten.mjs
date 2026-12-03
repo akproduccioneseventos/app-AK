@@ -531,6 +531,27 @@ const FORMAS = [
     comoSeArregla: 'Sumar "mil", "millón" y los números escritos con palabras.',
   },
   {
+    pregunta: 299,
+    nombre: 'Un tope de gasto leído y sumado en dos pasos',
+    porque: 'Las estaciones con IA pasaban el tope con dos pedidos a la vez (robot, vuelta 36, 3/12/2026).',
+    buscar: /if \(!\(await hayPresupuestoParaIA\(\)\)\)[\s\S]{0,500}?await registrarConsumoIA\(/g,
+    comoSeArregla: 'Reservar con reservarConsumoIA y liberar si el pedido no se procesa.',
+  },
+  {
+    pregunta: 300,
+    nombre: 'Lo publicado vuelve a Programado si falla anotarlo',
+    porque: 'Un posteo aceptado por la red se volvía a publicar en la corrida siguiente (robot, vuelta 36, 3/12/2026).',
+    buscar: /const saved = await mutarPosteo\(postId, \(\) => updatedPost\);/g,
+    comoSeArregla: 'Guardar lo publicado en su propio try y no soltar el reclamo si falla.',
+  },
+  {
+    pregunta: 301,
+    nombre: 'Un botón que crea los mismos registros en cada toque',
+    porque: 'Generar borradores duplicaba los posteos de la fiesta (robot, vuelta 36, 3/12/2026).',
+    buscar: /const selectedPhotos = approvedPhotos\.slice\(0, \d+\);/g,
+    comoSeArregla: 'Saltear lo que ya existe.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

@@ -1192,6 +1192,18 @@
     "298": {
       "fecha": "2026-12-03",
       "resultado": "clasificador-comentarios.ts."
+    },
+    "299": {
+      "fecha": "2026-12-03",
+      "resultado": "espejo-magico-ai.ts y touchpix-ai.ts; decoracion.actions.ts lo lista Gemini en la orden 398."
+    },
+    "300": {
+      "fecha": "2026-12-03",
+      "resultado": "publicador.ts. El resto lo lista Gemini en la orden 398."
+    },
+    "301": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts (borradores). El resto lo lista Gemini en la orden 398."
     }
   },
   "hallazgos": {
@@ -1810,6 +1822,10 @@
     "orden-397": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 35: preguntas 294 a 298, casos nuevos de la 270 y la 92. Todo en la orden 397."
+    },
+    "orden-398": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 36: preguntas 299 a 301, casos nuevos de la 253 y la 280. Todo en la orden 398."
     }
   }
 }

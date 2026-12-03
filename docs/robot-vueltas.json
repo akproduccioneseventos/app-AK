@@ -1856,6 +1856,68 @@
         "tope de invitados del portal: el presupuesto sube, decisión del dueño"
       ],
       "orden": "397"
+    },
+    {
+      "fecha": "2026-12-03T13:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tope de IA de las estaciones en dos pasos",
+        "posteo publicado vuelve a Programado",
+        "dos bienvenidas del blog",
+        "borradores duplicados",
+        "botones chicos en /entrar",
+        "CSV de auditoría con fecha de mañana",
+        "tilde en MiniQuiosco"
+      ],
+      "descartados": [
+        "multa con ajuste: ya en la orden 391",
+        "Te llega en PDF: texto pedido por el dueño (orden 343)",
+        "/api/health: decisión de la orden de la versión",
+        "acceso sin persona: ya en la orden 396"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)"
+      ],
+      "orden": "398"
     }
   ]
 }
