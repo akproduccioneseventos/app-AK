@@ -2285,3 +2285,18 @@ Una alerta de algo que ya no se puede hacer tapa las que sí importan. Después 
 
 Auditoría externa, 2/12/2026: los títulos de las notas salían cortados con "…" a los 42 caracteres y las descripciones
 pasaban de 160. El largo lo controla una función compartida, no quien escribe el texto.
+
+### 261. Cuando el guardado de uno devuelve "no existe", ¿el respaldo reescribe la lista entera?
+
+Robot, vuelta 22, 3/12/2026: al publicar un posteo borrado en el medio, `mutarPosteo` devolvía `null` y el respaldo
+escribía la lista leída al empezar: el posteo volvía y lo cambiado en el medio se perdía.
+
+### 262. Un respaldo que corre cuando la operación tira error, ¿repite lo que la operación quizás ya hizo?
+
+Robot, vuelta 22, 3/12/2026: si el pedido de la barra quedaba guardado y la respuesta se cortaba, el respaldo
+descontaba las botellas otra vez. Antes de repetir, se mira si ya quedó hecho.
+
+### 263. Algo que se manda afuera, ¿se reserva antes de mandarlo, o se marca recién después?
+
+Robot, vuelta 22, 3/12/2026: dos sincronizaciones de comentarios a la vez mandaban dos mensajes privados al mismo
+comentario, porque la marca de "enviado" se guardaba al final.

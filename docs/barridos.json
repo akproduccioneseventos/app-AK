@@ -1040,6 +1040,18 @@
     "260": {
       "fecha": "2026-12-02",
       "resultado": "Blog, portada, /bodas y createEventLandingMetadata sin límite; recortarTituloSeo con '…'. Orden 383, bloque 3 y barrido."
+    },
+    "261": {
+      "fecha": "2026-12-03",
+      "resultado": "publicador.ts publishPostInternal; el resto lo barre Gemini en la orden 384."
+    },
+    "262": {
+      "fecha": "2026-12-03",
+      "resultado": "barra-tecnologica.actions.ts (pedido público). El resto lo lista Gemini en la orden 384; plata y stock los revisa Claude."
+    },
+    "263": {
+      "fecha": "2026-12-03",
+      "resultado": "comments-backfill.ts (privado y respuesta pública). El resto de social-media, presencia-digital y whatsapp lo barre Gemini en la orden 384."
     }
   },
   "hallazgos": {
@@ -1602,6 +1614,10 @@
     "orden-383": {
       "fecha": "2026-12-02",
       "resultado": "Informe del auditor externo del 2/12: preguntas 258 a 260 barridas (38 lecturas con catch muerto en 13 archivos; alertas; títulos). Todo va en la orden 383."
+    },
+    "orden-384": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 22: preguntas 261 a 263 barridas en su archivo; el resto en la orden 384."
     }
   }
 }

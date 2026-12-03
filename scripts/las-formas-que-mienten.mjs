@@ -356,6 +356,13 @@ const FORMAS = [
     comoSeArregla: 'Mirar esLecturaFallida donde el vacío se muestra o decide algo; donde no cambia nada, sacar el .catch.',
   },
   {
+    pregunta: 261,
+    nombre: 'El respaldo que reescribe la lista entera cuando el guardado de uno dice que no existe',
+    porque: 'Un posteo borrado mientras se publicaba volvía a aparecer y se pisaba la lista (robot, vuelta 22, 3/12/2026).',
+    buscar: /if \(!(?:saved|guardado)\) \{\s*\w+\[\w+\] = \w+;\s*await writeData\(/g,
+    comoSeArregla: 'Si el guardado de uno devuelve null porque ya no existe, no se escribe nada.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
@@ -423,6 +430,8 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   247: 'Que un envío con respuesta "no sé si llegó" se anote como enviado es un comportamiento: lo cubre src/__tests__/las-fotos-por-whatsapp-no-se-repiten.test.ts (orden 371).',
   259: 'Que una alerta no cuente fiestas de prueba o pasadas es un comportamiento: lo cubre src/__tests__/las-alertas-no-cuentan-pruebas-ni-pasadas.test.ts (orden 383).',
   260: 'Que los títulos y descripciones se recorten solos es un comportamiento: lo cubre src/__tests__/los-titulos-no-se-cortan-con-puntos.test.ts (orden 383).',
+  262: 'Que un respaldo mire si la operación ya quedó hecha es un comportamiento: lo cubre src/__tests__/el-respaldo-de-la-barra-no-descuenta-dos-veces.test.ts (orden 384).',
+  263: 'Que lo que sale afuera se reserve antes de mandarlo es un comportamiento: lo cubre src/__tests__/dos-sincronizaciones-no-responden-dos-veces.test.ts (orden 384).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',
