@@ -678,6 +678,27 @@ const FORMAS = [
     comoSeArregla: 'Guardar null y avisar.',
   },
   {
+    pregunta: 320,
+    nombre: 'Una cuenta de cuotas que lee campos que el plan no tiene',
+    porque: 'Las cuotas vencidas leían monto y montoPagado y nunca aparecía ninguna (robot, vuelta 43, 3/12/2026).',
+    buscar: /\(Number\(c\.monto\) \|\| 0\) - \(Number\(c\.montoPagado\) \|\| 0\)/g,
+    comoSeArregla: 'Usar montoMinimo/montoObjetivo y montoAcumulado.',
+  },
+  {
+    pregunta: 321,
+    nombre: 'Un archivo borrado antes que el registro',
+    porque: 'Una publicación quedaba con la foto rota si fallaba el guardado (robot, vuelta 43, 3/12/2026).',
+    buscar: /await fs\.unlink\(filePath\);[\s\S]{0,300}?await writeData\(POSTS_FILE/g,
+    comoSeArregla: 'Guardar el registro primero y borrar el archivo después.',
+  },
+  {
+    pregunta: 322,
+    nombre: 'Un agente que promete mirar lo que no mira',
+    porque: 'El Operador de la Noche prometía vigilar las estaciones (robot, vuelta 43, 3/12/2026).',
+    buscar: /colas offline trabadas/g,
+    comoSeArregla: 'La descripción dice lo que hace la función.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
