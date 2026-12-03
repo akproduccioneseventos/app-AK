@@ -2315,3 +2315,13 @@ seguía dando.
 
 Robot, vuelta 23, 3/12/2026: Guardar en Entretenimiento volvía a activar una estación que otro había apagado. Se
 mandan sólo los campos cambiados.
+
+### 267. Un costo o monto que llega de la pantalla, ¿se guarda tal cual como gasto o cobro?
+
+Robot, vuelta 24, 3/12/2026: los gastos de decoración se armaban con el costo que mandaba el navegador, y una
+secretaria (o el cliente desde su portal) podía cambiar la ganancia de la fiesta sin tener ese permiso.
+
+### 268. Una marca de "ya se hizo", ¿se escribe aunque algo de adentro falló?
+
+Robot, vuelta 24, 3/12/2026: la copia de cuotas pagadas al presupuesto tragaba el error de cada una y marcaba la tarea
+como hecha: esa cuota no se copiaba nunca más.

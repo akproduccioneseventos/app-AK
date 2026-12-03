@@ -1064,6 +1064,14 @@
     "266": {
       "fecha": "2026-12-03",
       "resultado": "entretenimiento.tsx. El resto de los paneles de src/components/fiestas/panels lo barre Gemini en la orden 385."
+    },
+    "267": {
+      "fecha": "2026-12-03",
+      "resultado": "decoracion.actions.ts (sincronizarGastosDeco). El resto de src/app/actions con costoUnitario/monto lo lista Gemini en la orden 386; la plata la revisa Claude."
+    },
+    "268": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: un caso, sincronizar-cuotas-pagos.ts. Orden 386, bloque 2."
     }
   },
   "hallazgos": {
@@ -1634,6 +1642,10 @@
     "orden-385": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 23: preguntas 264 a 266 barridas (264 con escaneo, 16 lugares). Todo en la orden 385."
+    },
+    "orden-386": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 24: preguntas 267 y 268 barridas (268 con escaneo); 258 y 266 sumaron casos. Todo en la orden 386."
     }
   }
 }
