@@ -405,6 +405,20 @@ const FORMAS = [
     comoSeArregla: 'Decidir con puede(usuario, PERMISOS.X), no con el texto del rol.',
   },
   {
+    pregunta: 273,
+    nombre: 'Una lectura con null por omisión, que no distingue la falla de "no existe"',
+    porque: 'Guardar una fiesta con la lectura caída la tomaba como nueva y pisaba los cobros hechos en el medio (robot, vuelta 27, 3/12/2026).',
+    buscar: /readData<[^>]*\| null>\([^,]+, null\)/g,
+    comoSeArregla: 'Leer con readDataConDetalle y no escribir si la lectura falló.',
+  },
+  {
+    pregunta: 275,
+    nombre: 'Un enlace al invitado armado sin su token',
+    porque: 'El recordatorio de los dos días antes mandaba un enlace sin token y la invitación decía "Enlace invalido" (robot, vuelta 27, 3/12/2026).',
+    buscar: /`https?:\/\/[^`]*\/portal-invitado\/\$\{[^}]+\}\/\$\{[^}]+\}`/g,
+    comoSeArregla: 'Agregar ?token=${inv.guestAccessToken}, como el recordatorio de las invitaciones no abiertas.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
@@ -477,6 +491,7 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   269: 'Que el escalón de redondeo esté en la unidad de la suma es una cuenta: lo cubre src/__tests__/la-docena-se-redondea-en-docenas.test.ts (orden 387).',
   270: 'Que un guardado público no pise lo que el formulario no mostró es un comportamiento: lo cubre src/__tests__/confirmar-no-borra-el-celiaco.test.ts (orden 387).',
   271: 'Que una lectura fallida no se guarde encima es un comportamiento: lo cubre src/__tests__/las-plantillas-no-se-pisan.test.ts (orden 388).',
+  274: 'Que una respuesta pública sin filtro no devuelva los datos de todos es un comportamiento: lo cubre src/__tests__/la-cola-de-impresion-sin-nombres.test.ts (orden 389).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',

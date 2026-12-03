@@ -1088,6 +1088,18 @@
     "272": {
       "fecha": "2026-12-03",
       "resultado": "Escaneo automático por expresiones sobre el nombre del rol: por-whatsapp.ts. El resto (perfil === 'secretaria') lo lista Gemini en la orden 388."
+    },
+    "273": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: 9 lugares con readData(..., null). get-fiesta-raw.ts es el que escribe; el resto lo lista Gemini en la orden 389."
+    },
+    "274": {
+      "fecha": "2026-12-03",
+      "resultado": "social-gallery.ts (cola de impresión). El resto de las acciones públicas lo lista Gemini en la orden 389."
+    },
+    "275": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: recordatorio-invitados.ts. Orden 389, bloque 4."
     }
   },
   "hallazgos": {
@@ -1670,6 +1682,10 @@
     "orden-388": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 26: preguntas 271 y 272 (272 con escaneo); el escaneo de la 264 se amplió porque no vio el caso del clima. Todo en la orden 388."
+    },
+    "orden-389": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 27: preguntas 273 a 275 (273 y 275 con escaneo). Todo en la orden 389."
     }
   }
 }

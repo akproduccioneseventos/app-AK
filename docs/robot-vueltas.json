@@ -1322,6 +1322,67 @@
       ],
       "promesas": "sin hallazgos nuevos",
       "orden": "388"
+    },
+    {
+      "fecha": "2026-12-03T04:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "guardar la fiesta con la lectura caída pisa cobros",
+        "sueldo heredado de otro rol",
+        "cola de impresión con nombres de todos",
+        "recordatorio con enlace sin token",
+        "recordatorio con hora y lugar inventados",
+        "sin alcohol aceptado sin receta",
+        "stock null tomado como cero"
+      ],
+      "descartados": [
+        "tope de IA de estaciones sin reserva: el tope no corta fotos a invitados (decisión)",
+        "reintento del barman: ya en la 384"
+      ],
+      "sin_hallazgos": [
+        "promesas (comida, permisos)",
+        "fechas (personal, automáticos)"
+      ],
+      "orden": "389"
     }
   ]
 }

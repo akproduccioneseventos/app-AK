@@ -2345,3 +2345,18 @@ pantalla las mostraba como guardadas y el próximo Guardar borraba las propias.
 
 Robot, vuelta 26, 3/12/2026: el asistente por WhatsApp daba la agenda y las cuotas a quien tuviera "ventas" o
 "coordin" en el nombre del rol, aunque esa persona no tuviera el permiso.
+
+### 273. Una lectura con `null` por omisión, ¿puede distinguir "no se pudo leer" de "no existe"?
+
+Robot, vuelta 27, 3/12/2026: guardar una fiesta con la lectura caída la tomaba como nueva y escribía la copia vieja de
+la pantalla encima: un cobro hecho en el medio volvía a pendiente. Un `null` no lleva la marca de lectura fallida.
+
+### 274. Una respuesta pública sin filtro, ¿devuelve los datos de todos?
+
+Robot, vuelta 27, 3/12/2026: la cola de impresión que pide la pantalla del invitado traía el nombre y el id de todos
+los que pidieron fotos.
+
+### 275. Un enlace al invitado armado a mano, ¿lleva su token?
+
+Robot, vuelta 27, 3/12/2026: el recordatorio de los dos días antes mandaba un enlace sin token y la invitación decía
+"Enlace invalido".
