@@ -2039,6 +2039,64 @@
         "revocación con base lenta y proveedores para el operador: decisiones de permisos"
       ],
       "orden": "400"
+    },
+    {
+      "fecha": "2026-12-03T16:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "aumento de invitados con el ajuste dos veces",
+        "aviso de quien no va que no llega",
+        "stock sin calcular tomado como de sobra",
+        "migración 2027 trabada en progreso",
+        "campo chico en el saludo en vivo"
+      ],
+      "descartados": [
+        "tope de intentos del portal por dirección: decisión de seguridad, sin caso medido",
+        "Recibir por correo: ya en la orden 56"
+      ],
+      "sin_hallazgos": [
+        "permisos (fiesta, portal)"
+      ],
+      "orden": "401"
     }
   ]
 }

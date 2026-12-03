@@ -594,6 +594,27 @@ const FORMAS = [
     comoSeArregla: 'Hacer el deshacer o sacar la promesa.',
   },
   {
+    pregunta: 308,
+    nombre: 'Un total ya ajustado al que se le vuelve a aplicar el ajuste',
+    porque: 'El portal sumaba el 15% dos veces al agregar invitados (robot, vuelta 39, 3/12/2026).',
+    buscar: /estimateGuestIncrease\(\{\s*currentTotal: totalPresupuesto,/g,
+    comoSeArregla: 'Pasar el total sin ajuste.',
+  },
+  {
+    pregunta: 309,
+    nombre: 'Un no pude calcular tomado como está bien',
+    porque: 'El operador de la noche daba "sin stock bajo" sin haber podido calcular (robot, vuelta 39, 3/12/2026).',
+    buscar: /return disponibles !== null && disponibles < \d+ \?/g,
+    comoSeArregla: 'Juntar los que no se pudieron calcular y decirlo.',
+  },
+  {
+    pregunta: 310,
+    nombre: 'Un en progreso que nunca vence',
+    porque: 'La limpieza de 2027 quedaba en progreso para siempre si se cortaba (robot, vuelta 39, 3/12/2026).',
+    buscar: /data\.estado === 'en_progreso' \|\|\s*data\.estado === 'completada'/g,
+    comoSeArregla: 'Con un tope de tiempo, marcar interrumpida y avisar.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
