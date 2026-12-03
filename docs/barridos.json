@@ -1055,7 +1055,7 @@
     },
     "264": {
       "fecha": "2026-12-03",
-      "resultado": "Escaneo automático: 16 lugares (salones--club-uruguay, dashboard, agenda, playbooks, customers, invitación, planPagos, tareas-sistema). Orden 385, bloque 1 y barrido."
+      "resultado": "Escaneo automático: 16 lugares (salones--club-uruguay, dashboard, agenda, playbooks, customers, invitación, planPagos, tareas-sistema). Orden 385, bloque 1 y barrido. Ampliado el 3/12 (vuelta 26) a new Date(fecha) y new Date(fechaStr): sumó clima-de-las-fiestas.ts, orden 388."
     },
     "265": {
       "fecha": "2026-12-03",
@@ -1064,6 +1064,162 @@
     "266": {
       "fecha": "2026-12-03",
       "resultado": "entretenimiento.tsx. El resto de los paneles de src/components/fiestas/panels lo barre Gemini en la orden 385."
+    },
+    "267": {
+      "fecha": "2026-12-03",
+      "resultado": "decoracion.actions.ts (sincronizarGastosDeco). El resto de src/app/actions con costoUnitario/monto lo lista Gemini en la orden 386; la plata la revisa Claude."
+    },
+    "268": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: un caso, sincronizar-cuotas-pagos.ts. Orden 386, bloque 2."
+    },
+    "269": {
+      "fecha": "2026-12-03",
+      "resultado": "consolidar-compras.ts (docena y media docena). El resto de compras, catering e insumos lo lista Gemini en la orden 387."
+    },
+    "270": {
+      "fecha": "2026-12-03",
+      "resultado": "invitados.actions.ts (isCeliac con el enlace). El resto de las acciones públicas lo barre Gemini en la orden 387."
+    },
+    "271": {
+      "fecha": "2026-12-03",
+      "resultado": "settings.ts: plantillas y cláusulas del contrato. El resto de src/app/actions lo barre Gemini en la orden 388."
+    },
+    "272": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático por expresiones sobre el nombre del rol: por-whatsapp.ts. El resto (perfil === 'secretaria') lo lista Gemini en la orden 388."
+    },
+    "273": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: 9 lugares con readData(..., null). get-fiesta-raw.ts es el que escribe; el resto lo lista Gemini en la orden 389."
+    },
+    "274": {
+      "fecha": "2026-12-03",
+      "resultado": "social-gallery.ts (cola de impresión). El resto de las acciones públicas lo lista Gemini en la orden 389."
+    },
+    "275": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: recordatorio-invitados.ts. Orden 389, bloque 4."
+    },
+    "276": {
+      "fecha": "2026-12-03",
+      "resultado": "escaneo-recordatorios.ts con parseDateStringLocal. El resto de cobros y fiesta lo lista Gemini en la orden 390; plata la revisa Claude."
+    },
+    "277": {
+      "fecha": "2026-12-03",
+      "resultado": "clientNotes sin lector. El resto de los campos del portal y la invitación lo barre Gemini en la orden 390."
+    },
+    "278": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: touchpix-ai.ts (2), espejo-magico-ai.ts, extract-receipt-data.ts y el simulador. Orden 391, bloque 4 y barrido."
+    },
+    "279": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts contra publicador/presencia-digital/centro-de-control. El resto de las constantes *_FILE lo lista Gemini en la orden 391."
+    },
+    "280": {
+      "fecha": "2026-12-03",
+      "resultado": "barman/page.tsx (cierre de barra). El resto de src/app/evento y src/components lo lista Gemini en la orden 392."
+    },
+    "281": {
+      "fecha": "2026-12-03",
+      "resultado": "leer-planilla.ts (restricción). El resto de src/lib y src/app/actions lo lista Gemini en la orden 393."
+    },
+    "282": {
+      "fecha": "2026-12-03",
+      "resultado": "tareas-automaticas (Ejecutar ahora y Poner al día). El resto de los paneles lo barre Gemini en la orden 394."
+    },
+    "283": {
+      "fecha": "2026-12-03",
+      "resultado": "recortar-para-afuera.ts (dieta y celiaquía). El resto de las acciones sin sesión lo lista Gemini en la orden 394."
+    },
+    "284": {
+      "fecha": "2026-12-03",
+      "resultado": "cambio-de-invitados.ts (tope 30% contra 20% del contrato). El resto lo lista Gemini en la orden 395."
+    },
+    "285": {
+      "fecha": "2026-12-03",
+      "resultado": "generate-testimonial-flow.ts. El resto de src/ai/flows lo lista Gemini en la orden 395."
+    },
+    "286": {
+      "fecha": "2026-12-03",
+      "resultado": "resumen-feedback.ts. El resto lo lista Gemini en la orden 395."
+    },
+    "287": {
+      "fecha": "2026-12-03",
+      "resultado": "social-one-touch-helper.ts (Threads)."
+    },
+    "288": {
+      "fecha": "2026-12-03",
+      "resultado": "doc--contrato-salon.tsx."
+    },
+    "289": {
+      "fecha": "2026-12-03",
+      "resultado": "barra-tecnologica.actions.ts (stockDisponible). El resto lo lista Gemini en la orden 396."
+    },
+    "290": {
+      "fecha": "2026-12-03",
+      "resultado": "guardarCierreDeBarra. El resto lo lista Gemini en la orden 396."
+    },
+    "291": {
+      "fecha": "2026-12-03",
+      "resultado": "accesos-personal-view.ts. El resto lo lista Gemini en la orden 396."
+    },
+    "292": {
+      "fecha": "2026-12-03",
+      "resultado": "accesos-personal.ts. El resto lo lista Gemini en la orden 396."
+    },
+    "293": {
+      "fecha": "2026-12-03",
+      "resultado": "empresa/menus/page.tsx. El resto lo lista Gemini en la orden 396."
+    },
+    "294": {
+      "fecha": "2026-12-03",
+      "resultado": "pago-duplicado.ts (mismoDia). El resto lo lista Gemini en la orden 397."
+    },
+    "295": {
+      "fecha": "2026-12-03",
+      "resultado": "multiagent.ts. El resto de src/app/actions lo lista Gemini en la orden 397."
+    },
+    "296": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo.actions.ts. El resto lo lista Gemini en la orden 397."
+    },
+    "297": {
+      "fecha": "2026-12-03",
+      "resultado": "empleados--reporte.tsx."
+    },
+    "298": {
+      "fecha": "2026-12-03",
+      "resultado": "clasificador-comentarios.ts."
+    },
+    "299": {
+      "fecha": "2026-12-03",
+      "resultado": "espejo-magico-ai.ts y touchpix-ai.ts; decoracion.actions.ts lo lista Gemini en la orden 398."
+    },
+    "300": {
+      "fecha": "2026-12-03",
+      "resultado": "publicador.ts. El resto lo lista Gemini en la orden 398."
+    },
+    "301": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts (borradores). El resto lo lista Gemini en la orden 398."
+    },
+    "302": {
+      "fecha": "2026-12-03",
+      "resultado": "calculations.ts (tramos). El resto lo lista Gemini en la orden 399."
+    },
+    "303": {
+      "fecha": "2026-12-03",
+      "resultado": "doc--contrato-servicio.tsx. El resto lo lista Gemini en la orden 399."
+    },
+    "304": {
+      "fecha": "2026-12-03",
+      "resultado": "barra-tecnologica.actions.ts. El resto lo lista Gemini en la orden 399."
+    },
+    "305": {
+      "fecha": "2026-12-03",
+      "resultado": "motor-agentes.ts (Meta). El resto lo lista Gemini en la orden 399."
     }
   },
   "hallazgos": {
@@ -1634,6 +1790,62 @@
     "orden-385": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 23: preguntas 264 a 266 barridas (264 con escaneo, 16 lugares). Todo en la orden 385."
+    },
+    "orden-386": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 24: preguntas 267 y 268 barridas (268 con escaneo); 258 y 266 sumaron casos. Todo en la orden 386."
+    },
+    "orden-387": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 25: preguntas 269 y 270, más casos nuevos de la 237 y de la forma de la orden 369. Todo en la orden 387."
+    },
+    "orden-388": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 26: preguntas 271 y 272 (272 con escaneo); el escaneo de la 264 se amplió porque no vio el caso del clima. Todo en la orden 388."
+    },
+    "orden-389": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 27: preguntas 273 a 275 (273 y 275 con escaneo). Todo en la orden 389."
+    },
+    "orden-390": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 28: preguntas 276 y 277, más casos nuevos de la 263 y la 270. Todo en la orden 390."
+    },
+    "orden-391": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 29: preguntas 278 (con escaneo) y 279. Todo en la orden 391."
+    },
+    "orden-392": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 30: pregunta 280, casos nuevos de la 247 y la 258. Todo en la orden 392."
+    },
+    "orden-393": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 31: pregunta 281, casos nuevos de la 264 y la 271. Todo en la orden 393."
+    },
+    "orden-394": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 32: preguntas 282 y 283, caso nuevo de la 271 (restaurar con fusión). Todo en la orden 394."
+    },
+    "orden-395": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 33: preguntas 284 a 288 y caso nuevo de la 264 (reunión sin fecha). Todo en la orden 395."
+    },
+    "orden-396": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 34: preguntas 289 a 293, casos nuevos de la 92 y la 277. Todo en la orden 396."
+    },
+    "orden-397": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 35: preguntas 294 a 298, casos nuevos de la 270 y la 92. Todo en la orden 397."
+    },
+    "orden-398": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 36: preguntas 299 a 301, casos nuevos de la 253 y la 280. Todo en la orden 398."
+    },
+    "orden-399": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 37: preguntas 302 a 305, casos nuevos de la 295 y la 270. Todo en la orden 399."
     }
   }
 }
