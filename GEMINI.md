@@ -44,6 +44,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), el segundo conteo del cierre, el enlace del proveedor, el recordatorio sin envíos y Repostería.
   - **En la misma propuesta: orden 397 (`docs/ordenes/397-gemini-robot-vuelta-35.md`)**: el gemelo del cobro por día
     de Uruguay (primero), el multiagente por fiesta, propuestas de plata, sueldos del rol, fechas, mesas y precios en comentarios.
+  - **En la misma propuesta: orden 398 (`docs/ordenes/398-gemini-robot-vuelta-36.md`)**: el tope de IA de las
+    estaciones (primero), posteos que salen dos veces, bienvenida y borradores sin repetir, ingreso del invitado y dos chicos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

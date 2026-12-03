@@ -2460,3 +2460,15 @@ Robot, vuelta 35, 3/12/2026: con dos roles en la misma fiesta, el reporte del em
 ### 298. Un filtro que saca precios de un texto, ¿entiende "15 mil" y los números escritos con palabras?
 
 Robot, vuelta 35, 3/12/2026: las respuestas públicas a comentarios dejaban pasar "quince mil pesos".
+
+### 299. Un tope de gasto, ¿se lee y se suma en dos pasos separados?
+
+Robot, vuelta 36, 3/12/2026: las estaciones con IA miraban el tope y sumaban después: dos pedidos a la vez lo pasaban.
+
+### 300. Algo que ya salió para afuera, ¿se vuelve a mandar si falla anotarlo?
+
+Robot, vuelta 36, 3/12/2026: un posteo aceptado por Instagram volvía a "Programado" si fallaba guardar "Publicado".
+
+### 301. Un botón que crea registros, ¿crea los mismos cada vez que se toca?
+
+Robot, vuelta 36, 3/12/2026: "Generar borradores" duplicaba los cuatro posteos de la fiesta en cada toque.
