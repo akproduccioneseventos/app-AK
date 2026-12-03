@@ -37,6 +37,14 @@ sólo cambia el estado en el recuadro. Cuando un pedido del invitado pasa a `lis
 (la de cada 5 s, ~79), mostrá un aviso grande "¡Tu {trago} está listo! Retiralo en la barra" y hacé vibrar el celular
 (`navigator.vibrate?.(…)`, si existe). **No cambies los textos de la web.** Sin WhatsApp ni mensajes automáticos.
 
+## Bloque 6 — El post-fiesta pide permiso, no sólo sesión
+`src/app/actions/post-event-intelligence.ts`: `createPostEventPackage` (~108) y `generateAiPostEventMaterial` (~180)
+piden sólo `requireAppSession()`. Con el perfil `personal` (sin permisos) se escriben memorias de la IA, se le manda un
+aviso a administración sobre cualquier fiesta y se gasta IA. Las dos pasan a
+`await requirePermisoAlguno(PERMISOS.CRM, PERMISOS.ORGANIZACION)` (`src/lib/auth/require-session.ts`,
+`src/lib/auth/perfiles.ts`). En la de IA, respetá la forma de respuesta que ya tiene si falla el permiso. La prueba
+incluye el caso "personal" (pregunta 37): no deja nada guardado ni avisa.
+
 ## Barrido en toda la app
 - **Pregunta 263** (algo que se manda afuera y se marca después de mandarlo, sin reservar antes): buscá
   `await send` / `await post…Reply` / `sendWhatsApp` seguidos de marcar enviado en el mismo objeto leído antes, en
@@ -55,6 +63,8 @@ sólo cambia el estado en el recuadro. Cuando un pedido del invitado pasa a `lis
 - `src/__tests__/el-posteo-borrado-no-resucita.test.ts`: con `mutarPosteo` devolviendo `null`, no se llama `writeData`.
 - `src/__tests__/el-respaldo-de-la-barra-no-descuenta-dos-veces.test.ts`: la operación guarda y después tira error →
   `descontarStock` no se llama y se devuelve el pedido guardado.
+- `src/__tests__/el-post-fiesta-pide-permiso.test.ts`: con sesión de perfil `personal`, las dos acciones fallan y no
+  se llama `saveAgentLearning` ni el aviso.
 - `tests/e2e/el-trago-listo-avisa.spec.ts`: el pedido pasa a `listo` → aparece "está listo" en pantalla.
 
 ```comprobar
@@ -67,4 +77,6 @@ prueba: src/__tests__/dos-sincronizaciones-no-responden-dos-veces.test.ts
 prueba: src/__tests__/el-posteo-borrado-no-resucita.test.ts
 prueba: src/__tests__/el-respaldo-de-la-barra-no-descuenta-dos-veces.test.ts
 prueba: tests/e2e/el-trago-listo-avisa.spec.ts
+usa: requirePermisoAlguno en src/app/actions/post-event-intelligence.ts
+prueba: src/__tests__/el-post-fiesta-pide-permiso.test.ts
 ```
