@@ -23,7 +23,7 @@ el resultado sin escribir nada.
 ## Bloque 3 — El respaldo de la barra no descuenta dos veces
 `src/app/actions/fiesta/barra-tecnologica.actions.ts` (~909-927): si `descontarYGuardarEnUnaOperacion` tira error, se
 pasa a `descontarStock(...)`. Si la operación sí había quedado guardada (respuesta cortada), las botellas se descuentan
-dos veces. Antes del respaldo, **volvé a leer el pedido por su id**: si ya existe, devolvelo como `yaEstaba` (con el mismo
+dos veces. Lo mismo en el pedido del barman (~1093, mismo `if (!hechoEnUnaOperacion)`). Antes del respaldo, **volvé a leer el pedido por su id**: si ya existe, devolvelo como `yaEstaba` (con el mismo
 control de `fiestaId` y `esElMismoQuePidio` de arriba) y no descuentes. Dejá el rastro con
 `logger.warn('[barra-tecnologica] el pedido ya estaba guardado, no se descuenta de nuevo')`.
 

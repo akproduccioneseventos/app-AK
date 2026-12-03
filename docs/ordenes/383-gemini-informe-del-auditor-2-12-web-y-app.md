@@ -123,7 +123,8 @@ En el lugar donde se arma o se publica el texto para redes (`src/lib/presencia-d
 - **Pregunta 259** (alertas y contadores con fiestas de prueba o pasadas): además de `getAlertasGlobales`, revisá
   `src/app/actions/centro-de-control.ts` (`paraTuOk`) y `getAlertasPorFiesta`, con la misma regla del bloque 8.
 - **Pregunta 260** (títulos y descripciones): todo `generateMetadata` / `metadata` de las páginas públicas de
-  `src/lib/seo/paginas-publicas.ts` pasa por las dos funciones del bloque 3.
+  `src/lib/seo/paginas-publicas.ts` pasa por las dos funciones del bloque 3. El escaneo encontró además
+  `src/app/catalogo/[tipo]/layout.tsx` y `src/app/landing/[slug]/page.tsx` (dos lugares): también van.
 
 ## Qué tiene que comprobar cada prueba (el resultado, no el ingrediente)
 - `src/__tests__/el-blog-tiene-una-nota-por-tema.test.ts`: con tres notas del mismo tema, el sitemap lista sólo la más

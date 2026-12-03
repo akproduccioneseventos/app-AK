@@ -1038,8 +1038,8 @@
       "resultado": "getAlertasGlobales, la sección demo de /eventos, paraTuOk y getAlertasPorFiesta: orden 383, bloque 8 y barrido."
     },
     "260": {
-      "fecha": "2026-12-02",
-      "resultado": "Blog, portada, /bodas y createEventLandingMetadata sin límite; recortarTituloSeo con '…'. Orden 383, bloque 3 y barrido."
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: blog/[slug], catalogo/[tipo]/layout.tsx, landing/[slug] (2) y seo/auditoria-metadatos.ts. Los arregla Gemini en la orden 383 (bloque 3 y barrido)."
     },
     "261": {
       "fecha": "2026-12-03",
@@ -1047,11 +1047,11 @@
     },
     "262": {
       "fecha": "2026-12-03",
-      "resultado": "barra-tecnologica.actions.ts (pedido público). El resto lo lista Gemini en la orden 384; plata y stock los revisa Claude."
+      "resultado": "Escaneo automático: barra-tecnologica.actions.ts ~924 (pedido del invitado) y ~1093 (pedido del barman). Orden 384, bloque 3."
     },
     "263": {
       "fecha": "2026-12-03",
-      "resultado": "comments-backfill.ts (privado y respuesta pública). El resto de social-media, presencia-digital y whatsapp lo barre Gemini en la orden 384."
+      "resultado": "Escaneo automático: comments-backfill.ts ~1255, único caso. Orden 384, bloque 1."
     }
   },
   "hallazgos": {
