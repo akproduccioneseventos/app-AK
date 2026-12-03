@@ -1625,3 +1625,4 @@ prueba: src/__tests__/cada-hallazgo-de-codex-tiene-su-pregunta.test.ts
 - Orden 403 → pregunta 314
 - Orden 404 → pregunta 317
 - Orden 405 → pregunta 320
+- Orden 406 → pregunta 323

@@ -60,6 +60,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     asistente (primero), fechas del contrato, resumen sin plata, invitados sin duplicar y el gasto de Meta.
   - **En la misma propuesta: orden 405 (`docs/ordenes/405-gemini-robot-vuelta-43.md`)**: las cuotas vencidas con los
     campos reales (primero; corrige la 404), borrar sin fotos rotas, el operador de la noche y recepción.
+  - **En la misma propuesta: orden 406 (`docs/ordenes/406-gemini-robot-vuelta-44.md`)**: "Mandar" de la bandeja que no
+    dice "enviada" (primero), Llamar en impresión, Mi día, el enlace del presupuesto, las alergias y el aviso de la noche.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
