@@ -1918,6 +1918,69 @@
         "permisos (personal, automáticos)"
       ],
       "orden": "398"
+    },
+    {
+      "fecha": "2026-12-03T14:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tramos en $0",
+        "plan de pagos recalculado desde hoy",
+        "sincronizar sin permiso",
+        "pedido cancelado devuelto como éxito",
+        "configuración de la barra pisa",
+        "Pedido no encontrado con la base cortada",
+        "video como Foto publicada",
+        "Enviada a la pantalla gigante sin publicar",
+        "Meta con error como no configurado",
+        "reunión confirmada por cualquiera desde el chat",
+        "botones chicos del portal",
+        "PublicPortalView sin uso"
+      ],
+      "descartados": [
+        "consolidar compras por evento con max: puede ser a propósito",
+        "cierre de barra con dos servidores: el cierre reserva en una transacción",
+        "resumen de la mañana en modo preguntar: no es el modo por defecto"
+      ],
+      "orden": "399"
     }
   ]
 }

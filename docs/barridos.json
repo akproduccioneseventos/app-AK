@@ -1204,6 +1204,22 @@
     "301": {
       "fecha": "2026-12-03",
       "resultado": "social-media.ts (borradores). El resto lo lista Gemini en la orden 398."
+    },
+    "302": {
+      "fecha": "2026-12-03",
+      "resultado": "calculations.ts (tramos). El resto lo lista Gemini en la orden 399."
+    },
+    "303": {
+      "fecha": "2026-12-03",
+      "resultado": "doc--contrato-servicio.tsx. El resto lo lista Gemini en la orden 399."
+    },
+    "304": {
+      "fecha": "2026-12-03",
+      "resultado": "barra-tecnologica.actions.ts. El resto lo lista Gemini en la orden 399."
+    },
+    "305": {
+      "fecha": "2026-12-03",
+      "resultado": "motor-agentes.ts (Meta). El resto lo lista Gemini en la orden 399."
     }
   },
   "hallazgos": {
@@ -1826,6 +1842,10 @@
     "orden-398": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 36: preguntas 299 a 301, casos nuevos de la 253 y la 280. Todo en la orden 398."
+    },
+    "orden-399": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 37: preguntas 302 a 305, casos nuevos de la 295 y la 270. Todo en la orden 399."
     }
   }
 }
