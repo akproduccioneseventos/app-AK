@@ -2269,3 +2269,19 @@ Vigesimoprimera vuelta del robot, 26/11/2026: procesar una reunión con la IA le
 
 Vigesimoprimera vuelta del robot, 26/11/2026: el cierre de la barra armaba la lista de insumos sólo con la receta con alcohol. Lo que
 se gastaba sólo en la receta sin alcohol no aparecía nunca como faltante.
+
+### 258. Un `.catch` pegado a una lectura que nunca tira error, ¿cree que está cuidando la falla?
+
+Auditoría externa, 2/12/2026: Ajustes decía "Estado real de las 0 integraciones". `readData` no tira error: si falla
+devuelve el valor por defecto marcado, y el `.catch(() => ({}))` de al lado nunca corre. La falla se mostraba como
+"cero conectadas". Donde el vacío se muestra o decide algo, se mira `esLecturaFallida`.
+
+### 259. Una alerta o un contador, ¿cuenta fiestas de prueba o ya pasadas?
+
+Auditoría externa, 2/12/2026: la campana marcaba "Falta seña" de una fiesta de mayo y de "Evento de PRUEBA FUNCIONAL".
+Una alerta de algo que ya no se puede hacer tapa las que sí importan. Después de la fecha sólo queda lo que se cobra.
+
+### 260. Un título o una descripción para Google, ¿se recorta solo, sin "…" y sin pasarse?
+
+Auditoría externa, 2/12/2026: los títulos de las notas salían cortados con "…" a los 42 caracteres y las descripciones
+pasaban de 160. El largo lo controla una función compartida, no quien escribe el texto.

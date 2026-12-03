@@ -1028,6 +1028,18 @@
     "257": {
       "fecha": "2026-11-26",
       "resultado": "cierre-de-barra.ts sólo mira la receta con alcohol. El resto lo barre Gemini en la orden 376."
+    },
+    "258": {
+      "fecha": "2026-12-02",
+      "resultado": "38 lugares en 13 archivos con readData(...).catch(). Los recorre Gemini en la orden 383 (barrido)."
+    },
+    "259": {
+      "fecha": "2026-12-02",
+      "resultado": "getAlertasGlobales, la sección demo de /eventos, paraTuOk y getAlertasPorFiesta: orden 383, bloque 8 y barrido."
+    },
+    "260": {
+      "fecha": "2026-12-02",
+      "resultado": "Blog, portada, /bodas y createEventLandingMetadata sin límite; recortarTituloSeo con '…'. Orden 383, bloque 3 y barrido."
     }
   },
   "hallazgos": {
@@ -1586,6 +1598,10 @@
     "orden-382": {
       "fecha": "2026-12-02",
       "resultado": "No es un informe nuevo: junta las 156 órdenes a medias que da node scripts/ordenes-cumplidas.mjs (427 renglones). El barrido es ese mismo comando, que recorre todas las órdenes."
+    },
+    "orden-383": {
+      "fecha": "2026-12-02",
+      "resultado": "Informe del auditor externo del 2/12: preguntas 258 a 260 barridas (38 lecturas con catch muerto en 13 archivos; alertas; títulos). Todo va en la orden 383."
     }
   }
 }
