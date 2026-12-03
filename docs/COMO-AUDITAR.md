@@ -2472,3 +2472,19 @@ Robot, vuelta 36, 3/12/2026: un posteo aceptado por Instagram volvía a "Program
 ### 301. Un botón que crea registros, ¿crea los mismos cada vez que se toca?
 
 Robot, vuelta 36, 3/12/2026: "Generar borradores" duplicaba los cuatro posteos de la fiesta en cada toque.
+
+### 302. Un precio que sale de buscar en una tabla, ¿vale cero si no encuentra?
+
+Robot, vuelta 37, 3/12/2026: un servicio por tramos valía $0 si los invitados caían en un hueco o pasaban el último tramo.
+
+### 303. Una pantalla que muestra lo guardado, ¿un efecto lo pisa con un cálculo de hoy?
+
+Robot, vuelta 37, 3/12/2026: el panel del contrato mostraba el plan de pagos recalculado desde hoy en vez del firmado.
+
+### 304. Un pedido repetido, ¿se devuelve como éxito aunque ya esté cancelado?
+
+Robot, vuelta 37, 3/12/2026: reintentar un cambio de trago devolvía el pedido cancelado y el invitado quedaba sin trago.
+
+### 305. Un error de conexión, ¿se informa como "no configurado" o "no encontrado"?
+
+Robot, vuelta 37, 3/12/2026: Meta con el permiso vencido figuraba "no configurado" y la tarea quedaba al día.

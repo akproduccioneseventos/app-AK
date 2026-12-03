@@ -46,6 +46,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     de Uruguay (primero), el multiagente por fiesta, propuestas de plata, sueldos del rol, fechas, mesas y precios en comentarios.
   - **En la misma propuesta: orden 398 (`docs/ordenes/398-gemini-robot-vuelta-36.md`)**: el tope de IA de las
     estaciones (primero), posteos que salen dos veces, bienvenida y borradores sin repetir, ingreso del invitado y dos chicos.
+  - **En la misma propuesta: orden 399 (`docs/ordenes/399-gemini-robot-vuelta-37.md`)**: servicios por tramos en $0
+    (primero), el plan firmado, sincronizar con permiso, la barra, carteles, la reunión del chat y el portal en el celular.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
