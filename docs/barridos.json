@@ -1288,6 +1288,30 @@
     "322": {
       "fecha": "2026-12-03",
       "resultado": "tipos.ts (vigilante_noche). El resto lo lista Gemini en la orden 405."
+    },
+    "323": {
+      "fecha": "2026-12-03",
+      "resultado": "presencia-digital-client.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "324": {
+      "fecha": "2026-12-03",
+      "resultado": "impresion/[fiestaId]/page.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "325": {
+      "fecha": "2026-12-03",
+      "resultado": "mi-dia/page.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "326": {
+      "fecha": "2026-12-03",
+      "resultado": "presupuestos.ts (getPresupuestoById). El resto lo lista Gemini en la orden 406."
+    },
+    "327": {
+      "fecha": "2026-12-03",
+      "resultado": "choques-alergias.ts. El resto lo lista Gemini en la orden 406."
+    },
+    "328": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo/route.ts. El resto lo lista Gemini en la orden 406."
     }
   },
   "hallazgos": {
@@ -1938,6 +1962,10 @@
     "orden-405": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 43: preguntas 320 a 322, caso nuevo de la 280, y corrección de la orden 404. Todo en la orden 405."
+    },
+    "orden-406": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 44: preguntas 323 a 328. Todo en la orden 406."
     }
   }
 }

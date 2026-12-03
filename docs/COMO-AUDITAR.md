@@ -2556,3 +2556,27 @@ Robot, vuelta 43, 3/12/2026: si fallaba el guardado, la publicación quedaba con
 ### 322. Un agente, ¿mira lo que su descripción dice que mira?
 
 Robot, vuelta 43, 3/12/2026: el Operador de la Noche prometía vigilar las estaciones y sólo miraba cronograma, personal y barra.
+
+### 323. Un aviso de "enviado", ¿hay una acción que mande?
+
+Robot, vuelta 44, 3/12/2026: "Mandar" en la bandeja de Presencia digital decía "Respuesta enviada al canal" y no llamaba a nada.
+
+### 324. Un `.catch(() => undefined)`, ¿y después la pantalla sigue como si hubiera salido?
+
+Robot, vuelta 44, 3/12/2026: "Llamar" en la impresión desde el celular anunciaba el número aunque el servidor no lo guardó.
+
+### 325. Una fecha con hora, ¿se compara como texto contra un día?
+
+Robot, vuelta 44, 3/12/2026: "Mi día" ponía en "Próximos días" las tareas del sistema que vencen hoy.
+
+### 326. Lo que devuelve un enlace del cliente, ¿lleva campos internos?
+
+Robot, vuelta 44, 3/12/2026: el enlace del presupuesto le mandaba al cliente el recargo de marketing y la comisión de Mercado Pago.
+
+### 327. Al buscar palabras en un texto, ¿se sacan las tildes y la lista tiene los nombres de todos los días?
+
+Robot, vuelta 44, 3/12/2026: "Ensalada de maní" no avisaba a un alérgico a frutos secos.
+
+### 328. Un resultado con `motivos`, ¿lo mira la tarea antes de marcarse corrida?
+
+Robot, vuelta 44, 3/12/2026: el aviso de la noche por WhatsApp no salía y la tarea quedaba en verde.

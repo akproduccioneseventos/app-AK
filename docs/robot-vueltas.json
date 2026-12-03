@@ -2337,6 +2337,41 @@
       ],
       "error_propio": "la orden 404 tomó como buena la regla de cuotasVencidas sin mirar los campos del tipo; corregido",
       "orden": "405"
+    },
+    {
+      "fecha": "2026-12-03T21:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "Mandar en la bandeja dice enviada sin mandar",
+        "Llamar en impresión no mira si se guardó",
+        "Mi día: tareas de hoy en próximos días",
+        "enlace del presupuesto con campos internos",
+        "alergias: platos con tilde y listas cortas",
+        "aviso de la noche sin entregar con la tarea en verde"
+      ],
+      "descartados": [
+        "cierre de barra entre dos servidores: dudoso",
+        "recibo con seña: al reservar no hay cobros previos",
+        "documentos de plata por nombre: dudoso, orden 372",
+        "recordatorio de saldo duplicado: dudoso",
+        "aviso al cliente perdido por corte: dudoso",
+        "aplausos en memoria: efímeros a propósito"
+      ],
+      "sin_hallazgos": [],
+      "orden": "406"
     }
   ]
 }
