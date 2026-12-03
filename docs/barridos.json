@@ -1100,6 +1100,14 @@
     "275": {
       "fecha": "2026-12-03",
       "resultado": "Escaneo automático: recordatorio-invitados.ts. Orden 389, bloque 4."
+    },
+    "276": {
+      "fecha": "2026-12-03",
+      "resultado": "escaneo-recordatorios.ts con parseDateStringLocal. El resto de cobros y fiesta lo lista Gemini en la orden 390; plata la revisa Claude."
+    },
+    "277": {
+      "fecha": "2026-12-03",
+      "resultado": "clientNotes sin lector. El resto de los campos del portal y la invitación lo barre Gemini en la orden 390."
     }
   },
   "hallazgos": {
@@ -1686,6 +1694,10 @@
     "orden-389": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 27: preguntas 273 a 275 (273 y 275 con escaneo). Todo en la orden 389."
+    },
+    "orden-390": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 28: preguntas 276 y 277, más casos nuevos de la 263 y la 270. Todo en la orden 390."
     }
   }
 }

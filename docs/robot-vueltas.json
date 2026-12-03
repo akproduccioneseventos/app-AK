@@ -1383,6 +1383,69 @@
         "fechas (personal, automáticos)"
       ],
       "orden": "389"
+    },
+    {
+      "fecha": "2026-12-03T05:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "vencimiento de cuota un día antes",
+        "sueldo del rol ignorado en gráfico y calendario",
+        "recibo pagado sin monto",
+        "recontacto que no sale solo y puede repetir",
+        "teléfonos del equipo a cualquiera",
+        "notas del cliente sin lector",
+        "aviso de llegada sin aviso",
+        "lista de llevar que revive ítems",
+        "mesas que deshacen confirmaciones",
+        "recepción sin vaciar al abrir",
+        "vista previa sin WhatsApp queda parada",
+        "métricas del día en Greenwich"
+      ],
+      "descartados": [
+        "confirmar por nombre: decisión 22/9",
+        "tarea sin clave: orden 278",
+        "quejas viejas sin ocultar: falta ver los datos"
+      ],
+      "orden": "390"
     }
   ]
 }

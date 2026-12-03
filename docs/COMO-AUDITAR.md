@@ -2360,3 +2360,13 @@ los que pidieron fotos.
 
 Robot, vuelta 27, 3/12/2026: el recordatorio de los dos días antes mandaba un enlace sin token y la invitación decía
 "Enlace invalido".
+
+### 276. Una fecha de calendario, ¿pasa dos veces por un corrimiento de hora?
+
+Robot, vuelta 28, 3/12/2026: el vencimiento de la cuota se armaba a medianoche de Greenwich y después se le restaban 3
+horas: la cuota figuraba vencida el mismo día que vencía.
+
+### 277. Un dato que el cliente o el invitado escribe, ¿alguien del equipo lo puede leer?
+
+Robot, vuelta 28, 3/12/2026: las notas del cliente en su portal se guardaban con "✓ Notas guardadas" y ninguna
+pantalla del equipo las mostraba.
