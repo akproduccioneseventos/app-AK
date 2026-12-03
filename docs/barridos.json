@@ -1172,6 +1172,26 @@
     "293": {
       "fecha": "2026-12-03",
       "resultado": "empresa/menus/page.tsx. El resto lo lista Gemini en la orden 396."
+    },
+    "294": {
+      "fecha": "2026-12-03",
+      "resultado": "pago-duplicado.ts (mismoDia). El resto lo lista Gemini en la orden 397."
+    },
+    "295": {
+      "fecha": "2026-12-03",
+      "resultado": "multiagent.ts. El resto de src/app/actions lo lista Gemini en la orden 397."
+    },
+    "296": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo.actions.ts. El resto lo lista Gemini en la orden 397."
+    },
+    "297": {
+      "fecha": "2026-12-03",
+      "resultado": "empleados--reporte.tsx."
+    },
+    "298": {
+      "fecha": "2026-12-03",
+      "resultado": "clasificador-comentarios.ts."
     }
   },
   "hallazgos": {
@@ -1786,6 +1806,10 @@
     "orden-396": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 34: preguntas 289 a 293, casos nuevos de la 92 y la 277. Todo en la orden 396."
+    },
+    "orden-397": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 35: preguntas 294 a 298, casos nuevos de la 270 y la 92. Todo en la orden 397."
     }
   }
 }

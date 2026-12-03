@@ -1796,6 +1796,66 @@
         "fechas (personal, automáticos)"
       ],
       "orden": "396"
+    },
+    {
+      "fecha": "2026-12-03T12:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "gemelo del cobro con día de Greenwich",
+        "multiagente sin chequeo de fiesta",
+        "aceptar propuesta de plata sin permiso",
+        "historial y partes en $0",
+        "recibo doble con dos roles",
+        "hitos del contrato corridos",
+        "aviso de presupuesto visto repetido",
+        "conteo del video de vida inventado",
+        "mesas del cliente pisan la decoración",
+        "publicar programados al día con fallas",
+        "filtro de precios no ve 'mil'"
+      ],
+      "descartados": [
+        "tope de invitados del portal: el presupuesto sube, decisión del dueño"
+      ],
+      "orden": "397"
     }
   ]
 }
