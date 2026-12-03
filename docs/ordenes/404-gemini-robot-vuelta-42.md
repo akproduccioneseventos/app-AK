@@ -8,8 +8,11 @@
 `buildFiestaFinancialBlock` (`src/ai/flows/multiagent-flow.ts` ~296-310) muestra `c.monto` (la cuota entera aunque se
 haya cobrado una parte) y decide "vencida" con `new Date(c.fechaVencimiento) < now`: "AAAA-MM-DD" es medianoche de
 Greenwich, así que a las 21 del día anterior ya figura vencida. Cuota de $100.000 con $60.000 cobrados → dice $100.000.
-Usá la misma regla que `cuotasVencidas` (`src/lib/multiagent/contexto-negocio.ts` ~208-215): `diaUruguay` y
-`monto - montoPagado`. Sacala a una función compartida `cuotasVencidasConFalta` y que las dos la llamen.
+**Corregido el 3/12 (orden 405):** `cuotasVencidas` (`src/lib/multiagent/contexto-negocio.ts` ~208-215) **también está mal**:
+lee `monto` y `montoPagado`, que `CuotaPlanPagoContrato` (`src/types/fiesta.ts` ~1777-1787) no tiene, y mira el estado
+`'pagado'`, que no existe. La regla buena: `diaUruguay` para el vencimiento, estado `'completada'` = cobrada, y lo que falta
+es `(esCuotaClave ? montoObjetivo ?? montoMinimo : montoMinimo) - montoAcumulado`. Una función compartida
+`cuotasVencidasConFalta` y que las dos la llamen.
 
 ## Bloque 2 — El contrato impreso muestra el día de cada cuota
 `src/components/panels/doc--contrato-servicio.tsx` (~586): `new Date(cuota.fechaVencimiento).toLocaleDateString(...)` con
@@ -45,7 +48,8 @@ se reintenta y la corrida queda en verde. Con `adsSummary` null el gasto va `nul
 - **Pregunta 264**, caso nuevo: el contrato impreso. **Pregunta 58**, caso nuevo: el portal sin `idIntento`.
 
 ## Qué tiene que comprobar cada prueba
-- `src/__tests__/el-asistente-cuenta-lo-que-falta.test.ts`: cuota de $100.000 con $60.000 cobrados → $40.000; vence mañana
+- `src/__tests__/el-asistente-cuenta-lo-que-falta.test.ts`: cuota con `montoMinimo` 100.000, `montoAcumulado` 60.000 y estado `parcial`, vencida el
+  20/11 → $40.000 en las dos (contexto-negocio y multiagent-flow); vence mañana
   consultada a las 22 → no figura vencida.
 - `src/__tests__/el-resumen-no-muestra-plata.test.ts`: perfil NOCHE → el resumen no trae "Confirmar gasto".
 - `src/__tests__/el-portal-no-duplica-invitados.test.ts`: mismo `idIntento` dos veces → un invitado.
