@@ -2532,3 +2532,15 @@ Robot, vuelta 41, 3/12/2026: el Laboratorio prendía y apagaba módulos y ningun
 ### 316. Un contacto que se limpia a dígitos, ¿se mira antes si es un correo?
 
 Robot, vuelta 41, 3/12/2026: el recordatorio a confirmados salteaba los correos o guardaba uno con números como teléfono.
+
+### 317. Dos funciones que cuentan lo mismo, ¿lo cuentan igual?
+
+Robot, vuelta 42, 3/12/2026: el chat del asistente mostraba la cuota vencida entera y el resumen de plata, lo que faltaba.
+
+### 318. Un resumen, ¿muestra títulos de lo que la lista le esconde a ese perfil?
+
+Robot, vuelta 42, 3/12/2026: el resumen de la madrugada mostraba títulos de propuestas de plata a quien no ve plata.
+
+### 319. Un dato que no se pudo traer, ¿se guarda como cero en un historial?
+
+Robot, vuelta 42, 3/12/2026: si Meta fallaba, el gasto del día quedaba en $0 para siempre.

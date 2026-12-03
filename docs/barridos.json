@@ -1264,6 +1264,18 @@
     "316": {
       "fecha": "2026-12-03",
       "resultado": "recordatorio-invitados.ts. El resto lo lista Gemini en la orden 403."
+    },
+    "317": {
+      "fecha": "2026-12-03",
+      "resultado": "multiagent-flow.ts. El resto lo lista Gemini en la orden 404."
+    },
+    "318": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo. El resto lo lista Gemini en la orden 404."
+    },
+    "319": {
+      "fecha": "2026-12-03",
+      "resultado": "metricas-historicas.ts. El resto lo lista Gemini en la orden 404."
     }
   },
   "hallazgos": {
@@ -1906,6 +1918,10 @@
     "orden-403": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 41: preguntas 314 a 316, casos nuevos de la 295. Todo en la orden 403."
+    },
+    "orden-404": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 42: preguntas 317 a 319, casos nuevos de la 264 y la 58. Todo en la orden 404."
     }
   }
 }
