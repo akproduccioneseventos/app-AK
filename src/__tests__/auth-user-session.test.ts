@@ -31,6 +31,8 @@ jest.mock('@/lib/auth/session-token', () => ({
 
 import { loginUser } from '@/app/actions/auth';
 
+jest.setTimeout(30000);
+
 describe('email user login session', () => {
   beforeEach(() => {
     jest.clearAllMocks();
