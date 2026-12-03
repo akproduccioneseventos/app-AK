@@ -776,6 +776,27 @@ const FORMAS = [
     comoSeArregla: "Sumar dentro de un turno y cortar si la lectura falla.",
   },
   {
+    pregunta: 334,
+    nombre: "Un cobro del portal que no se descuenta de las cuotas",
+    porque: "El pago aprobado del portal no marcaba la cuota (robot, vuelta 46, 3/12/2026).",
+    buscar: /referencia: `Pago verificado desde Portal VIP/g,
+    comoSeArregla: "Repartir el pago en las cuotas y no cobrar dos veces.",
+  },
+  {
+    pregunta: 335,
+    nombre: "Datos de ejemplo cuando la lectura falla",
+    porque: "La limpieza de 2027 armaba contratos con RUT de ejemplo (robot, vuelta 46, 3/12/2026).",
+    buscar: /readDataFn<Partial<CompanyInfo>>\('company-info\.json', \{\}\)/g,
+    comoSeArregla: "Mirar esLecturaFallida y no generar con los de ejemplo.",
+  },
+  {
+    pregunta: 336,
+    nombre: "Un recorte para afuera que deja costos anidados",
+    porque: "La fiesta para afuera llevaba costos de bebidas y decoración (robot, vuelta 46, 3/12/2026).",
+    buscar: /export const CAMPOS_DEL_EQUIPO = \[/g,
+    comoSeArregla: "Sacar también los costos anidados.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

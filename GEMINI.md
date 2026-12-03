@@ -65,6 +65,9 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
   - **En la misma propuesta: orden 407 (`docs/ordenes/407-gemini-robot-vuelta-45.md`)**: la liquidación de una fiesta
     suspendida (primero), revisar fiestas con permiso, posteos programados, altas repetidas, búsqueda web, dos carteles y
     las fechas sugeridas del simulador.
+  - **En la misma propuesta: orden 408 (`docs/ordenes/408-gemini-robot-vuelta-46.md`)**: el pago del portal que marca
+    la cuota (primero), la limpieza de 2027 sin datos de ejemplo, botones de las estaciones, un nombre y los costos que
+    salen para afuera.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

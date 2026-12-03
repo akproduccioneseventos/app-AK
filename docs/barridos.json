@@ -1332,6 +1332,18 @@
     "333": {
       "fecha": "2026-12-03",
       "resultado": "multiagent.ts. El resto lo lista Gemini en la orden 407."
+    },
+    "334": {
+      "fecha": "2026-12-03",
+      "resultado": "portal.actions.ts y payment-plans.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "335": {
+      "fecha": "2026-12-03",
+      "resultado": "empezar-2027.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "336": {
+      "fecha": "2026-12-03",
+      "resultado": "recortar-para-afuera.ts. El resto lo lista Gemini en la orden 408."
     }
   },
   "hallazgos": {
@@ -1990,6 +2002,10 @@
     "orden-407": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 45: preguntas 329 a 333, casos nuevos de la 323 y la 280. Todo en la orden 407."
+    },
+    "orden-408": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 46: preguntas 334 a 336, casos nuevos de la 280. Todo en la orden 408."
     }
   }
 }
