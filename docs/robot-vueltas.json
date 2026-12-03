@@ -1446,6 +1446,62 @@
         "quejas viejas sin ocultar: falta ver los datos"
       ],
       "orden": "390"
+    },
+    {
+      "fecha": "2026-12-03T06:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "publicaciones en dos archivos",
+        "multa de cancelación parcial con ajuste",
+        "sincronización de Instagram pisa con lectura fallida o vieja",
+        "mensaje de límite de intentos que no sale",
+        "Mostrar en simulador no hace nada",
+        "vista previa de la invitación dice enviado"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)",
+        "fechas (comida, permisos)"
+      ],
+      "orden": "391"
     }
   ]
 }

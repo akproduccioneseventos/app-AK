@@ -1108,6 +1108,14 @@
     "277": {
       "fecha": "2026-12-03",
       "resultado": "clientNotes sin lector. El resto de los campos del portal y la invitación lo barre Gemini en la orden 390."
+    },
+    "278": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: touchpix-ai.ts (2), espejo-magico-ai.ts, extract-receipt-data.ts y el simulador. Orden 391, bloque 4 y barrido."
+    },
+    "279": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts contra publicador/presencia-digital/centro-de-control. El resto de las constantes *_FILE lo lista Gemini en la orden 391."
     }
   },
   "hallazgos": {
@@ -1698,6 +1706,10 @@
     "orden-390": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 28: preguntas 276 y 277, más casos nuevos de la 263 y la 270. Todo en la orden 390."
+    },
+    "orden-391": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 29: preguntas 278 (con escaneo) y 279. Todo en la orden 391."
     }
   }
 }
