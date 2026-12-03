@@ -1143,6 +1143,64 @@
         "getAprobacionById: sin permiso devuelve null"
       ],
       "orden": "385"
+    },
+    {
+      "fecha": "2026-12-03T01:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "costo de decoración desde el navegador",
+        "cuotas sin copiar marcadas hechas",
+        "tope de avisos abierto con lectura fallida",
+        "historial de aceptaciones fuera del turno",
+        "costos de bebidas a cualquiera",
+        "plazo de cancelación corta un día antes",
+        "botón de 36 px en el simulador",
+        "llegada del personal con dos roles"
+      ],
+      "falsos_positivos": [
+        "Empezar 2027 da por aceptados: decisión del dueño (25/11)"
+      ],
+      "promesas": "sin hallazgos nuevos",
+      "orden": "386"
     }
   ]
 }

@@ -391,6 +391,13 @@ const FORMAS = [
     comoSeArregla: 'Leer la fecha del evento con parseUruguayDate y comparar contra hoyEnUruguay.',
   },
   {
+    pregunta: 268,
+    nombre: 'La marca de hecho que se escribe aunque algo de adentro falló',
+    porque: 'La copia de cuotas pagadas tragaba cada error y marcaba la tarea hecha: la cuota no se copiaba nunca más (robot, vuelta 24, 3/12/2026).',
+    buscar: /\.catch\(\(\) => (?:null|\{\})\);\s*\n\s*\}\s*\n\s*(?:\n\s*)?await writeData\(/g,
+    comoSeArregla: 'Contar las fallas y no escribir la marca si hubo alguna; la próxima corrida reintenta.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
@@ -459,6 +466,7 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   259: 'Que una alerta no cuente fiestas de prueba o pasadas es un comportamiento: lo cubre src/__tests__/las-alertas-no-cuentan-pruebas-ni-pasadas.test.ts (orden 383).',
   265: 'Que un interruptor llegue a todos los canales es un comportamiento: lo cubre src/__tests__/el-bot-respeta-mostrar-precios.test.ts (orden 385).',
   266: 'Que un panel mande sólo lo que cambió es un comportamiento: lo cubre src/__tests__/guardar-entretenimiento-no-pisa.test.ts (orden 385).',
+  267: 'Que un costo se recalcule en el servidor es un comportamiento: lo cubre src/__tests__/el-costo-de-la-decoracion-sale-del-catalogo.test.ts (orden 386).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',
