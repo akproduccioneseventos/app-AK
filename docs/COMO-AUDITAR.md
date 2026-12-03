@@ -2440,3 +2440,23 @@ Robot, vuelta 34, 3/12/2026: una sesión del equipo sin permiso devolvía "sin p
 ### 293. Un botón que avisa cuando sale bien, ¿avisa también cuando el servidor devuelve un error?
 
 Robot, vuelta 34, 3/12/2026: guardar la plantilla de Repostería con error no mostraba nada.
+
+### 294. Un "mismo día" entre dos fechas, ¿compara el texto de una fecha con hora de Greenwich?
+
+Robot, vuelta 35, 3/12/2026: el cobro de una factura de las 23 h se tomaba como el mismo que uno a mano del día siguiente y no se sumaba.
+
+### 295. Una acción que la ruta protege por fiesta, ¿se puede llamar directo sin esa protección?
+
+Robot, vuelta 35, 3/12/2026: el multiagente pedía la fiesta asignada en la ruta, y la acción se podía llamar con otra fiesta.
+
+### 296. Una lista que esconde algo a un perfil, ¿la acción sobre ese algo vuelve a mirar el perfil?
+
+Robot, vuelta 35, 3/12/2026: la bandeja escondía las propuestas de plata y aceptarlas no pedía el permiso.
+
+### 297. Un recibo buscado por persona y fiesta, ¿se suma una vez por cada rol?
+
+Robot, vuelta 35, 3/12/2026: con dos roles en la misma fiesta, el reporte del empleado contaba el recibo dos veces.
+
+### 298. Un filtro que saca precios de un texto, ¿entiende "15 mil" y los números escritos con palabras?
+
+Robot, vuelta 35, 3/12/2026: las respuestas públicas a comentarios dejaban pasar "quince mil pesos".
