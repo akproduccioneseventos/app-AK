@@ -38,6 +38,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     planilla (primero), recordatorios sin reglas, ajustes del asistente y la cuenta regresiva de la promo.
   - **En la misma propuesta: orden 394 (`docs/ordenes/394-gemini-robot-vuelta-32.md`)**: todas las tareas se pueden
     correr, restaurar sin borrar, salud de los invitados, alergias escritas que cuentan, botones de estaciones.
+  - **En la misma propuesta: orden 395 (`docs/ordenes/395-gemini-robot-vuelta-33.md`)**: el tope de invitados del
+    contrato (primero), testimonios inventados, Encuestas sin gastar IA de más, reunión sin fecha, Threads y el contrato del salón.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
