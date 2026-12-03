@@ -1201,6 +1201,902 @@
       ],
       "promesas": "sin hallazgos nuevos",
       "orden": "386"
+    },
+    {
+      "fecha": "2026-12-03T02:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "lo cobrado en la tabla del plan no llega al presupuesto",
+        "reintento de cuota con otro monto",
+        "la docena se redondea en unidades",
+        "confirmar con el enlace borra el celíaco",
+        "Poner al día dice al día con errores",
+        "marcar todas leídas con una falla",
+        "botón Volver al menú del buzón de 24 px"
+      ],
+      "descartados": [
+        "dos avisos de pago iguales en 10 min: diseño (Codex 188-190)",
+        "mensajes en vivo y pedidos listos públicos: a propósito"
+      ],
+      "permisos": "sin hallazgos nuevos",
+      "orden": "387"
+    },
+    {
+      "fecha": "2026-12-03T03:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "salón Club con 15% proyectado al prospecto",
+        "uso de cupón con el descuento viejo",
+        "plantillas de contrato pisadas con lectura fallida",
+        "cláusulas pisadas con lectura fallida",
+        "pronóstico del día anterior",
+        "fiesta de muestra con clave fija",
+        "muestra del auditor anotada como corrida",
+        "agenda por WhatsApp según el nombre del rol"
+      ],
+      "repetidos": [
+        "cuotas sin copiar (orden 386)"
+      ],
+      "descartados": [
+        "cambiar la respuesta por nombre: decisión del dueño 22/9",
+        "suscripción sin doble confirmación: decisión 27/11",
+        "cartel de datos faltantes antes de imprimir: aviso, no promesa"
+      ],
+      "promesas": "sin hallazgos nuevos",
+      "orden": "388"
+    },
+    {
+      "fecha": "2026-12-03T04:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "guardar la fiesta con la lectura caída pisa cobros",
+        "sueldo heredado de otro rol",
+        "cola de impresión con nombres de todos",
+        "recordatorio con enlace sin token",
+        "recordatorio con hora y lugar inventados",
+        "sin alcohol aceptado sin receta",
+        "stock null tomado como cero"
+      ],
+      "descartados": [
+        "tope de IA de estaciones sin reserva: el tope no corta fotos a invitados (decisión)",
+        "reintento del barman: ya en la 384"
+      ],
+      "sin_hallazgos": [
+        "promesas (comida, permisos)",
+        "fechas (personal, automáticos)"
+      ],
+      "orden": "389"
+    },
+    {
+      "fecha": "2026-12-03T05:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "vencimiento de cuota un día antes",
+        "sueldo del rol ignorado en gráfico y calendario",
+        "recibo pagado sin monto",
+        "recontacto que no sale solo y puede repetir",
+        "teléfonos del equipo a cualquiera",
+        "notas del cliente sin lector",
+        "aviso de llegada sin aviso",
+        "lista de llevar que revive ítems",
+        "mesas que deshacen confirmaciones",
+        "recepción sin vaciar al abrir",
+        "vista previa sin WhatsApp queda parada",
+        "métricas del día en Greenwich"
+      ],
+      "descartados": [
+        "confirmar por nombre: decisión 22/9",
+        "tarea sin clave: orden 278",
+        "quejas viejas sin ocultar: falta ver los datos"
+      ],
+      "orden": "390"
+    },
+    {
+      "fecha": "2026-12-03T06:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "publicaciones en dos archivos",
+        "multa de cancelación parcial con ajuste",
+        "sincronización de Instagram pisa con lectura fallida o vieja",
+        "mensaje de límite de intentos que no sale",
+        "Mostrar en simulador no hace nada",
+        "vista previa de la invitación dice enviado"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)",
+        "fechas (comida, permisos)"
+      ],
+      "orden": "391"
+    },
+    {
+      "fecha": "2026-12-03T07:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cierre de barra con conteo precargado",
+        "cambio de trago cancela uno en preparación",
+        "publicación con éxito falso",
+        "éxito parcial sin decir qué falló",
+        "push al dueño sin tope",
+        "push fallado contado y corrida verde",
+        "generador de contenido con lectura fallida",
+        "pago sugerido un día corrido",
+        "botón de audio de 28 px"
+      ],
+      "sin_hallazgos": [
+        "plata (contrato, comida)",
+        "permisos (plata, contrato)"
+      ],
+      "orden": "392"
+    },
+    {
+      "fecha": "2026-12-03T08:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "celíaco con tilde entra sin restricción",
+        "una sola restricción por invitado",
+        "recordatorios sin reglas figuran al día",
+        "ajustes del asistente pisados con lectura fallida",
+        "áreas del asistente que nadie lee",
+        "registro de acciones del asistente fuera del turno",
+        "cuenta regresiva de la promo un día antes"
+      ],
+      "repetidos": [
+        "fechas por defecto de la promoción (orden 384)"
+      ],
+      "descartados": [
+        "posteos sin clave: orden 278",
+        "chicos y adultos en el mismo grupo: falta decisión"
+      ],
+      "orden": "393"
+    },
+    {
+      "fecha": "2026-12-03T09:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "Ejecutar ahora sólo para 4 de 12 tareas",
+        "Poner al día sólo 3 tareas",
+        "restaurar con fusión borra lo que no estaba",
+        "dieta y celiaquía de todos para afuera",
+        "alergia escrita que no cuenta para la cocina",
+        "botones chicos en Espejo y Vogue"
+      ],
+      "error_propio": "la orden 393 decía que condicionesDelInvitado leía el texto de alergias; corregido",
+      "sin_hallazgos": [
+        "automáticos (contrato, comida)"
+      ],
+      "orden": "394"
+    },
+    {
+      "fecha": "2026-12-03T10:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tope de invitados 30% contra 20% del contrato",
+        "testimonio inventado con la IA caída",
+        "Encuestas paga la IA en cada carga",
+        "reunión sin fecha agendada ahora en hora de Greenwich",
+        "Threads pasa de 500 con el enlace",
+        "borrador del contrato del salón pisa lo guardado en el medio"
+      ],
+      "descartados": [
+        "fotos de ejemplo del salón: decisión del dueño",
+        "confirmación por nombre: decisión del dueño",
+        "resuscribirse desde el formulario: la persona lo pide"
+      ],
+      "orden": "395"
+    },
+    {
+      "fecha": "2026-12-03T11:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "stock del trago que nunca baja",
+        "segundo conteo del cierre tomado como doble toque",
+        "proveedor sin persona ve la llegada de otro",
+        "sesión sin permiso frena el enlace del proveedor",
+        "recordatorio sin envíos queda al día",
+        "revisarEnvio sin lector",
+        "Repostería sin aviso de error"
+      ],
+      "descartados": [
+        "nombres en la pantalla de pedidos listos: es para llamar",
+        "foto pendiente por nombre de archivo: hace falta el nombre",
+        "recordatorio a confirmados preparado: preparar sí, mandar no"
+      ],
+      "sin_hallazgos": [
+        "permisos (redes, estaciones)",
+        "fechas (personal, automáticos)"
+      ],
+      "orden": "396"
+    },
+    {
+      "fecha": "2026-12-03T12:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "gemelo del cobro con día de Greenwich",
+        "multiagente sin chequeo de fiesta",
+        "aceptar propuesta de plata sin permiso",
+        "historial y partes en $0",
+        "recibo doble con dos roles",
+        "hitos del contrato corridos",
+        "aviso de presupuesto visto repetido",
+        "conteo del video de vida inventado",
+        "mesas del cliente pisan la decoración",
+        "publicar programados al día con fallas",
+        "filtro de precios no ve 'mil'"
+      ],
+      "descartados": [
+        "tope de invitados del portal: el presupuesto sube, decisión del dueño"
+      ],
+      "orden": "397"
+    },
+    {
+      "fecha": "2026-12-03T13:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tope de IA de las estaciones en dos pasos",
+        "posteo publicado vuelve a Programado",
+        "dos bienvenidas del blog",
+        "borradores duplicados",
+        "botones chicos en /entrar",
+        "CSV de auditoría con fecha de mañana",
+        "tilde en MiniQuiosco"
+      ],
+      "descartados": [
+        "multa con ajuste: ya en la orden 391",
+        "Te llega en PDF: texto pedido por el dueño (orden 343)",
+        "/api/health: decisión de la orden de la versión",
+        "acceso sin persona: ya en la orden 396"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)"
+      ],
+      "orden": "398"
+    },
+    {
+      "fecha": "2026-12-03T14:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tramos en $0",
+        "plan de pagos recalculado desde hoy",
+        "sincronizar sin permiso",
+        "pedido cancelado devuelto como éxito",
+        "configuración de la barra pisa",
+        "Pedido no encontrado con la base cortada",
+        "video como Foto publicada",
+        "Enviada a la pantalla gigante sin publicar",
+        "Meta con error como no configurado",
+        "reunión confirmada por cualquiera desde el chat",
+        "botones chicos del portal",
+        "PublicPortalView sin uso"
+      ],
+      "descartados": [
+        "consolidar compras por evento con max: puede ser a propósito",
+        "cierre de barra con dos servidores: el cierre reserva en una transacción",
+        "resumen de la mañana en modo preguntar: no es el modo por defecto"
+      ],
+      "orden": "399"
+    },
+    {
+      "fecha": "2026-12-03T15:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cocina y mozos pedidos dos veces",
+        "autoguardado del personal borra al sumado",
+        "cobrador repite recordatorios",
+        "blog forzado con lectura fallida",
+        "promesa de deshacer sin función",
+        "fecha del blog en Greenwich"
+      ],
+      "descartados": [
+        "mozo de cocina como cocina: es la regla del dueño",
+        "prospectos de WhatsApp: la marca de lectura los protege",
+        "24/7 en la bandeja del dueño: no lo ve un cliente",
+        "revocación con base lenta y proveedores para el operador: decisiones de permisos"
+      ],
+      "orden": "400"
+    },
+    {
+      "fecha": "2026-12-03T16:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "aumento de invitados con el ajuste dos veces",
+        "aviso de quien no va que no llega",
+        "stock sin calcular tomado como de sobra",
+        "migración 2027 trabada en progreso",
+        "campo chico en el saludo en vivo"
+      ],
+      "descartados": [
+        "tope de intentos del portal por dirección: decisión de seguridad, sin caso medido",
+        "Recibir por correo: ya en la orden 56"
+      ],
+      "sin_hallazgos": [
+        "permisos (fiesta, portal)"
+      ],
+      "orden": "401"
     }
   ]
 }

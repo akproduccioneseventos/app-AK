@@ -22,6 +22,36 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     publicar al crear, barra sin base, Entretenimiento que pisa, precios del asistente de WhatsApp.
   - **En la misma propuesta: orden 386 (`docs/ordenes/386-gemini-robot-vuelta-24.md`)**: costo de decoración del
     catálogo, cuotas que no se copian, tope de avisos, costos de bebidas, plazo de cancelación.
+  - **En la misma propuesta: orden 387 (`docs/ordenes/387-gemini-robot-vuelta-25.md`)**: cobros de la tabla del plan,
+    la docena en la lista de compras, la marca de celíaco, y tres carteles.
+  - **En la misma propuesta: orden 388 (`docs/ordenes/388-gemini-robot-vuelta-26.md`)**: el salón sin proyección al
+    prospecto, cupones, plantillas que se pisan, clima, la fiesta de muestra y permisos por WhatsApp.
+  - **En la misma propuesta: orden 389 (`docs/ordenes/389-gemini-robot-vuelta-27.md`)**: guardar la fiesta con la
+    lectura caída, sueldo por rol, cola de impresión, el enlace del recordatorio y el sin alcohol de la barra.
+  - **En la misma propuesta: orden 390 (`docs/ordenes/390-gemini-robot-vuelta-28.md`)**: vencimiento de cuotas,
+    sueldo del rol, recontacto automático, teléfonos del equipo, notas del cliente, portal y recepción.
+  - **En la misma propuesta: orden 391 (`docs/ordenes/391-gemini-robot-vuelta-29.md`)**: las publicaciones en un
+    solo archivo (hacelo antes que el bloque 3 de la 385), la multa sin ajuste, y tres mensajes.
+  - **En la misma propuesta: orden 392 (`docs/ordenes/392-gemini-robot-vuelta-30.md`)**: cierre de barra, cambio de
+    trago, el aviso de publicar, los avisos al dueño con tope, y dos chicos.
+  - **En la misma propuesta: orden 393 (`docs/ordenes/393-gemini-robot-vuelta-31.md`)**: el celíaco con tilde en la
+    planilla (primero), recordatorios sin reglas, ajustes del asistente y la cuenta regresiva de la promo.
+  - **En la misma propuesta: orden 394 (`docs/ordenes/394-gemini-robot-vuelta-32.md`)**: todas las tareas se pueden
+    correr, restaurar sin borrar, salud de los invitados, alergias escritas que cuentan, botones de estaciones.
+  - **En la misma propuesta: orden 395 (`docs/ordenes/395-gemini-robot-vuelta-33.md`)**: el tope de invitados del
+    contrato (primero), testimonios inventados, Encuestas sin gastar IA de más, reunión sin fecha, Threads y el contrato del salón.
+  - **En la misma propuesta: orden 396 (`docs/ordenes/396-gemini-robot-vuelta-34.md`)**: el stock de cada trago
+    (primero), el segundo conteo del cierre, el enlace del proveedor, el recordatorio sin envíos y Repostería.
+  - **En la misma propuesta: orden 397 (`docs/ordenes/397-gemini-robot-vuelta-35.md`)**: el gemelo del cobro por día
+    de Uruguay (primero), el multiagente por fiesta, propuestas de plata, sueldos del rol, fechas, mesas y precios en comentarios.
+  - **En la misma propuesta: orden 398 (`docs/ordenes/398-gemini-robot-vuelta-36.md`)**: el tope de IA de las
+    estaciones (primero), posteos que salen dos veces, bienvenida y borradores sin repetir, ingreso del invitado y dos chicos.
+  - **En la misma propuesta: orden 399 (`docs/ordenes/399-gemini-robot-vuelta-37.md`)**: servicios por tramos en $0
+    (primero), el plan firmado, sincronizar con permiso, la barra, carteles, la reunión del chat y el portal en el celular.
+  - **En la misma propuesta: orden 400 (`docs/ordenes/400-gemini-robot-vuelta-38.md`)**: el personal de la fiesta
+    (primero), el cobrador sin repetir, el blog con la lectura fallida, la promesa de deshacer y la fecha del blog.
+  - **En la misma propuesta: orden 401 (`docs/ordenes/401-gemini-robot-vuelta-39.md`)**: el aumento de invitados con
+    el ajuste una vez (primero), el aviso de quien no va, el stock que no se pudo calcular, la migración a medias.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

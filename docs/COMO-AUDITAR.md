@@ -2325,3 +2325,186 @@ secretaria (o el cliente desde su portal) podía cambiar la ganancia de la fiest
 
 Robot, vuelta 24, 3/12/2026: la copia de cuotas pagadas al presupuesto tragaba el error de cada una y marcaba la tarea
 como hecha: esa cuota no se copiaba nunca más.
+
+### 269. Una cantidad que se suma en una unidad, ¿se redondea con un escalón medido en otra?
+
+Robot, vuelta 25, 3/12/2026: la lista de compras sumaba en docenas y redondeaba con el escalón de 12 unidades sueltas:
+pedía 12 docenas de huevos en vez de 2.
+
+### 270. Un guardado público, ¿pisa un campo que el formulario no le mostró a la persona?
+
+Robot, vuelta 25, 3/12/2026: al confirmar con su enlace, el invitado borraba sin saberlo la marca de celíaco que había
+puesto el organizador, porque el formulario no la mostraba y el servidor la recalculaba.
+
+### 271. Una lectura fallida que se completa con lo de fábrica, ¿se guarda después encima de lo real?
+
+Robot, vuelta 26, 3/12/2026: con la base lenta, las plantillas y las cláusulas del contrato se leían "de fábrica", la
+pantalla las mostraba como guardadas y el próximo Guardar borraba las propias.
+
+### 272. Un permiso, ¿se decide con `puede(...)` o con el nombre de un rol escrito en un texto?
+
+Robot, vuelta 26, 3/12/2026: el asistente por WhatsApp daba la agenda y las cuotas a quien tuviera "ventas" o
+"coordin" en el nombre del rol, aunque esa persona no tuviera el permiso.
+
+### 273. Una lectura con `null` por omisión, ¿puede distinguir "no se pudo leer" de "no existe"?
+
+Robot, vuelta 27, 3/12/2026: guardar una fiesta con la lectura caída la tomaba como nueva y escribía la copia vieja de
+la pantalla encima: un cobro hecho en el medio volvía a pendiente. Un `null` no lleva la marca de lectura fallida.
+
+### 274. Una respuesta pública sin filtro, ¿devuelve los datos de todos?
+
+Robot, vuelta 27, 3/12/2026: la cola de impresión que pide la pantalla del invitado traía el nombre y el id de todos
+los que pidieron fotos.
+
+### 275. Un enlace al invitado armado a mano, ¿lleva su token?
+
+Robot, vuelta 27, 3/12/2026: el recordatorio de los dos días antes mandaba un enlace sin token y la invitación decía
+"Enlace invalido".
+
+### 276. Una fecha de calendario, ¿pasa dos veces por un corrimiento de hora?
+
+Robot, vuelta 28, 3/12/2026: el vencimiento de la cuota se armaba a medianoche de Greenwich y después se le restaban 3
+horas: la cuota figuraba vencida el mismo día que vencía.
+
+### 277. Un dato que el cliente o el invitado escribe, ¿alguien del equipo lo puede leer?
+
+Robot, vuelta 28, 3/12/2026: las notas del cliente en su portal se guardaban con "✓ Notas guardadas" y ninguna
+pantalla del equipo las mostraba.
+
+### 278. Un error que se reconoce por su texto, ¿el que lo tira todavía usa ese texto?
+
+Robot, vuelta 29, 3/12/2026: las estaciones con IA esperaban "Rate limit exceeded" y el limitador tiraba "Demasiados
+intentos…": el invitado nunca veía "tomá una nueva foto".
+
+### 279. El mismo dato, ¿se guarda con dos nombres de archivo distintos?
+
+Robot, vuelta 29, 3/12/2026: la pantalla de redes guardaba en `social-media-posts.json` y el publicador leía
+`social-posts.json`: lo que se programaba no salía nunca.
+
+### 280. Un formulario que precarga un número del sistema, ¿lo manda después como si lo hubiera escrito la persona?
+
+Robot, vuelta 30, 3/12/2026: el cierre de barra precargaba el conteo de todas las botellas con el stock al abrir y lo
+mandaba entero: una botella pedida mientras estaba abierto volvía al depósito sin existir.
+
+### 281. Un texto que se compara contra una palabra con tilde, ¿se le sacaron los acentos antes?
+
+Robot, vuelta 31, 3/12/2026: la planilla de invitados buscaba "celiac" en "celíaco" sin sacar el acento: el invitado
+celíaco entraba sin restricción y no salía en la hoja de cocina.
+
+### 282. Un botón que aparece para cada elemento de una lista, ¿el servidor sabe hacerlo para todos?
+
+Robot, vuelta 32, 3/12/2026: "Ejecutar ahora" aparecía en las 12 tareas automáticas y el servidor sólo conocía 4: las
+otras 8 daban "Tarea no reconocida".
+
+### 283. Un dato de salud de un invitado, ¿viaja en una lista que ve cualquiera?
+
+Robot, vuelta 32, 3/12/2026: la fiesta que se entrega sin sesión llevaba la dieta y la celiaquía de todos los invitados.
+
+### 284. Un número del contrato copiado a mano en el código, ¿es el del contrato vigente?
+
+Robot, vuelta 33, 3/12/2026: el contrato dice que se puede subir hasta 20% de invitados y la app dejaba 30%, con un aviso
+que decía "el contrato permite".
+
+### 285. Cuando la IA falla, ¿se muestra un texto armado como si lo hubiera dicho una persona?
+
+Robot, vuelta 33, 3/12/2026: con la IA caída, Encuestas sugería un testimonio "del cliente" que nadie escribió.
+
+### 286. Abrir una pantalla, ¿vuelve a pagar la IA por algo que ya se generó?
+
+Robot, vuelta 33, 3/12/2026: Encuestas regeneraba los mismos testimonios en cada carga y después de cada guardado.
+
+### 287. Un texto que se recorta a un tope, ¿se le suma algo después del recorte?
+
+Robot, vuelta 33, 3/12/2026: Threads recortaba a 490 y después sumaba el enlace: el posteo pasaba de 500 y se perdía el enlace.
+
+### 288. Un borrador que la pantalla escribe sola, ¿se decide con la lectura del principio?
+
+Robot, vuelta 33, 3/12/2026: el contrato del salón escribía el borrador si al abrir estaba vacío, aunque otro hubiera guardado en el medio.
+
+### 289. Un número que la pantalla usa para "agotado" o "quedan N", ¿lo baja alguien?
+
+Robot, vuelta 34, 3/12/2026: el stock de cada trago se leía para decir "agotado" y ningún pedido lo descontaba.
+
+### 290. Una huella de "doble toque", ¿incluye lo que la persona escribió?
+
+Robot, vuelta 34, 3/12/2026: el cierre de barra tomaba un segundo conteo distinto como repetido porque la huella sólo miraba el ajuste.
+
+### 291. El primero de una lista de personas, ¿se muestra como dato de otra persona?
+
+Robot, vuelta 34, 3/12/2026: el enlace de un proveedor sin persona mostraba la llegada del primero del personal.
+
+### 292. Un control con dos caminos (sesión o enlace), ¿corta en el primero sin probar el segundo?
+
+Robot, vuelta 34, 3/12/2026: una sesión del equipo sin permiso devolvía "sin permiso" sin mirar el enlace vigente del proveedor.
+
+### 293. Un botón que avisa cuando sale bien, ¿avisa también cuando el servidor devuelve un error?
+
+Robot, vuelta 34, 3/12/2026: guardar la plantilla de Repostería con error no mostraba nada.
+
+### 294. Un "mismo día" entre dos fechas, ¿compara el texto de una fecha con hora de Greenwich?
+
+Robot, vuelta 35, 3/12/2026: el cobro de una factura de las 23 h se tomaba como el mismo que uno a mano del día siguiente y no se sumaba.
+
+### 295. Una acción que la ruta protege por fiesta, ¿se puede llamar directo sin esa protección?
+
+Robot, vuelta 35, 3/12/2026: el multiagente pedía la fiesta asignada en la ruta, y la acción se podía llamar con otra fiesta.
+
+### 296. Una lista que esconde algo a un perfil, ¿la acción sobre ese algo vuelve a mirar el perfil?
+
+Robot, vuelta 35, 3/12/2026: la bandeja escondía las propuestas de plata y aceptarlas no pedía el permiso.
+
+### 297. Un recibo buscado por persona y fiesta, ¿se suma una vez por cada rol?
+
+Robot, vuelta 35, 3/12/2026: con dos roles en la misma fiesta, el reporte del empleado contaba el recibo dos veces.
+
+### 298. Un filtro que saca precios de un texto, ¿entiende "15 mil" y los números escritos con palabras?
+
+Robot, vuelta 35, 3/12/2026: las respuestas públicas a comentarios dejaban pasar "quince mil pesos".
+
+### 299. Un tope de gasto, ¿se lee y se suma en dos pasos separados?
+
+Robot, vuelta 36, 3/12/2026: las estaciones con IA miraban el tope y sumaban después: dos pedidos a la vez lo pasaban.
+
+### 300. Algo que ya salió para afuera, ¿se vuelve a mandar si falla anotarlo?
+
+Robot, vuelta 36, 3/12/2026: un posteo aceptado por Instagram volvía a "Programado" si fallaba guardar "Publicado".
+
+### 301. Un botón que crea registros, ¿crea los mismos cada vez que se toca?
+
+Robot, vuelta 36, 3/12/2026: "Generar borradores" duplicaba los cuatro posteos de la fiesta en cada toque.
+
+### 302. Un precio que sale de buscar en una tabla, ¿vale cero si no encuentra?
+
+Robot, vuelta 37, 3/12/2026: un servicio por tramos valía $0 si los invitados caían en un hueco o pasaban el último tramo.
+
+### 303. Una pantalla que muestra lo guardado, ¿un efecto lo pisa con un cálculo de hoy?
+
+Robot, vuelta 37, 3/12/2026: el panel del contrato mostraba el plan de pagos recalculado desde hoy en vez del firmado.
+
+### 304. Un pedido repetido, ¿se devuelve como éxito aunque ya esté cancelado?
+
+Robot, vuelta 37, 3/12/2026: reintentar un cambio de trago devolvía el pedido cancelado y el invitado quedaba sin trago.
+
+### 305. Un error de conexión, ¿se informa como "no configurado" o "no encontrado"?
+
+Robot, vuelta 37, 3/12/2026: Meta con el permiso vencido figuraba "no configurado" y la tarea quedaba al día.
+
+### 306. Un pedido que se arma recorriendo los ítems, ¿se agrega una vez por cada ítem que lo menciona?
+
+Robot, vuelta 38, 3/12/2026: con "Mozo de cocina" y "Chef" en el presupuesto, el panel de personal pedía la cocina dos veces.
+
+### 307. Una promesa de "deshacer" o "recuperar", ¿tiene quién lo haga?
+
+Robot, vuelta 38, 3/12/2026: el asistente prometía deshacer una acción durante 24 horas y no había forma de deshacerla.
+
+### 308. Un total que ya trae el ajuste anual, ¿se le vuelve a aplicar?
+
+Robot, vuelta 39, 3/12/2026: el portal calculaba el aumento por invitados con el total ya ajustado y le sumaba otra vez el 15%.
+
+### 309. Un "no pude calcular", ¿se toma como "está bien"?
+
+Robot, vuelta 39, 3/12/2026: el operador de la noche decía "sin stock bajo" de tragos cuyo stock no había podido calcular.
+
+### 310. Un estado "en progreso", ¿vence si el trabajo se corta?
+
+Robot, vuelta 39, 3/12/2026: la limpieza de 2027 quedaba "en progreso" para siempre si el servidor se cortaba a mitad.
