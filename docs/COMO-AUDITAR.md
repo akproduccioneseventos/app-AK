@@ -2508,3 +2508,15 @@ Robot, vuelta 39, 3/12/2026: el operador de la noche decía "sin stock bajo" de 
 ### 310. Un estado "en progreso", ¿vence si el trabajo se corta?
 
 Robot, vuelta 39, 3/12/2026: la limpieza de 2027 quedaba "en progreso" para siempre si el servidor se cortaba a mitad.
+
+### 311. Un `.catch` sobre `readData` para "si falla, vacío", ¿ve la lectura fallida?
+
+Robot, vuelta 40, 3/12/2026: `readData` no tira; con la base lenta las tareas figuraban "nunca corrió" y se volvían a disparar.
+
+### 312. Un campo borrado con `delete`, ¿llega a la base si se guarda por una mezcla de las claves que llegan?
+
+Robot, vuelta 40, 3/12/2026: "Recibo de seña pendiente" no se borraba porque la clave borrada no llegaba al guardado.
+
+### 313. Una métrica, ¿divide lo de un período por un total de siempre?
+
+Robot, vuelta 40, 3/12/2026: el costo por fiesta de la publicidad dividía 30 días de gasto por todas las fiestas históricas.
