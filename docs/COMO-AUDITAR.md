@@ -2385,3 +2385,8 @@ Robot, vuelta 29, 3/12/2026: la pantalla de redes guardaba en `social-media-post
 
 Robot, vuelta 30, 3/12/2026: el cierre de barra precargaba el conteo de todas las botellas con el stock al abrir y lo
 mandaba entero: una botella pedida mientras estaba abierto volvía al depósito sin existir.
+
+### 281. Un texto que se compara contra una palabra con tilde, ¿se le sacaron los acentos antes?
+
+Robot, vuelta 31, 3/12/2026: la planilla de invitados buscaba "celiac" en "celíaco" sin sacar el acento: el invitado
+celíaco entraba sin restricción y no salía en la hoja de cocina.
