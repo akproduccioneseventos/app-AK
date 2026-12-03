@@ -31,8 +31,8 @@ sugerido del cliente, sin marca: el dueño ve un texto que la clienta nunca dijo
 - Sin comentario y sin IA, no hay sugerencia.
 
 ## Bloque 3 — Encuestas no vuelve a pagar la IA cada vez que se abre
-`feedback.tsx` (~56) llama a `getResumenFeedbackMensualAction()` en `loadData`, que corre al abrir y después de cada
-acción (~90, ~100, ~128, ~152, ~359). `resumen-feedback.ts` (~77) genera hasta 3 testimonios nuevos en cada llamada: tres
+`src/components/settings/panels/feedback.tsx` (~56) llama a `getResumenFeedbackMensualAction()` en `loadData`, que corre al abrir y después de cada
+acción (~90, ~100, ~128, ~152, ~359). `src/lib/feedback/resumen-feedback.ts` (~77) genera hasta 3 testimonios nuevos en cada llamada: tres
 encuestas buenas y dos guardados son 9 llamadas a la IA por los mismos tres textos.
 - Los testimonios sugeridos se guardan por `feedbackId` en `testimonios-sugeridos.json` con `mutateGenericJsonArray`
   (`src/lib/generic-json-store.ts`). Antes de llamar a la IA se busca ahí con `testimonioYaSugerido(feedbackId)`; si está,

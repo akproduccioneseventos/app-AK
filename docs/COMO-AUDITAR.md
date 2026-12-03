@@ -2420,3 +2420,23 @@ Robot, vuelta 33, 3/12/2026: Threads recortaba a 490 y después sumaba el enlace
 ### 288. Un borrador que la pantalla escribe sola, ¿se decide con la lectura del principio?
 
 Robot, vuelta 33, 3/12/2026: el contrato del salón escribía el borrador si al abrir estaba vacío, aunque otro hubiera guardado en el medio.
+
+### 289. Un número que la pantalla usa para "agotado" o "quedan N", ¿lo baja alguien?
+
+Robot, vuelta 34, 3/12/2026: el stock de cada trago se leía para decir "agotado" y ningún pedido lo descontaba.
+
+### 290. Una huella de "doble toque", ¿incluye lo que la persona escribió?
+
+Robot, vuelta 34, 3/12/2026: el cierre de barra tomaba un segundo conteo distinto como repetido porque la huella sólo miraba el ajuste.
+
+### 291. El primero de una lista de personas, ¿se muestra como dato de otra persona?
+
+Robot, vuelta 34, 3/12/2026: el enlace de un proveedor sin persona mostraba la llegada del primero del personal.
+
+### 292. Un control con dos caminos (sesión o enlace), ¿corta en el primero sin probar el segundo?
+
+Robot, vuelta 34, 3/12/2026: una sesión del equipo sin permiso devolvía "sin permiso" sin mirar el enlace vigente del proveedor.
+
+### 293. Un botón que avisa cuando sale bien, ¿avisa también cuando el servidor devuelve un error?
+
+Robot, vuelta 34, 3/12/2026: guardar la plantilla de Repostería con error no mostraba nada.

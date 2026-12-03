@@ -1734,6 +1734,68 @@
         "resuscribirse desde el formulario: la persona lo pide"
       ],
       "orden": "395"
+    },
+    {
+      "fecha": "2026-12-03T11:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "stock del trago que nunca baja",
+        "segundo conteo del cierre tomado como doble toque",
+        "proveedor sin persona ve la llegada de otro",
+        "sesión sin permiso frena el enlace del proveedor",
+        "recordatorio sin envíos queda al día",
+        "revisarEnvio sin lector",
+        "Repostería sin aviso de error"
+      ],
+      "descartados": [
+        "nombres en la pantalla de pedidos listos: es para llamar",
+        "foto pendiente por nombre de archivo: hace falta el nombre",
+        "recordatorio a confirmados preparado: preparar sí, mandar no"
+      ],
+      "sin_hallazgos": [
+        "permisos (redes, estaciones)",
+        "fechas (personal, automáticos)"
+      ],
+      "orden": "396"
     }
   ]
 }

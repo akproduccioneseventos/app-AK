@@ -1615,3 +1615,4 @@ prueba: src/__tests__/cada-hallazgo-de-codex-tiene-su-pregunta.test.ts
 - Orden 393 → pregunta 281
 - Orden 394 → pregunta 282
 - Orden 395 → pregunta 284
+- Orden 396 → pregunta 289

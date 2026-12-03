@@ -1152,6 +1152,26 @@
     "288": {
       "fecha": "2026-12-03",
       "resultado": "doc--contrato-salon.tsx."
+    },
+    "289": {
+      "fecha": "2026-12-03",
+      "resultado": "barra-tecnologica.actions.ts (stockDisponible). El resto lo lista Gemini en la orden 396."
+    },
+    "290": {
+      "fecha": "2026-12-03",
+      "resultado": "guardarCierreDeBarra. El resto lo lista Gemini en la orden 396."
+    },
+    "291": {
+      "fecha": "2026-12-03",
+      "resultado": "accesos-personal-view.ts. El resto lo lista Gemini en la orden 396."
+    },
+    "292": {
+      "fecha": "2026-12-03",
+      "resultado": "accesos-personal.ts. El resto lo lista Gemini en la orden 396."
+    },
+    "293": {
+      "fecha": "2026-12-03",
+      "resultado": "empresa/menus/page.tsx. El resto lo lista Gemini en la orden 396."
     }
   },
   "hallazgos": {
@@ -1762,6 +1782,10 @@
     "orden-395": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 33: preguntas 284 a 288 y caso nuevo de la 264 (reunión sin fecha). Todo en la orden 395."
+    },
+    "orden-396": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 34: preguntas 289 a 293, casos nuevos de la 92 y la 277. Todo en la orden 396."
     }
   }
 }
