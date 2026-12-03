@@ -51,7 +51,8 @@ Ya existen y nadie los usa: `src/components/seo/ArticleJsonLd.tsx` y `src/compon
 ## Bloque 5 — El simulador siempre trae un H1 en el HTML (W6)
 `src/app/simulador-de-presupuesto/page.tsx`: el único `<h1>` ("Tu presupuesto en 2 minutos.", línea ~2001) está
 dentro del hero de bienvenida, que no se dibuja cuando se entra directo al paso 1. Cuando el hero no está, el título
-"Armá tu presupuesto" de arriba del paso pasa a ser `<h1>` (hoy no lo es). **Mismo texto, sólo cambia la etiqueta.**
+"Armá tu presupuesto" de arriba del paso pasa a ser `<h1 data-testid="simulador-h1-paso">` (hoy no lo es). **Mismo
+texto, sólo cambia la etiqueta.**
 Tiene que haber exactamente un `<h1>` en el HTML que devuelve el servidor, entrando con y sin hero.
 `/simulador-ak` queda como está (canonical al principal y fuera del sitemap: está bien).
 
@@ -64,7 +65,7 @@ Decisión del dueño del 25/11: "+200 fiestas" y "8 años" se cuentan solos, ini
   y cambiá el número fijo por `aniosDeAk()` (el texto alrededor no se toca).
 
 ## Bloque 7 — Imágenes con texto alternativo y más livianas (W9, W10)
-- El logo ya tiene `alt` (`src/components/company-logo.tsx`). La imagen sin `alt` de cada página es otra: encontrala
+- El logo ya tiene `alt` (el componente del logo no se toca). La imagen sin `alt` de cada página es otra: encontrala
   con la prueba de abajo y ponele un `alt` que describa la foto (o `alt=""` si es decorativa).
 - `public/media/catalogo-servicios/`: las imágenes de más de 500 KB pasalas a `.webp` (calidad 80, ancho máximo 1600) y
   actualizá las referencias. Las de arriba de la portada con `priority`; el resto con carga diferida (`next/image` ya
@@ -155,6 +156,7 @@ usa: BreadcrumbJsonLd en src/app/blog/[slug]/page.tsx
 usa: ServiceJsonLd en src/app/bodas/page.tsx
 archivo: src/lib/empresa/antiguedad.ts
 archivo: src/app/llms.txt/route.ts
+usa: simulador-h1-paso en src/app/simulador-de-presupuesto/page.tsx
 usa: esFiestaDePrueba en src/app/actions/alertas.actions.ts
 usa: esFiestaDePrueba en src/app/(app)/eventos/page.tsx
 usa: lecturaIncompleta en src/app/actions/conexiones-estado.actions.ts
