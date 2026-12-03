@@ -1132,6 +1132,26 @@
     "283": {
       "fecha": "2026-12-03",
       "resultado": "recortar-para-afuera.ts (dieta y celiaquía). El resto de las acciones sin sesión lo lista Gemini en la orden 394."
+    },
+    "284": {
+      "fecha": "2026-12-03",
+      "resultado": "cambio-de-invitados.ts (tope 30% contra 20% del contrato). El resto lo lista Gemini en la orden 395."
+    },
+    "285": {
+      "fecha": "2026-12-03",
+      "resultado": "generate-testimonial-flow.ts. El resto de src/ai/flows lo lista Gemini en la orden 395."
+    },
+    "286": {
+      "fecha": "2026-12-03",
+      "resultado": "resumen-feedback.ts. El resto lo lista Gemini en la orden 395."
+    },
+    "287": {
+      "fecha": "2026-12-03",
+      "resultado": "social-one-touch-helper.ts (Threads)."
+    },
+    "288": {
+      "fecha": "2026-12-03",
+      "resultado": "doc--contrato-salon.tsx."
     }
   },
   "hallazgos": {
@@ -1738,6 +1758,10 @@
     "orden-394": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 32: preguntas 282 y 283, caso nuevo de la 271 (restaurar con fusión). Todo en la orden 394."
+    },
+    "orden-395": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 33: preguntas 284 a 288 y caso nuevo de la 264 (reunión sin fecha). Todo en la orden 395."
     }
   }
 }

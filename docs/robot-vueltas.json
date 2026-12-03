@@ -1677,6 +1677,63 @@
         "automáticos (contrato, comida)"
       ],
       "orden": "394"
+    },
+    {
+      "fecha": "2026-12-03T10:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tope de invitados 30% contra 20% del contrato",
+        "testimonio inventado con la IA caída",
+        "Encuestas paga la IA en cada carga",
+        "reunión sin fecha agendada ahora en hora de Greenwich",
+        "Threads pasa de 500 con el enlace",
+        "borrador del contrato del salón pisa lo guardado en el medio"
+      ],
+      "descartados": [
+        "fotos de ejemplo del salón: decisión del dueño",
+        "confirmación por nombre: decisión del dueño",
+        "resuscribirse desde el formulario: la persona lo pide"
+      ],
+      "orden": "395"
     }
   ]
 }

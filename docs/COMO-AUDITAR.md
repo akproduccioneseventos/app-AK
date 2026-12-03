@@ -2399,3 +2399,24 @@ otras 8 daban "Tarea no reconocida".
 ### 283. Un dato de salud de un invitado, ¿viaja en una lista que ve cualquiera?
 
 Robot, vuelta 32, 3/12/2026: la fiesta que se entrega sin sesión llevaba la dieta y la celiaquía de todos los invitados.
+
+### 284. Un número del contrato copiado a mano en el código, ¿es el del contrato vigente?
+
+Robot, vuelta 33, 3/12/2026: el contrato dice que se puede subir hasta 20% de invitados y la app dejaba 30%, con un aviso
+que decía "el contrato permite".
+
+### 285. Cuando la IA falla, ¿se muestra un texto armado como si lo hubiera dicho una persona?
+
+Robot, vuelta 33, 3/12/2026: con la IA caída, Encuestas sugería un testimonio "del cliente" que nadie escribió.
+
+### 286. Abrir una pantalla, ¿vuelve a pagar la IA por algo que ya se generó?
+
+Robot, vuelta 33, 3/12/2026: Encuestas regeneraba los mismos testimonios en cada carga y después de cada guardado.
+
+### 287. Un texto que se recorta a un tope, ¿se le suma algo después del recorte?
+
+Robot, vuelta 33, 3/12/2026: Threads recortaba a 490 y después sumaba el enlace: el posteo pasaba de 500 y se perdía el enlace.
+
+### 288. Un borrador que la pantalla escribe sola, ¿se decide con la lectura del principio?
+
+Robot, vuelta 33, 3/12/2026: el contrato del salón escribía el borrador si al abrir estaba vacío, aunque otro hubiera guardado en el medio.
