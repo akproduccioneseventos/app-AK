@@ -2390,3 +2390,12 @@ mandaba entero: una botella pedida mientras estaba abierto volvía al depósito 
 
 Robot, vuelta 31, 3/12/2026: la planilla de invitados buscaba "celiac" en "celíaco" sin sacar el acento: el invitado
 celíaco entraba sin restricción y no salía en la hoja de cocina.
+
+### 282. Un botón que aparece para cada elemento de una lista, ¿el servidor sabe hacerlo para todos?
+
+Robot, vuelta 32, 3/12/2026: "Ejecutar ahora" aparecía en las 12 tareas automáticas y el servidor sólo conocía 4: las
+otras 8 daban "Tarea no reconocida".
+
+### 283. Un dato de salud de un invitado, ¿viaja en una lista que ve cualquiera?
+
+Robot, vuelta 32, 3/12/2026: la fiesta que se entrega sin sesión llevaba la dieta y la celiaquía de todos los invitados.

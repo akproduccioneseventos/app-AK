@@ -11,8 +11,9 @@ comida y el 2 es cobros: los revisa Claude línea por línea.
 `else if` se quedan con una sola: "Vegetariano y celiaco" pierde una de las dos.
 - `rawDiet` con el mismo `.normalize('NFD').replace(/[̀-ͯ]/g, '')` que la categoría.
 - Leé **todas** las que aparecen: la principal va en `dietaryRestriction` (celíaco primero, por seguridad) y
-  `isCeliac: true` si aparece celíaco o "sin gluten"; las demás se agregan al texto de alergias del invitado, que
-  `condicionesDelInvitado` (`src/lib/catering/condiciones-del-invitado.ts`) ya sabe contar.
+  `isCeliac: true` si aparece celíaco o "sin gluten"; las demás se agregan al texto de alergias del invitado
+  (`alergiasEspecificas`). **Ojo (corregido el 3/12):** `condicionesDelInvitado` todavía no lee ese texto: lo pide la
+  orden 394, bloque 5.
 - La prueba `src/__tests__/la-planilla-de-invitados-se-entiende.test.ts` (~59) usa "celiaca" sin tilde: sumale
   "Celíaco", "CELÍACA" y "Vegetariano y celíaco".
 
