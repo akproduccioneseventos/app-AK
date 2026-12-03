@@ -1035,6 +1035,58 @@
       ],
       "orden": 376,
       "corregidos": []
+    },
+    {
+      "fecha": "2026-12-03T00:20",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "dos sincronizaciones mandan dos privados",
+        "posteo borrado resucita",
+        "respaldo de la barra descuenta dos veces",
+        "fecha de promoción nueva corrida",
+        "trago listo sin aviso"
+      ],
+      "orden": "384",
+      "nota": "El dueño pidió que no gaste: la vuelta de cada hora quedó apagada.",
+      "robot_todo": "163 pantallas: 0 rojos reales (3 ya anotados como entorno o falso rojo)"
     }
   ]
 }

@@ -1038,8 +1038,20 @@
       "resultado": "getAlertasGlobales, la sección demo de /eventos, paraTuOk y getAlertasPorFiesta: orden 383, bloque 8 y barrido."
     },
     "260": {
-      "fecha": "2026-12-02",
-      "resultado": "Blog, portada, /bodas y createEventLandingMetadata sin límite; recortarTituloSeo con '…'. Orden 383, bloque 3 y barrido."
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: blog/[slug], catalogo/[tipo]/layout.tsx, landing/[slug] (2) y seo/auditoria-metadatos.ts. Los arregla Gemini en la orden 383 (bloque 3 y barrido)."
+    },
+    "261": {
+      "fecha": "2026-12-03",
+      "resultado": "publicador.ts publishPostInternal; el resto lo barre Gemini en la orden 384."
+    },
+    "262": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: barra-tecnologica.actions.ts ~924 (pedido del invitado) y ~1093 (pedido del barman). Orden 384, bloque 3."
+    },
+    "263": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: comments-backfill.ts ~1255, único caso. Orden 384, bloque 1."
     }
   },
   "hallazgos": {
@@ -1602,6 +1614,10 @@
     "orden-383": {
       "fecha": "2026-12-02",
       "resultado": "Informe del auditor externo del 2/12: preguntas 258 a 260 barridas (38 lecturas con catch muerto en 13 archivos; alertas; títulos). Todo va en la orden 383."
+    },
+    "orden-384": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 22: preguntas 261 a 263 barridas en su archivo; el resto en la orden 384."
     }
   }
 }
