@@ -30,6 +30,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     lectura caída, sueldo por rol, cola de impresión, el enlace del recordatorio y el sin alcohol de la barra.
   - **En la misma propuesta: orden 390 (`docs/ordenes/390-gemini-robot-vuelta-28.md`)**: vencimiento de cuotas,
     sueldo del rol, recontacto automático, teléfonos del equipo, notas del cliente, portal y recepción.
+  - **En la misma propuesta: orden 391 (`docs/ordenes/391-gemini-robot-vuelta-29.md`)**: las publicaciones en un
+    solo archivo (hacelo antes que el bloque 3 de la 385), la multa sin ajuste, y tres mensajes.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

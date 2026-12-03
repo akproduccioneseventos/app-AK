@@ -419,6 +419,13 @@ const FORMAS = [
     comoSeArregla: 'Agregar ?token=${inv.guestAccessToken}, como el recordatorio de las invitaciones no abiertas.',
   },
   {
+    pregunta: 278,
+    nombre: 'Un error reconocido por su texto, que el que lo tira ya no usa',
+    porque: 'Las estaciones con IA esperaban "Rate limit exceeded" y el limitador tiraba otro texto: el invitado nunca veía qué hacer (robot, vuelta 29, 3/12/2026).',
+    buscar: /\b(?:error|err|e|rateError)\??\.message === ['"][^'"]{3,}['"]/g,
+    comoSeArregla: 'Reconocer el error por un code, no por el texto.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
@@ -494,6 +501,7 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   274: 'Que una respuesta pública sin filtro no devuelva los datos de todos es un comportamiento: lo cubre src/__tests__/la-cola-de-impresion-sin-nombres.test.ts (orden 389).',
   276: 'Que una fecha de calendario no se corra dos veces es una cuenta: lo cubre src/__tests__/la-cuota-vence-el-dia-que-vence.test.ts (orden 390).',
   277: 'Que lo que escribe el cliente lo lea alguien cruza archivos: lo cubre la orden 390 (notas del cliente en portal-cliente.tsx) y su barrido.',
+  279: 'Que el mismo dato use un solo archivo cruza archivos: lo cubre src/__tests__/las-publicaciones-viven-en-un-archivo.test.ts (orden 391).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',

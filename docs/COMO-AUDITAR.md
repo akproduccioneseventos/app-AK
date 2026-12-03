@@ -2370,3 +2370,13 @@ horas: la cuota figuraba vencida el mismo día que vencía.
 
 Robot, vuelta 28, 3/12/2026: las notas del cliente en su portal se guardaban con "✓ Notas guardadas" y ninguna
 pantalla del equipo las mostraba.
+
+### 278. Un error que se reconoce por su texto, ¿el que lo tira todavía usa ese texto?
+
+Robot, vuelta 29, 3/12/2026: las estaciones con IA esperaban "Rate limit exceeded" y el limitador tiraba "Demasiados
+intentos…": el invitado nunca veía "tomá una nueva foto".
+
+### 279. El mismo dato, ¿se guarda con dos nombres de archivo distintos?
+
+Robot, vuelta 29, 3/12/2026: la pantalla de redes guardaba en `social-media-posts.json` y el publicador leía
+`social-posts.json`: lo que se programaba no salía nunca.
