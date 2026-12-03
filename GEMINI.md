@@ -26,6 +26,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     la docena en la lista de compras, la marca de celíaco, y tres carteles.
   - **En la misma propuesta: orden 388 (`docs/ordenes/388-gemini-robot-vuelta-26.md`)**: el salón sin proyección al
     prospecto, cupones, plantillas que se pisan, clima, la fiesta de muestra y permisos por WhatsApp.
+  - **En la misma propuesta: orden 389 (`docs/ordenes/389-gemini-robot-vuelta-27.md`)**: guardar la fiesta con la
+    lectura caída, sueldo por rol, cola de impresión, el enlace del recordatorio y el sin alcohol de la barra.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
