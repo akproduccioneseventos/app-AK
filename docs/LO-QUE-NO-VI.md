@@ -1607,3 +1607,4 @@ prueba: src/__tests__/cada-hallazgo-de-codex-tiene-su-pregunta.test.ts
 - Orden 385 → pregunta 264
 - Orden 386 → pregunta 267
 - Orden 387 → pregunta 269
+- Orden 388 → pregunta 271

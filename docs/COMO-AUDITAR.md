@@ -2335,3 +2335,13 @@ pedía 12 docenas de huevos en vez de 2.
 
 Robot, vuelta 25, 3/12/2026: al confirmar con su enlace, el invitado borraba sin saberlo la marca de celíaco que había
 puesto el organizador, porque el formulario no la mostraba y el servidor la recalculaba.
+
+### 271. Una lectura fallida que se completa con lo de fábrica, ¿se guarda después encima de lo real?
+
+Robot, vuelta 26, 3/12/2026: con la base lenta, las plantillas y las cláusulas del contrato se leían "de fábrica", la
+pantalla las mostraba como guardadas y el próximo Guardar borraba las propias.
+
+### 272. Un permiso, ¿se decide con `puede(...)` o con el nombre de un rol escrito en un texto?
+
+Robot, vuelta 26, 3/12/2026: el asistente por WhatsApp daba la agenda y las cuotas a quien tuviera "ventas" o
+"coordin" en el nombre del rol, aunque esa persona no tuviera el permiso.

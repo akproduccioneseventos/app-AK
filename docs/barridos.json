@@ -1055,7 +1055,7 @@
     },
     "264": {
       "fecha": "2026-12-03",
-      "resultado": "Escaneo automático: 16 lugares (salones--club-uruguay, dashboard, agenda, playbooks, customers, invitación, planPagos, tareas-sistema). Orden 385, bloque 1 y barrido."
+      "resultado": "Escaneo automático: 16 lugares (salones--club-uruguay, dashboard, agenda, playbooks, customers, invitación, planPagos, tareas-sistema). Orden 385, bloque 1 y barrido. Ampliado el 3/12 (vuelta 26) a new Date(fecha) y new Date(fechaStr): sumó clima-de-las-fiestas.ts, orden 388."
     },
     "265": {
       "fecha": "2026-12-03",
@@ -1080,6 +1080,14 @@
     "270": {
       "fecha": "2026-12-03",
       "resultado": "invitados.actions.ts (isCeliac con el enlace). El resto de las acciones públicas lo barre Gemini en la orden 387."
+    },
+    "271": {
+      "fecha": "2026-12-03",
+      "resultado": "settings.ts: plantillas y cláusulas del contrato. El resto de src/app/actions lo barre Gemini en la orden 388."
+    },
+    "272": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático por expresiones sobre el nombre del rol: por-whatsapp.ts. El resto (perfil === 'secretaria') lo lista Gemini en la orden 388."
     }
   },
   "hallazgos": {
@@ -1658,6 +1666,10 @@
     "orden-387": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 25: preguntas 269 y 270, más casos nuevos de la 237 y de la forma de la orden 369. Todo en la orden 387."
+    },
+    "orden-388": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 26: preguntas 271 y 272 (272 con escaneo); el escaneo de la 264 se amplió porque no vio el caso del clima. Todo en la orden 388."
     }
   }
 }
