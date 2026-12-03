@@ -1228,6 +1228,18 @@
     "307": {
       "fecha": "2026-12-03",
       "resultado": "que-puede-hacer-solo.ts y por-whatsapp.ts. El resto lo lista Gemini en la orden 400."
+    },
+    "308": {
+      "fecha": "2026-12-03",
+      "resultado": "PublicPortalClientExperience.tsx. El resto lo lista Gemini en la orden 401."
+    },
+    "309": {
+      "fecha": "2026-12-03",
+      "resultado": "motor-agentes.ts (operador de la noche). El resto lo lista Gemini en la orden 401."
+    },
+    "310": {
+      "fecha": "2026-12-03",
+      "resultado": "empezar-2027.ts. El resto lo lista Gemini en la orden 401."
     }
   },
   "hallazgos": {
@@ -1858,6 +1870,10 @@
     "orden-400": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 38: preguntas 306 y 307, casos nuevos de la 258, 270 y 253. Todo en la orden 400."
+    },
+    "orden-401": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 39: preguntas 308 a 310, caso nuevo de la 307. Todo en la orden 401."
     }
   }
 }

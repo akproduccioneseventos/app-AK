@@ -2496,3 +2496,15 @@ Robot, vuelta 38, 3/12/2026: con "Mozo de cocina" y "Chef" en el presupuesto, el
 ### 307. Una promesa de "deshacer" o "recuperar", ¿tiene quién lo haga?
 
 Robot, vuelta 38, 3/12/2026: el asistente prometía deshacer una acción durante 24 horas y no había forma de deshacerla.
+
+### 308. Un total que ya trae el ajuste anual, ¿se le vuelve a aplicar?
+
+Robot, vuelta 39, 3/12/2026: el portal calculaba el aumento por invitados con el total ya ajustado y le sumaba otra vez el 15%.
+
+### 309. Un "no pude calcular", ¿se toma como "está bien"?
+
+Robot, vuelta 39, 3/12/2026: el operador de la noche decía "sin stock bajo" de tragos cuyo stock no había podido calcular.
+
+### 310. Un estado "en progreso", ¿vence si el trabajo se corta?
+
+Robot, vuelta 39, 3/12/2026: la limpieza de 2027 quedaba "en progreso" para siempre si el servidor se cortaba a mitad.
