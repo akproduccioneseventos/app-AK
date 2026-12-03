@@ -1087,6 +1087,62 @@
       "orden": "384",
       "nota": "El dueño pidió que no gaste: la vuelta de cada hora quedó apagada.",
       "robot_todo": "163 pantallas: 0 rojos reales (3 ya anotados como entorno o falso rojo)"
+    },
+    {
+      "fecha": "2026-12-03T00:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "comida",
+        "contrato",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "comida",
+          "contrato"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tareas del día vencen la noche antes",
+        "botones de la encuesta de 36 px",
+        "publicar al crear no publica",
+        "cancelar sin base repone dos veces",
+        "Entretenimiento pisa lo de otro",
+        "asistente de WhatsApp ignora mostrarPrecios",
+        "asistente dice 'al día' sin leer"
+      ],
+      "falsos_positivos": [
+        "getAprobacionById: sin permiso devuelve null"
+      ],
+      "orden": "385"
     }
   ]
 }

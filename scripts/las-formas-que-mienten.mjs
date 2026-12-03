@@ -384,6 +384,13 @@ const FORMAS = [
     comoSeArregla: 'Reservar en la base con una transacción antes de mandar, y marcar enviado con la respuesta.',
   },
   {
+    pregunta: 264,
+    nombre: 'La fecha del evento leída con new Date, que cae el día anterior a la noche',
+    porque: 'La tarea de montaje del día de la fiesta salía con la fecha de la víspera y vencida desde las 21:00 (robot, vuelta 23, 3/12/2026).',
+    buscar: /new Date\((?:fechaEvento\w*|[a-zA-Z.?]*\.fechaEvento)\)/g,
+    comoSeArregla: 'Leer la fecha del evento con parseUruguayDate y comparar contra hoyEnUruguay.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
@@ -450,6 +457,8 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   246: 'Que lo escrito en un lugar privado no termine en una lista pública es un comportamiento: lo cubre src/__tests__/la-consulta-del-cliente-no-va-al-chat.test.ts (orden 370).',
   247: 'Que un envío con respuesta "no sé si llegó" se anote como enviado es un comportamiento: lo cubre src/__tests__/las-fotos-por-whatsapp-no-se-repiten.test.ts (orden 371).',
   259: 'Que una alerta no cuente fiestas de prueba o pasadas es un comportamiento: lo cubre src/__tests__/las-alertas-no-cuentan-pruebas-ni-pasadas.test.ts (orden 383).',
+  265: 'Que un interruptor llegue a todos los canales es un comportamiento: lo cubre src/__tests__/el-bot-respeta-mostrar-precios.test.ts (orden 385).',
+  266: 'Que un panel mande sólo lo que cambió es un comportamiento: lo cubre src/__tests__/guardar-entretenimiento-no-pisa.test.ts (orden 385).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',

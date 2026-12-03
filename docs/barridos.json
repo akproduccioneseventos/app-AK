@@ -1052,6 +1052,18 @@
     "263": {
       "fecha": "2026-12-03",
       "resultado": "Escaneo automático: comments-backfill.ts ~1255, único caso. Orden 384, bloque 1."
+    },
+    "264": {
+      "fecha": "2026-12-03",
+      "resultado": "Escaneo automático: 16 lugares (salones--club-uruguay, dashboard, agenda, playbooks, customers, invitación, planPagos, tareas-sistema). Orden 385, bloque 1 y barrido."
+    },
+    "265": {
+      "fecha": "2026-12-03",
+      "resultado": "mostrarPrecios no llegaba al asistente de WhatsApp. El resto de interruptores y canales lo barre Gemini en la orden 385."
+    },
+    "266": {
+      "fecha": "2026-12-03",
+      "resultado": "entretenimiento.tsx. El resto de los paneles de src/components/fiestas/panels lo barre Gemini en la orden 385."
     }
   },
   "hallazgos": {
@@ -1618,6 +1630,10 @@
     "orden-384": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 22: preguntas 261 a 263 barridas en su archivo; el resto en la orden 384."
+    },
+    "orden-385": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 23: preguntas 264 a 266 barridas (264 con escaneo, 16 lugares). Todo en la orden 385."
     }
   }
 }

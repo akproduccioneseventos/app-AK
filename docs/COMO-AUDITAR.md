@@ -2300,3 +2300,18 @@ descontaba las botellas otra vez. Antes de repetir, se mira si ya quedó hecho.
 
 Robot, vuelta 22, 3/12/2026: dos sincronizaciones de comentarios a la vez mandaban dos mensajes privados al mismo
 comentario, porque la marca de "enviado" se guardaba al final.
+
+### 264. Una fecha "AAAA-MM-DD" leída con `new Date(...)`, ¿cae el día anterior a la noche?
+
+Robot, vuelta 23, 3/12/2026: la tarea de montaje del día de la fiesta salía con la fecha de la víspera y vencida desde
+las 21:00, porque `new Date("2027-03-14")` es medianoche de Greenwich. La fecha del evento se lee con `parseUruguayDate`.
+
+### 265. Un interruptor del dueño, ¿lo respetan todos los canales, o sólo la pantalla donde se agregó?
+
+Robot, vuelta 23, 3/12/2026: `mostrarPrecios` escondía los precios del presupuesto, pero el asistente de WhatsApp los
+seguía dando.
+
+### 266. Un panel que guarda lo que leyó al abrirse, ¿pisa lo que otro cambió mientras estaba abierto?
+
+Robot, vuelta 23, 3/12/2026: Guardar en Entretenimiento volvía a activar una estación que otro había apagado. Se
+mandan sólo los campos cambiados.

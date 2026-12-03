@@ -18,6 +18,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
   barrido de 38 lugares). Rama nueva `gemini/orden-383` desde la principal recién actualizada.
   - **En la misma propuesta: orden 384 (`docs/ordenes/384-gemini-robot-vuelta-22.md`)**: respuestas dobles en redes,
     posteo borrado que vuelve, botellas descontadas dos veces, fecha de la promoción y el aviso de trago listo.
+  - **En la misma propuesta: orden 385 (`docs/ordenes/385-gemini-robot-vuelta-23.md`)**: fechas de las tareas,
+    publicar al crear, barra sin base, Entretenimiento que pisa, precios del asistente de WhatsApp.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
