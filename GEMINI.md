@@ -54,6 +54,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     el ajuste una vez (primero), el aviso de quien no va, el stock que no se pudo calcular, la migración a medias.
   - **En la misma propuesta: orden 402 (`docs/ordenes/402-gemini-robot-vuelta-40.md`)**: lecturas fallidas que disparan
     tareas (primero), la seña pendiente, lo que vuelve por nombre y el costo por fiesta de la publicidad.
+  - **En la misma propuesta: orden 403 (`docs/ordenes/403-gemini-robot-vuelta-41.md`)**: duplicar una fiesta
+    (primero), el álbum y los me gusta, sacar el Laboratorio de Ajustes y el recordatorio por correo.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

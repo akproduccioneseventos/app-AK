@@ -2520,3 +2520,15 @@ Robot, vuelta 40, 3/12/2026: "Recibo de seña pendiente" no se borraba porque la
 ### 313. Una métrica, ¿divide lo de un período por un total de siempre?
 
 Robot, vuelta 40, 3/12/2026: el costo por fiesta de la publicidad dividía 30 días de gasto por todas las fiestas históricas.
+
+### 314. Una copia, ¿se lleva lo que tiene que ser único o personal?
+
+Robot, vuelta 41, 3/12/2026: duplicar una fiesta copiaba el enlace de la invitación, la clave del portal y los invitados.
+
+### 315. Un interruptor de Ajustes, ¿su lectura la llama alguien fuera del panel?
+
+Robot, vuelta 41, 3/12/2026: el Laboratorio prendía y apagaba módulos y ninguna pantalla lo leía.
+
+### 316. Un contacto que se limpia a dígitos, ¿se mira antes si es un correo?
+
+Robot, vuelta 41, 3/12/2026: el recordatorio a confirmados salteaba los correos o guardaba uno con números como teléfono.

@@ -636,6 +636,27 @@ const FORMAS = [
     comoSeArregla: 'Contar sólo lo del mismo período.',
   },
   {
+    pregunta: 314,
+    nombre: 'Una copia que se lleva lo único o personal',
+    porque: 'Duplicar una fiesta copiaba el enlace de la invitación y la clave del portal (robot, vuelta 41, 3/12/2026).',
+    buscar: /const newFiesta: FiestaEnPlanificacion = \{\s*\.\.\.original,/g,
+    comoSeArregla: 'Sacar de la copia lo único y lo personal.',
+  },
+  {
+    pregunta: 315,
+    nombre: 'Un interruptor que nadie lee',
+    porque: 'El Laboratorio apagaba módulos que seguían andando (robot, vuelta 41, 3/12/2026).',
+    buscar: /El módulo fue \$\{enabled \? 'activado' : 'desactivado'\} globalmente/g,
+    comoSeArregla: 'Engancharlo o sacarlo.',
+  },
+  {
+    pregunta: 316,
+    nombre: 'Un contacto limpiado a dígitos sin mirar si es correo',
+    porque: 'El recordatorio a confirmados salteaba los correos (robot, vuelta 41, 3/12/2026).',
+    buscar: /const tel = inv\.contacto;\s*if \(!String\(tel \?\? ''\)\.replace\(/g,
+    comoSeArregla: 'Si tiene @, es un correo.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
