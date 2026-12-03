@@ -11,7 +11,7 @@ import {
 import { getGoogleRecoveryAccountStatus } from '@/lib/auth/google-recovery';
 import type { GoogleWorkspaceAccount } from '@/types/google-workspace';
 import { diagnosticarAcceso, type DiagnosticoAcceso } from '@/lib/auth/diagnostico-acceso';
-import { esPerfilValido, perfilDesdeRolViejo } from '@/lib/auth/perfiles';
+import { esPerfilValido, perfilDesdeRolViejo, type Perfil } from '@/lib/auth/perfiles';
 import { clavesIguales } from '@/lib/security/claves-iguales';
 
 const AUTH_COLLECTION = 'app-settings';
@@ -262,12 +262,133 @@ async function clearRecoveryProtection(extra?: Partial<SimpleAuthConfig>) {
   }).catch(() => ({ success: false, error: 'No se pudo guardar la recuperacion.' }));
 }
 
-async function writeRecoveredAdminSession(userId: string) {
-  const { writeSessionCookie } = await import('@/lib/auth/session-token');
-  await writeSessionCookie({
-    email: process.env.NEXT_PUBLIC_AUTH_ALLOWED_EMAILS?.split(',')[0]?.trim() || DEFAULT_RECOVERY_EMAIL,
+function getConfiguredAdminEmails(): string[] {
+  return Array.from(
+    new Set([
+      DEFAULT_RECOVERY_EMAIL,
+      ...(process.env.NEXT_PUBLIC_AUTH_ALLOWED_EMAILS || '')
+        .split(',')
+        .map((e) => normalizeEmail(e))
+        .filter(Boolean),
+      ...(process.env.AUTH_ALLOWED_EMAILS || '')
+        .split(',')
+        .map((e) => normalizeEmail(e))
+        .filter(Boolean),
+    ])
+  );
+}
+
+async function resolvePrimaryAdminSessionIdentity(fallbackUserId: string): Promise<{
+  email: string;
+  role: 'admin';
+  userId: string;
+  perfil: Perfil;
+  modules: string[];
+  versionDeSesion: number;
+}> {
+  const adminEmails = getConfiguredAdminEmails();
+  const defaultEmail = adminEmails[0] || DEFAULT_RECOVERY_EMAIL;
+  let resolvedEmail = defaultEmail;
+  let resolvedUserId = fallbackUserId;
+  let resolvedPerfil: Perfil = 'dueno';
+  let resolvedModules: string[] = ['all'];
+  let resolvedVersion = 1;
+
+  if (dbAdmin) {
+    try {
+      let foundDoc: FirebaseFirestore.DocumentSnapshot | null = null;
+      for (const email of adminEmails) {
+        const snap = await conTopeDeEspera(
+          dbAdmin.collection('users').where('email', '==', email).limit(1).get(),
+          2000
+        ).catch(() => null);
+        if (snap && !snap.empty) {
+          const doc = snap.docs[0];
+          const data = doc.data() || {};
+          if (data.activo !== false && data.perfil !== 'auditor' && data.role !== 'auditor') {
+            foundDoc = doc;
+            break;
+          }
+        }
+      }
+
+      if (!foundDoc) {
+        const fallbackSnap = await conTopeDeEspera(
+          dbAdmin.collection('users').where('role', '==', 'admin').limit(10).get(),
+          2000
+        ).catch(() => null);
+        if (fallbackSnap && !fallbackSnap.empty) {
+          const validDocs = fallbackSnap.docs.filter((d) => {
+            const data = d.data() || {};
+            return data.activo !== false && data.perfil !== 'auditor' && data.role !== 'auditor';
+          });
+          if (validDocs.length > 0) {
+            validDocs.sort((a, b) => {
+              const da = a.data() || {};
+              const db = b.data() || {};
+              const scoreA = da.perfil === 'dueno' ? 2 : da.perfil === 'socio' ? 1 : 0;
+              const scoreB = db.perfil === 'dueno' ? 2 : db.perfil === 'socio' ? 1 : 0;
+              return scoreB - scoreA;
+            });
+            foundDoc = validDocs[0];
+          }
+        }
+      }
+
+      if (foundDoc) {
+        const data = foundDoc.data() || {};
+        resolvedUserId = foundDoc.id;
+        if (typeof data.email === 'string' && data.email.trim()) {
+          resolvedEmail = data.email.trim().toLowerCase();
+        }
+        resolvedPerfil = esPerfilValido(data.perfil) && data.perfil !== 'auditor' ? data.perfil : perfilDesdeRolViejo('admin');
+        resolvedModules = Array.isArray(data.modules) && data.modules.length > 0 ? data.modules : ['all'];
+        resolvedVersion = typeof data.versionDeSesion === 'number' ? data.versionDeSesion : 1;
+      } else {
+        const docRef = await conTopeDeEspera(
+          dbAdmin.collection('users').add({
+            email: defaultEmail,
+            passwordHash: '',
+            role: 'admin',
+            perfil: 'dueno',
+            modules: ['all'],
+            versionDeSesion: 1,
+            securityQuestions: {},
+            mustChangePassword: false,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          }),
+          2000
+        ).catch(() => null);
+        if (docRef?.id) {
+          resolvedUserId = docRef.id;
+        }
+      }
+    } catch {
+      // Fallback en caso de error de base de datos
+    }
+  }
+
+  return {
+    email: resolvedEmail,
     role: 'admin',
-    userId,
+    userId: resolvedUserId,
+    perfil: resolvedPerfil,
+    modules: resolvedModules,
+    versionDeSesion: resolvedVersion,
+  };
+}
+
+async function writeRecoveredAdminSession(fallbackUserId: string) {
+  const { writeSessionCookie } = await import('@/lib/auth/session-token');
+  const identity = await resolvePrimaryAdminSessionIdentity(fallbackUserId);
+  await writeSessionCookie({
+    email: identity.email,
+    role: identity.role,
+    userId: identity.userId,
+    perfil: identity.perfil,
+    modules: identity.modules,
+    versionDeSesion: identity.versionDeSesion,
     metodo: 'clave',
   });
 }
@@ -276,19 +397,7 @@ async function syncPasswordToUsersCollection(newPassword: string): Promise<void>
   if (!dbAdmin) return;
   try {
     const newHash = hashValue(newPassword);
-    const adminEmails = Array.from(
-      new Set([
-        DEFAULT_RECOVERY_EMAIL,
-        ...(process.env.NEXT_PUBLIC_AUTH_ALLOWED_EMAILS || '')
-          .split(',')
-          .map((e) => normalizeEmail(e))
-          .filter(Boolean),
-        ...(process.env.AUTH_ALLOWED_EMAILS || '')
-          .split(',')
-          .map((e) => normalizeEmail(e))
-          .filter(Boolean),
-      ])
-    );
+    const adminEmails = getConfiguredAdminEmails();
 
     let updatedAny = false;
     for (const email of adminEmails) {
@@ -516,10 +625,14 @@ export async function loginWithPassword(
       return { ...result, diagnostico: await diagnosticarAcceso() };
     }
     const { writeSessionCookie } = await import('@/lib/auth/session-token');
+    const identity = await resolvePrimaryAdminSessionIdentity('password-admin');
     await writeSessionCookie({
-      email: process.env.NEXT_PUBLIC_AUTH_ALLOWED_EMAILS?.split(',')[0]?.trim() || 'admin@akproducciones.com',
-      role: 'admin',
-      userId: 'password-admin',
+      email: identity.email,
+      role: identity.role,
+      userId: identity.userId,
+      perfil: identity.perfil,
+      modules: identity.modules,
+      versionDeSesion: identity.versionDeSesion,
       metodo: 'clave',
     });
     return { success: true };

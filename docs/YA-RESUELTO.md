@@ -2,6 +2,24 @@
 
 
 
+## 03/12/2026 - Ingreso por contraseña y medición pública del simulador
+
+- **Qué se arregló y por qué**:
+  - Se corrigió `verifyValue` en `auth.ts` para tolerar valores vacíos o nulos sin romper el tipado ni lanzar excepciones.
+  - En la recuperación con clave maestra e inicio por contraseña (`loginUser` / `simple-auth.ts`), se resuelve la identidad real del administrador (`resolvePrimaryAdminSessionIdentity`) para usar el ID real del documento en la colección `users` y su `versionDeSesion` actual, evitando que el usuario sea expulsado inmediatamente por la sesión (`'password-admin'` o `'recovery-email-code'`).
+  - Se agregó el botón con icono para mostrar/ocultar contraseña en el formulario de ingreso (`login/page.tsx`) y se corrigieron acentos en textos (“Olvidé mi contraseña” y el mensaje de error de sesión).
+  - Se registró `/api/simulador/medicion` dentro de `PUBLIC_EXACT_PATHS` en `public-paths.ts` para que el simulador pueda medir sin requerir sesión.
+  - Se blindaron `sePuedeMedir` y `direccionParaMedir` en `medicion-segura.ts` para devolver falso/vacío cuando `usePathname()` llega nulo en el arranque o ante un error del navegador, evitando que `MetaPixel` o `GoogleAnalytics` disparen `Error Crítico` en todo el diseño raíz.
+
+```comprobar
+usa: verifyValue en src/app/actions/auth.ts
+usa: resolvePrimaryAdminSessionIdentity en src/app/actions/simple-auth.ts
+usa: showPassword en src/app/login/page.tsx
+usa: /api/simulador/medicion en src/lib/auth/public-paths.ts
+prueba: src/__tests__/el-ingreso-con-clave-no-te-saca.test.ts
+prueba: src/lib/medicion-segura.test.ts
+```
+
 ## 02/12/2026 - Orden 382 (Integración y cierre de los 156 puntos pendientes)
 
 - **Completado y conectado**: `avanzarProspectoPorVenta` en cierre/seña de presupuestos y documentos, ajuste anual visible en presupuesto, placeholders de contrato saneados, medición de 4 momentos del simulador + vista en Marketing, menú digital en hub de evento, nota de seña y parámetro de catálogo, filtros/redirección/pruebas unitarias y E2E, actualización de rutas de paneles consolidados.

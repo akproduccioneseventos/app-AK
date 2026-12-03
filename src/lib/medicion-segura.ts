@@ -52,7 +52,8 @@ const PARAMS_SEGUROS = new Set([
  * Cualquier pantalla que no esté en la lista queda afuera sin necesidad de agregarla
  * a una lista de prohibidas.
  */
-export function sePuedeMedir(pathname: string): boolean {
+export function sePuedeMedir(pathname: string | null | undefined): boolean {
+  if (!pathname || typeof pathname !== 'string') return false;
   if (pathname === '/' || pathname === '/fiestas') return true;
   return PAGINAS_DE_VENTA.some((prefijo) => {
     if (prefijo === '/') return false; // ya manejado arriba
@@ -68,7 +69,8 @@ export function sePuedeMedir(pathname: string): boolean {
  * @param search    La query string de la URL actual (ej. "?utm_source=ig&token=abc").
  * @returns         El pathname + los parámetros seguros que haya, sin los privados.
  */
-export function direccionParaMedir(pathname: string, search: string): string {
+export function direccionParaMedir(pathname: string | null | undefined, search: string): string {
+  if (!pathname || typeof pathname !== 'string') return '';
   if (!search) return pathname;
 
   const params = new URLSearchParams(search);

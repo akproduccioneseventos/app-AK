@@ -129,7 +129,8 @@ function hashValue(value: string): string {
  *   - New format: "scrypt:<salt>:<hash>"
  *   - Legacy format: plain SHA-256 hex (for any records created before migration)
  */
-function verifyValue(value: string, stored: string): boolean {
+function verifyValue(value: string, stored: string | undefined | null): boolean {
+  if (!stored || typeof stored !== 'string') return false;
   if (stored.startsWith('scrypt:')) {
     const parts = stored.split(':');
     if (parts.length !== 3) return false;
@@ -337,6 +338,9 @@ export async function loginUser(
   if (isMasterPassword && allowedAdminEmails.has(normalizedEmail)) {
     await registrarIngresoClaveMaestra(normalizedEmail, 'emergencia_bootstrap');
     let bootstrapUserId = `rescue-admin-${normalizedEmail.replace(/[^a-z0-9]/g, '_')}`;
+    let bootstrapPerfil: Perfil = 'dueno';
+    let bootstrapModules: string[] = ['all'];
+    let bootstrapVersionDeSesion = 1;
     if (dbAdmin) {
       try {
         const snap = await conTopeDeEspera(
@@ -349,7 +353,17 @@ export async function loginUser(
         ).catch(() => null);
 
         if (snap && !snap.empty) {
+          const existingData = snap.docs[0].data() || {};
           bootstrapUserId = snap.docs[0].id;
+          if (existingData.perfil !== 'auditor' && esPerfilValido(existingData.perfil)) {
+            bootstrapPerfil = existingData.perfil;
+          }
+          if (Array.isArray(existingData.modules) && existingData.modules.length > 0) {
+            bootstrapModules = existingData.modules;
+          }
+          if (typeof existingData.versionDeSesion === 'number') {
+            bootstrapVersionDeSesion = existingData.versionDeSesion;
+          }
         } else if (snap && snap.empty) {
           const docRef = await conTopeDeEspera(
             dbAdmin.collection('users').add({
@@ -380,9 +394,9 @@ export async function loginUser(
         email: normalizedEmail,
         role: 'admin',
         userId: bootstrapUserId,
-        perfil: 'dueno',
-        modules: ['all'],
-        versionDeSesion: 1,
+        perfil: bootstrapPerfil,
+        modules: bootstrapModules,
+        versionDeSesion: bootstrapVersionDeSesion,
         metodo: 'clave',
       });
     } catch (cookieError) {
@@ -566,7 +580,7 @@ export async function loginUser(
     }
 
     // Si fue validada correctamente, asegurar que app-settings/auth también esté sincronizado
-    if (data.role === 'admin' || allowedAdminEmails.has(normalizedEmail)) {
+    if (allowedAdminEmails.has(normalizedEmail) || (allowedAdminEmails.size === 0 && data.role === 'admin')) {
       saveAuthSettingsDoc({
         passwordHash: data.passwordHash || hashValue(password),
         password: '',

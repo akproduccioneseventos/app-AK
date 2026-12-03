@@ -90,6 +90,11 @@ describe('sePuedeMedir', () => {
   test('el login NO se puede medir', () => {
     expect(sePuedeMedir('/login')).toBe(false);
   });
+
+  test('maneja nulos y indefinidos devolviendo false', () => {
+    expect(sePuedeMedir(null as any)).toBe(false);
+    expect(sePuedeMedir(undefined as any)).toBe(false);
+  });
 });
 
 describe('direccionParaMedir', () => {
@@ -144,5 +149,9 @@ describe('direccionParaMedir', () => {
   test('con sólo parámetros privados devuelve pathname sin query string', () => {
     const result = direccionParaMedir('/invitacion/x', '?token=LLAVE&guestId=abc');
     expect(result).toBe('/invitacion/x');
+  });
+
+  test('maneja pathname nulo devolviendo cadena vacía', () => {
+    expect(direccionParaMedir(null as any, '?utm_source=ig')).toBe('');
   });
 });
