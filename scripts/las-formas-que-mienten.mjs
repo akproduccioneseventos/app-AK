@@ -580,6 +580,20 @@ const FORMAS = [
     comoSeArregla: 'Separar "no configurado" de "falló la conexión", y lo segundo es error.',
   },
   {
+    pregunta: 306,
+    nombre: 'Un pedido agregado una vez por cada ítem que lo menciona',
+    porque: 'El panel de personal pedía la cocina dos veces con dos ítems de cocina (robot, vuelta 38, 3/12/2026).',
+    buscar: /if \(name\.includes\('cocina'\) \|\| name\.includes\('chef'\)\) \{[\s\S]{0,300}?findAndAdd\(/g,
+    comoSeArregla: 'Agregarlo una sola vez por fiesta.',
+  },
+  {
+    pregunta: 307,
+    nombre: 'Una promesa de deshacer sin quien lo haga',
+    porque: 'El asistente prometía deshacer durante 24 horas y no había forma (robot, vuelta 38, 3/12/2026).',
+    buscar: /deshacerla dentro de|24h para deshacer/g,
+    comoSeArregla: 'Hacer el deshacer o sacar la promesa.',
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
