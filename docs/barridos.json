@@ -1116,6 +1116,10 @@
     "279": {
       "fecha": "2026-12-03",
       "resultado": "social-media.ts contra publicador/presencia-digital/centro-de-control. El resto de las constantes *_FILE lo lista Gemini en la orden 391."
+    },
+    "280": {
+      "fecha": "2026-12-03",
+      "resultado": "barman/page.tsx (cierre de barra). El resto de src/app/evento y src/components lo lista Gemini en la orden 392."
     }
   },
   "hallazgos": {
@@ -1710,6 +1714,10 @@
     "orden-391": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 29: preguntas 278 (con escaneo) y 279. Todo en la orden 391."
+    },
+    "orden-392": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 30: pregunta 280, casos nuevos de la 247 y la 258. Todo en la orden 392."
     }
   }
 }

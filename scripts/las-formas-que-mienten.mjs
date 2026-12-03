@@ -502,6 +502,7 @@ const PREGUNTAS_QUE_NO_SE_PUEDEN_ESCANEAR = {
   276: 'Que una fecha de calendario no se corra dos veces es una cuenta: lo cubre src/__tests__/la-cuota-vence-el-dia-que-vence.test.ts (orden 390).',
   277: 'Que lo que escribe el cliente lo lea alguien cruza archivos: lo cubre la orden 390 (notas del cliente en portal-cliente.tsx) y su barrido.',
   279: 'Que el mismo dato use un solo archivo cruza archivos: lo cubre src/__tests__/las-publicaciones-viven-en-un-archivo.test.ts (orden 391).',
+  280: 'Que se mande sólo lo que la persona escribió es un comportamiento: lo cubre src/__tests__/el-cierre-manda-solo-lo-contado.test.ts (orden 392).',
   257: 'Que se miren las dos versiones de una receta es un comportamiento: lo cubre src/__tests__/el-cierre-cuenta-lo-sin-alcohol.test.ts (orden 376).',
   252: 'Que la cifra de la pantalla y la del servidor coincidan es una cuenta: lo cubre src/__tests__/el-extra-del-portal-cuesta-lo-mismo.test.ts (orden 375).',
   253: 'Que la corrida vea lo que ella misma preparó es un comportamiento: lo cubre src/__tests__/un-recordatorio-por-cliente-por-corrida.test.ts (orden 375).',

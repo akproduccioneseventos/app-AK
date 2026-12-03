@@ -2380,3 +2380,8 @@ intentos…": el invitado nunca veía "tomá una nueva foto".
 
 Robot, vuelta 29, 3/12/2026: la pantalla de redes guardaba en `social-media-posts.json` y el publicador leía
 `social-posts.json`: lo que se programaba no salía nunca.
+
+### 280. Un formulario que precarga un número del sistema, ¿lo manda después como si lo hubiera escrito la persona?
+
+Robot, vuelta 30, 3/12/2026: el cierre de barra precargaba el conteo de todas las botellas con el stock al abrir y lo
+mandaba entero: una botella pedida mientras estaba abierto volvía al depósito sin existir.
