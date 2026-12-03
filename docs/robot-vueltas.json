@@ -1981,6 +1981,182 @@
         "resumen de la mañana en modo preguntar: no es el modo por defecto"
       ],
       "orden": "399"
+    },
+    {
+      "fecha": "2026-12-03T15:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "cocina y mozos pedidos dos veces",
+        "autoguardado del personal borra al sumado",
+        "cobrador repite recordatorios",
+        "blog forzado con lectura fallida",
+        "promesa de deshacer sin función",
+        "fecha del blog en Greenwich"
+      ],
+      "descartados": [
+        "mozo de cocina como cocina: es la regla del dueño",
+        "prospectos de WhatsApp: la marca de lectura los protege",
+        "24/7 en la bandeja del dueño: no lo ve un cliente",
+        "revocación con base lenta y proveedores para el operador: decisiones de permisos"
+      ],
+      "orden": "400"
+    },
+    {
+      "fecha": "2026-12-03T16:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "aumento de invitados con el ajuste dos veces",
+        "aviso de quien no va que no llega",
+        "stock sin calcular tomado como de sobra",
+        "migración 2027 trabada en progreso",
+        "campo chico en el saludo en vivo"
+      ],
+      "descartados": [
+        "tope de intentos del portal por dirección: decisión de seguridad, sin caso medido",
+        "Recibir por correo: ya en la orden 56"
+      ],
+      "sin_hallazgos": [
+        "permisos (fiesta, portal)"
+      ],
+      "orden": "401"
+    },
+    {
+      "fecha": "2026-12-03T17:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "hallazgos_confirmados": [
+        "tareas disparadas por lectura fallida",
+        "automatización de marketing con estado fallido",
+        "seña pendiente que no se borra",
+        "confirmar por nombre devuelve teléfono y alergias",
+        "costo por fiesta con período mezclado"
+      ],
+      "descartados": [
+        "módulos contratados en la lectura pública: sin plata ni personas",
+        "recordatorio a invitados sin clave: sólo prepara",
+        "moneda de Meta: se trabaja en pesos"
+      ],
+      "sin_hallazgos": [
+        "promesas (plata, contrato)",
+        "fechas (barra, asistente)"
+      ],
+      "orden": "402"
     }
   ]
 }

@@ -2488,3 +2488,35 @@ Robot, vuelta 37, 3/12/2026: reintentar un cambio de trago devolvía el pedido c
 ### 305. Un error de conexión, ¿se informa como "no configurado" o "no encontrado"?
 
 Robot, vuelta 37, 3/12/2026: Meta con el permiso vencido figuraba "no configurado" y la tarea quedaba al día.
+
+### 306. Un pedido que se arma recorriendo los ítems, ¿se agrega una vez por cada ítem que lo menciona?
+
+Robot, vuelta 38, 3/12/2026: con "Mozo de cocina" y "Chef" en el presupuesto, el panel de personal pedía la cocina dos veces.
+
+### 307. Una promesa de "deshacer" o "recuperar", ¿tiene quién lo haga?
+
+Robot, vuelta 38, 3/12/2026: el asistente prometía deshacer una acción durante 24 horas y no había forma de deshacerla.
+
+### 308. Un total que ya trae el ajuste anual, ¿se le vuelve a aplicar?
+
+Robot, vuelta 39, 3/12/2026: el portal calculaba el aumento por invitados con el total ya ajustado y le sumaba otra vez el 15%.
+
+### 309. Un "no pude calcular", ¿se toma como "está bien"?
+
+Robot, vuelta 39, 3/12/2026: el operador de la noche decía "sin stock bajo" de tragos cuyo stock no había podido calcular.
+
+### 310. Un estado "en progreso", ¿vence si el trabajo se corta?
+
+Robot, vuelta 39, 3/12/2026: la limpieza de 2027 quedaba "en progreso" para siempre si el servidor se cortaba a mitad.
+
+### 311. Un `.catch` sobre `readData` para "si falla, vacío", ¿ve la lectura fallida?
+
+Robot, vuelta 40, 3/12/2026: `readData` no tira; con la base lenta las tareas figuraban "nunca corrió" y se volvían a disparar.
+
+### 312. Un campo borrado con `delete`, ¿llega a la base si se guarda por una mezcla de las claves que llegan?
+
+Robot, vuelta 40, 3/12/2026: "Recibo de seña pendiente" no se borraba porque la clave borrada no llegaba al guardado.
+
+### 313. Una métrica, ¿divide lo de un período por un total de siempre?
+
+Robot, vuelta 40, 3/12/2026: el costo por fiesta de la publicidad dividía 30 días de gasto por todas las fiestas históricas.

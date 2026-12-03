@@ -48,6 +48,12 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     estaciones (primero), posteos que salen dos veces, bienvenida y borradores sin repetir, ingreso del invitado y dos chicos.
   - **En la misma propuesta: orden 399 (`docs/ordenes/399-gemini-robot-vuelta-37.md`)**: servicios por tramos en $0
     (primero), el plan firmado, sincronizar con permiso, la barra, carteles, la reunión del chat y el portal en el celular.
+  - **En la misma propuesta: orden 400 (`docs/ordenes/400-gemini-robot-vuelta-38.md`)**: el personal de la fiesta
+    (primero), el cobrador sin repetir, el blog con la lectura fallida, la promesa de deshacer y la fecha del blog.
+  - **En la misma propuesta: orden 401 (`docs/ordenes/401-gemini-robot-vuelta-39.md`)**: el aumento de invitados con
+    el ajuste una vez (primero), el aviso de quien no va, el stock que no se pudo calcular, la migración a medias.
+  - **En la misma propuesta: orden 402 (`docs/ordenes/402-gemini-robot-vuelta-40.md`)**: lecturas fallidas que disparan
+    tareas (primero), la seña pendiente, lo que vuelve por nombre y el costo por fiesta de la publicidad.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
