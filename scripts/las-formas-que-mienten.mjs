@@ -1098,6 +1098,27 @@ const FORMAS = [
     comoSeArregla: "Cortar al final del día en Uruguay.",
   },
   {
+    pregunta: 380,
+    nombre: "Un recibo de sueldo en archivos públicos",
+    porque: "El recibo firmado quedaba público (robot, vuelta 60, 4/12/2026).",
+    buscar: /formData\.append\('fiestaId', `personal-recibos\//g,
+    comoSeArregla: "Subirlo privado con permiso de sueldos.",
+  },
+  {
+    pregunta: 381,
+    nombre: "Un botón para todos y una acción para algunos",
+    porque: "Ejecutar ahora en tareas sin camino (robot, vuelta 60, 4/12/2026).",
+    buscar: /return \{ success: false, error: 'Tarea no reconocida\.' \};/g,
+    comoSeArregla: "Mostrar el botón sólo donde hay camino.",
+  },
+  {
+    pregunta: 382,
+    nombre: "Un todo al día que no mira errores",
+    porque: "Poner al día con tareas fallidas (robot, vuelta 60, 4/12/2026).",
+    buscar: /text: 'Todas las tareas automáticas desatendidas están al día\.'/g,
+    comoSeArregla: "Mostrar los errores.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

@@ -2784,3 +2784,15 @@ Robot, vuelta 59, 4/12/2026: el 31/12 "dentro de dos meses" daba marzo.
 ### 379. Un plazo "hasta el X", ¿corta al terminar el día X o al empezarlo?
 
 Robot, vuelta 59, 4/12/2026: el invitado no podía cancelar el día que decía el texto.
+
+### 380. Un archivo con plata o datos de personas, ¿se sube con la acción de archivos públicos?
+
+Robot, vuelta 60, 4/12/2026: el recibo de sueldo firmado quedaba en un archivo público.
+
+### 381. Un botón que aparece en todos los elementos de una lista, ¿lo maneja la acción para todos?
+
+Robot, vuelta 60, 4/12/2026: "Ejecutar ahora" contestaba "Tarea no reconocida" en 8 de 12 tareas.
+
+### 382. Un "todo al día", ¿mira los errores o sólo lo que corrió?
+
+Robot, vuelta 60, 4/12/2026: "Poner al día" decía todo al día con tareas fallidas.
