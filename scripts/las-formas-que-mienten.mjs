@@ -993,6 +993,27 @@ const FORMAS = [
     comoSeArregla: "Mostrar la fecha de vencimiento.",
   },
   {
+    pregunta: 365,
+    nombre: "Una tarea con candado de un solo lado",
+    porque: "El resumen del blog sale sin candado desde la ruta (robot, vuelta 56, 4/12/2026).",
+    buscar: /const resultado = await enviarResumenMensualBlogASuscriptores\(\);/g,
+    comoSeArregla: "Tomar intentarAdquirirLock también en la ruta.",
+  },
+  {
+    pregunta: 366,
+    nombre: "Un monto crudo al lado de uno resuelto",
+    porque: "El sueldo en 0 se imprimía $0 (robot, vuelta 56, 4/12/2026).",
+    buscar: /<span className=\"hidden print:inline\">\{formatCurrency\(detail\.eventSalary\)\}<\/span>/g,
+    comoSeArregla: "Mostrar el monto resuelto con la misma función que cuenta.",
+  },
+  {
+    pregunta: 367,
+    nombre: "Un filtro que deja pedazos",
+    porque: "\"24 horas\" quedaba \"oras\" (robot, vuelta 56, 4/12/2026).",
+    buscar: /\.replace\(\/24\\s\*hs\?\/gi, ''\)/g,
+    comoSeArregla: "Sacar primero la forma larga de la palabra.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
