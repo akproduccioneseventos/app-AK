@@ -1540,6 +1540,10 @@
     "385": {
       "fecha": "2026-12-04",
       "resultado": "social-media.ts. El resto lo lista Gemini en la orden 424."
+    },
+    "386": {
+      "fecha": "2026-12-04",
+      "resultado": "public-event.ts. El resto lo lista Gemini en la orden 425."
     }
   },
   "hallazgos": {
@@ -2266,6 +2270,10 @@
     "orden-424": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 61: preguntas 383 a 385 y casos nuevos de la 2, 363, 280 y 358. Todo en la orden 424."
+    },
+    "orden-425": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 62: pregunta 386. Todo en la orden 425."
     }
   }
 }
