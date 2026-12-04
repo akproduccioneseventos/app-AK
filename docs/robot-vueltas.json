@@ -3419,6 +3419,66 @@
         "automaticos"
       ],
       "orden": "424"
+    },
+    {
+      "fecha": "2026-12-04T15:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "datos de las caras de todos los invitados por el enlace del muro"
+      ],
+      "descartados": [
+        "tope de impresiones por nombre: el dispositivo ya cuenta",
+        "ajuste masivo de costos para la secretaria: pregunta al dueño",
+        "post-evento con sesión del equipo: pasa por el permiso de escritura",
+        "fiesta de muestra del auditor en Greenwich: sin efecto"
+      ],
+      "sin_hallazgos": [
+        "guardados",
+        "plata",
+        "promesas",
+        "automaticos",
+        "fechas-y-celular"
+      ],
+      "orden": "425"
     }
   ]
 }

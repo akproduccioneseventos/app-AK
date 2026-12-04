@@ -100,6 +100,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), los chicos del formulario público, los botones de las tareas, el recontacto y el buzón.
   - **En la misma propuesta: orden 424 (`docs/ordenes/424-gemini-robot-vuelta-61.md`)**: el stock desde un menú
     (primero), los platos entre dos, Publicar ahora con permiso, el reciclado con botón y tres chicos.
+  - **En la misma propuesta: orden 425 (`docs/ordenes/425-gemini-robot-vuelta-62.md`)**: los datos de las caras no salen
+    de la app (el Buscarme y la grilla del álbum se calculan en el servidor).
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

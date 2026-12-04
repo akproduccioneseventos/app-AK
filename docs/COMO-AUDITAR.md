@@ -2808,3 +2808,7 @@ Robot, vuelta 61, 4/12/2026: dos personas en el mismo menú se borraban los plat
 ### 385. Dos caminos para hacer lo mismo, ¿miran los dos el permiso?
 
 Robot, vuelta 61, 4/12/2026: "Publicar ahora" no miraba el permiso de la foto y la tarea programada sí.
+
+### 386. Datos de personas que sólo hacen falta para un cálculo, ¿viajan al navegador para calcular allá?
+
+Robot, vuelta 62, 4/12/2026: los números de las caras de todos los invitados salían con el enlace del muro.

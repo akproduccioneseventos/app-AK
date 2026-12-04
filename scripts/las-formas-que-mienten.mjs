@@ -1140,6 +1140,13 @@ const FORMAS = [
     comoSeArregla: "Mirar el mismo permiso en los dos caminos.",
   },
   {
+    pregunta: 386,
+    nombre: "Datos de caras que viajan al navegador",
+    porque: "Los vectores de las caras salían con el enlace del muro (robot, vuelta 62, 4/12/2026).",
+    buscar: /fiesta\.carasIndexadas\?\.length \? fiesta\.carasIndexadas : undefined/g,
+    comoSeArregla: "Comparar en el servidor y mandar sólo el resultado.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
