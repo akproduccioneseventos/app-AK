@@ -2804,6 +2804,68 @@
         "fechas (fiesta, portal)"
       ],
       "orden": "413"
+    },
+    {
+      "fecha": "2026-12-04T05:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "reporte al contador en cero con la base caída",
+        "sueldos por persona y márgenes en Analytics para la secretaria",
+        "ganancia de Finanzas sin sueldos",
+        "recordatorio \"agendado\" que sale en el acto",
+        "costo de servicios y activos para el operador"
+      ],
+      "descartados": [
+        "resumen \"mientras no estabas\" pisado: ventana de milisegundos",
+        "botón Ver Presupuesto: ya en la orden 386",
+        "fecha cruda en el blog: presentación",
+        "total de gastos sin sueldos administrativos para la secretaria: privacidad decidida",
+        "enlaces del personal visibles con ORGANIZACION: dudoso, módulos cerrados",
+        "contactos de proveedores para el operador: sin plata"
+      ],
+      "sin_hallazgos": [
+        "guardados (asistente, personal)"
+      ],
+      "orden": "414"
     }
   ]
 }

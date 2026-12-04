@@ -2668,3 +2668,15 @@ Robot, vuelta 51, 4/12/2026: el pedido al proveedor decía 2,5 kg cuando la list
 ### 350. Un resumen que dice "todo bien", ¿miró antes si los datos vinieron incompletos?
 
 Robot, vuelta 51, 4/12/2026: el resumen de la mañana por WhatsApp decía "todo al día" con la lectura de presupuestos fallada.
+
+### 351. Un reporte, ¿se arma o se manda con datos que no se pudieron leer?
+
+Robot, vuelta 52, 4/12/2026: el reporte de ganancias al contador salía en cero y se mandaba por mail con la base de facturas caída.
+
+### 352. Una acción que deja pasar por un permiso, ¿devuelve datos de otro permiso?
+
+Robot, vuelta 52, 4/12/2026: Analytics pedía contabilidad o CRM y le mostraba a la secretaria el sueldo de cada empleado y los márgenes.
+
+### 353. Una cuenta compartida, ¿una pantalla la llama sin un dato que las demás le pasan?
+
+Robot, vuelta 52, 4/12/2026: Finanzas calculaba la ganancia sin los puestos y daba más alta que la rentabilidad de la fiesta.
