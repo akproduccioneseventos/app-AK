@@ -2681,6 +2681,67 @@
         "guardados (portal, invitado)"
       ],
       "orden": "411"
+    },
+    {
+      "fecha": "2026-12-04T03:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "\"publicar solo\" prendido por una lectura fallida",
+        "recargo de Mercado Pago fuera del reporte al contador",
+        "avance de comentarios pisado",
+        "tema de IA tardío en la pantalla del siguiente",
+        "\"Party Night\" en inglés",
+        "botones chicos en la lista de compras"
+      ],
+      "descartados": [
+        "automatizaciones inteligentes con sólo sesión: sin llamador, dudoso",
+        "acceso del personal por id: el id es el token",
+        "días restantes de las alertas de madrugada: dudoso",
+        "seña con factura sin comisión: va en el bloque 2"
+      ],
+      "sin_hallazgos": [
+        "permisos (personal, automáticos)"
+      ],
+      "orden": "412"
     }
   ]
 }

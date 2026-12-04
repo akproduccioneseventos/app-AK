@@ -2648,3 +2648,11 @@ Robot, vuelta 49, 4/12/2026: la pasada de comentarios gastaba IA en reseñas que
 ### 345. Una cola sin conexión, ¿se vacía sólo con el evento "volvió la señal"?
 
 Robot, vuelta 49, 4/12/2026: los ingresos marcados sin señal en recepción se quedaban en el aparato si se recargaba la pantalla.
+
+### 346. Un interruptor, ¿se lee como encendido si la lectura falla, y hace algo que sale para afuera?
+
+Robot, vuelta 50, 4/12/2026: "publicar solo" apagado por el dueño volvía a publicar en redes con una lectura fallida, y quedaba prendido en la base.
+
+### 347. El mismo cobro, ¿se cuenta igual en todos los reportes?
+
+Robot, vuelta 50, 4/12/2026: el reporte al contador perdía el recargo de Mercado Pago sin factura y no restaba la comisión con factura.
