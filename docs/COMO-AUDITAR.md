@@ -2940,3 +2940,7 @@ Robot, vuelta 69, 4/12/2026: el Video de Vida aceptaba cualquier archivo.
 ### 418. Una cantidad con unidad que se descuenta del stock, ¿se convierte a la unidad del stock?
 
 Robot, vuelta 69, 4/12/2026: un trago en ml vaciaba el depósito de botellas.
+
+### 419. Un campo de fecha que arranca con hoy, ¿usa el día de Uruguay?
+
+Robot, vuelta 70, 4/12/2026: de noche el formulario ofrecía la fecha de mañana y el gasto caía en otro mes.
