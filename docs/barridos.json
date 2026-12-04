@@ -1252,6 +1252,238 @@
     "313": {
       "fecha": "2026-12-03",
       "resultado": "presencia-digital.ts / metricas-historicas.ts. El resto lo lista Gemini en la orden 402."
+    },
+    "314": {
+      "fecha": "2026-12-03",
+      "resultado": "fiesta.actions.ts (duplicateFiesta). El resto lo lista Gemini en la orden 403."
+    },
+    "315": {
+      "fecha": "2026-12-03",
+      "resultado": "feature-flags. El resto lo lista Gemini en la orden 403."
+    },
+    "316": {
+      "fecha": "2026-12-03",
+      "resultado": "recordatorio-invitados.ts. El resto lo lista Gemini en la orden 403."
+    },
+    "317": {
+      "fecha": "2026-12-03",
+      "resultado": "multiagent-flow.ts. El resto lo lista Gemini en la orden 404."
+    },
+    "318": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo. El resto lo lista Gemini en la orden 404."
+    },
+    "319": {
+      "fecha": "2026-12-03",
+      "resultado": "metricas-historicas.ts. El resto lo lista Gemini en la orden 404."
+    },
+    "320": {
+      "fecha": "2026-12-03",
+      "resultado": "contexto-negocio.ts. El resto lo lista Gemini en la orden 405."
+    },
+    "321": {
+      "fecha": "2026-12-03",
+      "resultado": "social-media.ts y social-gallery.ts. El resto lo lista Gemini en la orden 405."
+    },
+    "322": {
+      "fecha": "2026-12-03",
+      "resultado": "tipos.ts (vigilante_noche). El resto lo lista Gemini en la orden 405."
+    },
+    "323": {
+      "fecha": "2026-12-03",
+      "resultado": "presencia-digital-client.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "324": {
+      "fecha": "2026-12-03",
+      "resultado": "impresion/[fiestaId]/page.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "325": {
+      "fecha": "2026-12-03",
+      "resultado": "mi-dia/page.tsx. El resto lo lista Gemini en la orden 406."
+    },
+    "326": {
+      "fecha": "2026-12-03",
+      "resultado": "presupuestos.ts (getPresupuestoById). El resto lo lista Gemini en la orden 406."
+    },
+    "327": {
+      "fecha": "2026-12-03",
+      "resultado": "choques-alergias.ts. El resto lo lista Gemini en la orden 406."
+    },
+    "328": {
+      "fecha": "2026-12-03",
+      "resultado": "asistente-proactivo/route.ts. El resto lo lista Gemini en la orden 406."
+    },
+    "329": {
+      "fecha": "2026-12-03",
+      "resultado": "fiestas/nueva/page.tsx. El resto lo lista Gemini en la orden 407."
+    },
+    "330": {
+      "fecha": "2026-12-03",
+      "resultado": "fiesta.actions.ts (obtenerFiestasParaRevisarAction). El resto lo lista Gemini en la orden 407."
+    },
+    "331": {
+      "fecha": "2026-12-03",
+      "resultado": "publicador.ts. El resto lo lista Gemini en la orden 407."
+    },
+    "332": {
+      "fecha": "2026-12-03",
+      "resultado": "empleados.ts. El resto lo lista Gemini en la orden 407."
+    },
+    "333": {
+      "fecha": "2026-12-03",
+      "resultado": "multiagent.ts. El resto lo lista Gemini en la orden 407."
+    },
+    "334": {
+      "fecha": "2026-12-03",
+      "resultado": "portal.actions.ts y payment-plans.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "335": {
+      "fecha": "2026-12-03",
+      "resultado": "empezar-2027.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "336": {
+      "fecha": "2026-12-03",
+      "resultado": "recortar-para-afuera.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "337": {
+      "fecha": "2026-12-04",
+      "resultado": "meeting-intelligence.ts. El resto lo lista Gemini en la orden 409."
+    },
+    "338": {
+      "fecha": "2026-12-04",
+      "resultado": "meeting-checklist.ts y carga-operativa.actions.ts. El resto lo lista Gemini en la orden 409."
+    },
+    "339": {
+      "fecha": "2026-12-04",
+      "resultado": "presupuestos/[id]/ver/page.tsx. El resto lo lista Gemini en la orden 409."
+    },
+    "340": {
+      "fecha": "2026-12-04",
+      "resultado": "asistente-virtual.ts. El resto lo lista Gemini en la orden 410."
+    },
+    "341": {
+      "fecha": "2026-12-04",
+      "resultado": "recordatorio-no-abiertas.ts. El resto lo lista Gemini en la orden 410."
+    },
+    "342": {
+      "fecha": "2026-12-04",
+      "resultado": "barra-tecnologica.actions.ts. El resto lo lista Gemini en la orden 410."
+    },
+    "343": {
+      "fecha": "2026-12-04",
+      "resultado": "propuestas-service.ts y por-whatsapp.ts. El resto lo lista Gemini en la orden 411."
+    },
+    "344": {
+      "fecha": "2026-12-04",
+      "resultado": "comments-backfill.ts. El resto lo lista Gemini en la orden 411."
+    },
+    "345": {
+      "fecha": "2026-12-04",
+      "resultado": "RecepcionClient.tsx. El resto lo lista Gemini en la orden 411."
+    },
+    "346": {
+      "fecha": "2026-12-04",
+      "resultado": "publicador.ts y autogenerador-semanal.ts. El resto lo lista Gemini en la orden 412."
+    },
+    "347": {
+      "fecha": "2026-12-04",
+      "resultado": "reportes.ts. El resto lo lista Gemini en la orden 412."
+    },
+    "348": {
+      "fecha": "2026-12-04",
+      "resultado": "catering/unidades.ts. El resto lo lista Gemini en la orden 413."
+    },
+    "349": {
+      "fecha": "2026-12-04",
+      "resultado": "pedido-al-proveedor.ts. El resto lo lista Gemini en la orden 413."
+    },
+    "350": {
+      "fecha": "2026-12-04",
+      "resultado": "resumen-manana-whatsapp.ts. El resto lo lista Gemini en la orden 413."
+    },
+    "351": {
+      "fecha": "2026-12-04",
+      "resultado": "reportes.ts. El resto lo lista Gemini en la orden 414."
+    },
+    "352": {
+      "fecha": "2026-12-04",
+      "resultado": "analytics.ts. El resto lo lista Gemini en la orden 414."
+    },
+    "353": {
+      "fecha": "2026-12-04",
+      "resultado": "finanzas.tsx. El resto lo lista Gemini en la orden 414."
+    },
+    "354": {
+      "fecha": "2026-12-04",
+      "resultado": "PublicPortalClientExperience.tsx y planPagos.ts. El resto lo lista Gemini en la orden 415."
+    },
+    "355": {
+      "fecha": "2026-12-04",
+      "resultado": "recortar-para-afuera.ts. El resto lo lista Gemini en la orden 415."
+    },
+    "356": {
+      "fecha": "2026-12-04",
+      "resultado": "consolidar-compras.ts. El resto lo lista Gemini en la orden 415."
+    },
+    "357": {
+      "fecha": "2026-12-04",
+      "resultado": "autogenerador-semanal.ts. El resto lo lista Gemini en la orden 416."
+    },
+    "358": {
+      "fecha": "2026-12-04",
+      "resultado": "financial-guardrails.ts. El resto lo lista Gemini en la orden 416."
+    },
+    "359": {
+      "fecha": "2026-12-04",
+      "resultado": "barra-tecnologica.ts. El resto lo lista Gemini en la orden 416."
+    },
+    "360": {
+      "fecha": "2026-12-04",
+      "resultado": "multiagent.ts. El resto lo lista Gemini en la orden 416."
+    },
+    "361": {
+      "fecha": "2026-12-04",
+      "resultado": "download/route.ts del Video de Vida. El resto lo lista Gemini en la orden 417."
+    },
+    "362": {
+      "fecha": "2026-12-04",
+      "resultado": "account.tsx. El resto lo lista Gemini en la orden 417."
+    },
+    "363": {
+      "fecha": "2026-12-04",
+      "resultado": "parte-manana.ts. El resto lo lista Gemini en la orden 417."
+    },
+    "364": {
+      "fecha": "2026-12-04",
+      "resultado": "accesos-personal.tsx. El resto lo lista Gemini en la orden 417."
+    },
+    "365": {
+      "fecha": "2026-12-04",
+      "resultado": "blog-suscriptores-mensual/route.ts. El resto lo lista Gemini en la orden 418."
+    },
+    "366": {
+      "fecha": "2026-12-04",
+      "resultado": "personal--recibos.tsx y personal.tsx. El resto lo lista Gemini en la orden 418."
+    },
+    "367": {
+      "fecha": "2026-12-04",
+      "resultado": "clasificador-comentarios.ts. El resto lo lista Gemini en la orden 418."
+    },
+    "368": {
+      "fecha": "2026-12-04",
+      "resultado": "saldo-con-ajuste.ts. El resto lo lista Gemini en la orden 419."
+    },
+    "369": {
+      "fecha": "2026-12-04",
+      "resultado": "post-evento.tsx y mi-dia/page.tsx. El resto lo lista Gemini en la orden 419."
+    },
+    "370": {
+      "fecha": "2026-12-04",
+      "resultado": "barra-tecnologica.actions.ts. El resto lo lista Gemini en la orden 419."
+    },
+    "371": {
+      "fecha": "2026-12-04",
+      "resultado": "signed-url/route.ts. El resto lo lista Gemini en la orden 419."
     }
   },
   "hallazgos": {
@@ -1890,6 +2122,74 @@
     "orden-402": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 40: preguntas 311 a 313, casos nuevos de la 283 y la 258. Todo en la orden 402."
+    },
+    "orden-403": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 41: preguntas 314 a 316, casos nuevos de la 295. Todo en la orden 403."
+    },
+    "orden-404": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 42: preguntas 317 a 319, casos nuevos de la 264 y la 58. Todo en la orden 404."
+    },
+    "orden-405": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 43: preguntas 320 a 322, caso nuevo de la 280, y corrección de la orden 404. Todo en la orden 405."
+    },
+    "orden-406": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 44: preguntas 323 a 328. Todo en la orden 406."
+    },
+    "orden-407": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 45: preguntas 329 a 333, casos nuevos de la 323 y la 280. Todo en la orden 407."
+    },
+    "orden-408": {
+      "fecha": "2026-12-03",
+      "resultado": "Robot vuelta 46: preguntas 334 a 336, casos nuevos de la 280. Todo en la orden 408."
+    },
+    "orden-409": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 47: preguntas 337 a 339, casos nuevos de la 332 y la 280. Todo en la orden 409."
+    },
+    "orden-410": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 48: preguntas 340 a 342, casos nuevos de la 47, la 338 y la 264. Todo en la orden 410."
+    },
+    "orden-411": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 49: preguntas 343 a 345, casos nuevos de la 264, la 324 y la 339. Todo en la orden 411."
+    },
+    "orden-412": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 50: preguntas 346 y 347, casos nuevos de la 338, la 27 y la 280. Todo en la orden 412."
+    },
+    "orden-413": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 51: preguntas 348 a 350, casos nuevos de la 343 y la 323. Todo en la orden 413."
+    },
+    "orden-414": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 52: preguntas 351 a 353, caso nuevo de la 339. Todo en la orden 414."
+    },
+    "orden-415": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 53: preguntas 354 a 356, casos nuevos de la 332, 333, 3, 294 y 280, y corrección de las órdenes 404 y 405. Todo en la orden 415."
+    },
+    "orden-416": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 54: preguntas 357 a 360 y casos nuevos de la 331. Todo en la orden 416."
+    },
+    "orden-417": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 55: preguntas 361 a 364 y caso nuevo de la 346. Todo en la orden 417."
+    },
+    "orden-418": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 56: preguntas 365 a 367 y casos nuevos de la 70 y la 358. Todo en la orden 418."
+    },
+    "orden-419": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 57: preguntas 368 a 371 y caso nuevo de la 323. Todo en la orden 419."
     }
   }
 }
