@@ -114,6 +114,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     blog apagado no figura al día.
   - **Orden 430** (robot, vuelta 67): la multa del cambio de fecha, publicar sin volver el precio, la distancia de
     llegada, el tope de IA del contrato y los botones del Espejo Mágico.
+  - **Orden 431** (robot, vuelta 68): la seña del 20% y de $20.000, el simulador que delata precios, el ajuste de
+    márgenes doble, el enlace del personal, la cuenta de Google inventada y los insumos repetidos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

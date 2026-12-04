@@ -3780,6 +3780,69 @@
         "permisos"
       ],
       "orden": "430"
+    },
+    {
+      "fecha": "2026-12-04T21:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "texto de seña del 20%",
+        "seña precargada en $20.000",
+        "el simulador delata la diferencia con precios escondidos",
+        "ajuste de márgenes doble al reintentar",
+        "enlace del personal bloqueado por otra sesión",
+        "cuenta de Google inventada",
+        "nombre repetido de insumo con dos reglas"
+      ],
+      "descartados": [
+        "RSVP por nombre cambia respuesta y contacto: decisión del dueño",
+        "teclado de la barra: pantalla de estación, dudoso",
+        "borrar documento antes de guardar: el mensaje avisa y el reintento arregla",
+        "getAccesoById sin sesión: quien tiene el id ya tiene el acceso"
+      ],
+      "sin_hallazgos": [
+        "permisos",
+        "fechas-y-celular"
+      ],
+      "orden": "431"
     }
   ]
 }
