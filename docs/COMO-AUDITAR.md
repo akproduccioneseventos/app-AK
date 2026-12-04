@@ -2796,3 +2796,15 @@ Robot, vuelta 60, 4/12/2026: "Ejecutar ahora" contestaba "Tarea no reconocida" e
 ### 382. Un "todo al día", ¿mira los errores o sólo lo que corrió?
 
 Robot, vuelta 60, 4/12/2026: "Poner al día" decía todo al día con tareas fallidas.
+
+### 383. Un formulario que cambió un campo, ¿guarda el registro entero como estaba al abrir la pantalla?
+
+Robot, vuelta 61, 4/12/2026: cambiar el costo desde un menú devolvía el stock del insumo al valor viejo.
+
+### 384. Una lista adentro de un registro, ¿se reemplaza entera al guardar?
+
+Robot, vuelta 61, 4/12/2026: dos personas en el mismo menú se borraban los platos.
+
+### 385. Dos caminos para hacer lo mismo, ¿miran los dos el permiso?
+
+Robot, vuelta 61, 4/12/2026: "Publicar ahora" no miraba el permiso de la foto y la tarea programada sí.

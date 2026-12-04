@@ -98,6 +98,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     para el equipo (primero), el vigilante de publicidad, la nota del blog, el plazo para cancelar y tres chicos.
   - **En la misma propuesta: orden 423 (`docs/ordenes/423-gemini-robot-vuelta-60.md`)**: el recibo de sueldo privado
     (primero), los chicos del formulario público, los botones de las tareas, el recontacto y el buzón.
+  - **En la misma propuesta: orden 424 (`docs/ordenes/424-gemini-robot-vuelta-61.md`)**: el stock desde un menú
+    (primero), los platos entre dos, Publicar ahora con permiso, el reciclado con botón y tres chicos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

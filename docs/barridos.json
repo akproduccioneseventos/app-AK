@@ -1528,6 +1528,18 @@
     "382": {
       "fecha": "2026-12-04",
       "resultado": "tareas-automaticas.tsx. El resto lo lista Gemini en la orden 423."
+    },
+    "383": {
+      "fecha": "2026-12-04",
+      "resultado": "MenuForm.tsx. El resto lo lista Gemini en la orden 424."
+    },
+    "384": {
+      "fecha": "2026-12-04",
+      "resultado": "menus-catering.ts. El resto lo lista Gemini en la orden 424."
+    },
+    "385": {
+      "fecha": "2026-12-04",
+      "resultado": "social-media.ts. El resto lo lista Gemini en la orden 424."
     }
   },
   "hallazgos": {
@@ -2250,6 +2262,10 @@
     "orden-423": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 60: preguntas 380 a 382 y casos nuevos de la 372, 263 y 280. Todo en la orden 423."
+    },
+    "orden-424": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 61: preguntas 383 a 385 y casos nuevos de la 2, 363, 280 y 358. Todo en la orden 424."
     }
   }
 }
