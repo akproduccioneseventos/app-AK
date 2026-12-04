@@ -2708,3 +2708,19 @@ Robot, vuelta 54, 4/12/2026: la barra con sólo cierre a las 02:00 quedaba cerra
 ### 360. Una fecha que falta, ¿se reemplaza por "ahora"?
 
 Robot, vuelta 54, 4/12/2026: una reunión sin fecha se agendaba para el instante del pedido.
+
+### 361. Un respaldo `|| fiesta`, ¿manda el objeto entero para afuera cuando falta una parte?
+
+Robot, vuelta 55, 4/12/2026: el zip del Video de Vida llevaba la fiesta entera, con la llave del portal.
+
+### 362. Un "guardando" que se prende antes de llamar al servidor, ¿se apaga en un `finally`?
+
+Robot, vuelta 55, 4/12/2026: los botones de Mi cuenta quedaban girando con la base caída.
+
+### 363. Los días, ¿se cuentan por día de Uruguay o de a 24 horas?
+
+Robot, vuelta 55, 4/12/2026: el seguimiento de presupuestos decía "hace 4 días" a los 5.
+
+### 364. Un vencimiento automático, ¿lo muestra la pantalla que lista esas cosas?
+
+Robot, vuelta 55, 4/12/2026: el enlace general del personal vencía a los 90 días y la lista decía sólo "General".

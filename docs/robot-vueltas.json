@@ -2988,6 +2988,68 @@
         "promesas"
       ],
       "orden": "416"
+    },
+    {
+      "fecha": "2026-12-04T08:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "recordatorio a invitados que sale apagado con la lectura caída",
+        "zip del Video de Vida con la fiesta entera y la llave del portal",
+        "botones de Mi cuenta que quedan girando",
+        "seguimiento de presupuestos con días de a 24 horas",
+        "vencimiento del enlace general que no se muestra"
+      ],
+      "descartados": [
+        "mail de recuperación por defecto: puede ser a propósito",
+        "guardado de la fiesta con lectura caída: orden 389",
+        "pedidos listos por nombre: decisión del dueño",
+        "stock en el tablero público: dudoso",
+        "ginger con gin en la etiqueta: sin datos que lo disparen"
+      ],
+      "sin_hallazgos": [
+        "permisos",
+        "plata"
+      ],
+      "orden": "417"
     }
   ]
 }
