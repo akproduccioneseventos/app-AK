@@ -2619,6 +2619,68 @@
         "promesas (comida, permisos)"
       ],
       "orden": "410"
+    },
+    {
+      "fecha": "2026-12-04T02:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "comprobante aceptado sin gasto",
+        "lista final con el día de Greenwich",
+        "IA gastada en comentarios que no se publican",
+        "marquesina \"enviada\" sin esperar",
+        "aviso de llegada sin aviso al equipo",
+        "ingresos sin señal que no se mandan al abrir"
+      ],
+      "descartados": [
+        "pedidos listos con nombre y mesa: decisión del dueño",
+        "consentimiento de fotos y búsqueda por teléfono con lectura fallida: dudoso, sólo mensaje",
+        "barman con dos criterios: dudoso",
+        "resumen mensual del blog dos veces: dudoso, solapamiento"
+      ],
+      "sin_hallazgos": [
+        "permisos (barra, asistente)",
+        "guardados (portal, invitado)"
+      ],
+      "orden": "411"
     }
   ]
 }

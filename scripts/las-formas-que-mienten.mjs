@@ -839,6 +839,27 @@ const FORMAS = [
     comoSeArregla: "Reconocer el mismo cierre por lo contado, haya o no ajustes.",
   },
   {
+    pregunta: 343,
+    nombre: "Una propuesta aceptada sin acción",
+    porque: "Aceptar el comprobante no anotaba el gasto (robot, vuelta 49, 4/12/2026).",
+    buscar: /tipoPropuesta: 'gasto_boleta'/g,
+    comoSeArregla: "Aceptar abre el gasto cargado y se marca aceptada sólo si se guardó.",
+  },
+  {
+    pregunta: 344,
+    nombre: "IA gastada antes de saber si se usa",
+    porque: "La pasada de comentarios gastaba IA sin poder publicar (robot, vuelta 49, 4/12/2026).",
+    buscar: /const agradecimientoBase = await armarAgradecimientoComentario\(/g,
+    comoSeArregla: "Mirar las credenciales antes y marcar el intento fallido.",
+  },
+  {
+    pregunta: 345,
+    nombre: "Una cola sin señal que sólo se vacía con online",
+    porque: "Los ingresos sin señal quedaban en el aparato (robot, vuelta 49, 4/12/2026).",
+    buscar: /const handleOnline = \(\) => \{\s*setIsOffline\(false\);[\s\S]{0,200}?flushOfflineQueue/g,
+    comoSeArregla: "Vaciar también al abrir la pantalla.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

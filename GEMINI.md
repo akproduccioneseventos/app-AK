@@ -72,6 +72,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), plantillas que no se pisan, borrar insumos en uso, un cartel del presupuesto y botones de los asistentes.
   - **En la misma propuesta: orden 410 (`docs/ordenes/410-gemini-robot-vuelta-48.md`)**: el doble toque del cierre de
     barra (primero), la transmisión del invitado, ajustes de llegada, el asistente del cliente, tareas apagadas y una fecha.
+  - **En la misma propuesta: orden 411 (`docs/ordenes/411-gemini-robot-vuelta-49.md`)**: el comprobante que anota el
+    gasto (primero), la lista final, la IA de comentarios, la marquesina, el aviso de llegada y la recepción sin señal.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
