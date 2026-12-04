@@ -1440,6 +1440,22 @@
     "360": {
       "fecha": "2026-12-04",
       "resultado": "multiagent.ts. El resto lo lista Gemini en la orden 416."
+    },
+    "361": {
+      "fecha": "2026-12-04",
+      "resultado": "download/route.ts del Video de Vida. El resto lo lista Gemini en la orden 417."
+    },
+    "362": {
+      "fecha": "2026-12-04",
+      "resultado": "account.tsx. El resto lo lista Gemini en la orden 417."
+    },
+    "363": {
+      "fecha": "2026-12-04",
+      "resultado": "parte-manana.ts. El resto lo lista Gemini en la orden 417."
+    },
+    "364": {
+      "fecha": "2026-12-04",
+      "resultado": "accesos-personal.tsx. El resto lo lista Gemini en la orden 417."
     }
   },
   "hallazgos": {
@@ -2134,6 +2150,10 @@
     "orden-416": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 54: preguntas 357 a 360 y casos nuevos de la 331. Todo en la orden 416."
+    },
+    "orden-417": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 55: preguntas 361 a 364 y caso nuevo de la 346. Todo en la orden 417."
     }
   }
 }

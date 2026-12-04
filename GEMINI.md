@@ -84,6 +84,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     los pagos (primero; corrige la 404 y la 405), costos del operador, cupones, docenas, panel de tareas y más.
   - **En la misma propuesta: orden 416 (`docs/ordenes/416-gemini-robot-vuelta-54.md`)**: borradores posfiesta borrados
     que vuelven (primero), el total con el Club, menús sin leer, la barra con sólo cierre y la reunión sin fecha.
+  - **En la misma propuesta: orden 417 (`docs/ordenes/417-gemini-robot-vuelta-55.md`)**: el recordatorio a invitados
+    con los ajustes sin leer (primero), el zip del Video de Vida, los botones de Mi cuenta, los días del seguimiento y el vencimiento de los accesos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
