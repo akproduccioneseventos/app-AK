@@ -860,6 +860,20 @@ const FORMAS = [
     comoSeArregla: "Vaciar también al abrir la pantalla.",
   },
   {
+    pregunta: 346,
+    nombre: "Un interruptor que se prende con una lectura fallida",
+    porque: "\"publicar solo\" se volvía a prender (robot, vuelta 50, 4/12/2026).",
+    buscar: /readData<AjustesPublicarSolo>\(AJUSTES_PRESENCIA_FILE, \{ activo: true \}\)/g,
+    comoSeArregla: "Ante la lectura fallida, apagado y sin escribir.",
+  },
+  {
+    pregunta: 347,
+    nombre: "Un cobro contado distinto en el reporte",
+    porque: "El reporte al contador no sumaba el recargo (robot, vuelta 50, 4/12/2026).",
+    buscar: /const monto = roundMoney\(pago\.monto\) - comision;/g,
+    comoSeArregla: "Una sola función de neto: base + recargo − comisión.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
