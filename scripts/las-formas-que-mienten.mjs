@@ -797,6 +797,27 @@ const FORMAS = [
     comoSeArregla: "Sacar también los costos anidados.",
   },
   {
+    pregunta: 337,
+    nombre: "IA o subida antes del permiso",
+    porque: "La IA de reuniones corría con sólo sesión (robot, vuelta 47, 4/12/2026).",
+    buscar: /export async function processReunionIntelligence\([\s\S]{0,400}?await requireAppSession\(\);/g,
+    comoSeArregla: "Pedir el permiso de la fiesta antes de subir o llamar a la IA.",
+  },
+  {
+    pregunta: 338,
+    nombre: "Una plantilla leída con valor por defecto y guardada entera",
+    porque: "Las plantillas se pisaban con la de fábrica (robot, vuelta 47, 4/12/2026).",
+    buscar: /readData<MeetingMasterTemplate>\(TEMPLATE_FILE, defaultTemplate\)/g,
+    comoSeArregla: "Devolver la marca de lectura fallida y no dejar guardar.",
+  },
+  {
+    pregunta: 339,
+    nombre: "Una promesa de aviso que nadie manda",
+    porque: "\"Te notificaremos\" sin aviso al cliente (robot, vuelta 47, 4/12/2026).",
+    buscar: /Te notificaremos cuando sea aprobado/g,
+    comoSeArregla: "Decir dónde lo va a ver, sin prometer un aviso.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

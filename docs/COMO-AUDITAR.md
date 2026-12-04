@@ -2612,3 +2612,15 @@ Robot, vuelta 46, 3/12/2026: la limpieza de 2027 armaba contratos con "RUT Ejemp
 ### 336. Un recorte para afuera, ¿saca los costos que viven adentro de otro campo?
 
 Robot, vuelta 46, 3/12/2026: la fiesta que sale para afuera llevaba el costo de cada bebida y el presupuesto de decoración.
+
+### 337. Una acción que gasta IA, sube archivos o manda datos afuera, ¿mira el permiso antes?
+
+Robot, vuelta 47, 4/12/2026: procesar una reunión con IA subía el audio y llamaba a la IA con sólo sesión; el permiso se miraba recién al guardar.
+
+### 338. Una plantilla leída con un valor por defecto, ¿se puede guardar entera si la lectura falló?
+
+Robot, vuelta 47, 4/12/2026: las plantillas de reuniones y de carga se pisaban con la de fábrica.
+
+### 339. Una promesa de aviso futuro ("te notificaremos"), ¿alguien manda ese aviso?
+
+Robot, vuelta 47, 4/12/2026: el cliente leía "Te notificaremos cuando sea aprobado" y al aprobarlo sólo se avisaba al equipo.
