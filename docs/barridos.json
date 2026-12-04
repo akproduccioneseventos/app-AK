@@ -1568,6 +1568,18 @@
     "392": {
       "fecha": "2026-12-04",
       "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "393": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
+    },
+    "394": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
+    },
+    "395": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
     }
   },
   "hallazgos": {
@@ -2302,6 +2314,10 @@
     "orden-426": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 63: preguntas 387 a 392 y un caso nuevo de la 365. Todo en la orden 426."
+    },
+    "orden-427": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 64: preguntas 393 a 395. Todo en la orden 427."
     }
   }
 }

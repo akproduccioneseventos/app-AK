@@ -2836,3 +2836,15 @@ Robot, vuelta 63, 4/12/2026: un aviso al dueño podía llevar a una página de a
 ### 392. Una lista que se guarda entera desde una pantalla, ¿pisa lo que otro camino le agregó mientras tanto?
 
 Robot, vuelta 63, 4/12/2026: guardar la música borraba lo agregado desde el portal principal.
+
+### 393. Una acción que manda mensajes a personas, ¿pide el permiso del módulo o sólo sesión?
+
+Robot, vuelta 64, 4/12/2026: cualquiera del equipo reenviaba los mails de asignación con el pago.
+
+### 394. Un documento de configuración que guardan dos pantallas, ¿cada una pisa lo que cambió la otra?
+
+Robot, vuelta 64, 4/12/2026: el plan de pagos de la presentación volvía atrás sin aviso.
+
+### 395. Con el mismo usuario, ¿todos los controles de permiso dicen lo mismo?
+
+Robot, vuelta 64, 4/12/2026: una cuenta con perfil roto entraba a lo del dueño según qué control mirara.
