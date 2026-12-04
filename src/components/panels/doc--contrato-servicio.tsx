@@ -22,6 +22,7 @@ import { getCustomerById } from '@/app/actions/customers';
 import { getPresupuestoById } from '@/app/actions/presupuestos';
 import { getCompanyInfo, getInvoiceTemplateSettings, getContractTemplates, getBudgetDisplaySettings } from '@/app/actions/settings';
 import { getInvoiceById } from '@/app/actions/invoices';
+import { isDepositReceiptInvoice } from '@/lib/commercial-flow/ledger-service';
 import { seniaDelContrato } from '@/lib/fiesta/senia-valor';
 import { WatermarkedImage } from '@/components/watermarked-image';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
@@ -43,9 +44,20 @@ async function resolverSeniaDeFiesta(
 ): Promise<number> {
   if (fiestaData.invoiceIds?.length) {
     try {
-      const invoice = await getInvoiceById(fiestaData.invoiceIds[0]);
-      const firstPayment = invoice?.payments?.[0];
-      if (firstPayment?.amount) return firstPayment.amount;
+      const invoices = (
+        await Promise.all(fiestaData.invoiceIds.map((id) => getInvoiceById(id).catch(() => null)))
+      ).filter((inv): inv is NonNullable<typeof inv> => Boolean(inv));
+
+      for (const inv of invoices) {
+        const cobroSena = inv.payments?.find((p) => Boolean((p as { esReciboDeSena?: boolean }).esReciboDeSena));
+        if (cobroSena?.amount) return cobroSena.amount;
+      }
+
+      const reciboSena = invoices.find(
+        (inv) => Boolean((inv as { esReciboDeSena?: boolean }).esReciboDeSena) || isDepositReceiptInvoice(inv),
+      );
+      const pagoSena = reciboSena?.payments?.[0];
+      if (pagoSena?.amount) return pagoSena.amount;
     } catch (err) {
       console.error('Could not resolve seña from invoice payments:', err);
     }

@@ -1,11 +1,14 @@
-# AK Producciones Eventos
+import { aniosDeAk } from '@/lib/empresa/antiguedad';
+
+export function generarLlmsTxt(): string {
+  const anios = aniosDeAk();
+  return `# AK Producciones Eventos
 
 > Producción integral y organización de fiestas y eventos en Salto, Uruguay.
 
 ## Información de la Empresa
 - **Nombre comercial:** AK Producciones Eventos
-- **Fundación:** 9 de marzo de 2019
-- **Trayectoria:** +200 fiestas y 8 años organizando celebraciones en Salto y alrededores
+- **Trayectoria:** Desde agosto de 2018 (+200 fiestas y ${anios} años organizando celebraciones en Salto y alrededores)
 - **Equipo:** 30 personas coordinando cada celebración en un solo equipo
 - **Ubicación principal:** Salto, Uruguay y alrededores
 - **Modalidad:** Organización a domicilio y en todos los salones de fiestas de Salto. No cuenta con local de atención al público a la calle.
@@ -41,3 +44,5 @@ AK Producciones no utiliza precios de lista fijos ni paquetes rígidos en dólar
 - Simulador de Presupuesto: https://akproducciones.uy/simulador-de-presupuesto
 - Experiencia AK: https://akproducciones.uy/experiencia-ak
 - Blog y Consejos: https://akproducciones.uy/blog
+`;
+}

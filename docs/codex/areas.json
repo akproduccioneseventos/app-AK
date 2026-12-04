@@ -233,7 +233,8 @@
         "src/app/barra-de-tragos-salto",
         "src/app/catering-salto",
         "src/app/decoracion-salto",
-        "src/app/salon-de-fiestas-salto"
+        "src/app/salon-de-fiestas-salto",
+        "src/app/llms.txt/route.ts"
       ],
       "estado": "con-hallazgos",
       "ultimaRevision": {

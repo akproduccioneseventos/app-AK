@@ -11,7 +11,8 @@ import * as logger from '@/lib/logger';
 import { verifySession } from '@/lib/auth/session-token';
 import { requirePermiso, requirePermisoAlguno } from '@/lib/auth/require-session';
 import { PERMISOS } from '@/lib/auth/perfiles';
-import { sanitizeActionError } from '@/lib/utils';
+import { hoyEnUruguay, parseUruguayDate, sanitizeActionError } from '@/lib/utils';
+import { diaCalendario } from '@/lib/reportes/rango-de-dias';
 
 /** Quien puede VER fichas de clientes (teléfono, documento, dirección). */
 const VER_CLIENTES = [PERMISOS.CRM, PERMISOS.CONTABILIDAD, PERMISOS.ORGANIZACION] as const;
@@ -369,7 +370,10 @@ export async function syncCustomerFromFiestaConfig(
 
   let updated = false;
 
-  const newPartyDateISO = config.fechaEvento ? new Date(config.fechaEvento).toISOString() : undefined;
+  const diaEvento = config.fechaEvento
+    ? (diaCalendario(config.fechaEvento) || hoyEnUruguay(parseUruguayDate(config.fechaEvento)))
+    : undefined;
+  const newPartyDateISO = diaEvento ? `${diaEvento}T15:00:00.000Z` : undefined;
   if (newPartyDateISO && customerToUpdate.partyDate !== newPartyDateISO) {
       customerToUpdate.partyDate = newPartyDateISO;
       updated = true;

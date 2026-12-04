@@ -2,6 +2,7 @@
 
 import { requireAppSession } from '@/lib/auth/require-session';
 import { readData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { idDeMedicionGoogle, idDelPixelMeta } from '@/lib/medicion/identificadores';
 import type { SocialConnection } from '@/types/settings';
 
@@ -91,6 +92,7 @@ export interface ResumenConexion {
   detalle: string;
   queSePierdeSiFalta: string;
   enlaceConfiguracion?: string;
+  lecturaIncompleta?: boolean;
   historial?: {
     totalPublicaciones: number;
     fechaMasVieja?: string;
@@ -111,14 +113,26 @@ const META_STATE_FILE = 'meta-public-history-backfill.json';
 export async function getEstadoConexiones(): Promise<ResumenConexion[]> {
   await requireAppSession();
 
-  const [sociales, settings, googleWs, waConfig, posts, metaState] = await Promise.all([
+  const [socialesRaw, settings, googleWs, waConfig, postsRaw, metaState] = await Promise.all([
     readData<SocialConnection[]>(CONNECTIONS_FILE, []),
-    readData<any>(SETTINGS_FILE, {}).catch(() => ({})),
-    readData<any>(GOOGLE_WORKSPACE_FILE, {}).catch(() => ({})),
-    readData<any>(WHATSAPP_CONFIG_FILE, {}).catch(() => ({})),
-    readData<any[]>(POSTS_FILE, []).catch(() => []),
-    readData<any>(META_STATE_FILE, null).catch(() => null),
+    readData<any>(SETTINGS_FILE, {}),
+    readData<any>(GOOGLE_WORKSPACE_FILE, {}),
+    readData<any>(WHATSAPP_CONFIG_FILE, {}),
+    readData<any[]>(POSTS_FILE, []),
+    readData<any>(META_STATE_FILE, {}),
   ]);
+
+  const lecturaIncompleta = [
+    socialesRaw,
+    settings,
+    googleWs,
+    waConfig,
+    postsRaw,
+    metaState,
+  ].some(esLecturaFallida);
+
+  const sociales = Array.isArray(socialesRaw) ? socialesRaw : [];
+  const posts = Array.isArray(postsRaw) ? postsRaw : [];
 
   const findSocial = (name: string) =>
     sociales.find(c => c.platform.toLowerCase() === name.toLowerCase() && c.isConnected);
@@ -318,6 +332,13 @@ export async function getEstadoConexiones(): Promise<ResumenConexion[]> {
       enlaceConfiguracion: '/settings/sincronizaciones',
     },
   ];
+
+  if (lecturaIncompleta) {
+    (conexiones as ResumenConexion[] & { lecturaIncompleta?: boolean }).lecturaIncompleta = true;
+    if (conexiones.length > 0) {
+      conexiones[0] = { ...conexiones[0], lecturaIncompleta: true };
+    }
+  }
 
   return conexiones;
 }

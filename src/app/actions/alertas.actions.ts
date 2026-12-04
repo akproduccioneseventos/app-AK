@@ -1,7 +1,7 @@
 'use server';
 
 import { getAllFiestas } from '@/app/actions/fiesta/fiesta.actions';
-import { esFiestaDemo } from '@/lib/events/event-ordering';
+import { esFiestaDemo, esFiestaDePrueba, esFiestaPasada } from '@/lib/events/event-ordering';
 import { getActivosFijos } from '@/app/actions/activos-fijos';
 import { evaluarReglasParaFiesta, evaluarReglasParaTodasLasFiestas } from '@/lib/automatizaciones-engine';
 import type { AlertaAutomatica } from '@/types/automatizaciones';
@@ -12,6 +12,22 @@ import { requireAppSession } from '@/lib/auth/require-session';
 const ALERTAS_LEIDAS_FILE = 'alertas-leidas.json';
 const ALERTAS_DESCARTADAS_FILE = 'alertas-descartadas.json';
 const PRIORIDADES_DESCARTADAS_FILE = 'prioridades-descartadas.json';
+
+function esAlertaDeCobroPendiente(alerta: AlertaAutomatica): boolean {
+  const id = String(alerta.id || '');
+  return id.startsWith('cuota-vencida_') || id.startsWith('saldo-pendiente-evento-cercano_');
+}
+
+function filtrarAlertasDeFiestasPasadas(
+  alertas: AlertaAutomatica[],
+  fiestasPorId: Map<string, { configuracion?: { fechaEvento?: string } }>,
+): AlertaAutomatica[] {
+  return alertas.filter((alerta) => {
+    const fiesta = fiestasPorId.get(alerta.fiestaId);
+    if (!fiesta || !esFiestaPasada(fiesta)) return true;
+    return esAlertaDeCobroPendiente(alerta);
+  });
+}
 
 export async function getAlertasGlobales(): Promise<AlertaAutomatica[]> {
   await requireAppSession();
@@ -25,9 +41,15 @@ export async function getAlertasGlobales(): Promise<AlertaAutomatica[]> {
       errorActivos = true;
       activos = [];
     }
-    // Only active (non-archived) fiestas. Evalúa mantenimiento-equipo-vencido con activos fijos
-    const activas = fiestas.filter(f => !f.generadoDesdeHistorico && !esFiestaDemo(f));
-    const resultado = evaluarReglasParaTodasLasFiestas(activas, undefined, activos);
+    // Only active (non-archived, non-demo, non-test) fiestas. Evalúa mantenimiento-equipo-vencido con activos fijos
+    const activas = fiestas.filter(
+      (f) => !f.generadoDesdeHistorico && !esFiestaDemo(f) && !esFiestaDePrueba(f),
+    );
+    const fiestasPorId = new Map(activas.map((f) => [f.id, f]));
+    const resultado = filtrarAlertasDeFiestasPasadas(
+      evaluarReglasParaTodasLasFiestas(activas, undefined, activos),
+      fiestasPorId,
+    );
     if (errorActivos) {
       (resultado as any).lecturaIncompleta = true;
     }
@@ -50,9 +72,15 @@ export async function getAlertasPorFiesta(fiestaId: string): Promise<AlertaAutom
       activos = [];
     }
     const fiesta = fiestas.find(f => f.id === fiestaId);
-    if (!fiesta) return [];
+    if (!fiesta || fiesta.generadoDesdeHistorico || esFiestaDemo(fiesta) || esFiestaDePrueba(fiesta)) {
+      return [];
+    }
     // Evalúa reglas por fiesta incluyendo mantenimiento-equipo-vencido
-    const resultado = evaluarReglasParaFiesta(fiesta, undefined, activos);
+    const fiestasPorId = new Map([[fiesta.id, fiesta]]);
+    const resultado = filtrarAlertasDeFiestasPasadas(
+      evaluarReglasParaFiesta(fiesta, undefined, activos),
+      fiestasPorId,
+    );
     if (errorActivos) {
       (resultado as any).lecturaIncompleta = true;
     }

@@ -99,13 +99,21 @@ async function ensureDataDirectoriesExist() {
 }
 ensureDataDirectoriesExist();
 
+function normalizarEnlacesBlog(valor?: string): string | undefined {
+  return typeof valor === 'string' ? valor.replace(/\/public\/blog\//g, '/blog/') : valor;
+}
+
 export async function getSocialPosts(): Promise<SocialPost[]> {
   const permiso = await requirePermiso(PERMISOS.CRM);
   if (!permiso.ok) return [];
   // Una lectura que falla NO es "no hay publicaciones": se avisa para que la pantalla lo distinga.
   const { valor, huboFalla } = await readDataConDetalle<SocialPost[]>(POSTS_FILE, []);
   if (huboFalla) throw new Error('No se pudieron leer las publicaciones guardadas.');
-  return valor;
+  return valor.map((post) => ({
+    ...post,
+    text: normalizarEnlacesBlog(post.text) ?? post.text,
+    ...(post.link ? { link: normalizarEnlacesBlog(post.link) } : {}),
+  }));
 }
 
 export async function saveSocialPost(
@@ -165,15 +173,24 @@ export async function saveSocialPost(
     promotionCost = parsedCost;
   }
 
+  const rawStatus = (formData.get('status') as SocialPost['status']) || 'Programado';
+  const existingIndex = posts.findIndex(p => p.id === postId);
+  const existingStatus = existingIndex > -1 ? posts[existingIndex].status : undefined;
+  // Al crear (o mientras no haya salido de verdad), nunca se guarda 'Publicado': solo el publicador lo marca.
+  const safeStatus: SocialPost['status'] =
+    rawStatus === 'Publicado' && existingStatus !== 'Publicado'
+      ? 'Programado'
+      : rawStatus;
+
   const postData: Omit<SocialPost, 'id' | 'createdAt' | 'updatedAt'> = {
     platform: formData.get('platform') as SocialPost['platform'],
     isGeneralCampaign: formData.get('isGeneralCampaign') === 'true',
     eventId: formData.get('eventId') as string || undefined,
     eventName: formData.get('eventName') as string || undefined,
     publishDate: formData.get('publishDate') as string,
-    text: formData.get('text') as string,
-    link: formData.get('link') as string || undefined,
-    status: (formData.get('status') as SocialPost['status']) || 'Programado',
+    text: normalizarEnlacesBlog(formData.get('text') as string) || '',
+    link: normalizarEnlacesBlog(formData.get('link') as string || undefined),
+    status: safeStatus,
     promotionCost,
     performance: {
         likes: Number(formData.get('performance.likes')) || undefined,
@@ -184,7 +201,6 @@ export async function saveSocialPost(
     mediaType,
   };
 
-  const existingIndex = posts.findIndex(p => p.id === postId);
   let finalPost: SocialPost;
 
   if (existingIndex > -1) {

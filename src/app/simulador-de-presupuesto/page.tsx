@@ -2871,7 +2871,7 @@ function SimuladorContent() {
                         <VideoDeAyuda lugar="simulador" />
                       </div>
                     </div>
-                    <CardTitle className="text-xl font-black text-slate-900 sm:text-3xl">Armá tu presupuesto</CardTitle>
+                    <h1 data-testid="simulador-h1-paso" data-slot="card-title" className="text-xl font-black leading-tight tracking-normal text-slate-900 sm:text-3xl">Armá tu presupuesto</h1>
                     <CardDescription className="mt-1 text-xs sm:text-sm font-bold text-slate-500">
                         Paso {step} de 4 · {STEP_LABELS[step - 1]}
                     </CardDescription>
@@ -4047,7 +4047,15 @@ function SimuladorContent() {
 
 export default function ArmadoRapidoPage() {
     return (
-        <Suspense fallback={null}>
+        <Suspense
+            fallback={
+                <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-12 text-center text-white">
+                    <h1 className="text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">
+                        Tu presupuesto en 2 minutos.
+                    </h1>
+                </main>
+            }
+        >
             <SimuladorContent />
         </Suspense>
     );

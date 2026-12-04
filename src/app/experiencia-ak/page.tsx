@@ -22,12 +22,14 @@ import { PublicFooter } from '@/components/public-footer';
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd';
 import { AK_WHATSAPP_NUMBER, buildAkWhatsAppUrl } from '@/lib/public-contact';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://akproducciones.uy'),
-  title: 'La Experiencia AK en Salto',
-  description:
+  title: recortarTituloSeo('La Experiencia AK en Salto'),
+  description: recortarDescripcionSeo(
     'Viví una fiesta única en Salto con tecnología interactiva, discoteca, pantallas LED, fotocabina 360, muro en vivo y gastronomía gourmet coordinada por un solo equipo.',
+  ),
   alternates: {
     canonical: '/experiencia-ak',
   },

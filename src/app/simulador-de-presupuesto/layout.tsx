@@ -1,19 +1,23 @@
 ﻿import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { AkRedPremiumSurface } from '@/components/brand/ak-red-premium-surface';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
+
+const TITULO_SIMULADOR = recortarTituloSeo('Simulador de Presupuesto en Salto');
+const DESCRIPCION_SIMULADOR = recortarDescripcionSeo(
+  'Armá tu presupuesto con comida, salón, discoteca y servicios reales de AK Producciones en Salto. Conocé el precio vigente y el valor por persona al instante.',
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://akproducciones.uy'),
-  title: 'Simulador de Presupuesto en Salto',
-  description:
-    'Armá tu presupuesto con comida, salón, discoteca y servicios reales de AK Producciones en Salto. Conocé el precio vigente y el valor por persona al instante.',
+  title: TITULO_SIMULADOR,
+  description: DESCRIPCION_SIMULADOR,
   alternates: {
     canonical: '/simulador-de-presupuesto',
   },
   openGraph: {
-    title: 'Simulador de Presupuesto en Salto | AK Producciones Eventos',
-    description:
-      'Armá tu presupuesto con comida, salón, discoteca y servicios reales de AK Producciones en Salto, con precio vigente y valor por persona.',
+    title: `${TITULO_SIMULADOR} | AK Producciones Eventos`,
+    description: DESCRIPCION_SIMULADOR,
     type: 'website',
     url: 'https://akproducciones.uy/simulador-de-presupuesto',
     siteName: 'AK Producciones Eventos',

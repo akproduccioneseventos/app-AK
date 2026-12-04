@@ -34,7 +34,7 @@ function NpsButton({ score, selected, onClick }: { score: number; selected: bool
       onClick={onClick}
       aria-pressed={selected}
       className={cn(
-        'w-9 h-9 rounded-lg border text-sm font-bold transition-all',
+        'h-10 w-10 rounded-lg border text-sm font-bold transition-all',
         selected ? selectedColor : color
       )}
     >

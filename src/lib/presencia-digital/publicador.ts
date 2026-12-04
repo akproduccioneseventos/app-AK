@@ -31,6 +31,8 @@ import { exigirQueNoSalgaAfuera } from '@/lib/auth/solo-lectura';
 import { sendMetaWhatsAppMessage } from '@/lib/whatsapp/meta-sender';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import { fotosPromocionalesDeFiesta } from '@/lib/asistente/comercial-borrador';
+import * as logger from '@/lib/logger';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 
 const POSTS_FILE = 'social-posts.json';
 const CONNECTIONS_FILE = 'social-connections.json';
@@ -39,6 +41,17 @@ const POSTS_COLLECTION = 'social_posts';
 /** Un reclamo de publicación vence solo, para que un corte del servidor no deje el posteo trabado. */
 const VENCIMIENTO_RECLAMO_MS = 15 * 60 * 1000;
 const turnoDeReclamos = new AsyncMutex();
+
+function corregirEnlacesBlog(texto: string): string {
+  return texto.replace(/\/public\/blog\//g, '/blog/');
+}
+
+function normalizarEnlacesBlogPost(post: SocialPost): SocialPost {
+  const text = typeof post.text === 'string' ? corregirEnlacesBlog(post.text) : post.text;
+  const link = typeof post.link === 'string' ? corregirEnlacesBlog(post.link) : post.link;
+  if (text === post.text && link === post.link) return post;
+  return { ...post, text, link };
+}
 
 function reclamoVigente(p: SocialPost, ahoraMs: number): boolean {
   if (!p.publicandoDesde) return false;
@@ -163,7 +176,7 @@ async function publicarSinReclamo(
       return { success: false, error: 'Publicación no encontrada.' };
     }
 
-    const targetPost = posts[postIndex];
+    const targetPost = normalizarEnlacesBlogPost(posts[postIndex]);
 
     if (targetPost.sourceId?.endsWith('-video-guion') && !targetPost.mediaUrl) {
       return { success: false, error: 'Este borrador es solo un guion: falta crear y adjuntar el archivo de video.' };
@@ -204,15 +217,20 @@ async function publicarSinReclamo(
           updatedAt: new Date().toISOString(),
           lastError: undefined,
         };
-        const saved = await mutarPosteo(postId, () => updatedPost);
+        const saved = await mutarPosteo(postId, (actual) => ({
+          ...actual,
+          status: 'Publicado',
+          publishDate: updatedPost.publishDate,
+          updatedAt: updatedPost.updatedAt,
+          lastError: undefined,
+        }));
         if (!saved) {
-          posts[postIndex] = updatedPost;
-          await writeData(POSTS_FILE, posts, (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+          logger.warn('[publicador] el posteo se borró mientras se publicaba', { postId });
         }
         return {
           success: true,
           publishedTo: unifiedRes.publishedTo || selectedPlatforms,
-          post: updatedPost,
+          post: saved ?? updatedPost,
         };
       }
     }
@@ -441,15 +459,18 @@ async function publicarSinReclamo(
         status: 'Listo para copiar',
         updatedAt: new Date().toISOString(),
       };
-      const saved = await mutarPosteo(postId, () => manualPost);
+      const saved = await mutarPosteo(postId, (actual) => ({
+        ...actual,
+        status: 'Listo para copiar',
+        updatedAt: manualPost.updatedAt,
+      }));
       if (!saved) {
-        posts[postIndex] = manualPost;
-        await writeData(POSTS_FILE, posts, (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+        logger.warn('[publicador] el posteo se borró mientras se publicaba', { postId });
       }
       return {
         success: true,
         readyForManualCopy: true,
-        post: manualPost,
+        post: saved ?? manualPost,
         failedPlatforms,
         publishedTo,
         enProceso,
@@ -471,10 +492,16 @@ async function publicarSinReclamo(
         updatedAt: new Date().toISOString(),
       };
 
-      const saved = await mutarPosteo(postId, () => updatedFailedPost);
+      const saved = await mutarPosteo(postId, (actual) => ({
+        ...actual,
+        retryCount: (actual.retryCount || 0) + 1,
+        lastError: errorMsg,
+        lastAttemptAt: updatedFailedPost.lastAttemptAt,
+        status: ((actual.retryCount || 0) + 1) >= 3 ? 'Falló' : 'Con error',
+        updatedAt: updatedFailedPost.updatedAt,
+      }));
       if (!saved) {
-        posts[postIndex] = updatedFailedPost;
-        await writeData(POSTS_FILE, posts, (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+        logger.warn('[publicador] el posteo se borró mientras se publicaba', { postId });
       }
 
       return {
@@ -483,7 +510,7 @@ async function publicarSinReclamo(
         failedPlatforms,
         publishedTo,
         enProceso,
-        post: updatedFailedPost,
+        post: saved ?? updatedFailedPost,
       };
     }
 
@@ -496,10 +523,13 @@ async function publicarSinReclamo(
         updatedAt: new Date().toISOString(),
       };
 
-      const saved = await mutarPosteo(postId, () => updatedProcessingPost);
+      const saved = await mutarPosteo(postId, (actual) => ({
+        ...actual,
+        ...(tiktokPublishId ? { publishId: tiktokPublishId } : {}),
+        updatedAt: updatedProcessingPost.updatedAt,
+      }));
       if (!saved) {
-        posts[postIndex] = updatedProcessingPost;
-        await writeData(POSTS_FILE, posts, (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+        logger.warn('[publicador] el posteo se borró mientras se publicaba', { postId });
       }
 
       return {
@@ -507,7 +537,7 @@ async function publicarSinReclamo(
         publishedTo,
         enProceso,
         failedPlatforms,
-        post: updatedProcessingPost,
+        post: saved ?? updatedProcessingPost,
       };
     }
 
@@ -521,10 +551,22 @@ async function publicarSinReclamo(
       ...(tiktokPublishId ? { publishId: tiktokPublishId } : {}),
     };
 
-    const saved = await mutarPosteo(postId, () => updatedPost);
+    const saved = await mutarPosteo(postId, (actual) => ({
+      ...actual,
+      status: 'Publicado',
+      publishDate: updatedPost.publishDate,
+      updatedAt: updatedPost.updatedAt,
+      lastError: undefined,
+      ...(tiktokPublishId ? { publishId: tiktokPublishId } : {}),
+    }));
     if (!saved) {
-      posts[postIndex] = updatedPost;
-      await writeData(POSTS_FILE, posts, (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+      logger.warn('[publicador] el posteo se borró mientras se publicaba', { postId });
+      return {
+        success: true,
+        publishedTo,
+        enProceso,
+        failedPlatforms,
+      };
     }
 
     return {
@@ -532,7 +574,7 @@ async function publicarSinReclamo(
       publishedTo,
       enProceso,
       failedPlatforms,
-      post: updatedPost,
+      post: saved,
     };
   } catch (error: any) {
     return { success: false, error: error.message || 'Error al procesar la publicación.' };
@@ -613,9 +655,12 @@ export async function validarPermisoPromocionalPosteo(post: SocialPost): Promise
   // Si tiene foto y NO tiene fiesta -> sólo si la foto está en la galería propia de AK marcada para promoción
   try {
     const [galeriaData, catalogoData] = await Promise.all([
-      readData<any>('galeria-publica.json', { fotos: [] }).catch(() => ({ fotos: [] })),
-      readData<any>('catalogo-fotos.json', []).catch(() => []),
+      readData<any>('galeria-publica.json', { fotos: [] }),
+      readData<any>('catalogo-fotos.json', []),
     ]);
+    if (esLecturaFallida(galeriaData) || esLecturaFallida(catalogoData)) {
+      return false;
+    }
     const items: any[] = [
       ...(Array.isArray(galeriaData) ? galeriaData : (galeriaData?.fotos || [])),
       ...(Array.isArray(catalogoData) ? catalogoData : (catalogoData?.fotos || [])),
@@ -640,16 +685,17 @@ export async function validarPermisoPromocionalPosteo(post: SocialPost): Promise
 
 export async function enviarPreviewBorradorAlDuenio(post: SocialPost): Promise<boolean> {
   try {
-    const settings = await readData<any>('asistente-settings.json', {}).catch(() => ({}));
-    const numeroDuenio = (settings?.numeroDuenio || '').replace(/\D/g, '') || AK_WHATSAPP_NUMBER;
+    const postNormalizado = normalizarEnlacesBlogPost(post);
+    const settings = await readData<any>('asistente-settings.json', {});
+    const numeroDuenio = (!esLecturaFallida(settings) && (settings?.numeroDuenio || '').replace(/\D/g, '')) || AK_WHATSAPP_NUMBER;
     const apiToken = process.env.META_WHATSAPP_TOKEN || process.env.WHATSAPP_API_TOKEN || '';
     const phoneNumberId = process.env.META_WHATSAPP_PHONE_ID || process.env.WHATSAPP_PHONE_NUMBER_ID || '';
 
     if (!apiToken || !phoneNumberId) return false;
 
-    const textoPost = post.text ? post.text.slice(0, 300) : 'Sin texto';
-    const mediaInfo = post.mediaUrl ? `\n📸 *Foto:* ${post.mediaUrl}` : '';
-    const mensaje = `📱 *Nuevo borrador para redes (${post.platform})*\n\n` +
+    const textoPost = postNormalizado.text ? postNormalizado.text.slice(0, 300) : 'Sin texto';
+    const mediaInfo = postNormalizado.mediaUrl ? `\n📸 *Foto:* ${postNormalizado.mediaUrl}` : '';
+    const mensaje = `📱 *Nuevo borrador para redes (${postNormalizado.platform})*\n\n` +
       `"${textoPost}"${mediaInfo}\n\n` +
       `⏳ *Publicar solo:* se programará automáticamente en 12 horas salvo que lo descartes o marques "No publicar" en la app.`;
 
@@ -1039,23 +1085,24 @@ export async function reciclarPublicacion(
     throw new Error(`Publicación original ${postId} no encontrada.`);
   }
 
-  const mejorH = mejorHorario(posts, original.platform);
+  const originalNormalizado = normalizarEnlacesBlogPost(original);
+  const mejorH = mejorHorario(posts, originalNormalizado.platform);
   const proximaFecha = calcularProximaFechaMejorHorario(mejorH, ahora);
   const ahoraIso = ahora.toISOString();
 
   const nueva: SocialPost = {
     id: `post-reciclado-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-    platform: original.platform,
-    isGeneralCampaign: original.isGeneralCampaign,
-    eventId: original.eventId,
-    eventName: original.eventName,
+    platform: originalNormalizado.platform,
+    isGeneralCampaign: originalNormalizado.isGeneralCampaign,
+    eventId: originalNormalizado.eventId,
+    eventName: originalNormalizado.eventName,
     publishDate: proximaFecha,
-    text: original.text,
-    link: original.link,
-    mediaUrl: original.mediaUrl,
-    mediaType: original.mediaType,
+    text: originalNormalizado.text,
+    link: originalNormalizado.link,
+    mediaUrl: originalNormalizado.mediaUrl,
+    mediaType: originalNormalizado.mediaType,
     status: 'Programado',
-    recicladoDe: original.id,
+    recicladoDe: originalNormalizado.id,
     createdAt: ahoraIso,
     updatedAt: ahoraIso,
   };

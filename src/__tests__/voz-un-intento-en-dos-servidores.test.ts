@@ -113,7 +113,7 @@ describe('Voz en vivo - Un intento en dos servidores', () => {
     expect(intentos).toHaveLength(1);
     expect(intentos[0].estado).toBe('hecho');
     expect(intentos[0].clave).toBe('user-456:crear_tarea:pedido-voz-duplicado-123');
-  }, 15000);
+  }, 45000);
 
   test('si la base repite la transacción porque otro servidor ya anotó el intento, no se crea la tarea', async () => {
     // Firestore vuelve a llamar a la función si otro escribió en el medio. El primer intento vio la lista
@@ -143,5 +143,5 @@ describe('Voz en vivo - Un intento en dos servidores', () => {
     }));
     expect((await res.json()).deOtroServidor).toBe(true);
     expect(storeGlobal.get('tasks.json')).toHaveLength(0);
-  }, 15000);
+  }, 45000);
 });

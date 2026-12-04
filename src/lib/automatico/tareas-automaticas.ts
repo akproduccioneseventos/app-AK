@@ -1,4 +1,5 @@
 import { readData, writeData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { mutarDocumentoConTransaccion } from '@/lib/generic-json-store';
 
 /**
@@ -203,20 +204,22 @@ export async function marcarFallo(
 
 export async function estadoDeLasTareas(ahora: Date = new Date()): Promise<EstadoDeTarea[]> {
   const [marcas, estadoAlEntrar, sociales, settings, waConfig] = await Promise.all([
-    readData<Marcas>(ARCHIVO, {}).catch(() => ({} as Marcas)),
+    readData<Marcas>(ARCHIVO, {}),
     readData<{
       ultimaCorrida?: Record<string, string>;
       ultimoFallo?: Record<string, { fecha: string; error: string }>;
-    }>(ESTADO_AL_ENTRAR_FILE, {}).catch(() => ({} as {
-      ultimaCorrida?: Record<string, string>;
-      ultimoFallo?: Record<string, { fecha: string; error: string }>;
-    })),
-    readData<any[]>('social-connections.json', []).catch(() => []),
-    readData<any>('settings.json', {}).catch(() => ({})),
-    readData<any>('whatsapp-business.json', {}).catch(() => ({})),
+    }>(ESTADO_AL_ENTRAR_FILE, {}),
+    readData<any[]>('social-connections.json', []),
+    readData<any>('settings.json', {}),
+    readData<any>('whatsapp-business.json', {}),
   ]);
 
+  if (esLecturaFallida(marcas) || esLecturaFallida(estadoAlEntrar)) {
+    throw new Error('No se pudo leer el estado de las tareas automáticas.');
+  }
+
   // Verificar conexión de WhatsApp según conexiones-estado (~186)
+  const waLecturaFallida = esLecturaFallida(sociales) && esLecturaFallida(settings) && esLecturaFallida(waConfig);
   const waConn = Array.isArray(sociales) ? sociales.find(c => c?.platform?.toLowerCase() === 'whatsapp' && c?.isConnected) : undefined;
   const waConectada = Boolean(waConn?.phoneNumber || waConfig?.isConnected || settings?.whatsappNumber);
 
@@ -260,7 +263,7 @@ export async function estadoDeLasTareas(ahora: Date = new Date()): Promise<Estad
     ];
 
     if (tareasWhatsApp.includes(tarea.id)) {
-      if (!waConectada) {
+      if (!waLecturaFallida && !waConectada) {
         faltaConexion = 'WhatsApp';
       }
     }
@@ -330,37 +333,13 @@ export async function marcarToqueDespertador(ahora: Date = new Date()): Promise<
 
 /** Consulta cuando fue la ultima vez que el despertador toco la puerta. */
 export async function estadoDelDespertador(ahora: Date = new Date()): Promise<EstadoDespertador> {
-  try {
-    const marcas = await readData<Marcas>(ARCHIVO, {}).catch(() => ({} as Marcas));
-    const registro = marcas['__despertador_toque__'];
-    const ultimoToque = typeof registro === 'string' ? registro : registro?.fecha || null;
-    if (!ultimoToque) {
-      return {
-        ultimoToque: null,
-        estado: 'nunca',
-        minutosDesdeUltimoToque: null,
-        mensaje: 'El despertador no está funcionando: nunca tocó la puerta.',
-      };
-    }
-
-    const diffMinutos = Math.round((ahora.getTime() - new Date(ultimoToque).getTime()) / 60_000);
-    // El despertador corre cada 15 min. Si pasan mas de 45 min (3 ciclos), se marca atrasado.
-    if (diffMinutos > 45) {
-      return {
-        ultimoToque,
-        estado: 'atrasado',
-        minutosDesdeUltimoToque: diffMinutos,
-        mensaje: `El despertador no está funcionando: no toca la puerta hace ${diffMinutos} minutos.`,
-      };
-    }
-
-    return {
-      ultimoToque,
-      estado: 'activo',
-      minutosDesdeUltimoToque: diffMinutos,
-      mensaje: `El despertador está funcionando (último toque hace ${diffMinutos} min).`,
-    };
-  } catch {
+  const marcas = await readData<Marcas>(ARCHIVO, {});
+  if (esLecturaFallida(marcas)) {
+    throw new Error('No se pudo leer el estado del despertador.');
+  }
+  const registro = marcas['__despertador_toque__'];
+  const ultimoToque = typeof registro === 'string' ? registro : registro?.fecha || null;
+  if (!ultimoToque) {
     return {
       ultimoToque: null,
       estado: 'nunca',
@@ -368,4 +347,22 @@ export async function estadoDelDespertador(ahora: Date = new Date()): Promise<Es
       mensaje: 'El despertador no está funcionando: nunca tocó la puerta.',
     };
   }
+
+  const diffMinutos = Math.round((ahora.getTime() - new Date(ultimoToque).getTime()) / 60_000);
+  // El despertador corre cada 15 min. Si pasan mas de 45 min (3 ciclos), se marca atrasado.
+  if (diffMinutos > 45) {
+    return {
+      ultimoToque,
+      estado: 'atrasado',
+      minutosDesdeUltimoToque: diffMinutos,
+      mensaje: `El despertador no está funcionando: no toca la puerta hace ${diffMinutos} minutos.`,
+    };
+  }
+
+  return {
+    ultimoToque,
+    estado: 'activo',
+    minutosDesdeUltimoToque: diffMinutos,
+    mensaje: `El despertador está funcionando (último toque hace ${diffMinutos} min).`,
+  };
 }

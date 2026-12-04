@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Home, MessageCircle } from 'lucide-react';
 import { getCompanyInfoPublica } from '@/app/actions/settings';
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 /**
  * LA PAGINA DE PRIVACIDAD
@@ -11,9 +12,10 @@ import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
  */
 
 export const metadata: Metadata = {
-  title: 'Privacidad',
-  description:
+  title: recortarTituloSeo('Privacidad'),
+  description: recortarDescripcionSeo(
     'Qué datos usa AK Producciones cuando visitás la web o pedís un presupuesto, y qué no hacemos con ellos.',
+  ),
   alternates: { canonical: 'https://akproducciones.uy/privacidad' },
 };
 

@@ -5,7 +5,7 @@
 import 'server-only';
 
 import { syncToFirestore, readFromFirestore } from "./firebase-sync";
-import { readGenericJsonFile, syncGenericJsonFile, leerGenericJsonParaGuardarEncima } from "./generic-json-store";
+import { readGenericJsonFile, syncGenericJsonFile, leerGenericJsonParaGuardarEncima, mutateGenericJsonArray } from "./generic-json-store";
 import { isSafeTopLevelJsonFile } from "./backup/backup-registry";
 import * as logger from "./logger";
 import { esLecturaFallida, marcarLecturaFallida, sacarMarcas } from "./marca-de-lectura";
@@ -144,6 +144,40 @@ async function writeLocalJsonFallback<T>(
  * fiestas como si la empresa no tuviera ninguna.
  */
 const TOPE_DE_LECTURA_MS = 8000;
+const UMBRAL_LECTURA_LENTA_MS = 3000;
+const ARCHIVO_LECTURAS_LENTAS = "lecturas-lentas.json";
+const MAX_LECTURAS_LENTAS = 200;
+
+export interface RegistroLecturaLenta {
+  archivo: string;
+  duracionMs: number;
+  hora: string;
+}
+
+function registrarLecturaLenta(normalizedFilePath: string, inicioMs: number): void {
+  if (normalizedFilePath === ARCHIVO_LECTURAS_LENTAS) return;
+  const duracionMs = Date.now() - inicioMs;
+  if (duracionMs <= UMBRAL_LECTURA_LENTA_MS) return;
+  if (logger.isBuildTime()) return;
+  if (shouldUseLocalJsonOnly() && !shouldAllowLocalJsonWrites()) return;
+
+  const registro: RegistroLecturaLenta = {
+    archivo: normalizedFilePath,
+    duracionMs,
+    hora: new Date().toISOString(),
+  };
+
+  try {
+    void Promise.resolve(
+      mutateGenericJsonArray<RegistroLecturaLenta>(
+        ARCHIVO_LECTURAS_LENTAS,
+        (lista) => [...(Array.isArray(lista) ? lista : []), registro].slice(-MAX_LECTURAS_LENTAS),
+      ),
+    ).catch(() => undefined);
+  } catch {
+    // Registro no bloqueante: nunca debe interferir con la lectura principal.
+  }
+}
 
 class LecturaDemorada extends Error {
   readonly esLecturaDemorada = true;
@@ -183,53 +217,58 @@ export async function readDataConDetalle<T>(
   // El plazo se cuenta desde aca y lo comparten todos los intentos.
   // El respaldo lee colecciones enteras y necesita más tiempo que una pantalla (12/11/2026:
   // con el tope de pantalla fallaba siempre y hacía un mes que no había copia buena).
-  const vence = Date.now() + (opciones.topeMs ?? TOPE_DE_LECTURA_MS);
+  const inicioMs = Date.now();
+  const vence = inicioMs + (opciones.topeMs ?? TOPE_DE_LECTURA_MS);
   const tiempoDeConsulta = opciones.topeMs ? Math.max(3500, opciones.topeMs - 1000) : undefined;
 
-  if (shouldUseLocalJsonOnly()) {
-    const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
-    return { valor: fallbackData ?? defaultValue, huboFalla: false };
-  }
-
   try {
-    const data = await conTopeDeLectura(readFromFirestore(normalizedFilePath, { conMarcas: true, propagarErrores: true, tiempoMs: tiempoDeConsulta }), normalizedFilePath, vence);
-    if (data !== null && data !== undefined) {
-      if (Array.isArray(defaultValue) && !Array.isArray(data))
-        return { valor: defaultValue, huboFalla: true };
-      return { valor: data as T, huboFalla: false };
+    if (shouldUseLocalJsonOnly()) {
+      const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
+      return { valor: fallbackData ?? defaultValue, huboFalla: false };
     }
-    const genericData = await conTopeDeLectura(readGenericJsonFile(normalizedFilePath), normalizedFilePath, vence);
-    if (genericData !== null && genericData !== undefined) {
-      if (Array.isArray(defaultValue) && !Array.isArray(genericData))
-        return { valor: defaultValue, huboFalla: true };
-      return { valor: genericData as T, huboFalla: false };
-    }
-    const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
-    if (fallbackData !== null) return { valor: fallbackData, huboFalla: false };
-    // No hay dato en ningun lado y nada fallo: esto todavia no se escribio nunca.
-    return { valor: defaultValue, huboFalla: false };
-  } catch (e) {
-    const motivo = e instanceof Error ? e.message : String(e);
-    if (!logger.isBuildTime() || !logger.isDefaultCredentialError(e)) {
-      logger.error(
-        `[readData] Error leyendo ${normalizedFilePath} desde Firestore:`,
-        logger.compactError(e),
-      );
-    }
+
     try {
+      const data = await conTopeDeLectura(readFromFirestore(normalizedFilePath, { conMarcas: true, propagarErrores: true, tiempoMs: tiempoDeConsulta }), normalizedFilePath, vence);
+      if (data !== null && data !== undefined) {
+        if (Array.isArray(defaultValue) && !Array.isArray(data))
+          return { valor: defaultValue, huboFalla: true };
+        return { valor: data as T, huboFalla: false };
+      }
       const genericData = await conTopeDeLectura(readGenericJsonFile(normalizedFilePath), normalizedFilePath, vence);
       if (genericData !== null && genericData !== undefined) {
         if (Array.isArray(defaultValue) && !Array.isArray(genericData))
           return { valor: defaultValue, huboFalla: true };
-        return { valor: genericData as T, huboFalla: true, motivo };
+        return { valor: genericData as T, huboFalla: false };
       }
-    } catch {
-      // Si el segundo intento tambien se cae, sigue siendo una falla de lectura.
+      const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
+      if (fallbackData !== null) return { valor: fallbackData, huboFalla: false };
+      // No hay dato en ningun lado y nada fallo: esto todavia no se escribio nunca.
+      return { valor: defaultValue, huboFalla: false };
+    } catch (e) {
+      const motivo = e instanceof Error ? e.message : String(e);
+      if (!logger.isBuildTime() || !logger.isDefaultCredentialError(e)) {
+        logger.error(
+          `[readData] Error leyendo ${normalizedFilePath} desde Firestore:`,
+          logger.compactError(e),
+        );
+      }
+      try {
+        const genericData = await conTopeDeLectura(readGenericJsonFile(normalizedFilePath), normalizedFilePath, vence);
+        if (genericData !== null && genericData !== undefined) {
+          if (Array.isArray(defaultValue) && !Array.isArray(genericData))
+            return { valor: defaultValue, huboFalla: true };
+          return { valor: genericData as T, huboFalla: true, motivo };
+        }
+      } catch {
+        // Si el segundo intento tambien se cae, sigue siendo una falla de lectura.
+      }
+      const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
+      // El archivo local puede estar viejo: sirve para mostrar, no para dar por buena una copia.
+      if (fallbackData !== null) return { valor: fallbackData, huboFalla: true, motivo };
+      return { valor: defaultValue, huboFalla: true, motivo };
     }
-    const fallbackData = await readLocalJsonFallback<T>(normalizedFilePath);
-    // El archivo local puede estar viejo: sirve para mostrar, no para dar por buena una copia.
-    if (fallbackData !== null) return { valor: fallbackData, huboFalla: true, motivo };
-    return { valor: defaultValue, huboFalla: true, motivo };
+  } finally {
+    registrarLecturaLenta(normalizedFilePath, inicioMs);
   }
 }
 

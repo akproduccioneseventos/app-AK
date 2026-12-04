@@ -34,7 +34,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
-import { dedupeImportedEventCopies, sortPastEvents, sortUpcomingEvents, esFiestaDemo } from '@/lib/events/event-ordering';
+import { dedupeImportedEventCopies, sortPastEvents, sortUpcomingEvents, esFiestaDemo, esFiestaDePrueba } from '@/lib/events/event-ordering';
 import { esFiestaSuspendida } from '@/lib/fiesta/revisar-fiestas';
 import { esFiestaProxima } from '@/lib/fiesta/esFiestaProxima';
 import { getMisPermisos, esSesionDelAuditor } from '@/app/actions/sesion';
@@ -186,14 +186,14 @@ export default function GestorFiestasPage() {
   }, [dedupedFiestasActivas]);
 
   const fiestasDemo = React.useMemo(() => {
-    return dedupedFiestasActivas.filter((f) => esFiestaDemo(f));
+    return dedupedFiestasActivas.filter((f) => esFiestaDemo(f) || esFiestaDePrueba(f));
   }, [dedupedFiestasActivas]);
 
   const filteredFiestasActivas = React.useMemo(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return sortUpcomingEvents(dedupedFiestasActivas.filter(fiesta => {
-      if (esFiestaDemo(fiesta) || esFiestaSuspendida(fiesta)) return false;
+      if (esFiestaDemo(fiesta) || esFiestaDePrueba(fiesta) || esFiestaSuspendida(fiesta)) return false;
       const nombre = fiesta.configuracion.nombreEvento || '';
       const matchesSearch = nombre.toLowerCase().includes(searchTerm.toLowerCase());
       const eventDate = fiesta.configuracion.fechaEvento ? parseEventDate(fiesta.configuracion.fechaEvento) : null;
@@ -207,7 +207,7 @@ export default function GestorFiestasPage() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return sortPastEvents(dedupedFiestasActivas.filter(fiesta => {
-      if (esFiestaDemo(fiesta) || esFiestaSuspendida(fiesta)) return false;
+      if (esFiestaDemo(fiesta) || esFiestaDePrueba(fiesta) || esFiestaSuspendida(fiesta)) return false;
       const eventDate = fiesta.configuracion.fechaEvento ? parseEventDate(fiesta.configuracion.fechaEvento) : null;
       const isContracted = fiesta.estado === 'Contratada';
       return eventDate && eventDate < today && !isContracted;

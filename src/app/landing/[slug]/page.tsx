@@ -11,6 +11,7 @@ import { CAMPAIGN_LANDING_MAP, CAMPAIGN_LANDINGS } from '@/lib/marketing/campaig
 import { AK_WHATSAPP_NUMBER } from '@/lib/public-contact';
 import { PROMO_PAGES, type PromoConfig } from '@/lib/marketing/promo-pages';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 // Las paginas de promocion viven en src/lib/marketing/promo-pages.ts, en un solo
 // lugar. Estaban copiadas aca tambien, y la pantalla de posicionamiento leia la
@@ -46,11 +47,11 @@ interface PromoPageProps {
 export async function generateMetadata({ params }: PromoPageProps): Promise<Metadata> {
   const { slug } = await params;
   const config: AnyLandingConfig | undefined = ((Object.hasOwn(PROMO_PAGES, slug) ? PROMO_PAGES[slug] : undefined) || (Object.hasOwn(CAMPAIGN_LANDING_MAP, slug) ? CAMPAIGN_LANDING_MAP[slug] : undefined));
-  if (!config) return { title: 'Promo — AK Producciones' };
+  if (!config) return { title: recortarTituloSeo('Promo — AK Producciones') };
   const meta = getConfigMetadata(config);
   return {
-    title: meta.title,
-    description: meta.description,
+    title: recortarTituloSeo(meta.title),
+    description: recortarDescripcionSeo(meta.description),
   };
 }
 

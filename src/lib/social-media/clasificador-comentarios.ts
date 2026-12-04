@@ -61,7 +61,7 @@ export interface AlertaComentarioParams {
 export async function alertarDuenioPorComentarioNegativo(
   comentario: AlertaComentarioParams
 ): Promise<{ enviado: boolean; mensaje: string; error?: string }> {
-  const settings = await readData<any>('asistente-settings.json', {}).catch(() => ({}));
+  const settings = await readData<any>('asistente-settings.json', {});
   const numeroDuenio = (settings?.numeroDuenio || '').replace(/\D/g, '') || AK_WHATSAPP_NUMBER;
   const apiToken = process.env.META_WHATSAPP_TOKEN || process.env.WHATSAPP_API_TOKEN || '';
   const phoneNumberId = process.env.META_WHATSAPP_PHONE_ID || process.env.WHATSAPP_PHONE_NUMBER_ID || '';

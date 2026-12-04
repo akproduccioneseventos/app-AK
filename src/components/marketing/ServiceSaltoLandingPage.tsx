@@ -21,8 +21,8 @@ export default function ServiceSaltoLandingPage({ config }: Props) {
       <ServiceJsonLd
         name={`${config.serviceTitle} en Salto`}
         description={config.metaDescription}
-        image="https://akproducciones.uy/og-image.jpg"
-        url="https://akproducciones.uy"
+        image={`https://akproducciones.uy${config.primaryImage}`}
+        url={`https://akproducciones.uy/${config.slug}`}
         serviceType={config.serviceTitle}
       />
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { hoyEnUruguay } from '@/lib/utils';
+import { hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 
 import { obtenerIntento, terminarIntento } from '@/lib/intento-de-guardado';
 import React, { useState, useEffect, useCallback } from 'react';
@@ -34,8 +34,15 @@ const formatCurrency = (amount?: number, currency: string = 'UYU') => {
 const formatDate = (dateString?: string, includeTime: boolean = false) => {
   if (!dateString) return "N/A";
   try {
-    const date = new Date(dateString);
-    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long', year: 'numeric' };
+    const trimmed = dateString.trim();
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? parseUruguayDate(trimmed) : new Date(trimmed);
+    if (Number.isNaN(date.getTime())) return "Fecha inválida";
+    const options: Intl.DateTimeFormatOptions = {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'America/Montevideo',
+    };
     if (includeTime) {
       options.hour = '2-digit';
       options.minute = '2-digit';
@@ -193,8 +200,8 @@ export default function CustomerDetailsPage() {
         });
       }
       setEventPaymentHistory(paymentHistory.sort((a,b) =>
-        (b.fiesta.configuracion.fechaEvento ? new Date(b.fiesta.configuracion.fechaEvento).getTime() : 0) -
-        (a.fiesta.configuracion.fechaEvento ? new Date(a.fiesta.configuracion.fechaEvento).getTime() : 0)
+        (b.fiesta.configuracion.fechaEvento ? parseUruguayDate(b.fiesta.configuracion.fechaEvento).getTime() : 0) -
+        (a.fiesta.configuracion.fechaEvento ? parseUruguayDate(a.fiesta.configuracion.fechaEvento).getTime() : 0)
       ));
 
     } catch (err: any) {

@@ -8,7 +8,7 @@ import { getFiestaById, saveFiesta } from '@/app/actions/fiesta/fiesta.actions';
 import { PERMISOS } from '@/lib/auth/perfiles';
 import { requireAppSession, requirePermisoAlguno } from '@/lib/auth/require-session';
 import { verifySession } from '@/lib/auth/session-token';
-import { hoyEnUruguay } from '@/lib/utils';
+import { hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 
 const PLAYBOOKS_FILE = 'playbooks.json';
 const APLICACIONES_FILE = 'playbook-aplicaciones.json';
@@ -149,7 +149,10 @@ export async function applyPlaybookToFiesta(
     if (!fiesta) return { success: false, tareasGeneradas: 0, documentosGenerados: 0, comprasGeneradas: 0, error: 'Evento no encontrado.' };
 
     const fechaEvento = fiesta.configuracion?.fechaEvento
-      ? new Date(fiesta.configuracion.fechaEvento)
+      ? parseUruguayDate(fiesta.configuracion.fechaEvento)
+      : null;
+    const fechaEventoMediodiaUY = fechaEvento
+      ? new Date(`${hoyEnUruguay(fechaEvento)}T15:00:00.000Z`)
       : null;
 
     const tareasExistentes = fiesta.tareas ?? [];
@@ -158,9 +161,8 @@ export async function applyPlaybookToFiesta(
 
     const nuevasTareas: Tarea[] = (playbook.tareas ?? []).map((tpl: PlaybookTarea) => {
       let fechaLimite: string | undefined;
-      if (fechaEvento && tpl.diasAntesEvento !== undefined) {
-        const d = new Date(fechaEvento);
-        d.setDate(d.getDate() + tpl.diasAntesEvento);
+      if (fechaEventoMediodiaUY && tpl.diasAntesEvento !== undefined) {
+        const d = new Date(fechaEventoMediodiaUY.getTime() + tpl.diasAntesEvento * 86_400_000);
         fechaLimite = hoyEnUruguay(d);
       }
       return {

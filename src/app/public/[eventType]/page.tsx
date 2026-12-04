@@ -20,6 +20,7 @@ import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { getBudgetDisplaySettings } from '@/app/actions/settings';
 import { DEFAULT_BOOKING_DEPOSIT_AMOUNT } from '@/lib/budget/formal-budget';
 import { BotonComoFunciona } from '@/components/tutorial/BotonComoFunciona';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 function formatCurrency(amount?: number) {
   if (amount === undefined || isNaN(amount)) return 'N/A';
@@ -50,16 +51,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalPath = CANONICAL_PROPIO_BY_EVENT_TYPE[eventType] || `/public/${eventType}`;
   const url = `https://akproducciones.uy${canonicalPath}`;
 
+  const tituloSeo = recortarTituloSeo(`${catalog.name} en Salto`);
+  const descripcionSeo = recortarDescripcionSeo(
+    `${catalog.hero.subheadline} Organización integral en Salto con comida, discoteca, tecnología y salones.`,
+  );
+
   return {
     metadataBase: new URL('https://akproducciones.uy'),
-    title: `${catalog.name} en Salto`,
-    description: `${catalog.hero.subheadline} Organización integral en Salto con comida, discoteca, tecnología y salones.`,
+    title: tituloSeo,
+    description: descripcionSeo,
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${catalog.name} en Salto | AK Producciones`,
-      description: catalog.hero.subheadline,
+      title: `${tituloSeo} | AK Producciones`,
+      description: recortarDescripcionSeo(catalog.hero.subheadline),
       url,
       siteName: 'AK Producciones Eventos',
       locale: 'es_UY',
@@ -68,8 +74,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${catalog.name} en Salto | AK Producciones`,
-      description: catalog.hero.subheadline,
+      title: `${tituloSeo} | AK Producciones`,
+      description: recortarDescripcionSeo(catalog.hero.subheadline),
       images: [image],
     },
   };

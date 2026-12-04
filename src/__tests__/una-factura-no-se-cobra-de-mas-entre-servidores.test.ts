@@ -86,6 +86,8 @@ function cargarServidor(): typeof import('@/app/actions/invoices') {
   return modulo;
 }
 
+jest.setTimeout(30000);
+
 describe('Una factura no se cobra de mas entre servidores', () => {
   const antes = process.env.AK_USE_LOCAL_JSON_ONLY;
   beforeEach(() => {

@@ -14,6 +14,8 @@ export interface BlogPostCta {
 
 export interface BlogPost {
   slug: string;
+  /** Slugs anteriores que redirigen a la URL actual de la nota. */
+  slugsAnteriores?: string[];
   title: string;
   excerpt: string;
   category: BlogCategory;

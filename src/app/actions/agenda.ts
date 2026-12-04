@@ -4,7 +4,7 @@ import { idDelIntento } from '@/lib/intento-en-servidor';
 import { datosDeLaReunion } from '@/lib/reuniones/datos-de-la-reunion';
 import { getFiestas, getHistorialFiestas, saveFiesta } from './fiesta/fiesta.actions';
 import { diaCalendario } from '@/lib/reportes/rango-de-dias';
-import { hoyEnUruguay } from '@/lib/utils';
+import { hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 import { syncFiestaToGoogleWorkspace } from './google-workspace';
 import { requirePermisoAlguno } from '@/lib/auth/require-session';
 import { requireEventPermission } from '@/lib/auth/event-access';
@@ -182,7 +182,7 @@ export async function updateFiestaDate(
     // se pidio, y se le suman las tres horas de diferencia para guardarla como instante.
     const HORAS_MENOS_QUE_GREENWICH = 3;
     const original = fiesta.configuracion.fechaEvento
-      ? new Date(fiesta.configuracion.fechaEvento)
+      ? parseUruguayDate(fiesta.configuracion.fechaEvento)
       : new Date();
     // La hora tal como se ve en Uruguay, sin importar donde corra el servidor.
     const enUruguay = new Date(original.getTime() - HORAS_MENOS_QUE_GREENWICH * 60 * 60 * 1000);

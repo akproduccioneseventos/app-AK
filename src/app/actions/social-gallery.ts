@@ -50,6 +50,7 @@ import { shouldQueueForManualReview } from '@/lib/social-fiesta/guardrails';
 import { toPublicSocialEvent, type PublicSocialEvent } from '@/lib/social-fiesta/public-event';
 import { enforcePublicRateLimit } from '@/lib/commercial/public-rate-limit';
 import { readData, writeData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { hasPublicGuestAccess, buildPublicGuestPortalData } from '@/lib/guest-portal-public-data';
 import { verifyEntertainmentAccessToken } from '@/lib/auth/entertainment-token';
 import { isEntertainmentModuleId } from '@/lib/entertainment/station-config';
@@ -1986,29 +1987,25 @@ async function obtenerTelefonosExcluidosWhatsapp(): Promise<{
   personales: string[];
   empleados: string[];
   bajasPorTelefono: Set<string>;
-}> {
+} | null> {
   const [waConfigRaw, extraPersonales, empleadosRaw, conversacionesRaw, bajasRaw] = await Promise.all([
-    readData<Partial<WhatsAppConfig>>('whatsapp-config.json', {}).catch((err) => {
-      logger.warn('[social-gallery] No se pudo leer whatsapp-config.json:', err);
-      return {} as Partial<WhatsAppConfig>;
-    }),
-    readData<string[]>('whatsapp-numeros-personales.json', []).catch((err) => {
-      logger.warn('[social-gallery] No se pudo leer whatsapp-numeros-personales.json:', err);
-      return [] as string[];
-    }),
-    readData<Empleado[]>('empleados.json', []).catch((err) => {
-      logger.warn('[social-gallery] No se pudo leer empleados.json:', err);
-      return [] as Empleado[];
-    }),
-    readData<WhatsAppConversation[]>('whatsapp-conversations.json', []).catch((err) => {
-      logger.warn('[social-gallery] No se pudo leer whatsapp-conversations.json:', err);
-      return [] as WhatsAppConversation[];
-    }),
-    readData<string[]>('whatsapp-fotos-bajas.json', []).catch((err) => {
-      logger.warn('[social-gallery] No se pudo leer whatsapp-fotos-bajas.json:', err);
-      return [] as string[];
-    }),
+    readData<Partial<WhatsAppConfig>>('whatsapp-config.json', {}),
+    readData<string[]>('whatsapp-numeros-personales.json', []),
+    readData<Empleado[]>('empleados.json', []),
+    readData<WhatsAppConversation[]>('whatsapp-conversations.json', []),
+    readData<string[]>('whatsapp-fotos-bajas.json', []),
   ]);
+
+  if (
+    esLecturaFallida(waConfigRaw) ||
+    esLecturaFallida(extraPersonales) ||
+    esLecturaFallida(empleadosRaw) ||
+    esLecturaFallida(conversacionesRaw) ||
+    esLecturaFallida(bajasRaw)
+  ) {
+    logger.warn('[social-gallery] Lectura fallida en listas de exclusión de WhatsApp; se omiten envíos.');
+    return null;
+  }
 
   const personales = [
     ...(Array.isArray(waConfigRaw?.numerosPersonales) ? waConfigRaw.numerosPersonales : []),

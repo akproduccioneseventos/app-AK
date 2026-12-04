@@ -7,7 +7,8 @@ import { nivelDeRiesgo } from '@/lib/asistente/que-puede-hacer-solo';
 import { puede, PERMISOS } from '@/lib/auth/perfiles';
 import { formatearFechaEvento } from '@/lib/fechas/formato-fecha-evento';
 import { getBudgetCollectibleTotal } from '@/lib/budget/financial-guardrails';
-import { readData, writeData } from '@/lib/data-service';
+import { readData, readDataConDetalle, writeData } from '@/lib/data-service';
+import { calcularDeudas, formatoPlata } from '@/lib/multiagent/contexto-negocio';
 import { mutarDocumento, mutateGenericJsonArray } from '@/lib/generic-json-store';
 import { isConfirmedClientPayment } from '@/lib/budget/financial-guardrails';
 import { diasHastaEnUruguay, hoyEnUruguay } from '@/lib/utils';
@@ -597,27 +598,81 @@ export async function ejecutarGeneradorContenido(ahora = new Date()): Promise<Re
 // ─────────────────────────────────────────────────────────────────────────────
 // 5. EL OPERADOR DE LA NOCHE (MONITOREO EN VIVO)
 // ─────────────────────────────────────────────────────────────────────────────
+async function leerConReintento<T>(
+  archivo: string,
+  defaultValue: T,
+): Promise<{ valor: T; huboFalla: boolean; motivo?: string }> {
+  const leerUnaVez = async (): Promise<{ valor: T; huboFalla: boolean; motivo?: string }> => {
+    try {
+      if (typeof readDataConDetalle === 'function') {
+        const res = await readDataConDetalle<T>(archivo, defaultValue);
+        const valor = res?.valor ?? defaultValue;
+        const falloDetalle = Boolean(res?.huboFalla || esLecturaFallida(valor));
+        return { valor, huboFalla: falloDetalle, motivo: res?.motivo };
+      }
+      const valor = await readData<T>(archivo, defaultValue);
+      return { valor, huboFalla: esLecturaFallida(valor) };
+    } catch (error) {
+      return {
+        valor: defaultValue,
+        huboFalla: true,
+        motivo: error instanceof Error ? error.message : String(error),
+      };
+    }
+  };
+
+  const primerIntento = await leerUnaVez();
+  if (!primerIntento.huboFalla) return primerIntento;
+  return await leerUnaVez();
+}
+
 export async function ejecutarVigilanteNoche(ahora = new Date()): Promise<RegistroEjecucionAgente> {
   const hallazgos: string[] = [];
   const acciones: string[] = [];
 
-  const [fiestasTodas, inventario] = await Promise.all([
-    readData<FiestaEnPlanificacion[]>('fiestas.json', []),
-    readData<ServicioEmpresa[]>('insumos.json', []),
+  const [fiestasRes, inventarioRes] = await Promise.all([
+    leerConReintento<FiestaEnPlanificacion[]>('fiestas.json', []),
+    leerConReintento<ServicioEmpresa[]>('insumos.json', []),
   ]);
-  if (esLecturaFallida(fiestasTodas) || esLecturaFallida(inventario)) {
+
+  const fiestasRaw = fiestasRes.valor;
+  const inventario = inventarioRes.valor;
+  const falloFiestas = fiestasRes.huboFalla || esLecturaFallida(fiestasRaw);
+  const falloInventario = inventarioRes.huboFalla || esLecturaFallida(inventario);
+
+  if (falloFiestas || falloInventario) {
+    const fallaron: string[] = [];
+    const motivos: string[] = [];
+    if (falloFiestas) {
+      fallaron.push('fiestas');
+      if (fiestasRes.motivo) motivos.push(`fiestas: ${fiestasRes.motivo}`);
+    }
+    if (falloInventario) {
+      fallaron.push('inventario');
+      if (inventarioRes.motivo) motivos.push(`inventario: ${inventarioRes.motivo}`);
+    }
+
+    const textoMotivos = motivos.join(' | ');
+    const fuePorTiempo = /tiempo|timeout|timed?\s*out|demor|deadline|no contesto a tiempo/i.test(textoMotivos);
+    const detalleTiempo = fuePorTiempo ? ' por tiempo (timeout)' : '';
+    const detalleMotivo = textoMotivos ? ` Motivo: ${textoMotivos}.` : '';
+    const mensajeError = `No se pudo leer ${fallaron.join(' ni ')} desde la base de datos${detalleTiempo} tras 1 reintento.${detalleMotivo}`;
+
     const registroError: RegistroEjecucionAgente = {
       id: `reg_noche_${Date.now()}`,
       agenteId: 'vigilante_noche',
       agenteNombre: 'Operador de la Noche',
       ejecutadoEn: ahora.toISOString(),
-      hallazgos: ['No se pudo leer la agenda de fiestas o el inventario de barra desde la base de datos.'],
-      accionesPreparadas: ['Lectura fallida al auditar la noche; reintentar más tarde.'],
+      hallazgos: [mensajeError],
+      accionesPreparadas: [`Lectura fallida de ${fallaron.join(' y ')} al auditar la noche; reintentar más tarde.`],
       estado: 'error',
     };
     await registrarEjecucionAgente(registroError);
     return registroError;
   }
+
+  const fiestasTodas = Array.isArray(fiestasRaw) ? fiestasRaw : [];
+  const inventarioLista = Array.isArray(inventario) ? inventario : [];
   const horaLocal = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'America/Montevideo',
     hour: '2-digit',
@@ -669,7 +724,7 @@ export async function ejecutarVigilanteNoche(ahora = new Date()): Promise<Regist
     } | undefined;
     const tragos = (cartaTragos?.items || []).filter((trago) => typeof trago.nombre === 'string' && trago.nombre.trim());
     const tragosConStockBajo = tragos.flatMap((trago) => {
-      const disponibles = calcularTragosDisponibles(trago, inventario);
+      const disponibles = calcularTragosDisponibles(trago, inventarioLista);
       return disponibles !== null && disponibles < 10 ? [{ nombre: trago.nombre, disponibles }] : [];
     });
     if (tragosConStockBajo.length > 0) {
@@ -1024,10 +1079,43 @@ export async function consultarAsistenteAK(params: {
     const cobradorConfig = config.find(a => a.id === 'cobrador');
     const objetivos = cobradorConfig?.objetivos || [];
 
+    let presupuestos: Presupuesto[] | null = null;
+    try {
+      if (typeof readDataConDetalle === 'function') {
+        const lectura = await readDataConDetalle<Presupuesto[]>('presupuestos.json', []);
+        if (lectura.huboFalla || esLecturaFallida(lectura.valor)) {
+          presupuestos = null;
+        } else {
+          presupuestos = Array.isArray(lectura.valor) ? lectura.valor : [];
+        }
+      } else {
+        const raw = await readData<Presupuesto[]>('presupuestos.json', []);
+        presupuestos = esLecturaFallida(raw) ? null : (Array.isArray(raw) ? raw : []);
+      }
+    } catch {
+      presupuestos = null;
+    }
+
+    if (presupuestos === null) {
+      return {
+        success: true,
+        agenteAtendio: 'Contador',
+        respuesta: 'No pude leer los cobros.',
+      };
+    }
+
+    const { total, deudores } = calcularDeudas(presupuestos);
+    const totalPendiente = formatoPlata(total);
+    const resumenDeuda =
+      deudores.length > 0
+        ? `Total pendiente de cobro: ${totalPendiente} en ${deudores.length} presupuesto(s).`
+        : `Total pendiente de cobro: ${totalPendiente} (sin saldos pendientes).`;
+    const objetivosTexto = objetivos.length > 0 ? ` Objetivos monitoreados: ${objetivos.join(', ')}.` : '';
+
     return {
       success: true,
       agenteAtendio: 'Contador',
-      respuesta: 'Revisión contable: ' + String.fromCharCode(36) + ' al día. Objetivos monitoreados: ' + objetivos.join(', ') + '.',
+      respuesta: `${resumenDeuda}${objetivosTexto}`,
     };
   }
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { readData } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 import { mutateGenericJsonArray } from '@/lib/generic-json-store';
 import type { MetaMensajeDirecto } from '@/lib/mensajes/bandeja-unica';
 import { clavesIguales } from '@/lib/security/claves-iguales';
@@ -259,10 +260,21 @@ export async function POST(request: NextRequest) {
 
     const pageAccessToken = process.env.META_PAGE_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN || '';
 
+    let lecturaClientesFallida = false;
     const [clientesRaw, presupuestosRaw] = await Promise.all([
-      conTimeout(readData<any[]>('customers.json', []), 4000).catch(() => []),
-      conTimeout(readData<any[]>('presupuestos.json', []), 4000).catch(() => []),
+      conTimeout(readData<any[]>('customers.json', []), 4000).catch(() => {
+        lecturaClientesFallida = true;
+        return [];
+      }),
+      conTimeout(readData<any[]>('presupuestos.json', []), 4000).catch(() => {
+        lecturaClientesFallida = true;
+        return [];
+      }),
     ]);
+    if (esLecturaFallida(clientesRaw) || esLecturaFallida(presupuestosRaw)) {
+      lecturaClientesFallida = true;
+      console.warn('[Meta webhook] No se pudieron verificar clientes/presupuestos; se suspende respuesta automática para no responder a clientes contratados.');
+    }
     const nombresClientesContratados = new Set<string>();
     for (const c of clientesRaw || []) {
       if (c?.estadoCliente === 'Actual' && c?.name) {
@@ -328,7 +340,7 @@ export async function POST(request: NextRequest) {
         );
 
         const dmActivo = ajustesDm?.mensajesDirectos !== false;
-        if (dmActivo && !pidePersonaEnCrm && lead.atiende !== 'persona' && dm.texto.trim()) {
+        if (dmActivo && !lecturaClientesFallida && !pidePersonaEnCrm && lead.atiende !== 'persona' && dm.texto.trim()) {
           const resultado = await atenderProspectoUnificado({
             canal: dm.canal,
             remitenteId: dm.senderId,

@@ -54,6 +54,7 @@ export default function ContenidoPublicoSettingsPage() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [estadoBlogAdmin, setEstadoBlogAdmin] = useState<EstadoBlogAdmin | null>(null);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [editingOriginalSlug, setEditingOriginalSlug] = useState<string | null>(null);
   const [blogActionLoading, setBlogActionLoading] = useState(false);
   const [suscriptoresActivos, setSuscriptoresActivos] = useState<number | null>(null);
   const [sendingBlogSlug, setSendingBlogSlug] = useState<string | null>(null);
@@ -229,10 +230,11 @@ export default function ContenidoPublicoSettingsPage() {
   const handleSavePost = async (post: BlogPost) => {
     setBlogActionLoading(true);
     try {
-      const res = await saveBlogPost(post);
+      const res = await saveBlogPost(post, editingOriginalSlug ?? undefined);
       if (res.success) {
         toast({ title: 'Éxito', description: 'Artículo guardado correctamente.' });
         setEditingPost(null);
+        setEditingOriginalSlug(null);
         await loadBlog();
       } else {
         toast({ title: 'Error', description: res.error || 'No se pudo guardar el artículo.', variant: 'destructive' });
@@ -264,6 +266,7 @@ export default function ContenidoPublicoSettingsPage() {
   };
 
   const handleNewPost = () => {
+    setEditingOriginalSlug(null);
     setEditingPost({
       slug: '',
       title: '',
@@ -845,7 +848,7 @@ export default function ContenidoPublicoSettingsPage() {
                     )}
                     Enviar por mail
                   </Button>
-                  <Button onClick={() => setEditingPost(post)} variant="outline" size="sm">
+                  <Button onClick={() => { setEditingPost(post); setEditingOriginalSlug(post.slug); }} variant="outline" size="sm">
                     Editar
                   </Button>
                   <Button onClick={() => handleDeletePost(post.slug)} variant="destructive" size="icon">

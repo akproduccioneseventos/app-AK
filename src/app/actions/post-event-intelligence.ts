@@ -5,7 +5,8 @@ import { getAllFiestas, getFiestaById } from '@/app/actions/fiesta/fiesta.action
 import { createNotification } from '@/lib/notifications/create-notification';
 import { saveAgentLearning } from '@/lib/multiagent/memory-store';
 import { calculateFiestaPreparationScore } from '@/lib/fiesta/preparation-score';
-import { requireAppSession } from '@/lib/auth/require-session';
+import { requireAppSession, requirePermisoAlguno } from '@/lib/auth/require-session';
+import { PERMISOS } from '@/lib/auth/perfiles';
 import {
   postEventInputSchema,
   postEventMaterialSchema,
@@ -106,7 +107,7 @@ export async function getPostEventOpportunities(): Promise<{ success: boolean; d
 }
 
 export async function createPostEventPackage(fiestaId: string, notes?: string) {
-  await requireAppSession();
+  await requirePermisoAlguno(PERMISOS.CRM, PERMISOS.ORGANIZACION);
   const fiesta = await getFiestaById(fiestaId);
   if (!fiesta) return { success: false, error: 'No encontré la fiesta.' };
 
@@ -177,7 +178,7 @@ export async function generateAiPostEventMaterial(params: unknown): Promise<{
   error?: string;
 }> {
   try {
-    await requireAppSession();
+    await requirePermisoAlguno(PERMISOS.CRM, PERMISOS.ORGANIZACION);
   } catch {
     return {
       success: false,

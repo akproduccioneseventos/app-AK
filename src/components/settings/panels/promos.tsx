@@ -19,6 +19,7 @@ import { getCupones } from '@/app/actions/cupones';
 import type { PromoActiva } from '@/types/promo';
 import type { Coupon } from '@/types/coupon';
 import Link from 'next/link';
+import { hoyEnUruguay, parseUruguayDate } from '@/lib/utils';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,25 +40,29 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 
-const emptyForm = (): Omit<PromoActiva, 'id' | 'creadoEn' | 'actualizadoEn'> => ({
-  activa: true,
-  titulo: '',
-  subtitulo: '',
-  descripcion: '',
-  regalo: '',
-  fechaInicio: new Date().toISOString().slice(0, 10),
-  fechaFin: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
-  codigoCupon: '',
-  imagenUrl: '',
-  colorFondo: '',
-  whatsappMensaje: '¡Hola AK Producciones! Vi la promo y me interesa saber más.',
-  ctaTexto: '¡QUIERO MI PROMO!',
-  ctaUrl: '',
-  mostrarCountdown: true,
-  mostrarEnLanding: true,
-  mostrarEnSimulador: false,
-  posicion: 'floating-bottom',
-});
+const emptyForm = (): Omit<PromoActiva, 'id' | 'creadoEn' | 'actualizadoEn'> => {
+  const fechaInicio = hoyEnUruguay();
+  const fechaFin = hoyEnUruguay(new Date(parseUruguayDate(fechaInicio).getTime() + 7 * 86400000));
+  return {
+    activa: true,
+    titulo: '',
+    subtitulo: '',
+    descripcion: '',
+    regalo: '',
+    fechaInicio,
+    fechaFin,
+    codigoCupon: '',
+    imagenUrl: '',
+    colorFondo: '',
+    whatsappMensaje: '¡Hola AK Producciones! Vi la promo y me interesa saber más.',
+    ctaTexto: '¡QUIERO MI PROMO!',
+    ctaUrl: '',
+    mostrarCountdown: true,
+    mostrarEnLanding: true,
+    mostrarEnSimulador: false,
+    posicion: 'floating-bottom',
+  };
+};
 
 export default function PromosAdminPage() {
   const { toast } = useToast();

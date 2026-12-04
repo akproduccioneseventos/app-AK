@@ -56,6 +56,8 @@ export function MiniQuiosco({ fiestaId, guest, guestAccessToken, canShareToSocia
   const [isOrdering, setIsOrdering] = useState(false);
   const [isCanceling, setIsCanceling] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [readyDrinkAlert, setReadyDrinkAlert] = useState<{ id: string; drinkName: string } | null>(null);
+  const prevOrderStatusRef = useRef<Record<string, string> | null>(null);
 
   const loadData = useCallback(async () => {
     setLoadError(false);
@@ -65,8 +67,28 @@ export function MiniQuiosco({ fiestaId, guest, guestAccessToken, canShareToSocia
         getGuestBarOrders(fiestaId, guest.id, guestAccessToken),
       ]);
       if (!dashboardResult.success || !dashboardResult.data || !ordersResult.success) throw new Error('No se pudo cargar el quiosco.');
+      const nextOrders = ordersResult.orders || [];
+      const prevStatuses = prevOrderStatusRef.current;
+      const newlyReady = prevStatuses !== null
+        ? nextOrders.find((order) => order.status === 'listo' && prevStatuses[order.id] !== 'listo')
+        : undefined;
+      if (newlyReady && typeof navigator !== 'undefined') {
+        navigator.vibrate?.([200, 100, 200]);
+      }
+      const nextStatuses: Record<string, string> = {};
+      for (const order of nextOrders) {
+        nextStatuses[order.id] = order.status;
+      }
+      prevOrderStatusRef.current = nextStatuses;
+      setReadyDrinkAlert((current) => {
+        if (newlyReady) return { id: newlyReady.id, drinkName: newlyReady.drinkName };
+        if (current && !nextOrders.some((order) => order.id === current.id && order.status === 'listo')) {
+          return null;
+        }
+        return current;
+      });
       setDashboard(dashboardResult.data);
-      setMyOrders(ordersResult.orders || []);
+      setMyOrders(nextOrders);
     } catch {
       setLoadError(true);
     } finally {
@@ -219,6 +241,30 @@ export function MiniQuiosco({ fiestaId, guest, guestAccessToken, canShareToSocia
 
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-2xl space-y-5 p-4 sm:p-6">
+          {readyDrinkAlert && (
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="flex items-start justify-between gap-3 rounded-2xl border-2 border-emerald-400 bg-emerald-600 p-5 text-white shadow-lg"
+            >
+              <div className="flex items-start gap-3">
+                <BellRing className="mt-0.5 h-7 w-7 flex-none animate-bounce" />
+                <p className="text-lg font-black leading-snug">
+                  ¡Tu {readyDrinkAlert.drinkName} está listo! Retiralo en la barra
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setReadyDrinkAlert(null)}
+                aria-label="Cerrar aviso de trago listo"
+                className="h-8 w-8 flex-none text-white hover:bg-emerald-700 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
           {activeOrder && <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-start gap-3"><div className="grid h-11 w-11 flex-none place-items-center rounded-lg bg-slate-100" style={{ color: accentColor }}>{activeOrder.status === 'nuevo' && <BellRing className="h-5 w-5" />}{activeOrder.status === 'preparando' && <Loader2 className="h-5 w-5 animate-spin" />}{activeOrder.status === 'listo' && <CheckCircle2 className="h-5 w-5" />}</div><div className="min-w-0 flex-1"><p className="text-xs font-black uppercase tracking-widest text-slate-500">Mi pedido actual</p><p className="mt-1 text-lg font-black">{activeOrder.drinkName}</p><p className="mt-1 text-sm font-bold" style={{ color: accentColor }}>{ORDER_STATUS[activeOrder.status] || activeOrder.status}</p></div></div>{activeOrder.status === 'nuevo' && <div className="mt-4 grid grid-cols-2 gap-2"><Button variant="outline" onClick={() => handleCancel(activeOrder.id)} disabled={isCanceling === activeOrder.id} className="min-h-11 rounded-lg border-red-200 text-red-700 hover:bg-red-50">{isCanceling === activeOrder.id ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Cancelar'}</Button><Button variant="outline" onClick={() => setDrinkToChange(activeOrder)} className="min-h-11 rounded-lg">Cambiar trago</Button></div>}{activeOrder.status === 'preparando' && <p className="mt-3 text-sm text-slate-600">El barman ya lo está preparando: ya no se puede cancelar ni cambiar.</p>}</section>}
 
           {canShareToSocial && <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><p className="text-xs font-black uppercase tracking-widest text-slate-500">Muro social</p><p className="mt-1 text-sm text-slate-600">Compartí una foto o video de tu brindis.</p></div><label className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold hover:bg-slate-50"><Camera className="h-4 w-4" />{isUploading ? 'Subiendo...' : 'Subir recuerdo'}<input type="file" accept="image/*,video/*" onChange={handleMediaUpload} disabled={isUploading} className="sr-only" /></label></div></section>}

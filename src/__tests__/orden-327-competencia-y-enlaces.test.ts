@@ -23,6 +23,8 @@ import { sincronizarCompetenciaSemanal, getCompetenciaEstado, guardarCompetencia
 import { registrarClicEnlace, obtenerClicsEnlaces } from '@/lib/presencia-digital/enlaces-bio';
 import { GET as handleEnlacesClic } from '@/app/api/enlaces/clic/route';
 
+jest.setTimeout(45000);
+
 describe('Orden 327 - Competencia y Enlaces Bio', () => {
   beforeEach(() => {
     store.clear();

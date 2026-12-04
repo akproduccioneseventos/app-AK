@@ -5,11 +5,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { buildBackupReadinessReport, evaluarInformeBackupFinal } from '@/lib/backup/backup-health';
-import { getBackupStatus } from '@/app/actions/backup';
+import { getBackupStatus, getLecturasLentasRecientes } from '@/app/actions/backup';
 
 export default async function BackupFinalPage() {
   const readiness = buildBackupReadinessReport();
   const backupStatus = await getBackupStatus().catch(() => null);
+  const resLentas = await getLecturasLentasRecientes().catch(() => ({ lecturas: [], error: true }));
+  const lecturasLentas = resLentas.lecturas;
+  const errorLecturasLentas = resLentas.error;
 
   const report = evaluarInformeBackupFinal({
     readiness,
@@ -232,6 +235,68 @@ export default async function BackupFinalPage() {
               </Card>
             ))}
           </div>
+        </section>
+
+        {/* SECCIÓN 3: Lecturas lentas recientes (> 3 s) */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Lecturas lentas recientes (&gt; 3 s)</h2>
+            <Badge
+              variant="outline"
+              className={
+                errorLecturasLentas
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : lecturasLentas.length === 0
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                    : 'border-amber-300 bg-amber-50 text-amber-800'
+              }
+            >
+              {errorLecturasLentas
+                ? 'No se pudieron leer'
+                : lecturasLentas.length === 0
+                  ? 'Sin demoras recientes'
+                  : `${lecturasLentas.length} recientes`}
+            </Badge>
+          </div>
+
+          <Card>
+            <CardContent className="p-5">
+              {errorLecturasLentas ? (
+                <p className="text-sm font-medium text-amber-800">
+                  No se pudieron leer las lecturas lentas recientes desde la base de datos.
+                </p>
+              ) : lecturasLentas.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No se registraron lecturas que demoraran más de 3 segundos.
+                </p>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {lecturasLentas.map((item, idx) => (
+                    <div
+                      key={`${item.archivo}-${item.hora}-${idx}`}
+                      className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
+                    >
+                      <span className="font-mono text-xs font-semibold text-slate-800">{item.archivo}</span>
+                      <div className="flex items-center gap-3 text-xs text-slate-600">
+                        <Badge variant="secondary" className="bg-amber-100 text-amber-900">
+                          {(Number(item.duracionMs || 0) / 1000).toFixed(1)} s ({item.duracionMs} ms)
+                        </Badge>
+                        <span>
+                          {item.hora
+                            ? new Date(item.hora).toLocaleString('es-UY', {
+                                dateStyle: 'short',
+                                timeStyle: 'short',
+                                timeZone: 'America/Montevideo',
+                              })
+                            : '—'}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </section>
 
         <Card>

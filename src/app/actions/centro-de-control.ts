@@ -20,6 +20,8 @@ import {
 import { getFiestaById, saveFiesta } from '@/app/actions/fiesta/fiesta.actions';
 import { WHATSAPP_AUTOMATION_INTERNAL_TOKEN } from '@/lib/whatsapp/internal-token';
 import { readData, readDataConDetalle, writeData, mutateDataItem } from '@/lib/data-service';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
+import { esFiestaDemo, esFiestaDePrueba, esFiestaPasada } from '@/lib/events/event-ordering';
 import { AsyncMutex } from '@/lib/mutex';
 import { hoyEnUruguay } from '@/lib/utils';
 import type { SocialPost } from '@/types/social-media';
@@ -155,6 +157,28 @@ const SLUGS_BLOG_HUMANO = new Set([
   'checklist-final-antes-del-evento',
 ]);
 
+function esItemOkExcluidoPorFiesta(
+  fiestaId: string | undefined,
+  fiestasById: Map<string, FiestaEnPlanificacion>,
+  esCobroDeSaldoOCuota: boolean,
+  datosFallback?: { id?: string; nombre?: string; nombreEvento?: string; clientName?: string },
+): boolean {
+  const fiesta = fiestaId ? fiestasById.get(fiestaId) : undefined;
+  if (fiesta) {
+    if (esFiestaDemo(fiesta) || esFiestaDePrueba(fiesta)) return true;
+    if (esFiestaPasada(fiesta) && !esCobroDeSaldoOCuota) return true;
+    return false;
+  }
+  return esFiestaDePrueba({ id: fiestaId, ...datosFallback });
+}
+
+function esPropuestaDeSaldoOCuota(p: { area?: string; tipoPropuesta?: string; clave?: string; titulo?: string }): boolean {
+  const ref = `${p.tipoPropuesta || ''} ${p.clave || ''} ${p.titulo || ''}`;
+  if (/falta.?se[ñn]a/i.test(ref)) return false;
+  if (p.area === 'cobros') return true;
+  return /\b(cuota|saldo|cobro)\b/i.test(ref);
+}
+
 export async function getCentroDeControlDatos(): Promise<CentroDeControlDatos> {
   const sesion = await requirePermiso(PERMISOS.ADMINISTRACION);
   if (!sesion.ok) {
@@ -162,12 +186,33 @@ export async function getCentroDeControlDatos(): Promise<CentroDeControlDatos> {
   }
 
   const tarjetas: ItemOK[] = [];
+  const fiestasById = new Map<string, FiestaEnPlanificacion>();
+  try {
+    const fiestas = await readData<FiestaEnPlanificacion[]>('fiestas.json', []);
+    if (!esLecturaFallida(fiestas) && Array.isArray(fiestas)) {
+      for (const f of fiestas) {
+        if (f?.id) fiestasById.set(f.id, f);
+      }
+    }
+  } catch (error) {
+    console.warn('[Centro de Control] Error al leer fiestas:', error);
+  }
 
   // 1. Propuestas del asistente pendientes
   try {
     const propuestas = await getPropuestas();
     const pendientes = (propuestas || []).filter((p) => p.estado === 'pendiente');
     for (const p of pendientes) {
+      if (
+        esItemOkExcluidoPorFiesta(
+          p.fiestaId,
+          fiestasById,
+          esPropuestaDeSaldoOCuota(p),
+          { clientName: p.clienteNombre },
+        )
+      ) {
+        continue;
+      }
       const tel = p.accion?.data?.telefono || p.accion?.data?.targetPhone || '';
       const texto = p.quePropone || p.quePasa || p.titulo;
       const enlaceWhatsapp = tel
@@ -198,6 +243,18 @@ export async function getCentroDeControlDatos(): Promise<CentroDeControlDatos> {
       (m) => m.status === 'pendiente' || m.status === 'reprogramado'
     );
     for (const m of pendientesMsgs) {
+      const msgFiestaId = m.fiestaId || (m.targetType === 'cliente' ? m.targetId : undefined);
+      const esCobroMsg = m.templateType === 'pago_vencido' || m.templateType === 'pago_por_vencer';
+      if (
+        esItemOkExcluidoPorFiesta(
+          msgFiestaId,
+          fiestasById,
+          esCobroMsg,
+          { clientName: m.targetName },
+        )
+      ) {
+        continue;
+      }
       const tel = m.targetPhone || '';
       const texto = m.messageText || (m as any).messageTemplate || (m as any).body || '';
       const enlaceWhatsapp = tel
@@ -226,6 +283,16 @@ export async function getCentroDeControlDatos(): Promise<CentroDeControlDatos> {
     const posts = await readData<SocialPost[]>('social-posts.json', []);
     const borradores = (posts || []).filter((p) => p.status === 'Borrador');
     for (const p of borradores) {
+      if (
+        esItemOkExcluidoPorFiesta(
+          p.eventId,
+          fiestasById,
+          false,
+          { nombreEvento: p.eventName },
+        )
+      ) {
+        continue;
+      }
       tarjetas.push({
         id: p.id,
         origen: 'post',

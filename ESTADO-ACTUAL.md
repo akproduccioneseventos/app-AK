@@ -1,3 +1,8 @@
-- Rama actual: `gemini/orden-382` (sobre `main` con PR #1509 ya integrada).
-- Estado: Lista la propuesta única de la Orden 382 para revisión y fusión de Claude, con documentación de ítems superados por decisiones posteriores.
-- Qué queda solo para la computadora del dueño: Orden 278 Bloque 1 (`cron-secret` y `CRON_SECRET` en Firebase) y Orden 310 Bloque 1 (contar fiestas contra respaldos locales en solo lectura).
+# Estado actual — 3 de diciembre de 2026
+
+## Rama actual: `gemini/orden-383` (órdenes 383 + 384 + 385, lista para revisión y fusión de Claude)
+- **Orden 383 (informe auditor 2/12):** una nota principal por tema con `permanentRedirect` y `slugsAnteriores`; `recortarTituloSeo`/`recortarDescripcionSeo` en todas las rutas públicas y blog; JSON-LD (`BlogPosting`, `BreadcrumbList`, `ServiceJsonLd`); `<h1>` del paso en simulador; `aniosDeAk()` desde 2018-08-08 en `src/app/llms.txt/route.ts` (quitado `public/llms.txt`); alertas/centro/eventos sin fiestas pasadas ni de prueba; `lecturaIncompleta` y barrido Pregunta 258; `lecturas-lentas.json` (> 3 s) y `/public/blog/` -> `/blog/`.
+- **Orden 384 (robot vuelta 22):** reserva atómica en `comments-backfill.ts`, sin resucitar posteos borrados en `publicador.ts`, relectura por `id` en respaldo de barra, `hoyEnUruguay()` en `promos.tsx`, aviso + vibración de trago `listo` en `MiniQuiosco.tsx`, permisos en `post-event-intelligence.ts`.
+- **Orden 385 (robot vuelta 23):** mediodía Uruguay en `tareas-sistema.ts` y barrido Pregunta 264, `h-10 w-10` en `feedback`, `Programado` + publicador al crear post, `stockRestoredAt` atómico en respaldo de barra, guardado diferencial en Entretenimiento, `mostrarPrecios` en WhatsApp/redes, `calcularDeudas` en `consultarAsistenteAK` y `esReciboDeSena` en contrato.
+- **Reservado a Claude:** `planPagos.ts:63`, `getCrmKpiData`, `sofia-context.ts` / `presentacion-led`, y cerrar orden 101 respecto a `public/llms.txt`.
+- **Próximo paso:** revisión y fusión de esta PR por Claude; luego arrancar rama limpia desde `main` para las órdenes **386 a 399** (que entraron a `main` mientras se cerraba esta tanda).

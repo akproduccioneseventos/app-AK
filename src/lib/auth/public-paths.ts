@@ -106,6 +106,7 @@ export const PUBLIC_PATH_PREFIXES = [
   '/catering-salto',
   '/decoracion-salto',
   '/salon-de-fiestas-salto',
+  '/llms.txt',
 ] as const;
 
 export const PUBLIC_EXACT_PATHS = new Set([

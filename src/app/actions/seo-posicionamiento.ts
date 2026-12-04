@@ -78,7 +78,7 @@ export async function getSeoPosicionamientoData(): Promise<ResumenSeoPosicionami
   );
 
   // 4. Última publicación en Google Business
-  const posts = await readData<SocialPost[]>('social-posts.json', []).catch(() => []);
+  const posts = await readData<SocialPost[]>('social-posts.json', []);
   const googlePosts = posts.filter(p => p.platform === 'Google');
   const ultimoPostGoogle = googlePosts.sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())[0];
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { recortarDescripcionSeo, recortarTituloSeo } from '@/lib/seo/recortar';
 
 /**
  * La tarjeta que aparece al compartir el catálogo por WhatsApp.
@@ -63,23 +64,24 @@ const POR_DEFECTO = {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { tipo } = await props.params;
   const tarjeta = TARJETAS[tipo] ?? POR_DEFECTO;
-  const titulo = tarjeta.titulo;
+  const titulo = recortarTituloSeo(tarjeta.titulo);
+  const descripcion = recortarDescripcionSeo(tarjeta.descripcion);
 
   return {
     title: titulo,
-    description: tarjeta.descripcion,
+    description: descripcion,
     openGraph: {
-      title: tarjeta.titulo,
-      description: tarjeta.descripcion,
+      title: titulo,
+      description: descripcion,
       type: 'website',
       siteName: 'AK Producciones Eventos',
       locale: 'es_UY',
-      images: [{ url: tarjeta.imagen, width: 1200, height: 630, alt: tarjeta.titulo }],
+      images: [{ url: tarjeta.imagen, width: 1200, height: 630, alt: titulo }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: tarjeta.titulo,
-      description: tarjeta.descripcion,
+      title: titulo,
+      description: descripcion,
       images: [tarjeta.imagen],
     },
   };

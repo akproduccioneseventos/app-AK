@@ -7,6 +7,7 @@ import { getSimulatorAvailableSlots, bookAppointmentFromSimulator } from '@/app/
 
 jest.mock('@/lib/auth/require-session', () => ({
   requireAppSession: jest.fn(async () => ({ email: 'admin@akproducciones.com', role: 'admin' })),
+  requirePermisoAlguno: jest.fn(async () => ({ email: 'admin@akproducciones.com', role: 'admin' })),
 }));
 
 jest.mock('@/app/actions/fiesta/fiesta.actions', () => ({

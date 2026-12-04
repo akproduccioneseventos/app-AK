@@ -8,6 +8,7 @@ import { requireAppSession, requirePermiso } from '@/lib/auth/require-session';
 import { PERMISOS } from '@/lib/auth/perfiles';
 import { AUTO_BACKUP_INTERNAL_TOKEN } from '@/lib/backup/internal-token';
 import { avisarAlDuenio } from '@/lib/asistente/avisar-al-duenio';
+import { esLecturaFallida } from '@/lib/marca-de-lectura';
 
 const LEGACY_SNAPSHOTS_FILE = '_backup-snapshots.json';
 const SNAPSHOTS_COLLECTION = 'backup_snapshots_v2';
@@ -672,4 +673,28 @@ export async function triggerAutoBackup(internalToken?: symbol): Promise<void> {
     });
 
   return autoBackupPromise;
+}
+
+export async function getLecturasLentasRecientes(): Promise<{
+  lecturas: Array<{ archivo: string; duracionMs: number; hora: string }>;
+  error: boolean;
+}> {
+  await requireAppSession();
+  try {
+    const raw = await readData<Array<{ archivo: string; duracionMs: number; hora: string }>>(
+      'lecturas-lentas.json',
+      [],
+    );
+    if (esLecturaFallida(raw)) {
+      return { lecturas: [], error: true };
+    }
+    const lecturas = Array.isArray(raw)
+      ? [...raw]
+          .sort((a, b) => String(b?.hora || '').localeCompare(String(a?.hora || '')))
+          .slice(0, 20)
+      : [];
+    return { lecturas, error: false };
+  } catch {
+    return { lecturas: [], error: true };
+  }
 }

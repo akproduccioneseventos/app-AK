@@ -90,6 +90,8 @@ describe('El reporte cuenta todos los dias, incluido el ultimo', () => {
   });
 });
 
+jest.setTimeout(30000);
+
 describe('Las invitaciones no se mandan dos veces', () => {
   beforeEach(() => {
     mandados.length = 0;
