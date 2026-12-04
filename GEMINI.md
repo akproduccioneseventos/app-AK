@@ -68,6 +68,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
   - **En la misma propuesta: orden 408 (`docs/ordenes/408-gemini-robot-vuelta-46.md`)**: el pago del portal que marca
     la cuota (primero), la limpieza de 2027 sin datos de ejemplo, botones de las estaciones, un nombre y los costos que
     salen para afuera.
+  - **En la misma propuesta: orden 409 (`docs/ordenes/409-gemini-robot-vuelta-47.md`)**: la IA de reuniones con permiso
+    (primero), plantillas que no se pisan, borrar insumos en uso, un cartel del presupuesto y botones de los asistentes.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

@@ -2496,6 +2496,68 @@
         "guardados (automáticos, plata)"
       ],
       "orden": "408"
+    },
+    {
+      "fecha": "2026-12-04T00:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "IA de reuniones antes del permiso",
+        "plantillas de reuniones y carga pisadas con la de fábrica",
+        "borrar insumo con menús sin leer",
+        "\"te notificaremos\" sin aviso",
+        "botones de los tres asistentes"
+      ],
+      "descartados": [
+        "suscripción al blog sin confirmar el correo: cambia un flujo decidido, propuesta al dueño",
+        "ingreso de publicidad por presupuesto aceptado: criterio comercial",
+        "contratos del día en el historial: no se muestra",
+        "total de referencia con el Club: decisión de venta",
+        "campañas con el mismo nombre: dudoso",
+        "fiesta muestra con lectura fallida: no pierde datos",
+        "aviso al cliente perdido por corte: repetido, dudoso",
+        "ajuste de márgenes entre servidores: dudoso"
+      ],
+      "sin_hallazgos": [],
+      "orden": "409"
     }
   ]
 }

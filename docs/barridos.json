@@ -1344,6 +1344,18 @@
     "336": {
       "fecha": "2026-12-03",
       "resultado": "recortar-para-afuera.ts. El resto lo lista Gemini en la orden 408."
+    },
+    "337": {
+      "fecha": "2026-12-04",
+      "resultado": "meeting-intelligence.ts. El resto lo lista Gemini en la orden 409."
+    },
+    "338": {
+      "fecha": "2026-12-04",
+      "resultado": "meeting-checklist.ts y carga-operativa.actions.ts. El resto lo lista Gemini en la orden 409."
+    },
+    "339": {
+      "fecha": "2026-12-04",
+      "resultado": "presupuestos/[id]/ver/page.tsx. El resto lo lista Gemini en la orden 409."
     }
   },
   "hallazgos": {
@@ -2006,6 +2018,10 @@
     "orden-408": {
       "fecha": "2026-12-03",
       "resultado": "Robot vuelta 46: preguntas 334 a 336, casos nuevos de la 280. Todo en la orden 408."
+    },
+    "orden-409": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 47: preguntas 337 a 339, casos nuevos de la 332 y la 280. Todo en la orden 409."
     }
   }
 }
