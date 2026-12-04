@@ -3356,6 +3356,69 @@
         "automaticos"
       ],
       "orden": "423"
+    },
+    {
+      "fecha": "2026-12-04T14:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "costo desde un menú pisa el stock del insumo",
+        "dos personas en el mismo menú se borran platos",
+        "Publicar ahora sin permiso de la foto",
+        "reciclado de publicaciones sin botón",
+        "días de los avisos en Greenwich",
+        "botones chicos del asistente de la web",
+        "fila del simulador con $1 de diferencia"
+      ],
+      "descartados": [
+        "plantillas de contrato a la vez: ventana chica",
+        "sesión con perfil viejo si la base tarda: decisión de la orden 247",
+        "confirmación por nombre devuelve el invitado: orden 402"
+      ],
+      "sin_hallazgos": [
+        "promesas",
+        "permisos",
+        "automaticos"
+      ],
+      "orden": "424"
     }
   ]
 }

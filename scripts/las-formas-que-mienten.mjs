@@ -1119,6 +1119,27 @@ const FORMAS = [
     comoSeArregla: "Mostrar los errores.",
   },
   {
+    pregunta: 383,
+    nombre: "Un registro entero guardado por un campo",
+    porque: "El stock volvía atrás desde un menú (robot, vuelta 61, 4/12/2026).",
+    buscar: /const updatedInsumo = \{ \.\.\.catalogItem, valorUnitarioEstimado:/g,
+    comoSeArregla: "Mandar sólo el campo que cambió.",
+  },
+  {
+    pregunta: 384,
+    nombre: "Una lista reemplazada entera",
+    porque: "Los platos se borraban entre dos (robot, vuelta 61, 4/12/2026).",
+    buscar: /siguiente\.items = cleanItems;/g,
+    comoSeArregla: "Mezclar por elemento con la lista que se leyó.",
+  },
+  {
+    pregunta: 385,
+    nombre: "Un camino que saltea el permiso",
+    porque: "Publicar ahora sin el permiso de la foto (robot, vuelta 61, 4/12/2026).",
+    buscar: /const permiso = await requirePermiso\(PERMISOS\.CRM\);\s+if \(!permiso\.ok\) return \{ success: false, error: permiso\.error \};\s+const result = await publishPostInternal\(postId\);/g,
+    comoSeArregla: "Mirar el mismo permiso en los dos caminos.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
