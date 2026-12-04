@@ -2692,3 +2692,19 @@ Robot, vuelta 53, 4/12/2026: el operador recibía y cambiaba los costos de bebid
 ### 356. Al sumar un grupo, ¿cada renglón se pasa a la unidad del grupo?
 
 Robot, vuelta 53, 4/12/2026: 2 docenas más 5 unidades de huevo daban 7 docenas.
+
+### 357. ¿Algo que el dueño borró lo vuelve a crear una tarea porque sólo mira lo que existe?
+
+Robot, vuelta 54, 4/12/2026: los borradores posfiesta borrados se regeneraban y salían en redes.
+
+### 358. ¿El mismo total se calcula con las mismas reglas en todos lados?
+
+Robot, vuelta 54, 4/12/2026: el simulador excluía el Club del descuento y el recálculo no.
+
+### 359. Un horario con un solo extremo cargado, ¿se entiende bien?
+
+Robot, vuelta 54, 4/12/2026: la barra con sólo cierre a las 02:00 quedaba cerrada toda la noche.
+
+### 360. Una fecha que falta, ¿se reemplaza por "ahora"?
+
+Robot, vuelta 54, 4/12/2026: una reunión sin fecha se agendaba para el instante del pedido.
