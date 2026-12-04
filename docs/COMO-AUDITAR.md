@@ -2808,3 +2808,135 @@ Robot, vuelta 61, 4/12/2026: dos personas en el mismo menú se borraban los plat
 ### 385. Dos caminos para hacer lo mismo, ¿miran los dos el permiso?
 
 Robot, vuelta 61, 4/12/2026: "Publicar ahora" no miraba el permiso de la foto y la tarea programada sí.
+
+### 386. Datos de personas que sólo hacen falta para un cálculo, ¿viajan al navegador para calcular allá?
+
+Robot, vuelta 62, 4/12/2026: los números de las caras de todos los invitados salían con el enlace del muro.
+
+### 387. ¿Un número que se muestra usa la misma regla que arma la lista de verdad?
+
+Robot, vuelta 63, 4/12/2026: el número del equipo en la presentación no contaba los mozos.
+
+### 388. Cuando falta un dato que dice una persona, ¿se inventa un número?
+
+Robot, vuelta 63, 4/12/2026: el asistente guardaba 100 invitados en el CRM si nadie dijo cuántos.
+
+### 389. Una fecha guardada con hora (en Greenwich), ¿se lee tomando sus primeros diez caracteres?
+
+Robot, vuelta 63, 4/12/2026: el contrato firmado de noche imprimía el día siguiente.
+
+### 390. Una lectura de datos de varias áreas, ¿filtra por el permiso de cada área o sólo por uno general?
+
+Robot, vuelta 63, 4/12/2026: el operador leía las conversaciones del asistente contable.
+
+### 391. Un aviso o un enlace que arma la app, ¿acepta cualquier dirección que mande el que llama?
+
+Robot, vuelta 63, 4/12/2026: un aviso al dueño podía llevar a una página de afuera.
+
+### 392. Una lista que se guarda entera desde una pantalla, ¿pisa lo que otro camino le agregó mientras tanto?
+
+Robot, vuelta 63, 4/12/2026: guardar la música borraba lo agregado desde el portal principal.
+
+### 393. Una acción que manda mensajes a personas, ¿pide el permiso del módulo o sólo sesión?
+
+Robot, vuelta 64, 4/12/2026: cualquiera del equipo reenviaba los mails de asignación con el pago.
+
+### 394. Un documento de configuración que guardan dos pantallas, ¿cada una pisa lo que cambió la otra?
+
+Robot, vuelta 64, 4/12/2026: el plan de pagos de la presentación volvía atrás sin aviso.
+
+### 395. Con el mismo usuario, ¿todos los controles de permiso dicen lo mismo?
+
+Robot, vuelta 64, 4/12/2026: una cuenta con perfil roto entraba a lo del dueño según qué control mirara.
+
+### 396. Cuando una operación sale bien en parte, ¿dice qué falló y lo reintenta, o lo da por hecho?
+
+Robot, vuelta 65, 4/12/2026: la publicación que falló en Facebook quedaba como publicada y no se reintentaba.
+
+### 397. Un campo que se guarda en un ajuste, ¿lo lee alguien que cambie lo que pasa?
+
+Robot, vuelta 65, 4/12/2026: apagar el estilo de fotos no lo apagaba.
+
+### 398. Un reintento con el mismo número, ¿mira que sea el mismo pedido antes de devolver el anterior?
+
+Robot, vuelta 65, 4/12/2026: el invitado se quedaba sin trago al cambiarlo después de un corte.
+
+### 399. Un formulario para contar lo que hay, ¿arranca vacío o con el número del sistema?
+
+Robot, vuelta 65, 4/12/2026: el cierre de barra daba diferencia cero sin que nadie contara.
+
+### 400. Un mensaje que pudo haber salido, ¿se vuelve a mandar como si no hubiera salido?
+
+Robot, vuelta 65, 4/12/2026: al prospecto le llegaba el recontacto dos veces.
+
+### 401. Un informe que ven varios perfiles, ¿recorta lo que sólo ve el dueño?
+
+Robot, vuelta 65, 4/12/2026: la secretaria veía sueldos y márgenes en la analítica.
+
+### 402. Una lectura que hace el servidor para el portal, ¿pasa por una acción que le pide al cliente una llave que no tiene?
+
+Robot, vuelta 65, 4/12/2026: el portal del cliente no mostraba su resumen de cobros.
+
+### 403. Una instrucción a la IA, ¿le hace prometer un plazo o algo que nadie cumple después?
+
+Robot, vuelta 66, 4/12/2026: el asistente prometía confirmar la fecha en un rato.
+
+### 404. Un importe que se guarda, ¿lo calcula la app o lo manda el navegador?
+
+Robot, vuelta 66, 4/12/2026: el equipo veía el monto que mandaba el cliente.
+
+### 405. Una tarea apagada por un interruptor, ¿figura como corrida al día?
+
+Robot, vuelta 66, 4/12/2026: el blog apagado figuraba al día en el panel de tareas.
+
+### 406. Un monto que se le muestra al cliente antes de confirmar, ¿sale de la misma regla que el que se cobra?
+
+Robot, vuelta 67, 4/12/2026: la multa del cambio de fecha que veía el cliente no era la que se cobraba.
+
+### 407. Un botón que cambia un solo campo, ¿manda sólo ese o el objeto entero que leyó al abrir?
+
+Robot, vuelta 67, 4/12/2026: publicar un servicio deshacía el ajuste de precios de otro.
+
+### 408. Un ajuste numérico, ¿tiene límites en el servidor, o un valor mal cargado se reemplaza en silencio o bloquea todo?
+
+Robot, vuelta 67, 4/12/2026: con 0 el cartel decía 0 y se usaba 300; con 5 no llegaba nadie.
+
+### 409. Un botón que toca el invitado en su celular o en una estación, ¿mide 40 px o más?
+
+Robot, vuelta 67, 4/12/2026: los colores del pincel del Espejo Mágico eran difíciles de tocar.
+
+### 410. Un texto por defecto que ve el cliente, ¿contradice un ajuste o una decisión del dueño?
+
+Robot, vuelta 68, 4/12/2026: el presupuesto sin notas hablaba del 20% de seña.
+
+### 411. Un campo de plata, ¿arranca con un número escrito a mano en vez del de Ajustes?
+
+Robot, vuelta 68, 4/12/2026: registrar seña arrancaba con $20.000.
+
+### 412. Lo que se decidió esconder, ¿se puede deducir de una resta que muestra la pantalla?
+
+Robot, vuelta 68, 4/12/2026: el simulador delataba el precio de cada servicio.
+
+### 413. Un ajuste que suma un porcentaje a muchos registros, ¿se puede reintentar sin aplicarlo dos veces?
+
+Robot, vuelta 68, 4/12/2026: reintentar el ajuste de márgenes subía el doble.
+
+### 414. Una sesión sin permiso, ¿impide usar una llave válida que trae la persona?
+
+Robot, vuelta 68, 4/12/2026: el fotógrafo con su enlace quedaba afuera por otra sesión.
+
+### 415. Cuando falta algo, ¿se avisa o se arma un dato de mentira y se sigue?
+
+Robot, vuelta 68, 4/12/2026: el asistente llamaba a Google con una cuenta inventada.
+
+### 416. Crear y editar lo mismo, ¿aplican la misma regla?
+
+Robot, vuelta 68, 4/12/2026: un insumo repetido se aceptaba al crear y no al editar.
+
+### 417. Una subida pública, ¿controla el tipo de archivo o guarda lo que mande el navegador?
+
+Robot, vuelta 69, 4/12/2026: el Video de Vida aceptaba cualquier archivo.
+
+### 418. Una cantidad con unidad que se descuenta del stock, ¿se convierte a la unidad del stock?
+
+Robot, vuelta 69, 4/12/2026: un trago en ml vaciaba el depósito de botellas.

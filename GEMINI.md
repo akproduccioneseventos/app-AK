@@ -100,6 +100,24 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), los chicos del formulario público, los botones de las tareas, el recontacto y el buzón.
   - **En la misma propuesta: orden 424 (`docs/ordenes/424-gemini-robot-vuelta-61.md`)**: el stock desde un menú
     (primero), los platos entre dos, Publicar ahora con permiso, el reciclado con botón y tres chicos.
+  - **En la misma propuesta: orden 425 (`docs/ordenes/425-gemini-robot-vuelta-62.md`)**: los datos de las caras no salen
+    de la app (el Buscarme y la grilla del álbum se calculan en el servidor).
+  - **Orden 426** (robot, vuelta 63): cuántos somos con los mozos, sin 100 invitados inventados, la fecha de firma en
+    Uruguay, el candado de la tarea de métricas, cada uno lee su asistente, avisos sólo con enlaces internos y la música
+    que no se pierde.
+  - **Orden 427** (robot, vuelta 64): reenviar los mails al equipo pide permiso, la presentación y la portada no
+    vuelven atrás, y un perfil roto no entra a lo del dueño.
+  - **Orden 428** (robot, vuelta 65): publicación a medias, estilo de fotos, el trago tras un corte, el cierre de
+    barra sin contar, la pantalla gigante, el recontacto incierto, los programados sin leer, la analítica de la
+    secretaria y el resumen de cobros del portal.
+  - **Orden 429** (robot, vuelta 66): el asistente sin plazos, el monto del pedido de invitados lo calcula la app y el
+    blog apagado no figura al día.
+  - **Orden 430** (robot, vuelta 67): la multa del cambio de fecha, publicar sin volver el precio, la distancia de
+    llegada, el tope de IA del contrato y los botones del Espejo Mágico.
+  - **Orden 431** (robot, vuelta 68): la seña del 20% y de $20.000, el simulador que delata precios, el ajuste de
+    márgenes doble, el enlace del personal, la cuenta de Google inventada y los insumos repetidos.
+  - **Orden 432** (robot, vuelta 69): el Video de Vida sólo con fotos, los referidos, la receta en ml y el cierre de
+    barra que avisa si no leyó.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

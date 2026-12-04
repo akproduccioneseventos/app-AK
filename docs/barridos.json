@@ -1540,6 +1540,138 @@
     "385": {
       "fecha": "2026-12-04",
       "resultado": "social-media.ts. El resto lo lista Gemini en la orden 424."
+    },
+    "386": {
+      "fecha": "2026-12-04",
+      "resultado": "public-event.ts. El resto lo lista Gemini en la orden 425."
+    },
+    "387": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "388": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "389": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "390": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "391": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "392": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 63. El resto lo lista Gemini en la orden 426."
+    },
+    "393": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
+    },
+    "394": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
+    },
+    "395": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 64. El resto lo lista Gemini en la orden 427."
+    },
+    "396": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "397": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "398": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "399": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "400": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "401": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "402": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "403": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
+    },
+    "404": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
+    },
+    "405": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
+    },
+    "406": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 67. El resto lo lista Gemini en la orden 430."
+    },
+    "407": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 67. El resto lo lista Gemini en la orden 430."
+    },
+    "408": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 67. El resto lo lista Gemini en la orden 430."
+    },
+    "409": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 67. El resto lo lista Gemini en la orden 430."
+    },
+    "410": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "411": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "412": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "413": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "414": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "415": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "416": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 68. El resto lo lista Gemini en la orden 431."
+    },
+    "417": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 69. El resto lo lista Gemini en la orden 432."
+    },
+    "418": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 69. El resto lo lista Gemini en la orden 432."
     }
   },
   "hallazgos": {
@@ -2266,6 +2398,38 @@
     "orden-424": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 61: preguntas 383 a 385 y casos nuevos de la 2, 363, 280 y 358. Todo en la orden 424."
+    },
+    "orden-425": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 62: pregunta 386. Todo en la orden 425."
+    },
+    "orden-426": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 63: preguntas 387 a 392 y un caso nuevo de la 365. Todo en la orden 426."
+    },
+    "orden-427": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 64: preguntas 393 a 395. Todo en la orden 427."
+    },
+    "orden-428": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 65: preguntas 396 a 402 y casos nuevos de la 331 y la 392. Todo en la orden 428."
+    },
+    "orden-429": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 66: preguntas 403 a 405. Todo en la orden 429."
+    },
+    "orden-430": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 67: preguntas 406 a 409 y un caso nuevo de la 299. Todo en la orden 430."
+    },
+    "orden-431": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 68: preguntas 410 a 416. Todo en la orden 431."
+    },
+    "orden-432": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 69: preguntas 417 y 418, y casos nuevos de la 331 y la 392. Todo en la orden 432."
     }
   }
 }
