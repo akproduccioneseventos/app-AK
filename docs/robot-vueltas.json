@@ -2742,6 +2742,68 @@
         "permisos (personal, automáticos)"
       ],
       "orden": "412"
+    },
+    {
+      "fecha": "2026-12-04T04:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "plato con latas o botellas a $0 (medido)",
+        "pedido al proveedor redondea para abajo",
+        "resumen de la mañana \"todo al día\" sin leer",
+        "testimonio \"publicado\" sin publicar",
+        "propuestas operativas aceptadas sin acción (ampliación de la 411)"
+      ],
+      "descartados": [
+        "presencias del muro en modo local: no corre en producción",
+        "texto de cuotas fijadas en el contrato: dudoso, consistente con el ajuste",
+        "tragos de mayores contando niños: sobra, no falta",
+        "alta de empleado repetida: ya en la orden 407"
+      ],
+      "sin_hallazgos": [
+        "guardados (estaciones, barra)",
+        "permisos (plata, contrato)",
+        "fechas (fiesta, portal)"
+      ],
+      "orden": "413"
     }
   ]
 }

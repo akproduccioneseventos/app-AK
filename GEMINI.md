@@ -76,6 +76,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     gasto (primero), la lista final, la IA de comentarios, la marquesina, el aviso de llegada y la recepción sin señal.
   - **En la misma propuesta: orden 412 (`docs/ordenes/412-gemini-robot-vuelta-50.md`)**: "publicar solo" que no se
     prende con una lectura fallida (primero), el recargo en el reporte, comentarios, la cabina, "Party Night" y compras.
+  - **En la misma propuesta: orden 413 (`docs/ordenes/413-gemini-robot-vuelta-51.md`)**: el plato con latas que cuesta
+    $0 (primero), el pedido que redondea para arriba, el resumen de la mañana y el testimonio que se publica.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

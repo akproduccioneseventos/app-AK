@@ -874,6 +874,27 @@ const FORMAS = [
     comoSeArregla: "Una sola función de neto: base + recargo − comisión.",
   },
   {
+    pregunta: 348,
+    nombre: "Una unidad sin cantidad que deja el costo en 0",
+    porque: "Dos latas costaban $0 en el plato (robot, vuelta 51, 4/12/2026).",
+    buscar: /const converted = convertirCatering\(quantity, recipeUnit, catalogUnit \|\| recipeUnit\);\s*if \(converted === null\) return 0;/g,
+    comoSeArregla: "Misma unidad: cantidad por costo; distinta: avisar que no se pudo calcular.",
+  },
+  {
+    pregunta: 349,
+    nombre: "Una cantidad a pedir redondeada para abajo",
+    porque: "El pedido al proveedor pedía de menos (robot, vuelta 51, 4/12/2026).",
+    buscar: /Math\.ceil\(cantidad\) : Number\(cantidad\.toFixed\(2\)\)/g,
+    comoSeArregla: "Redondear para arriba.",
+  },
+  {
+    pregunta: 350,
+    nombre: "Un resumen que dice \"todo al día\" sin mirar si leyó todo",
+    porque: "El resumen de la mañana decía \"todo al día\" con datos incompletos (robot, vuelta 51, 4/12/2026).",
+    buscar: /'1\. Por hoy está todo al día\.'/g,
+    comoSeArregla: "Mirar incompleto antes y decir que no se pudo revisar.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
