@@ -2768,3 +2768,19 @@ Robot, vuelta 58, 4/12/2026: un operador se ponía el correo de un mozo y entrab
 ### 375. Una cola sin señal, ¿descarta según el texto del error?
 
 Robot, vuelta 58, 4/12/2026: un pedido de barra se tiraba por un tropiezo del servidor.
+
+### 376. Una función pública a propósito, ¿le devuelve al equipo el dato entero sin el recorte por perfil?
+
+Robot, vuelta 59, 4/12/2026: la secretaria recibía sueldos y costos desde Facturas.
+
+### 377. Un agente o tarea que falla al leer afuera, ¿cierra como "sin novedades"?
+
+Robot, vuelta 59, 4/12/2026: el vigilante de publicidad con Meta caído decía sin novedades.
+
+### 378. Sumar meses a una fecha, ¿fija antes el día?
+
+Robot, vuelta 59, 4/12/2026: el 31/12 "dentro de dos meses" daba marzo.
+
+### 379. Un plazo "hasta el X", ¿corta al terminar el día X o al empezarlo?
+
+Robot, vuelta 59, 4/12/2026: el invitado no podía cancelar el día que decía el texto.
