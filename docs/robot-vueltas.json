@@ -2928,6 +2928,66 @@
       "sin_hallazgos": [],
       "error_propio": "las órdenes 404 y 405 dieron por bueno montoAcumulado, que nunca se carga; corregido en la 415",
       "orden": "415"
+    },
+    {
+      "fecha": "2026-12-04T07:45",
+      "areas": [
+        "contrato",
+        "comida",
+        "web",
+        "redes",
+        "invitado",
+        "plata",
+        "permisos",
+        "fiesta",
+        "barra",
+        "asistente"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "contrato",
+          "comida"
+        ],
+        "plata": [
+          "web",
+          "redes"
+        ],
+        "permisos": [
+          "invitado",
+          "web"
+        ],
+        "promesas": [
+          "plata",
+          "contrato"
+        ],
+        "automaticos": [
+          "permisos",
+          "fiesta"
+        ],
+        "fechas-y-celular": [
+          "barra",
+          "asistente"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "borradores posfiesta borrados que se regeneran y salen en redes",
+        "total con el Club distinto entre simulador y recálculo",
+        "menús e insumos con lectura fallida dicen listo",
+        "barra con sólo hora de cierre cerrada toda la noche",
+        "reunión sin fecha agendada para ya"
+      ],
+      "descartados": [
+        "contrato en papel con facturas viejas: dudoso",
+        "recordatorio de saldo duplicado: dudoso",
+        "tareas sin clave: configuración del dueño",
+        "confirmación por nombre: orden 402 y decisión del dueño"
+      ],
+      "sin_hallazgos": [
+        "promesas"
+      ],
+      "orden": "416"
     }
   ]
 }

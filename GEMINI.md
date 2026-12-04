@@ -82,6 +82,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     sale en cero (primero), Analytics sin sueldos para la secretaria, Finanzas con sueldos y el recordatorio.
   - **En la misma propuesta: orden 415 (`docs/ordenes/415-gemini-robot-vuelta-53.md`)**: las cuotas del contrato con
     los pagos (primero; corrige la 404 y la 405), costos del operador, cupones, docenas, panel de tareas y más.
+  - **En la misma propuesta: orden 416 (`docs/ordenes/416-gemini-robot-vuelta-54.md`)**: borradores posfiesta borrados
+    que vuelven (primero), el total con el Club, menús sin leer, la barra con sólo cierre y la reunión sin fecha.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
