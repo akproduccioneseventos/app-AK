@@ -110,6 +110,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
   - **Orden 428** (robot, vuelta 65): publicación a medias, estilo de fotos, el trago tras un corte, el cierre de
     barra sin contar, la pantalla gigante, el recontacto incierto, los programados sin leer, la analítica de la
     secretaria y el resumen de cobros del portal.
+  - **Orden 429** (robot, vuelta 66): el asistente sin plazos, el monto del pedido de invitados lo calcula la app y el
+    blog apagado no figura al día.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

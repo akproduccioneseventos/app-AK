@@ -2876,3 +2876,15 @@ Robot, vuelta 65, 4/12/2026: la secretaria veía sueldos y márgenes en la anal�
 ### 402. Una lectura que hace el servidor para el portal, ¿pasa por una acción que le pide al cliente una llave que no tiene?
 
 Robot, vuelta 65, 4/12/2026: el portal del cliente no mostraba su resumen de cobros.
+
+### 403. Una instrucción a la IA, ¿le hace prometer un plazo o algo que nadie cumple después?
+
+Robot, vuelta 66, 4/12/2026: el asistente prometía confirmar la fecha en un rato.
+
+### 404. Un importe que se guarda, ¿lo calcula la app o lo manda el navegador?
+
+Robot, vuelta 66, 4/12/2026: el equipo veía el monto que mandaba el cliente.
+
+### 405. Una tarea apagada por un interruptor, ¿figura como corrida al día?
+
+Robot, vuelta 66, 4/12/2026: el blog apagado figuraba al día en el panel de tareas.

@@ -3662,6 +3662,65 @@
         "fechas-y-celular"
       ],
       "orden": "428"
+    },
+    {
+      "fecha": "2026-12-04T19:45",
+      "areas": [
+        "asistente",
+        "personal",
+        "permisos",
+        "fiesta",
+        "comida",
+        "barra",
+        "automaticos",
+        "plata",
+        "invitado",
+        "web"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "asistente",
+          "personal"
+        ],
+        "plata": [
+          "permisos",
+          "fiesta"
+        ],
+        "permisos": [
+          "comida",
+          "permisos"
+        ],
+        "promesas": [
+          "barra",
+          "asistente"
+        ],
+        "automaticos": [
+          "automaticos",
+          "plata"
+        ],
+        "fechas-y-celular": [
+          "invitado",
+          "web"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "el asistente promete confirmar la fecha en un rato",
+        "el monto del pedido de invitados lo pone el cliente",
+        "el blog apagado figura al día"
+      ],
+      "descartados": [
+        "fotografía sin guardia: saveFiesta pide permiso de escritura",
+        "reintento de aceptar propuesta: requiere falla de la última escritura, dudoso",
+        "fecha cruda en el blog: cosmético"
+      ],
+      "sin_hallazgos": [
+        "guardados",
+        "plata",
+        "fechas-y-celular"
+      ],
+      "orden": "429"
     }
   ]
 }

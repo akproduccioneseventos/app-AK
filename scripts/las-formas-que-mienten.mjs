@@ -1259,6 +1259,27 @@ const FORMAS = [
     comoSeArregla: "Leer por dentro después de validar la sesión del portal.",
   },
   {
+    pregunta: 403,
+    nombre: "Una instrucción a la IA que promete un plazo",
+    porque: "El asistente de la web decía que confirmaba la fecha en un rato (robot, vuelta 66, 4/12/2026).",
+    buscar: /Te confirmo la disponibilidad exacta en un rato/g,
+    comoSeArregla: "Sacar el plazo y decir quién confirma.",
+  },
+  {
+    pregunta: 404,
+    nombre: "Un importe que llega del navegador y se guarda como dato de plata",
+    porque: "El monto del pedido de más invitados lo ponía el teléfono del cliente (robot, vuelta 66, 4/12/2026).",
+    buscar: /montoAdicional: Math\.max\(0, payload\.montoAdicional\),/g,
+    comoSeArregla: "Calcularlo en el servidor.",
+  },
+  {
+    pregunta: 405,
+    nombre: "Una tarea apagada que devuelve éxito y se marca corrida",
+    porque: "El resumen mensual del blog apagado figuraba al día (robot, vuelta 66, 4/12/2026).",
+    buscar: /if \(!ajustes\.enviosAutomaticosActivos\) \{\s+return \{ success: true, enviados: 0/g,
+    comoSeArregla: "Devolver apagada y no marcar la corrida.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
