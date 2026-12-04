@@ -118,6 +118,7 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     márgenes doble, el enlace del personal, la cuenta de Google inventada y los insumos repetidos.
   - **Orden 432** (robot, vuelta 69): el Video de Vida sólo con fotos, los referidos, la receta en ml y el cierre de
     barra que avisa si no leyó.
+  - **Orden 433** (robot, vuelta 70): las fechas que arrancan con hoy usan el día de Uruguay.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

@@ -1371,6 +1371,13 @@ const FORMAS = [
     comoSeArregla: "Convertir a la unidad del insumo o no descontar y avisar.",
   },
   {
+    pregunta: 419,
+    nombre: "Un campo de fecha que arranca con hoy en Greenwich",
+    porque: "El mantenimiento de un activo y el primer pago al salón ofrecían mañana de noche (robot, vuelta 70, 4/12/2026).",
+    buscar: /new Date\(\)\.toISOString\(\)\.split\('T'\)\[0\]/g,
+    comoSeArregla: "Usar hoyEnUruguay().",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
