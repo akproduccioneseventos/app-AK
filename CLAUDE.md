@@ -697,6 +697,9 @@ orden que una función ya hace algo, abrirla.**
 **Y otra vez el 3 de diciembre de 2026 (orden 404):** mandé copiar la regla de `cuotasVencidas` como buena; leía `monto` y
 `montoPagado`, que el plan no tiene. **Abrirla no alcanza: comparar los campos que lee con el tipo en `src/types/`.**
 
+**Y otra vez el 4 de diciembre de 2026 (orden 415):** la regla buena de la 404/405 usaba `montoAcumulado`, que existe en el tipo
+pero **nadie lo actualiza**. **Que el campo exista no alcanza: buscar quién lo escribe.**
+
 ### 7. Escribir la comprobación pidiendo el ingrediente y no el resultado
 
 **Pasó el 2 de septiembre de 2026 y dejó pasar una entrega vacía.** La orden 30 pedía que las

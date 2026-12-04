@@ -2680,3 +2680,15 @@ Robot, vuelta 52, 4/12/2026: Analytics pedía contabilidad o CRM y le mostraba a
 ### 353. Una cuenta compartida, ¿una pantalla la llama sin un dato que las demás le pasan?
 
 Robot, vuelta 52, 4/12/2026: Finanzas calculaba la ganancia sin los puestos y daba más alta que la rentabilidad de la fiesta.
+
+### 354. Un dato que se guardó una vez, ¿alguna función lo actualiza, o se usa como si estuviera al día?
+
+Robot, vuelta 53, 4/12/2026: las cuotas del contrato quedaban en "pendiente" con $0 acumulado para siempre: el portal pedía una seña ya pagada.
+
+### 355. Un recorte por perfil, ¿saca los costos que viven adentro de otros bloques?
+
+Robot, vuelta 53, 4/12/2026: el operador recibía y cambiaba los costos de bebidas, repostería y decoración.
+
+### 356. Al sumar un grupo, ¿cada renglón se pasa a la unidad del grupo?
+
+Robot, vuelta 53, 4/12/2026: 2 docenas más 5 unidades de huevo daban 7 docenas.

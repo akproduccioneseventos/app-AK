@@ -2866,6 +2866,68 @@
         "guardados (asistente, personal)"
       ],
       "orden": "414"
+    },
+    {
+      "fecha": "2026-12-04T06:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "cuotas del contrato nunca actualizadas (portal y asistente)",
+        "operador ve y cambia costos de bebidas, repostería y decoración",
+        "cupones borrados o contados de más con lectura fallida",
+        "docenas y unidades mal sumadas",
+        "panel de tareas con lista inventada",
+        "tope de la clasificación con IA sin leer",
+        "métricas de \"hoy\" en Greenwich",
+        "botones chicos del organizador en vivo"
+      ],
+      "descartados": [
+        "texto del temporizador externo: condicional",
+        "simular más invitados: dudoso",
+        "vegano sin lácteos: decisión de alcance",
+        "alergias en texto y maní: ya en las órdenes 394 y 406"
+      ],
+      "sin_hallazgos": [],
+      "error_propio": "las órdenes 404 y 405 dieron por bueno montoAcumulado, que nunca se carga; corregido en la 415",
+      "orden": "415"
     }
   ]
 }
