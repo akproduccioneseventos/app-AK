@@ -2508,3 +2508,263 @@ Robot, vuelta 39, 3/12/2026: el operador de la noche decía "sin stock bajo" de 
 ### 310. Un estado "en progreso", ¿vence si el trabajo se corta?
 
 Robot, vuelta 39, 3/12/2026: la limpieza de 2027 quedaba "en progreso" para siempre si el servidor se cortaba a mitad.
+
+### 311. Un `.catch` sobre `readData` para "si falla, vacío", ¿ve la lectura fallida?
+
+Robot, vuelta 40, 3/12/2026: `readData` no tira; con la base lenta las tareas figuraban "nunca corrió" y se volvían a disparar.
+
+### 312. Un campo borrado con `delete`, ¿llega a la base si se guarda por una mezcla de las claves que llegan?
+
+Robot, vuelta 40, 3/12/2026: "Recibo de seña pendiente" no se borraba porque la clave borrada no llegaba al guardado.
+
+### 313. Una métrica, ¿divide lo de un período por un total de siempre?
+
+Robot, vuelta 40, 3/12/2026: el costo por fiesta de la publicidad dividía 30 días de gasto por todas las fiestas históricas.
+
+### 314. Una copia, ¿se lleva lo que tiene que ser único o personal?
+
+Robot, vuelta 41, 3/12/2026: duplicar una fiesta copiaba el enlace de la invitación, la clave del portal y los invitados.
+
+### 315. Un interruptor de Ajustes, ¿su lectura la llama alguien fuera del panel?
+
+Robot, vuelta 41, 3/12/2026: el Laboratorio prendía y apagaba módulos y ninguna pantalla lo leía.
+
+### 316. Un contacto que se limpia a dígitos, ¿se mira antes si es un correo?
+
+Robot, vuelta 41, 3/12/2026: el recordatorio a confirmados salteaba los correos o guardaba uno con números como teléfono.
+
+### 317. Dos funciones que cuentan lo mismo, ¿lo cuentan igual?
+
+Robot, vuelta 42, 3/12/2026: el chat del asistente mostraba la cuota vencida entera y el resumen de plata, lo que faltaba.
+
+### 318. Un resumen, ¿muestra títulos de lo que la lista le esconde a ese perfil?
+
+Robot, vuelta 42, 3/12/2026: el resumen de la madrugada mostraba títulos de propuestas de plata a quien no ve plata.
+
+### 319. Un dato que no se pudo traer, ¿se guarda como cero en un historial?
+
+Robot, vuelta 42, 3/12/2026: si Meta fallaba, el gasto del día quedaba en $0 para siempre.
+
+### 320. Una cuenta de plata, ¿lee campos que el tipo de verdad tiene?
+
+Robot, vuelta 43, 3/12/2026: las cuotas vencidas leían `monto` y `montoPagado`, que el plan de pagos no tiene: nunca aparecía ninguna.
+
+### 321. Al borrar, ¿se borra el archivo antes de que se guarde el registro?
+
+Robot, vuelta 43, 3/12/2026: si fallaba el guardado, la publicación quedaba con la foto rota.
+
+### 322. Un agente, ¿mira lo que su descripción dice que mira?
+
+Robot, vuelta 43, 3/12/2026: el Operador de la Noche prometía vigilar las estaciones y sólo miraba cronograma, personal y barra.
+
+### 323. Un aviso de "enviado", ¿hay una acción que mande?
+
+Robot, vuelta 44, 3/12/2026: "Mandar" en la bandeja de Presencia digital decía "Respuesta enviada al canal" y no llamaba a nada.
+
+### 324. Un `.catch(() => undefined)`, ¿y después la pantalla sigue como si hubiera salido?
+
+Robot, vuelta 44, 3/12/2026: "Llamar" en la impresión desde el celular anunciaba el número aunque el servidor no lo guardó.
+
+### 325. Una fecha con hora, ¿se compara como texto contra un día?
+
+Robot, vuelta 44, 3/12/2026: "Mi día" ponía en "Próximos días" las tareas del sistema que vencen hoy.
+
+### 326. Lo que devuelve un enlace del cliente, ¿lleva campos internos?
+
+Robot, vuelta 44, 3/12/2026: el enlace del presupuesto le mandaba al cliente el recargo de marketing y la comisión de Mercado Pago.
+
+### 327. Al buscar palabras en un texto, ¿se sacan las tildes y la lista tiene los nombres de todos los días?
+
+Robot, vuelta 44, 3/12/2026: "Ensalada de maní" no avisaba a un alérgico a frutos secos.
+
+### 328. Un resultado con `motivos`, ¿lo mira la tarea antes de marcarse corrida?
+
+Robot, vuelta 44, 3/12/2026: el aviso de la noche por WhatsApp no salía y la tarea quedaba en verde.
+
+### 329. Una pantalla de plata, ¿muestra un cálculo de respaldo mientras carga, o si falla, el dato oficial?
+
+Robot, vuelta 45, 3/12/2026: la liquidación de una fiesta suspendida mostraba la penalidad sin ajuste y cobrado $0 si fallaba la lectura del presupuesto.
+
+### 330. Una acción sin pantalla que la llame, ¿devuelve plata con sólo sesión?
+
+Robot, vuelta 45, 3/12/2026: `obtenerFiestasParaRevisarAction` devolvía lo cobrado de todas las fiestas a cualquiera con sesión.
+
+### 331. Una tarea que lee con `readData`, ¿devuelve `ok: true` con la lista vacía de una lectura fallida?
+
+Robot, vuelta 45, 3/12/2026: los posteos programados no salían y el panel decía "al día".
+
+### 332. Un control de "ya existe", ¿mira una lista que pudo no leerse?
+
+Robot, vuelta 45, 3/12/2026: con la lista del personal sin leer, el alta creaba una segunda "Ana Pérez".
+
+### 333. Un tope diario, ¿se lee con `readData` y se escribe sin turno?
+
+Robot, vuelta 45, 3/12/2026: el tope de 20 búsquedas web se abría con una lectura fallida y dos a la vez pasaban las dos.
+
+### 334. Un cobro que entra por un camino, ¿se descuenta de lo que lo lleva por otro?
+
+Robot, vuelta 46, 3/12/2026: el pago aprobado del portal no marcaba la cuota, y marcarla después cobraba dos veces.
+
+### 335. Un texto armado con datos que pudieron no leerse, ¿cae en los datos de ejemplo?
+
+Robot, vuelta 46, 3/12/2026: la limpieza de 2027 armaba contratos con "RUT Ejemplo" si no podía leer la empresa.
+
+### 336. Un recorte para afuera, ¿saca los costos que viven adentro de otro campo?
+
+Robot, vuelta 46, 3/12/2026: la fiesta que sale para afuera llevaba el costo de cada bebida y el presupuesto de decoración.
+
+### 337. Una acción que gasta IA, sube archivos o manda datos afuera, ¿mira el permiso antes?
+
+Robot, vuelta 47, 4/12/2026: procesar una reunión con IA subía el audio y llamaba a la IA con sólo sesión; el permiso se miraba recién al guardar.
+
+### 338. Una plantilla leída con un valor por defecto, ¿se puede guardar entera si la lectura falló?
+
+Robot, vuelta 47, 4/12/2026: las plantillas de reuniones y de carga se pisaban con la de fábrica.
+
+### 339. Una promesa de aviso futuro ("te notificaremos"), ¿alguien manda ese aviso?
+
+Robot, vuelta 47, 4/12/2026: el cliente leía "Te notificaremos cuando sea aprobado" y al aprobarlo sólo se avisaba al equipo.
+
+### 340. Una función que devuelve lo mismo para "sin acceso" y "falló la lectura", ¿hace que el cartel culpe al usuario?
+
+Robot, vuelta 48, 4/12/2026: el asistente del cliente decía "tu sesión venció" cuando lo que había fallado era la base.
+
+### 341. Algo apagado a propósito, ¿la tarea lo cuenta como falla?
+
+Robot, vuelta 48, 4/12/2026: el recordatorio a invitados apagado en Ajustes figuraba como falla en cada entrada a la app.
+
+### 342. Un chequeo de doble toque, ¿se hace sólo cuando hay algo para mover?
+
+Robot, vuelta 48, 4/12/2026: el segundo toque de "Guardar cierre" con el mismo conteo borraba la diferencia registrada.
+
+### 343. Una propuesta que se acepta, ¿tiene una acción que haga lo que propone?
+
+Robot, vuelta 49, 4/12/2026: aceptar un comprobante por WhatsApp decía "aceptada con éxito" y no anotaba el gasto.
+
+### 344. La IA, ¿se llama antes de saber si el resultado se va a poder usar, o sin marca para no repetirla?
+
+Robot, vuelta 49, 4/12/2026: la pasada de comentarios gastaba IA en reseñas que no podía contestar, todos los días.
+
+### 345. Una cola sin conexión, ¿se vacía sólo con el evento "volvió la señal"?
+
+Robot, vuelta 49, 4/12/2026: los ingresos marcados sin señal en recepción se quedaban en el aparato si se recargaba la pantalla.
+
+### 346. Un interruptor, ¿se lee como encendido si la lectura falla, y hace algo que sale para afuera?
+
+Robot, vuelta 50, 4/12/2026: "publicar solo" apagado por el dueño volvía a publicar en redes con una lectura fallida, y quedaba prendido en la base.
+
+### 347. El mismo cobro, ¿se cuenta igual en todos los reportes?
+
+Robot, vuelta 50, 4/12/2026: el reporte al contador perdía el recargo de Mercado Pago sin factura y no restaba la comisión con factura.
+
+### 348. Una conversión de unidades, ¿sabe pasar una unidad a sí misma, o deja el costo en 0?
+
+Robot, vuelta 51, 4/12/2026: dos latas de atún a $1.500 costaban $0 en el plato.
+
+### 349. Lo que se pide o se compra, ¿se redondea para abajo?
+
+Robot, vuelta 51, 4/12/2026: el pedido al proveedor decía 2,5 kg cuando la lista pedía 2,504 kg.
+
+### 350. Un resumen que dice "todo bien", ¿miró antes si los datos vinieron incompletos?
+
+Robot, vuelta 51, 4/12/2026: el resumen de la mañana por WhatsApp decía "todo al día" con la lectura de presupuestos fallada.
+
+### 351. Un reporte, ¿se arma o se manda con datos que no se pudieron leer?
+
+Robot, vuelta 52, 4/12/2026: el reporte de ganancias al contador salía en cero y se mandaba por mail con la base de facturas caída.
+
+### 352. Una acción que deja pasar por un permiso, ¿devuelve datos de otro permiso?
+
+Robot, vuelta 52, 4/12/2026: Analytics pedía contabilidad o CRM y le mostraba a la secretaria el sueldo de cada empleado y los márgenes.
+
+### 353. Una cuenta compartida, ¿una pantalla la llama sin un dato que las demás le pasan?
+
+Robot, vuelta 52, 4/12/2026: Finanzas calculaba la ganancia sin los puestos y daba más alta que la rentabilidad de la fiesta.
+
+### 354. Un dato que se guardó una vez, ¿alguna función lo actualiza, o se usa como si estuviera al día?
+
+Robot, vuelta 53, 4/12/2026: las cuotas del contrato quedaban en "pendiente" con $0 acumulado para siempre: el portal pedía una seña ya pagada.
+
+### 355. Un recorte por perfil, ¿saca los costos que viven adentro de otros bloques?
+
+Robot, vuelta 53, 4/12/2026: el operador recibía y cambiaba los costos de bebidas, repostería y decoración.
+
+### 356. Al sumar un grupo, ¿cada renglón se pasa a la unidad del grupo?
+
+Robot, vuelta 53, 4/12/2026: 2 docenas más 5 unidades de huevo daban 7 docenas.
+
+### 357. ¿Algo que el dueño borró lo vuelve a crear una tarea porque sólo mira lo que existe?
+
+Robot, vuelta 54, 4/12/2026: los borradores posfiesta borrados se regeneraban y salían en redes.
+
+### 358. ¿El mismo total se calcula con las mismas reglas en todos lados?
+
+Robot, vuelta 54, 4/12/2026: el simulador excluía el Club del descuento y el recálculo no.
+
+### 359. Un horario con un solo extremo cargado, ¿se entiende bien?
+
+Robot, vuelta 54, 4/12/2026: la barra con sólo cierre a las 02:00 quedaba cerrada toda la noche.
+
+### 360. Una fecha que falta, ¿se reemplaza por "ahora"?
+
+Robot, vuelta 54, 4/12/2026: una reunión sin fecha se agendaba para el instante del pedido.
+
+### 361. Un respaldo `|| fiesta`, ¿manda el objeto entero para afuera cuando falta una parte?
+
+Robot, vuelta 55, 4/12/2026: el zip del Video de Vida llevaba la fiesta entera, con la llave del portal.
+
+### 362. Un "guardando" que se prende antes de llamar al servidor, ¿se apaga en un `finally`?
+
+Robot, vuelta 55, 4/12/2026: los botones de Mi cuenta quedaban girando con la base caída.
+
+### 363. Los días, ¿se cuentan por día de Uruguay o de a 24 horas?
+
+Robot, vuelta 55, 4/12/2026: el seguimiento de presupuestos decía "hace 4 días" a los 5.
+
+### 364. Un vencimiento automático, ¿lo muestra la pantalla que lista esas cosas?
+
+Robot, vuelta 55, 4/12/2026: el enlace general del personal vencía a los 90 días y la lista decía sólo "General".
+
+### 365. Una tarea que corre desde dos puertas, ¿toma el candado en las dos?
+
+Robot, vuelta 56, 4/12/2026: el resumen mensual del blog podía salir dos veces a cada suscriptor.
+
+### 366. El mismo monto, ¿se muestra crudo en una vista y resuelto en otra?
+
+Robot, vuelta 56, 4/12/2026: el sueldo en 0 se veía $0 en el recibo y se contaba como el base.
+
+### 367. Un filtro de palabras prohibidas, ¿borra la palabra entera o deja un pedazo?
+
+Robot, vuelta 56, 4/12/2026: "24 horas" quedaba "oras" en las respuestas a comentarios.
+
+### 368. Una regla de plata, ¿se aplica igual en todas las funciones que calculan lo mismo para otra pantalla?
+
+Robot, vuelta 57, 4/12/2026: el estado de cuenta ajustaba la multa de una cancelación que el contrato no ajusta.
+
+### 369. Las cuotas, ¿se cuentan por estado sin mirar lo pagado en parte?
+
+Robot, vuelta 57, 4/12/2026: "Mi día" y el resumen posfiesta ignoraban montoPagado.
+
+### 370. Un tope público por dirección de internet, ¿lo comparte todo el salón por el mismo wifi?
+
+Robot, vuelta 57, 4/12/2026: la barra cortaba a la foto 11 del minuto para todos.
+
+### 371. Una carpeta de archivos privados, ¿está en la lista de permisos que le corresponde o cae en el caso general?
+
+Robot, vuelta 57, 4/12/2026: los contratos laborales se abrían con permiso de contabilidad.
+
+### 372. Un campo que el formulario manda siempre con un valor por defecto, ¿pisa otro campo que la persona sí eligió?
+
+Robot, vuelta 58, 4/12/2026: editar un invitado le borraba la marca de celíaco.
+
+### 373. Una acción de una fiesta, ¿pide que sea del equipo de esa fiesta o sólo sesión?
+
+Robot, vuelta 58, 4/12/2026: la configuración de cualquier fiesta la cambiaba cualquiera con sesión.
+
+### 374. Un campo que sirve para reconocer a alguien, ¿lo puede editar otro?
+
+Robot, vuelta 58, 4/12/2026: un operador se ponía el correo de un mozo y entraba a su fiesta.
+
+### 375. Una cola sin señal, ¿descarta según el texto del error?
+
+Robot, vuelta 58, 4/12/2026: un pedido de barra se tiraba por un tropiezo del servidor.

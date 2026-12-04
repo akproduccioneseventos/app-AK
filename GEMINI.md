@@ -52,6 +52,46 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), el cobrador sin repetir, el blog con la lectura fallida, la promesa de deshacer y la fecha del blog.
   - **En la misma propuesta: orden 401 (`docs/ordenes/401-gemini-robot-vuelta-39.md`)**: el aumento de invitados con
     el ajuste una vez (primero), el aviso de quien no va, el stock que no se pudo calcular, la migración a medias.
+  - **En la misma propuesta: orden 402 (`docs/ordenes/402-gemini-robot-vuelta-40.md`)**: lecturas fallidas que disparan
+    tareas (primero), la seña pendiente, lo que vuelve por nombre y el costo por fiesta de la publicidad.
+  - **En la misma propuesta: orden 403 (`docs/ordenes/403-gemini-robot-vuelta-41.md`)**: duplicar una fiesta
+    (primero), el álbum y los me gusta, sacar el Laboratorio de Ajustes y el recordatorio por correo.
+  - **En la misma propuesta: orden 404 (`docs/ordenes/404-gemini-robot-vuelta-42.md`)**: cuotas vencidas en el
+    asistente (primero), fechas del contrato, resumen sin plata, invitados sin duplicar y el gasto de Meta.
+  - **En la misma propuesta: orden 405 (`docs/ordenes/405-gemini-robot-vuelta-43.md`)**: las cuotas vencidas con los
+    campos reales (primero; corrige la 404), borrar sin fotos rotas, el operador de la noche y recepción.
+  - **En la misma propuesta: orden 406 (`docs/ordenes/406-gemini-robot-vuelta-44.md`)**: "Mandar" de la bandeja que no
+    dice "enviada" (primero), Llamar en impresión, Mi día, el enlace del presupuesto, las alergias y el aviso de la noche.
+  - **En la misma propuesta: orden 407 (`docs/ordenes/407-gemini-robot-vuelta-45.md`)**: la liquidación de una fiesta
+    suspendida (primero), revisar fiestas con permiso, posteos programados, altas repetidas, búsqueda web, dos carteles y
+    las fechas sugeridas del simulador.
+  - **En la misma propuesta: orden 408 (`docs/ordenes/408-gemini-robot-vuelta-46.md`)**: el pago del portal que marca
+    la cuota (primero), la limpieza de 2027 sin datos de ejemplo, botones de las estaciones, un nombre y los costos que
+    salen para afuera.
+  - **En la misma propuesta: orden 409 (`docs/ordenes/409-gemini-robot-vuelta-47.md`)**: la IA de reuniones con permiso
+    (primero), plantillas que no se pisan, borrar insumos en uso, un cartel del presupuesto y botones de los asistentes.
+  - **En la misma propuesta: orden 410 (`docs/ordenes/410-gemini-robot-vuelta-48.md`)**: el doble toque del cierre de
+    barra (primero), la transmisión del invitado, ajustes de llegada, el asistente del cliente, tareas apagadas y una fecha.
+  - **En la misma propuesta: orden 411 (`docs/ordenes/411-gemini-robot-vuelta-49.md`)**: el comprobante que anota el
+    gasto (primero), la lista final, la IA de comentarios, la marquesina, el aviso de llegada y la recepción sin señal.
+  - **En la misma propuesta: orden 412 (`docs/ordenes/412-gemini-robot-vuelta-50.md`)**: "publicar solo" que no se
+    prende con una lectura fallida (primero), el recargo en el reporte, comentarios, la cabina, "Party Night" y compras.
+  - **En la misma propuesta: orden 413 (`docs/ordenes/413-gemini-robot-vuelta-51.md`)**: el plato con latas que cuesta
+    $0 (primero), el pedido que redondea para arriba, el resumen de la mañana y el testimonio que se publica.
+  - **En la misma propuesta: orden 414 (`docs/ordenes/414-gemini-robot-vuelta-52.md`)**: el reporte al contador que no
+    sale en cero (primero), Analytics sin sueldos para la secretaria, Finanzas con sueldos y el recordatorio.
+  - **En la misma propuesta: orden 415 (`docs/ordenes/415-gemini-robot-vuelta-53.md`)**: las cuotas del contrato con
+    los pagos (primero; corrige la 404 y la 405), costos del operador, cupones, docenas, panel de tareas y más.
+  - **En la misma propuesta: orden 416 (`docs/ordenes/416-gemini-robot-vuelta-54.md`)**: borradores posfiesta borrados
+    que vuelven (primero), el total con el Club, menús sin leer, la barra con sólo cierre y la reunión sin fecha.
+  - **En la misma propuesta: orden 417 (`docs/ordenes/417-gemini-robot-vuelta-55.md`)**: el recordatorio a invitados
+    con los ajustes sin leer (primero), el zip del Video de Vida, los botones de Mi cuenta, los días del seguimiento y el vencimiento de los accesos.
+  - **En la misma propuesta: orden 418 (`docs/ordenes/418-gemini-robot-vuelta-56.md`)**: el resumen del blog con
+    candado (primero), el sueldo en 0, la fecha del recibo, el barman del panel y el filtro de "24 horas".
+  - **En la misma propuesta: orden 419 (`docs/ordenes/419-gemini-robot-vuelta-57.md`)**: la multa ajustada dos veces
+    (primero), las cuotas parciales, el contrato laboral, el tope de la barra y la foto que "no se subió".
+  - **En la misma propuesta: orden 420 (`docs/ordenes/420-gemini-robot-vuelta-58.md`)**: el celíaco que se borra
+    (primero), la configuración de fiestas ajenas, el correo de otro empleado, el pedido sin señal, el barman y avisos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
