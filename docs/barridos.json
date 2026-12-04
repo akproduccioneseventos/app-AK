@@ -1368,6 +1368,18 @@
     "342": {
       "fecha": "2026-12-04",
       "resultado": "barra-tecnologica.actions.ts. El resto lo lista Gemini en la orden 410."
+    },
+    "343": {
+      "fecha": "2026-12-04",
+      "resultado": "propuestas-service.ts y por-whatsapp.ts. El resto lo lista Gemini en la orden 411."
+    },
+    "344": {
+      "fecha": "2026-12-04",
+      "resultado": "comments-backfill.ts. El resto lo lista Gemini en la orden 411."
+    },
+    "345": {
+      "fecha": "2026-12-04",
+      "resultado": "RecepcionClient.tsx. El resto lo lista Gemini en la orden 411."
     }
   },
   "hallazgos": {
@@ -2038,6 +2050,10 @@
     "orden-410": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 48: preguntas 340 a 342, casos nuevos de la 47, la 338 y la 264. Todo en la orden 410."
+    },
+    "orden-411": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 49: preguntas 343 a 345, casos nuevos de la 264, la 324 y la 339. Todo en la orden 411."
     }
   }
 }

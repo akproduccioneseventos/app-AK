@@ -2636,3 +2636,15 @@ Robot, vuelta 48, 4/12/2026: el recordatorio a invitados apagado en Ajustes figu
 ### 342. Un chequeo de doble toque, ¿se hace sólo cuando hay algo para mover?
 
 Robot, vuelta 48, 4/12/2026: el segundo toque de "Guardar cierre" con el mismo conteo borraba la diferencia registrada.
+
+### 343. Una propuesta que se acepta, ¿tiene una acción que haga lo que propone?
+
+Robot, vuelta 49, 4/12/2026: aceptar un comprobante por WhatsApp decía "aceptada con éxito" y no anotaba el gasto.
+
+### 344. La IA, ¿se llama antes de saber si el resultado se va a poder usar, o sin marca para no repetirla?
+
+Robot, vuelta 49, 4/12/2026: la pasada de comentarios gastaba IA en reseñas que no podía contestar, todos los días.
+
+### 345. Una cola sin conexión, ¿se vacía sólo con el evento "volvió la señal"?
+
+Robot, vuelta 49, 4/12/2026: los ingresos marcados sin señal en recepción se quedaban en el aparato si se recargaba la pantalla.
