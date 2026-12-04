@@ -895,6 +895,27 @@ const FORMAS = [
     comoSeArregla: "Mirar incompleto antes y decir que no se pudo revisar.",
   },
   {
+    pregunta: 351,
+    nombre: "Un reporte armado sin mirar si leyó",
+    porque: "El reporte al contador salía en cero (robot, vuelta 52, 4/12/2026).",
+    buscar: /const \[allInvoices, presupuestos, fiestasRaw, roles, gastosGenerales\] = await Promise\.all\(/g,
+    comoSeArregla: "Cortar con success: false si alguna lectura falló.",
+  },
+  {
+    pregunta: 352,
+    nombre: "Un permiso alternativo que entrega sueldos o ganancias",
+    porque: "Analytics mostraba sueldos a la secretaria (robot, vuelta 52, 4/12/2026).",
+    buscar: /await requirePermisoAlguno\(PERMISOS\.CONTABILIDAD, PERMISOS\.CRM\); \/\/ Plata: no cualquier sesión/g,
+    comoSeArregla: "Filtrar lo de sueldos y ganancias por su permiso.",
+  },
+  {
+    pregunta: 353,
+    nombre: "Una ganancia calculada sin los puestos",
+    porque: "Finanzas daba la ganancia sin sueldos (robot, vuelta 52, 4/12/2026).",
+    buscar: /calcularGananciaDeEvento\(fiesta\.gestionCostos, fiesta\.pagosProveedores, pagosCliente, fiesta\.personalAsignado\)\.costoReal/g,
+    comoSeArregla: "Pasar los puestos como las otras pantallas.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
