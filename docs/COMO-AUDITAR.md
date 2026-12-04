@@ -2624,3 +2624,15 @@ Robot, vuelta 47, 4/12/2026: las plantillas de reuniones y de carga se pisaban c
 ### 339. Una promesa de aviso futuro ("te notificaremos"), ¿alguien manda ese aviso?
 
 Robot, vuelta 47, 4/12/2026: el cliente leía "Te notificaremos cuando sea aprobado" y al aprobarlo sólo se avisaba al equipo.
+
+### 340. Una función que devuelve lo mismo para "sin acceso" y "falló la lectura", ¿hace que el cartel culpe al usuario?
+
+Robot, vuelta 48, 4/12/2026: el asistente del cliente decía "tu sesión venció" cuando lo que había fallado era la base.
+
+### 341. Algo apagado a propósito, ¿la tarea lo cuenta como falla?
+
+Robot, vuelta 48, 4/12/2026: el recordatorio a invitados apagado en Ajustes figuraba como falla en cada entrada a la app.
+
+### 342. Un chequeo de doble toque, ¿se hace sólo cuando hay algo para mover?
+
+Robot, vuelta 48, 4/12/2026: el segundo toque de "Guardar cierre" con el mismo conteo borraba la diferencia registrada.

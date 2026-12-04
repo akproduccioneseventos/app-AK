@@ -818,6 +818,27 @@ const FORMAS = [
     comoSeArregla: "Decir dónde lo va a ver, sin prometer un aviso.",
   },
   {
+    pregunta: 340,
+    nombre: "Un cartel que culpa a la sesión cuando falló la base",
+    porque: "El asistente del cliente decía \"tu sesión venció\" con la base caída (robot, vuelta 48, 4/12/2026).",
+    buscar: /'Tu sesión del portal venció\. Volvé a entrar\.'/g,
+    comoSeArregla: "Distinguir la lectura fallida y decirlo.",
+  },
+  {
+    pregunta: 341,
+    nombre: "Una tarea apagada contada como falla",
+    porque: "El recordatorio apagado figuraba como falla (robot, vuelta 48, 4/12/2026).",
+    buscar: /motivo: 'tarea apagada en ajustes'/g,
+    comoSeArregla: "Marcarla apagada y que esFalla no la cuente.",
+  },
+  {
+    pregunta: 342,
+    nombre: "Un doble toque que sólo se mira cuando hay algo para mover",
+    porque: "El segundo toque del cierre borraba la diferencia (robot, vuelta 48, 4/12/2026).",
+    buscar: /ajustes\.length > 0 && ultimo\?\.depositoAjustado/g,
+    comoSeArregla: "Reconocer el mismo cierre por lo contado, haya o no ajustes.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

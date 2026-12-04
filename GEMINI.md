@@ -70,6 +70,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     salen para afuera.
   - **En la misma propuesta: orden 409 (`docs/ordenes/409-gemini-robot-vuelta-47.md`)**: la IA de reuniones con permiso
     (primero), plantillas que no se pisan, borrar insumos en uso, un cartel del presupuesto y botones de los asistentes.
+  - **En la misma propuesta: orden 410 (`docs/ordenes/410-gemini-robot-vuelta-48.md`)**: el doble toque del cierre de
+    barra (primero), la transmisión del invitado, ajustes de llegada, el asistente del cliente, tareas apagadas y una fecha.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

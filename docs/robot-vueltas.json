@@ -2558,6 +2558,67 @@
       ],
       "sin_hallazgos": [],
       "orden": "409"
+    },
+    {
+      "fecha": "2026-12-04T01:45",
+      "areas": [
+        "permisos",
+        "fiesta",
+        "estaciones",
+        "barra",
+        "redes",
+        "comida",
+        "portal",
+        "invitado",
+        "personal",
+        "automaticos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "permisos",
+          "fiesta"
+        ],
+        "plata": [
+          "estaciones",
+          "barra"
+        ],
+        "permisos": [
+          "redes",
+          "estaciones"
+        ],
+        "promesas": [
+          "comida",
+          "permisos"
+        ],
+        "automaticos": [
+          "portal",
+          "invitado"
+        ],
+        "fechas-y-celular": [
+          "personal",
+          "automaticos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "doble toque del cierre borra la diferencia",
+        "transmisión del invitado abierta a cualquier sesión",
+        "ajustes de llegada pisados con lectura fallida",
+        "\"sesión venció\" con la base caída",
+        "tarea apagada contada como falla",
+        "fecha de nacimiento corrida un día"
+      ],
+      "descartados": [
+        "\"Insumo añadido\" antes de guardar: editor normal",
+        "lista del sorteo en el muro público: el sorteo se muestra en pantalla",
+        "recordatorio agendado como \"cliente\": manual, dudoso",
+        "voz del cliente fuera del cerebro: tiene sus topes, excepción a decidir"
+      ],
+      "sin_hallazgos": [
+        "promesas (comida, permisos)"
+      ],
+      "orden": "410"
     }
   ]
 }
