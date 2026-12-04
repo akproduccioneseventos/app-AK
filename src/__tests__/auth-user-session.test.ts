@@ -29,6 +29,10 @@ jest.mock('@/lib/auth/session-token', () => ({
   writeSessionCookie: (...args: unknown[]) => mockWriteSessionCookie(...args),
 }));
 
+jest.mock('@/app/actions/notifications', () => ({
+  createNotification: jest.fn(() => Promise.resolve({ success: true })),
+}));
+
 import { loginUser } from '@/app/actions/auth';
 
 describe('email user login session', () => {
