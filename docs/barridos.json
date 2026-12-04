@@ -1516,6 +1516,18 @@
     "379": {
       "fecha": "2026-12-04",
       "resultado": "invitado/[guestId]/page.tsx y rsvp/page.tsx. El resto lo lista Gemini en la orden 422."
+    },
+    "380": {
+      "fecha": "2026-12-04",
+      "resultado": "empleados/[id]/historial/page.tsx. El resto lo lista Gemini en la orden 423."
+    },
+    "381": {
+      "fecha": "2026-12-04",
+      "resultado": "tareas-automaticas.actions.ts. El resto lo lista Gemini en la orden 423."
+    },
+    "382": {
+      "fecha": "2026-12-04",
+      "resultado": "tareas-automaticas.tsx. El resto lo lista Gemini en la orden 423."
     }
   },
   "hallazgos": {
@@ -2234,6 +2246,10 @@
     "orden-422": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 59: preguntas 376 a 379 y casos nuevos de la 350 y la 4. Todo en la orden 422."
+    },
+    "orden-423": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 60: preguntas 380 a 382 y casos nuevos de la 372, 263 y 280. Todo en la orden 423."
     }
   }
 }

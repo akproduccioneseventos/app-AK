@@ -96,6 +96,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     dueño: confirmar la suscripción al blog, el enlace del personal hasta cada fiesta y el margen de los platos.
   - **En la misma propuesta: orden 422 (`docs/ordenes/422-gemini-robot-vuelta-59.md`)**: la fiesta recortada por perfil
     para el equipo (primero), el vigilante de publicidad, la nota del blog, el plazo para cancelar y tres chicos.
+  - **En la misma propuesta: orden 423 (`docs/ordenes/423-gemini-robot-vuelta-60.md`)**: el recibo de sueldo privado
+    (primero), los chicos del formulario público, los botones de las tareas, el recontacto y el buzón.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

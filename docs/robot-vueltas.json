@@ -3294,6 +3294,68 @@
       ],
       "sin_hallazgos": [],
       "orden": "422"
+    },
+    {
+      "fecha": "2026-12-04T13:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "recibo de sueldo firmado en archivo público",
+        "confirmar por nombre pasa los chicos a adultos",
+        "Ejecutar ahora no reconoce 8 tareas",
+        "Poner al día no muestra errores",
+        "recontacto que puede repetirse si falla la marca",
+        "botones chicos del buzón"
+      ],
+      "descartados": [
+        "recibo suelto para la secretaria: pregunta al dueño",
+        "Invalid Date en Vogue: sólo con dato mal cargado",
+        "PIN vacío del portal: decisión del dueño",
+        "entrega de Gemini 383-385 sin publicar: le faltan 37 órdenes"
+      ],
+      "sin_hallazgos": [
+        "permisos",
+        "automaticos"
+      ],
+      "orden": "423"
     }
   ]
 }
