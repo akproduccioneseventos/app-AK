@@ -88,6 +88,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     con los ajustes sin leer (primero), el zip del Video de Vida, los botones de Mi cuenta, los días del seguimiento y el vencimiento de los accesos.
   - **En la misma propuesta: orden 418 (`docs/ordenes/418-gemini-robot-vuelta-56.md`)**: el resumen del blog con
     candado (primero), el sueldo en 0, la fecha del recibo, el barman del panel y el filtro de "24 horas".
+  - **En la misma propuesta: orden 419 (`docs/ordenes/419-gemini-robot-vuelta-57.md`)**: la multa ajustada dos veces
+    (primero), las cuotas parciales, el contrato laboral, el tope de la barra y la foto que "no se subió".
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

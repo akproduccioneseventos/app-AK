@@ -3112,6 +3112,67 @@
         "promesas"
       ],
       "orden": "418"
+    },
+    {
+      "fecha": "2026-12-04T10:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "multa de cancelación ajustada dos veces en el estado de cuenta",
+        "Mi día pide la cuota entera aunque esté a medio pagar",
+        "resumen posfiesta sin lo cobrado en cuotas parciales",
+        "contrato laboral con permiso de contabilidad",
+        "tope de la barra compartido por el wifi del salón",
+        "foto de la barra guardada que dice no se pudo subir"
+      ],
+      "descartados": [
+        "margen de los platos para la secretaria: decisión del dueño",
+        "cancelación del invitado fuera de la transacción: ventana mínima",
+        "pedidos listos por nombre: decisión del dueño",
+        "recordatorio agrupado con una sola fecha: sin ver la plantilla"
+      ],
+      "sin_hallazgos": [
+        "guardados"
+      ],
+      "orden": "419"
     }
   ]
 }

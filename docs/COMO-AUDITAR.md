@@ -2736,3 +2736,19 @@ Robot, vuelta 56, 4/12/2026: el sueldo en 0 se veía $0 en el recibo y se contab
 ### 367. Un filtro de palabras prohibidas, ¿borra la palabra entera o deja un pedazo?
 
 Robot, vuelta 56, 4/12/2026: "24 horas" quedaba "oras" en las respuestas a comentarios.
+
+### 368. Una regla de plata, ¿se aplica igual en todas las funciones que calculan lo mismo para otra pantalla?
+
+Robot, vuelta 57, 4/12/2026: el estado de cuenta ajustaba la multa de una cancelación que el contrato no ajusta.
+
+### 369. Las cuotas, ¿se cuentan por estado sin mirar lo pagado en parte?
+
+Robot, vuelta 57, 4/12/2026: "Mi día" y el resumen posfiesta ignoraban montoPagado.
+
+### 370. Un tope público por dirección de internet, ¿lo comparte todo el salón por el mismo wifi?
+
+Robot, vuelta 57, 4/12/2026: la barra cortaba a la foto 11 del minuto para todos.
+
+### 371. Una carpeta de archivos privados, ¿está en la lista de permisos que le corresponde o cae en el caso general?
+
+Robot, vuelta 57, 4/12/2026: los contratos laborales se abrían con permiso de contabilidad.
