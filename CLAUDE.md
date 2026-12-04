@@ -1619,6 +1619,11 @@ lo que hice?* Si es lo segundo, no se manda.
 
 ## Decisiones del dueño ya tomadas (NO volver a preguntar)
 
+- **Blog, accesos del personal y margen de los platos (4 de diciembre de 2026).** El que se anota en el blog **confirma por
+  correo** antes de quedar suscripto. El enlace del personal **vale hasta cada fiesta**: no vence a los 90 días; para cada
+  fiesta sirve hasta que esa fiesta termina. La secretaria **no ve** el costo ni el margen de los platos. Orden 421.
+- **La secretaria sí baja los recibos de sueldo del personal (4 de diciembre de 2026).** Queda como está hoy
+  (`documentos-fiesta`, SUELDOS o CONTABILIDAD). No es un hallazgo.
 - **Páginas por servicio, sólo Salto (28 de noviembre de 2026).** Una página por servicio, todas "en Salto"; ninguna de
   otras ciudades. Orden 380, bloque 5.
 - **Suscripción al blog y publicidad por mail (27 de noviembre de 2026).** El blog de la app es aparte de Blogger y

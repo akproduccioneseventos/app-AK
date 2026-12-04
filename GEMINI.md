@@ -92,6 +92,14 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     (primero), las cuotas parciales, el contrato laboral, el tope de la barra y la foto que "no se subió".
   - **En la misma propuesta: orden 420 (`docs/ordenes/420-gemini-robot-vuelta-58.md`)**: el celíaco que se borra
     (primero), la configuración de fiestas ajenas, el correo de otro empleado, el pedido sin señal, el barman y avisos.
+  - **En la misma propuesta: orden 421 (`docs/ordenes/421-gemini-decisiones-del-duenio-4-12.md`)**: tres decisiones del
+    dueño: confirmar la suscripción al blog, el enlace del personal hasta cada fiesta y el margen de los platos.
+  - **En la misma propuesta: orden 422 (`docs/ordenes/422-gemini-robot-vuelta-59.md`)**: la fiesta recortada por perfil
+    para el equipo (primero), el vigilante de publicidad, la nota del blog, el plazo para cancelar y tres chicos.
+  - **En la misma propuesta: orden 423 (`docs/ordenes/423-gemini-robot-vuelta-60.md`)**: el recibo de sueldo privado
+    (primero), los chicos del formulario público, los botones de las tareas, el recontacto y el buzón.
+  - **En la misma propuesta: orden 424 (`docs/ordenes/424-gemini-robot-vuelta-61.md`)**: el stock desde un menú
+    (primero), los platos entre dos, Publicar ahora con permiso, el reciclado con botón y tres chicos.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.

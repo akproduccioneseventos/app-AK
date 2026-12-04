@@ -1500,6 +1500,46 @@
     "375": {
       "fecha": "2026-12-04",
       "resultado": "barra/[fiestaId]/page.tsx. El resto lo lista Gemini en la orden 420."
+    },
+    "376": {
+      "fecha": "2026-12-04",
+      "resultado": "fiesta.actions.ts. El resto lo lista Gemini en la orden 422."
+    },
+    "377": {
+      "fecha": "2026-12-04",
+      "resultado": "motor-agentes.ts. El resto lo lista Gemini en la orden 422."
+    },
+    "378": {
+      "fecha": "2026-12-04",
+      "resultado": "HeroSection.tsx. El resto lo lista Gemini en la orden 422."
+    },
+    "379": {
+      "fecha": "2026-12-04",
+      "resultado": "invitado/[guestId]/page.tsx y rsvp/page.tsx. El resto lo lista Gemini en la orden 422."
+    },
+    "380": {
+      "fecha": "2026-12-04",
+      "resultado": "empleados/[id]/historial/page.tsx. El resto lo lista Gemini en la orden 423."
+    },
+    "381": {
+      "fecha": "2026-12-04",
+      "resultado": "tareas-automaticas.actions.ts. El resto lo lista Gemini en la orden 423."
+    },
+    "382": {
+      "fecha": "2026-12-04",
+      "resultado": "tareas-automaticas.tsx. El resto lo lista Gemini en la orden 423."
+    },
+    "383": {
+      "fecha": "2026-12-04",
+      "resultado": "MenuForm.tsx. El resto lo lista Gemini en la orden 424."
+    },
+    "384": {
+      "fecha": "2026-12-04",
+      "resultado": "menus-catering.ts. El resto lo lista Gemini en la orden 424."
+    },
+    "385": {
+      "fecha": "2026-12-04",
+      "resultado": "social-media.ts. El resto lo lista Gemini en la orden 424."
     }
   },
   "hallazgos": {
@@ -2210,6 +2250,22 @@
     "orden-420": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 58: preguntas 372 a 375 y casos nuevos de la 362, 350 y 365. Todo en la orden 420."
+    },
+    "orden-421": {
+      "fecha": "2026-12-04",
+      "resultado": "Decisiones del dueño (blog con confirmación, enlace hasta cada fiesta, margen de platos): casos nuevos de la 364 y la 352. Todo en la orden 421."
+    },
+    "orden-422": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 59: preguntas 376 a 379 y casos nuevos de la 350 y la 4. Todo en la orden 422."
+    },
+    "orden-423": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 60: preguntas 380 a 382 y casos nuevos de la 372, 263 y 280. Todo en la orden 423."
+    },
+    "orden-424": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 61: preguntas 383 a 385 y casos nuevos de la 2, 363, 280 y 358. Todo en la orden 424."
     }
   }
 }
