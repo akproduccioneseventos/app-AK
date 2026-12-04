@@ -2904,3 +2904,31 @@ Robot, vuelta 67, 4/12/2026: con 0 el cartel decía 0 y se usaba 300; con 5 no l
 ### 409. Un botón que toca el invitado en su celular o en una estación, ¿mide 40 px o más?
 
 Robot, vuelta 67, 4/12/2026: los colores del pincel del Espejo Mágico eran difíciles de tocar.
+
+### 410. Un texto por defecto que ve el cliente, ¿contradice un ajuste o una decisión del dueño?
+
+Robot, vuelta 68, 4/12/2026: el presupuesto sin notas hablaba del 20% de seña.
+
+### 411. Un campo de plata, ¿arranca con un número escrito a mano en vez del de Ajustes?
+
+Robot, vuelta 68, 4/12/2026: registrar seña arrancaba con $20.000.
+
+### 412. Lo que se decidió esconder, ¿se puede deducir de una resta que muestra la pantalla?
+
+Robot, vuelta 68, 4/12/2026: el simulador delataba el precio de cada servicio.
+
+### 413. Un ajuste que suma un porcentaje a muchos registros, ¿se puede reintentar sin aplicarlo dos veces?
+
+Robot, vuelta 68, 4/12/2026: reintentar el ajuste de márgenes subía el doble.
+
+### 414. Una sesión sin permiso, ¿impide usar una llave válida que trae la persona?
+
+Robot, vuelta 68, 4/12/2026: el fotógrafo con su enlace quedaba afuera por otra sesión.
+
+### 415. Cuando falta algo, ¿se avisa o se arma un dato de mentira y se sigue?
+
+Robot, vuelta 68, 4/12/2026: el asistente llamaba a Google con una cuenta inventada.
+
+### 416. Crear y editar lo mismo, ¿aplican la misma regla?
+
+Robot, vuelta 68, 4/12/2026: un insumo repetido se aceptaba al crear y no al editar.
