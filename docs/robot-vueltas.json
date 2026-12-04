@@ -3598,6 +3598,70 @@
         "automaticos"
       ],
       "orden": "427"
+    },
+    {
+      "fecha": "2026-12-04T18:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "publicación a medias anunciada como éxito",
+        "estilo de fotos que no se apaga y pierde cálido",
+        "cambiar trago tras un corte deja sin trago",
+        "cierre de barra del barman precargado",
+        "lista de la pantalla gigante pisada",
+        "recontacto incierto repetido",
+        "programados sin leer marcados al día",
+        "analítica con sueldos y márgenes para la secretaria",
+        "portal sin resumen de cobros"
+      ],
+      "descartados": [
+        "stock contado dos veces por nombres distintos: el renombre se pasa a los menús",
+        "costo del catálogo para el operador: dudoso, sin decisión",
+        "fechas de tareas: ya en la orden 385"
+      ],
+      "sin_hallazgos": [
+        "plata",
+        "fechas-y-celular"
+      ],
+      "orden": "428"
     }
   ]
 }

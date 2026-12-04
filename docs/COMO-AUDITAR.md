@@ -2848,3 +2848,31 @@ Robot, vuelta 64, 4/12/2026: el plan de pagos de la presentación volvía atrás
 ### 395. Con el mismo usuario, ¿todos los controles de permiso dicen lo mismo?
 
 Robot, vuelta 64, 4/12/2026: una cuenta con perfil roto entraba a lo del dueño según qué control mirara.
+
+### 396. Cuando una operación sale bien en parte, ¿dice qué falló y lo reintenta, o lo da por hecho?
+
+Robot, vuelta 65, 4/12/2026: la publicación que falló en Facebook quedaba como publicada y no se reintentaba.
+
+### 397. Un campo que se guarda en un ajuste, ¿lo lee alguien que cambie lo que pasa?
+
+Robot, vuelta 65, 4/12/2026: apagar el estilo de fotos no lo apagaba.
+
+### 398. Un reintento con el mismo número, ¿mira que sea el mismo pedido antes de devolver el anterior?
+
+Robot, vuelta 65, 4/12/2026: el invitado se quedaba sin trago al cambiarlo después de un corte.
+
+### 399. Un formulario para contar lo que hay, ¿arranca vacío o con el número del sistema?
+
+Robot, vuelta 65, 4/12/2026: el cierre de barra daba diferencia cero sin que nadie contara.
+
+### 400. Un mensaje que pudo haber salido, ¿se vuelve a mandar como si no hubiera salido?
+
+Robot, vuelta 65, 4/12/2026: al prospecto le llegaba el recontacto dos veces.
+
+### 401. Un informe que ven varios perfiles, ¿recorta lo que sólo ve el dueño?
+
+Robot, vuelta 65, 4/12/2026: la secretaria veía sueldos y márgenes en la analítica.
+
+### 402. Una lectura que hace el servidor para el portal, ¿pasa por una acción que le pide al cliente una llave que no tiene?
+
+Robot, vuelta 65, 4/12/2026: el portal del cliente no mostraba su resumen de cobros.
