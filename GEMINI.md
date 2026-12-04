@@ -112,6 +112,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     secretaria y el resumen de cobros del portal.
   - **Orden 429** (robot, vuelta 66): el asistente sin plazos, el monto del pedido de invitados lo calcula la app y el
     blog apagado no figura al día.
+  - **Orden 430** (robot, vuelta 67): la multa del cambio de fecha, publicar sin volver el precio, la distancia de
+    llegada, el tope de IA del contrato y los botones del Espejo Mágico.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
