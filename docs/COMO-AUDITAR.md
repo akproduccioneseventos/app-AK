@@ -2932,3 +2932,11 @@ Robot, vuelta 68, 4/12/2026: el asistente llamaba a Google con una cuenta invent
 ### 416. Crear y editar lo mismo, ¿aplican la misma regla?
 
 Robot, vuelta 68, 4/12/2026: un insumo repetido se aceptaba al crear y no al editar.
+
+### 417. Una subida pública, ¿controla el tipo de archivo o guarda lo que mande el navegador?
+
+Robot, vuelta 69, 4/12/2026: el Video de Vida aceptaba cualquier archivo.
+
+### 418. Una cantidad con unidad que se descuenta del stock, ¿se convierte a la unidad del stock?
+
+Robot, vuelta 69, 4/12/2026: un trago en ml vaciaba el depósito de botellas.

@@ -1357,6 +1357,20 @@ const FORMAS = [
     comoSeArregla: "Una sola función para los dos caminos.",
   },
   {
+    pregunta: 417,
+    nombre: "Un archivo público guardado con el tipo que manda el navegador",
+    porque: "El Video de Vida guardaba cualquier archivo en el almacenamiento público (robot, vuelta 69, 4/12/2026).",
+    buscar: /const fileExtension = path\.extname\(file\.name\);/g,
+    comoSeArregla: "Aceptar sólo tipos de foto, con extensión de una lista fija.",
+  },
+  {
+    pregunta: 418,
+    nombre: "Una unidad de texto libre que no se mira al descontar",
+    porque: "Una receta en ml descontaba botellas enteras (robot, vuelta 69, 4/12/2026).",
+    buscar: /totals\.set\(ingredient\.insumoId, \(totals\.get\(ingredient\.insumoId\) \|\| 0\) \+ ingredient\.cantidad\);/g,
+    comoSeArregla: "Convertir a la unidad del insumo o no descontar y avisar.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
