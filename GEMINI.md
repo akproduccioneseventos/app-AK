@@ -107,6 +107,9 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     que no se pierde.
   - **Orden 427** (robot, vuelta 64): reenviar los mails al equipo pide permiso, la presentación y la portada no
     vuelven atrás, y un perfil roto no entra a lo del dueño.
+  - **Orden 428** (robot, vuelta 65): publicación a medias, estilo de fotos, el trago tras un corte, el cierre de
+    barra sin contar, la pantalla gigante, el recontacto incierto, los programados sin leer, la analítica de la
+    secretaria y el resumen de cobros del portal.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
