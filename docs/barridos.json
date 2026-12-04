@@ -1608,6 +1608,18 @@
     "402": {
       "fecha": "2026-12-04",
       "resultado": "Casos de la vuelta 65. El resto lo lista Gemini en la orden 428."
+    },
+    "403": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
+    },
+    "404": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
+    },
+    "405": {
+      "fecha": "2026-12-04",
+      "resultado": "Casos de la vuelta 66. El resto lo lista Gemini en la orden 429."
     }
   },
   "hallazgos": {
@@ -2350,6 +2362,10 @@
     "orden-428": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 65: preguntas 396 a 402 y casos nuevos de la 331 y la 392. Todo en la orden 428."
+    },
+    "orden-429": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 66: preguntas 403 a 405. Todo en la orden 429."
     }
   }
 }
