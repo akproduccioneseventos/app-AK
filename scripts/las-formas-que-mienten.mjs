@@ -1189,6 +1189,27 @@ const FORMAS = [
     comoSeArregla: "Juntar con lo que ya está guardado.",
   },
   {
+    pregunta: 393,
+    nombre: "Una acción que manda mensajes pidiendo sólo sesión",
+    porque: "Cualquiera del equipo reenviaba los mails de asignación con el pago de cada uno (robot, vuelta 64, 4/12/2026).",
+    buscar: /retryPersonalGoogleSync[\s\S]{0,200}?await requireAppSession\(\);\s+try/g,
+    comoSeArregla: "Pedir el permiso del módulo antes de mandar.",
+  },
+  {
+    pregunta: 394,
+    nombre: "Un documento de configuración guardado entero desde dos pantallas",
+    porque: "El plan de pagos de la presentación volvía atrás al guardar desde Ajustes (robot, vuelta 64, 4/12/2026).",
+    buscar: /savePresentacionLedSettings\(\{\s*\.\.\.settings,/g,
+    comoSeArregla: "Juntar con lo guardado sólo los campos que llegan.",
+  },
+  {
+    pregunta: 395,
+    nombre: "Dos controles de permiso que deciden distinto",
+    porque: "Una cuenta con perfil inválido y rol admin pasaba un control y el otro no (robot, vuelta 64, 4/12/2026).",
+    buscar: /if \(esPerfilValido\(user\?\.perfil\)\) return user\.perfil;\s+return perfilDesdeRolViejo\(user\?\.role\);/g,
+    comoSeArregla: "Que un perfil roto no caiga al rol viejo.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',

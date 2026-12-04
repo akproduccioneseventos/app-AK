@@ -3538,6 +3538,66 @@
       ],
       "sin_hallazgos": [],
       "orden": "426"
+    },
+    {
+      "fecha": "2026-12-04T17:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "reenviar los mails de asignación sin permiso",
+        "la presentación y la portada vuelven atrás al guardar desde otra pantalla",
+        "perfil roto con rol admin pasa un control y el otro no"
+      ],
+      "descartados": [
+        "tareas sin clave que publican lo programado: está en la lista a propósito",
+        "parte de la mañana sin ajuste por defecto: la función ya lo aplica",
+        "'Tu lugar está reservado' sin mesa: texto que anda, no se cambia",
+        "receta de la barra pública: el invitado ya ve los ingredientes"
+      ],
+      "sin_hallazgos": [
+        "plata",
+        "promesas",
+        "automaticos"
+      ],
+      "orden": "427"
     }
   ]
 }
