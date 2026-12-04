@@ -3721,6 +3721,65 @@
         "fechas-y-celular"
       ],
       "orden": "429"
+    },
+    {
+      "fecha": "2026-12-04T20:45",
+      "areas": [
+        "automaticos",
+        "plata",
+        "portal",
+        "invitado",
+        "fiesta",
+        "personal",
+        "contrato",
+        "comida",
+        "redes",
+        "estaciones"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "automaticos",
+          "plata"
+        ],
+        "plata": [
+          "portal",
+          "invitado"
+        ],
+        "permisos": [
+          "fiesta",
+          "portal"
+        ],
+        "promesas": [
+          "personal",
+          "automaticos"
+        ],
+        "automaticos": [
+          "contrato",
+          "comida"
+        ],
+        "fechas-y-celular": [
+          "redes",
+          "estaciones"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "multa del cambio de fecha distinta en pantalla y servidor",
+        "publicar un servicio vuelve el precio viejo",
+        "distancia de llegada sin límites",
+        "tope de IA del contrato sin reserva",
+        "botones del pincel del Espejo Mágico chicos"
+      ],
+      "descartados": [
+        "bebidas distintas en dos portales: uno es código muerto",
+        "borrar factura con escritura fallida: dudoso",
+        "fiesta de muestra del auditor con lectura fallida: dudoso"
+      ],
+      "sin_hallazgos": [
+        "permisos"
+      ],
+      "orden": "430"
     }
   ]
 }

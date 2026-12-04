@@ -2888,3 +2888,19 @@ Robot, vuelta 66, 4/12/2026: el equipo veía el monto que mandaba el cliente.
 ### 405. Una tarea apagada por un interruptor, ¿figura como corrida al día?
 
 Robot, vuelta 66, 4/12/2026: el blog apagado figuraba al día en el panel de tareas.
+
+### 406. Un monto que se le muestra al cliente antes de confirmar, ¿sale de la misma regla que el que se cobra?
+
+Robot, vuelta 67, 4/12/2026: la multa del cambio de fecha que veía el cliente no era la que se cobraba.
+
+### 407. Un botón que cambia un solo campo, ¿manda sólo ese o el objeto entero que leyó al abrir?
+
+Robot, vuelta 67, 4/12/2026: publicar un servicio deshacía el ajuste de precios de otro.
+
+### 408. Un ajuste numérico, ¿tiene límites en el servidor, o un valor mal cargado se reemplaza en silencio o bloquea todo?
+
+Robot, vuelta 67, 4/12/2026: con 0 el cartel decía 0 y se usaba 300; con 5 no llegaba nadie.
+
+### 409. Un botón que toca el invitado en su celular o en una estación, ¿mide 40 px o más?
+
+Robot, vuelta 67, 4/12/2026: los colores del pincel del Espejo Mágico eran difíciles de tocar.
