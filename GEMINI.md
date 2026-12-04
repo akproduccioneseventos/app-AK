@@ -116,6 +116,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
     llegada, el tope de IA del contrato y los botones del Espejo Mágico.
   - **Orden 431** (robot, vuelta 68): la seña del 20% y de $20.000, el simulador que delata precios, el ajuste de
     márgenes doble, el enlace del personal, la cuenta de Google inventada y los insumos repetidos.
+  - **Orden 432** (robot, vuelta 69): el Video de Vida sólo con fotos, los referidos, la receta en ml y el cierre de
+    barra que avisa si no leyó.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
