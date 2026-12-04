@@ -2812,3 +2812,27 @@ Robot, vuelta 61, 4/12/2026: "Publicar ahora" no miraba el permiso de la foto y 
 ### 386. Datos de personas que sólo hacen falta para un cálculo, ¿viajan al navegador para calcular allá?
 
 Robot, vuelta 62, 4/12/2026: los números de las caras de todos los invitados salían con el enlace del muro.
+
+### 387. ¿Un número que se muestra usa la misma regla que arma la lista de verdad?
+
+Robot, vuelta 63, 4/12/2026: el número del equipo en la presentación no contaba los mozos.
+
+### 388. Cuando falta un dato que dice una persona, ¿se inventa un número?
+
+Robot, vuelta 63, 4/12/2026: el asistente guardaba 100 invitados en el CRM si nadie dijo cuántos.
+
+### 389. Una fecha guardada con hora (en Greenwich), ¿se lee tomando sus primeros diez caracteres?
+
+Robot, vuelta 63, 4/12/2026: el contrato firmado de noche imprimía el día siguiente.
+
+### 390. Una lectura de datos de varias áreas, ¿filtra por el permiso de cada área o sólo por uno general?
+
+Robot, vuelta 63, 4/12/2026: el operador leía las conversaciones del asistente contable.
+
+### 391. Un aviso o un enlace que arma la app, ¿acepta cualquier dirección que mande el que llama?
+
+Robot, vuelta 63, 4/12/2026: un aviso al dueño podía llevar a una página de afuera.
+
+### 392. Una lista que se guarda entera desde una pantalla, ¿pisa lo que otro camino le agregó mientras tanto?
+
+Robot, vuelta 63, 4/12/2026: guardar la música borraba lo agregado desde el portal principal.

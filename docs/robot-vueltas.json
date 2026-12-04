@@ -3479,6 +3479,65 @@
         "fechas-y-celular"
       ],
       "orden": "425"
+    },
+    {
+      "fecha": "2026-12-04T16:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "cuántos somos sin los mozos",
+        "100 invitados inventados por el asistente",
+        "fecha de firma del contrato corrida un día",
+        "respuesta doble a comentarios desde la tarea de métricas",
+        "el operador lee chats de otros asistentes",
+        "avisos al dueño con enlace libre",
+        "guardar la música borra lo agregado desde el portal"
+      ],
+      "descartados": [
+        "RSVP público por nombre: decisión del dueño",
+        "mesas del cliente: ya en las órdenes 390, 397 y 420",
+        "regalos: la reserva se conserva por id"
+      ],
+      "sin_hallazgos": [],
+      "orden": "426"
     }
   ]
 }
