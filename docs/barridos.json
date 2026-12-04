@@ -1388,6 +1388,18 @@
     "347": {
       "fecha": "2026-12-04",
       "resultado": "reportes.ts. El resto lo lista Gemini en la orden 412."
+    },
+    "348": {
+      "fecha": "2026-12-04",
+      "resultado": "catering/unidades.ts. El resto lo lista Gemini en la orden 413."
+    },
+    "349": {
+      "fecha": "2026-12-04",
+      "resultado": "pedido-al-proveedor.ts. El resto lo lista Gemini en la orden 413."
+    },
+    "350": {
+      "fecha": "2026-12-04",
+      "resultado": "resumen-manana-whatsapp.ts. El resto lo lista Gemini en la orden 413."
     }
   },
   "hallazgos": {
@@ -2066,6 +2078,10 @@
     "orden-412": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 50: preguntas 346 y 347, casos nuevos de la 338, la 27 y la 280. Todo en la orden 412."
+    },
+    "orden-413": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 51: preguntas 348 a 350, casos nuevos de la 343 y la 323. Todo en la orden 413."
     }
   }
 }

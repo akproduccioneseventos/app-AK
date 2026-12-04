@@ -2656,3 +2656,15 @@ Robot, vuelta 50, 4/12/2026: "publicar solo" apagado por el dueño volvía a pub
 ### 347. El mismo cobro, ¿se cuenta igual en todos los reportes?
 
 Robot, vuelta 50, 4/12/2026: el reporte al contador perdía el recargo de Mercado Pago sin factura y no restaba la comisión con factura.
+
+### 348. Una conversión de unidades, ¿sabe pasar una unidad a sí misma, o deja el costo en 0?
+
+Robot, vuelta 51, 4/12/2026: dos latas de atún a $1.500 costaban $0 en el plato.
+
+### 349. Lo que se pide o se compra, ¿se redondea para abajo?
+
+Robot, vuelta 51, 4/12/2026: el pedido al proveedor decía 2,5 kg cuando la lista pedía 2,504 kg.
+
+### 350. Un resumen que dice "todo bien", ¿miró antes si los datos vinieron incompletos?
+
+Robot, vuelta 51, 4/12/2026: el resumen de la mañana por WhatsApp decía "todo al día" con la lectura de presupuestos fallada.
