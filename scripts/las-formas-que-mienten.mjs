@@ -916,6 +916,27 @@ const FORMAS = [
     comoSeArregla: "Pasar los puestos como las otras pantallas.",
   },
   {
+    pregunta: 354,
+    nombre: "Cuotas leídas sin aplicar los pagos",
+    porque: "El portal pedía una seña ya pagada (robot, vuelta 53, 4/12/2026).",
+    buscar: /const cuotas = fiesta\?\.contratoDatos\?\.planPagos\?\.cuotas \?\? \[\];/g,
+    comoSeArregla: "Aplicar recalcularEstadoCuotas con los pagos antes de leer.",
+  },
+  {
+    pregunta: 355,
+    nombre: "Un recorte por perfil que deja costos anidados",
+    porque: "El operador veía los costos de bebidas (robot, vuelta 53, 4/12/2026).",
+    buscar: /if \(!puede\(usuarioEfectivo \?\? null, PERMISOS\.GANANCIAS\)\) \{\s*delete copia\.gestionCostos;\s*\}/g,
+    comoSeArregla: "Sacar también los costos anidados sin GANANCIAS.",
+  },
+  {
+    pregunta: 356,
+    nombre: "Una suma de grupo en la unidad de cada renglón",
+    porque: "Docenas y unidades se sumaban como iguales (robot, vuelta 53, 4/12/2026).",
+    buscar: /const enBase = convertir\(raw\.cantidadNecesaria, raw\.unit, base\) \?\? raw\.cantidadNecesaria;/g,
+    comoSeArregla: "Convertir a la unidad del grupo antes de sumar.",
+  },
+  {
     pregunta: 202,
     nombre: 'El control que deja pasar si tarda',
     porque: 'El filtro de contactos personales contestaba "no bloquear" cuando tardaba y el número personal entraba al CRM (auditoría externa 21/11/2026).',
