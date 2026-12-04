@@ -2724,3 +2724,15 @@ Robot, vuelta 55, 4/12/2026: el seguimiento de presupuestos decía "hace 4 días
 ### 364. Un vencimiento automático, ¿lo muestra la pantalla que lista esas cosas?
 
 Robot, vuelta 55, 4/12/2026: el enlace general del personal vencía a los 90 días y la lista decía sólo "General".
+
+### 365. Una tarea que corre desde dos puertas, ¿toma el candado en las dos?
+
+Robot, vuelta 56, 4/12/2026: el resumen mensual del blog podía salir dos veces a cada suscriptor.
+
+### 366. El mismo monto, ¿se muestra crudo en una vista y resuelto en otra?
+
+Robot, vuelta 56, 4/12/2026: el sueldo en 0 se veía $0 en el recibo y se contaba como el base.
+
+### 367. Un filtro de palabras prohibidas, ¿borra la palabra entera o deja un pedazo?
+
+Robot, vuelta 56, 4/12/2026: "24 horas" quedaba "oras" en las respuestas a comentarios.

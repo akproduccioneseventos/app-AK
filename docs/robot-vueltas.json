@@ -3050,6 +3050,68 @@
         "plata"
       ],
       "orden": "417"
+    },
+    {
+      "fecha": "2026-12-04T09:45",
+      "areas": [
+        "portal",
+        "invitado",
+        "asistente",
+        "personal",
+        "barra",
+        "fiesta",
+        "web",
+        "redes",
+        "plata",
+        "contrato"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "portal",
+          "invitado"
+        ],
+        "plata": [
+          "asistente",
+          "personal"
+        ],
+        "permisos": [
+          "barra",
+          "asistente"
+        ],
+        "promesas": [
+          "fiesta",
+          "portal"
+        ],
+        "automaticos": [
+          "web",
+          "redes"
+        ],
+        "fechas-y-celular": [
+          "plata",
+          "contrato"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "resumen mensual del blog que puede salir dos veces",
+        "sueldo en 0 que se ve $0 y se cuenta como el base",
+        "gasto leído de un recibo un día antes",
+        "panel de personal que no pide barman por categoría",
+        "filtro que deja \"oras\""
+      ],
+      "descartados": [
+        "notas del portal en PublicPortalView: código muerto, orden 399",
+        "pedidos listos por nombre: decisión del dueño",
+        "revenue fijo en métricas: nadie lo muestra",
+        "webhook de comentarios: sin confirmar"
+      ],
+      "sin_hallazgos": [
+        "guardados",
+        "permisos",
+        "promesas"
+      ],
+      "orden": "418"
     }
   ]
 }
