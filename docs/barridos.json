@@ -1484,6 +1484,22 @@
     "371": {
       "fecha": "2026-12-04",
       "resultado": "signed-url/route.ts. El resto lo lista Gemini en la orden 419."
+    },
+    "372": {
+      "fecha": "2026-12-04",
+      "resultado": "invitados.actions.ts. El resto lo lista Gemini en la orden 420."
+    },
+    "373": {
+      "fecha": "2026-12-04",
+      "resultado": "configuracion.actions.ts. El resto lo lista Gemini en la orden 420."
+    },
+    "374": {
+      "fecha": "2026-12-04",
+      "resultado": "empleados.ts. El resto lo lista Gemini en la orden 420."
+    },
+    "375": {
+      "fecha": "2026-12-04",
+      "resultado": "barra/[fiestaId]/page.tsx. El resto lo lista Gemini en la orden 420."
     }
   },
   "hallazgos": {
@@ -2190,6 +2206,10 @@
     "orden-419": {
       "fecha": "2026-12-04",
       "resultado": "Robot vuelta 57: preguntas 368 a 371 y caso nuevo de la 323. Todo en la orden 419."
+    },
+    "orden-420": {
+      "fecha": "2026-12-04",
+      "resultado": "Robot vuelta 58: preguntas 372 a 375 y casos nuevos de la 362, 350 y 365. Todo en la orden 420."
     }
   }
 }
