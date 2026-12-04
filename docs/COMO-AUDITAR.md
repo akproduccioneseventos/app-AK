@@ -2752,3 +2752,19 @@ Robot, vuelta 57, 4/12/2026: la barra cortaba a la foto 11 del minuto para todos
 ### 371. Una carpeta de archivos privados, ¿está en la lista de permisos que le corresponde o cae en el caso general?
 
 Robot, vuelta 57, 4/12/2026: los contratos laborales se abrían con permiso de contabilidad.
+
+### 372. Un campo que el formulario manda siempre con un valor por defecto, ¿pisa otro campo que la persona sí eligió?
+
+Robot, vuelta 58, 4/12/2026: editar un invitado le borraba la marca de celíaco.
+
+### 373. Una acción de una fiesta, ¿pide que sea del equipo de esa fiesta o sólo sesión?
+
+Robot, vuelta 58, 4/12/2026: la configuración de cualquier fiesta la cambiaba cualquiera con sesión.
+
+### 374. Un campo que sirve para reconocer a alguien, ¿lo puede editar otro?
+
+Robot, vuelta 58, 4/12/2026: un operador se ponía el correo de un mozo y entraba a su fiesta.
+
+### 375. Una cola sin señal, ¿descarta según el texto del error?
+
+Robot, vuelta 58, 4/12/2026: un pedido de barra se tiraba por un tropiezo del servidor.

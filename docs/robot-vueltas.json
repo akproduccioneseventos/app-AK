@@ -3173,6 +3173,68 @@
         "guardados"
       ],
       "orden": "419"
+    },
+    {
+      "fecha": "2026-12-04T11:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "editar un invitado borra la marca de celíaco",
+        "configuración de cualquier fiesta con sólo sesión",
+        "un operador se pone el correo de otro empleado",
+        "pedido de barra sin señal descartado por un tropiezo del servidor",
+        "botones del barman trabados",
+        "sincronizar comentarios dice listo sin leer una red",
+        "aviso al celular doble",
+        "tilde de se envió"
+      ],
+      "descartados": [
+        "módulos contratados sin sesión: falso, updateFiestaPartial pide sesión y equipo",
+        "cuota clave en 0 a más de tres años: dudoso",
+        "fase de acceso en el servidor: sólo corre en el teléfono"
+      ],
+      "sin_hallazgos": [
+        "fechas-y-celular"
+      ],
+      "orden": "420"
     }
   ]
 }

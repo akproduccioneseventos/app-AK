@@ -1639,3 +1639,4 @@ prueba: src/__tests__/cada-hallazgo-de-codex-tiene-su-pregunta.test.ts
 - Orden 417 → pregunta 361
 - Orden 418 → pregunta 365
 - Orden 419 → pregunta 368
+- Orden 420 → pregunta 372
