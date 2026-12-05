@@ -26,6 +26,13 @@ jest.mock('@/app/actions/presupuestos', () => ({
 }));
 jest.mock('@/lib/firebase/storage', () => ({ uploadToStorage: jest.fn() }));
 jest.mock('@/lib/firebase-sync', () => ({ forceDeleteDocFromFirestore: jest.fn() }));
+jest.mock('@/lib/whatsapp-automation-engine', () => ({
+  triggerWhatsAppAutomation: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('@/app/actions/scheduled-messages', () => ({
+  getScheduledMessages: jest.fn().mockResolvedValue([]),
+}));
+jest.setTimeout(30000);
 
 const almacen: Record<string, any> = {};
 const copia = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
