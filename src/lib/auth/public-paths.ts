@@ -128,6 +128,7 @@ export const PUBLIC_EXACT_PATHS = new Set([
   '/api/suscribirse/baja',
   '/api/enlaces/clic',
   '/api/asistente/voz-en-vivo/cliente',
+  '/api/simulador/medicion',
 ]);
 
 export const BUDGET_VIEW_REGEX = /^\/presupuestos\/[^/]+\/ver\/?$/;
@@ -154,6 +155,10 @@ const PROTECTED_EVENT_ROUTES = [
 export function isPublicPathPrefix(pathname: string) {
   if (PROTECTED_EVENT_ROUTES.some((pattern) => pattern.test(pathname))) return false;
   return PUBLIC_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + '/'));
+}
+
+export function isPublicPath(pathname: string): boolean {
+  return PUBLIC_EXACT_PATHS.has(pathname) || isPublicPathPrefix(pathname);
 }
 
 export function esRutaPrivadaDelEquipo(pathname: string): boolean {

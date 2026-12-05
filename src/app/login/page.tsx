@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { LogIn, Loader2 } from 'lucide-react';
+import { LogIn, Loader2, Eye, EyeOff } from 'lucide-react';
 import Image from 'next/image';
 import { getInvoiceTemplateSettings } from '@/app/actions/settings';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -124,6 +124,7 @@ function LoginPageContent() {
   // distintos, y el dueno no es programador: la app tiene que averiguarlo ella.
   const [diagnostico, setDiagnostico] = useState<DiagnosticoAcceso | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [logoUrl, setLogoUrl] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
@@ -259,13 +260,14 @@ function LoginPageContent() {
 
       if (!await confirmServerSession()) {
         clearSession();
-        setError('La contrasena fue aceptada, pero no se pudo crear la sesion segura. Intenta nuevamente.');
+        setError('La contraseña fue aceptada, pero no se pudo crear la sesión segura. Intentá nuevamente.');
         setIsSubmitting(false);
         return;
       }
 
       enterAuthenticatedApp();
-    } catch {
+    } catch (err) {
+      if (await recoverFromDeploymentMismatch(err)) return;
       setError('Error al verificar la contraseña.');
       setIsSubmitting(false);
     }
@@ -565,17 +567,29 @@ function LoginPageContent() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="login-password">Contraseña</Label>
-                      <Input
-                        id="login-password"
-                        data-testid="login-password"
-                        type="password"
-                        placeholder="••••••••"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        required
-                        autoComplete="current-password"
-                        disabled={isSubmitting}
-                      />
+                      <div className="relative">
+                        <Input
+                          id="login-password"
+                          data-testid="login-password"
+                          type={showPassword ? 'text' : 'password'}
+                          placeholder="••••••••"
+                          value={password}
+                          onChange={(event) => setPassword(event.target.value)}
+                          required
+                          autoComplete="current-password"
+                          disabled={isSubmitting}
+                          className="pr-10"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          disabled={isSubmitting}
+                          aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground disabled:opacity-50"
+                        >
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
                     </div>
                     <Button className="w-full" type="submit" data-testid="login-submit" disabled={isSubmitting}>
                       {isSubmitting ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <LogIn className="w-5 h-5 mr-2" />}
@@ -589,7 +603,7 @@ function LoginPageContent() {
                     <div className="text-center">
                       <Button asChild variant="link" className="h-auto min-h-10 p-0 text-xs">
                         <a href="/login?mode=recovery" onClick={openRecovery}>
-                        Olvide mi contraseña
+                        Olvidé mi contraseña
                         </a>
                       </Button>
                     </div>
@@ -615,17 +629,29 @@ function LoginPageContent() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="login-password">Contraseña</Label>
-                  <Input
-                    id="login-password"
-                    data-testid="login-password"
-                    type="password"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    required
-                    autoComplete="current-password"
-                    disabled={isSubmitting}
-                  />
+                  <div className="relative">
+                    <Input
+                      id="login-password"
+                      data-testid="login-password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      required
+                      autoComplete="current-password"
+                      disabled={isSubmitting}
+                      className="pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      disabled={isSubmitting}
+                      aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground disabled:opacity-50"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                 </div>
                 {notice && <p className="text-sm text-emerald-700 text-center">{notice}</p>}
                 {error && <p className="text-sm text-destructive text-center">{error}</p>}
@@ -672,7 +698,7 @@ function LoginPageContent() {
 
                 <Button asChild variant="link" className="h-auto min-h-10 p-0 text-xs mt-2">
                   <a href="/login?mode=recovery" onClick={openRecovery}>
-                  Olvide mi contraseña
+                  Olvidé mi contraseña
                   </a>
                 </Button>
               </CardFooter>

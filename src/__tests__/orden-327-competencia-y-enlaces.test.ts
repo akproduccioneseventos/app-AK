@@ -13,6 +13,14 @@ jest.mock('@/lib/generic-json-store', () => ({
     }
     return nueva;
   }),
+  mutarDocumento: jest.fn(async (filePath: string, defecto: any, cambiar: (actual: any) => any) => {
+    const actual = store.has(filePath) ? JSON.parse(JSON.stringify(store.get(filePath))) : defecto;
+    const nuevo = cambiar(actual);
+    if (nuevo !== null && nuevo !== undefined) {
+      store.set(filePath, JSON.parse(JSON.stringify(nuevo)));
+    }
+    return nuevo;
+  }),
 }));
 
 jest.mock('@/lib/ai/consumo-servidor', () => ({
