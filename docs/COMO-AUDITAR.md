@@ -2960,3 +2960,31 @@ Robot, vuelta 71, 5/12/2026: la secretaria veía la cédula del empleado.
 ### 423. Un archivo que se baja por dos caminos, ¿pide el mismo permiso en los dos?
 
 Robot, vuelta 71, 5/12/2026: la secretaria podía bajar contratos de empleados.
+
+### 424. Lo que se guarda para mandar cuando vuelva la señal, ¿lo manda alguien?
+
+Robot, vuelta 72, 5/12/2026: el saludo grabado sin señal en el buzón no se subía nunca.
+
+### 425. Un cartel de éxito, ¿dice lo que se hizo de verdad o lo mismo para todos los estados?
+
+Robot, vuelta 72, 5/12/2026: programar un posteo decía 'Publicado'.
+
+### 426. Una tarea que se puede correr por dos caminos, ¿los dos hacen lo mismo antes de marcarla?
+
+Robot, vuelta 72, 5/12/2026: el asistente proactivo figuraba al día habiendo fallado.
+
+### 427. Un aviso automático, ¿mira el horario de no molestar antes de salir?
+
+Robot, vuelta 72, 5/12/2026: llegaban dos avisos al celular, también de noche.
+
+### 428. Lo que se reserva antes de llamar (tope, cupo), ¿se devuelve si la llamada falla?
+
+Robot, vuelta 72, 5/12/2026: la voz que no salía gastaba el cupo del día.
+
+### 429. Un total pagado que se imprime, ¿suma todo lo cobrado o lo reemplaza por un solo pago?
+
+Robot, vuelta 72, 5/12/2026: el recibo mostraba un saldo más alto del real.
+
+### 430. Lo que se recorta para un perfil, ¿saca sólo la plata o también lo interno?
+
+Robot, vuelta 72, 5/12/2026: el operador veía las notas y el recargo del presupuesto.

@@ -121,6 +121,8 @@ propuesta `claude/robot-…` abierta para ella: si la hay, no la toques.
   - **Orden 433** (robot, vuelta 70): las fechas que arrancan con hoy usan el día de Uruguay.
   - **Orden 434** (robot, vuelta 71): el regalo reservado, el aviso de saldo por fiesta, el testimonio, la ficha del
     empleado y los contratos de empleados.
+  - **Orden 435** (robot, vuelta 72): el buzón sin señal, el cartel de redes, el ojito de la clave, los momentos de la
+    pantalla gigante, el asistente proactivo, los avisos, la voz, el recibo de seña, lo que ve el operador y el rescate.
   - Si algo se traba, entregá el resto en la misma propuesta y avisá qué faltó y por qué.
   - Antes de entregar: `npx tsc --noEmit`, `npx jest`, `npm run test:rules`, `npm run check:acentos`,
     `node scripts/ordenes-cumplidas.mjs` y las pruebas de navegador nuevas en verde. Leé `docs/ANTES-DE-ENTREGAR.md`.
