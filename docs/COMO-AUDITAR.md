@@ -2944,3 +2944,19 @@ Robot, vuelta 69, 4/12/2026: un trago en ml vaciaba el depósito de botellas.
 ### 419. Un campo de fecha que arranca con hoy, ¿usa el día de Uruguay?
 
 Robot, vuelta 70, 4/12/2026: de noche el formulario ofrecía la fecha de mañana y el gasto caía en otro mes.
+
+### 420. Un 'ya está tomado', ¿mira si lo tomó el mismo que está reintentando?
+
+Robot, vuelta 71, 5/12/2026: el invitado que reservó un regalo no podía volver a tocarlo.
+
+### 421. Un control de 'ya avisado', ¿mira el caso de hoy o todo el historial del cliente?
+
+Robot, vuelta 71, 5/12/2026: el aviso de saldo no salía en la segunda fiesta del cliente.
+
+### 422. La respuesta de un reintento, ¿pasa por el mismo recorte de permisos que la normal?
+
+Robot, vuelta 71, 5/12/2026: la secretaria veía la cédula del empleado.
+
+### 423. Un archivo que se baja por dos caminos, ¿pide el mismo permiso en los dos?
+
+Robot, vuelta 71, 5/12/2026: la secretaria podía bajar contratos de empleados.

@@ -3962,6 +3962,68 @@
         "automaticos"
       ],
       "orden": "433"
+    },
+    {
+      "fecha": "2026-12-05T00:45",
+      "areas": [
+        "web",
+        "redes",
+        "automaticos",
+        "plata",
+        "personal",
+        "invitado",
+        "estaciones",
+        "barra",
+        "comida",
+        "permisos"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la app publicada no cambió en pantallas",
+      "especialistas": {
+        "guardados": [
+          "web",
+          "redes"
+        ],
+        "plata": [
+          "automaticos",
+          "plata"
+        ],
+        "permisos": [
+          "personal",
+          "automaticos"
+        ],
+        "promesas": [
+          "invitado",
+          "web"
+        ],
+        "automaticos": [
+          "estaciones",
+          "barra"
+        ],
+        "fechas-y-celular": [
+          "comida",
+          "permisos"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "regalo que el mismo invitado no puede reintentar",
+        "aviso de saldo que no sale en la fiesta nueva",
+        "testimonio trabado al reintentar",
+        "reintento de empleado con la cédula",
+        "contratos de empleados por la firma de archivos"
+      ],
+      "descartados": [
+        "pedido del tótem por nombre: decisión del dueño",
+        "envío manual del blog doble: dudoso",
+        "despachador sin clave: depende de la configuración",
+        "cartel verde con error del simulador: texto que anda"
+      ],
+      "sin_hallazgos": [
+        "promesas",
+        "automaticos",
+        "fechas-y-celular"
+      ],
+      "orden": "434"
     }
   ]
 }
