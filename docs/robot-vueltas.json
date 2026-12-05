@@ -4024,6 +4024,68 @@
         "fechas-y-celular"
       ],
       "orden": "434"
+    },
+    {
+      "fecha": "2026-12-05T08:45",
+      "areas": [
+        "estaciones",
+        "barra",
+        "contrato",
+        "comida",
+        "plata",
+        "redes",
+        "asistente",
+        "personal",
+        "fiesta",
+        "portal"
+      ],
+      "aspecto": "seis especialistas a la vez",
+      "robot_todo": "no repetido: la puerta del ingreso con clave pasó el robot de pantallas tocadas",
+      "especialistas": {
+        "guardados": [
+          "estaciones",
+          "barra"
+        ],
+        "plata": [
+          "contrato",
+          "comida"
+        ],
+        "permisos": [
+          "plata",
+          "contrato"
+        ],
+        "promesas": [
+          "redes",
+          "estaciones"
+        ],
+        "automaticos": [
+          "asistente",
+          "personal"
+        ],
+        "fechas-y-celular": [
+          "fiesta",
+          "portal"
+        ]
+      },
+      "hallazgos_confirmados": [
+        "buzón sin sincronización",
+        "cartel de redes Publicado",
+        "ojito de la clave y colores del portal chicos",
+        "momentos de la pantalla gigante que se pisan",
+        "asistente proactivo al día habiendo fallado",
+        "push doble y en no molestar",
+        "voz que gasta el cupo al fallar",
+        "recibo de seña que ignora cobros",
+        "operador ve lo interno del presupuesto",
+        "rescate que no respeta el cierre"
+      ],
+      "descartados": [
+        "cierre de barra doble entre dos servidores: dudoso"
+      ],
+      "sin_hallazgos": [
+        "plata"
+      ],
+      "orden": "435"
     }
   ]
 }
